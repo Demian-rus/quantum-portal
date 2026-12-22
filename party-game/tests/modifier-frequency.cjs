@@ -73,7 +73,7 @@ async function songLanguageUpgrade(browser,url){
  const previous=new Map(files.map(name=>[name,git(['show',baseline+':party-game/'+name])]));
  const cache=source=>source.toString().match(/const CACHE='([^']+)'/)[1];
  const oldCache=cache(previous.get('sw.js')),newCache=cache(current.get('sw.js'));
- const ledger=require('../content/editorial/music-theme-review.json');
+ const ledger=require('../content/editorial/music-theme-review.json').concat(require('./_contracts/song-languages.json'));
  const english=ledger.filter(row=>row.language==='en').map(row=>row.id),russian=ledger.filter(row=>row.language==='ru').map(row=>row.id);
  const write=sources=>{for(const [name,source]of sources)fs.writeFileSync(path.join(root,'party-game',name),source)};
  const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage(),errors=[];
@@ -118,7 +118,7 @@ async function songLanguageUpgrade(browser,url){
   await provisionProfiles(page);
   const fresh=await page.evaluate(()=>{
    newGame();game.dice=false;roll();
-   return {policy:game.songLanguagePolicyVersion,languages:game.songLanguages,id:getPackCardPool(game.contentPack,'songs',game.current.difficulty).find(row=>row.text===game.current.word).id};
+   return {policy:game.songLanguagePolicyVersion,languages:game.songLanguages,id:(editorialSelection(game.contentPack)?editorialPool(game,game.current.modeId,game.current.difficulty,game.current.modeId==='secret'?'sing':null):getPackCardPool(game.contentPack,'songs',game.current.difficulty)).find(row=>row.text===game.current.word).id};
   });
   assert.equal(fresh.policy,2);assert.deepEqual(fresh.languages,['ru']);assert.ok(russian.includes(fresh.id));
   assert.deepEqual(errors,[]);

@@ -24,8 +24,13 @@
   if(new Set(ids).size!==4)fail();return copy(value);
  }
  function validateResult(value){
-  exact(value,['version','id','storeId','profileIds','scores','turns','sharedTurns','tiebreak','roles','modes']);
-  if(value.version!==1||!matchId(value.id)||!id(value.storeId)||!Array.isArray(value.profileIds)||value.profileIds.length!==4||value.profileIds.some(p=>!id(p))||new Set(value.profileIds).size!==4||!Array.isArray(value.scores)||value.scores.length!==2||!value.scores.every(count)||!count(value.turns)||!count(value.sharedTurns)||value.sharedTurns>value.turns||typeof value.tiebreak!=='boolean'||!Array.isArray(value.roles)||value.roles.length!==4||!Array.isArray(value.modes)||value.modes.length!==4)fail();
+  const named=value?.version===2;
+  exact(value,['version','id','storeId','profileIds','scores','turns','sharedTurns','tiebreak','roles','modes',...(named?['teamNames']:[])]);
+  if(named){
+   const format=typeof module==='object'&&module.exports?require('./team-format.js'):globalThis.QuipTeamFormat;
+   if(!same(format.titles(value.teamNames),value.teamNames))fail();
+  }
+  if(![1,2].includes(value.version)||!matchId(value.id)||!id(value.storeId)||!Array.isArray(value.profileIds)||value.profileIds.length!==4||value.profileIds.some(p=>!id(p))||new Set(value.profileIds).size!==4||!Array.isArray(value.scores)||value.scores.length!==2||!value.scores.every(count)||!count(value.turns)||!count(value.sharedTurns)||value.sharedTurns>value.turns||typeof value.tiebreak!=='boolean'||!Array.isArray(value.roles)||value.roles.length!==4||!Array.isArray(value.modes)||value.modes.length!==4)fail();
   value.roles.forEach((role,i)=>{
    exact(role,['setter','guesser','shared']);if(!Object.values(role).every(count)||role.shared!==value.sharedTurns||!plain(value.modes[i]))fail();
    let setters=0,guessers=0,shared=0;
@@ -58,7 +63,9 @@
     const i=r.teamIndex*2+p;roles[i][field]++;const s=stat(i,row.mode);s[field]++;s[field+'Success']+=Number(success);
    }
   }
-  return validateResult({version:1,id:match.matchId,storeId:b.storeId,profileIds:b.participants.flat().map(p=>p.id),scores:match.scores.slice(),turns:match.roundIndex,sharedTurns,tiebreak:match.tiebreak?.stage==='decided',roles,modes});
+  const teamNames=match.teamFormat.teams.map(t=>t.name);
+  const labelFields=teamNames.some((n,i)=>n!=='Команда '+(i+1))?{version:2,teamNames}:{version:1};
+  return validateResult({...labelFields,id:match.matchId,storeId:b.storeId,profileIds:b.participants.flat().map(p=>p.id),scores:match.scores.slice(),turns:match.roundIndex,sharedTurns,tiebreak:match.tiebreak?.stage==='decided',roles,modes});
  }
  function forStore(results,store){const rows=ledger(results).filter(row=>row.storeId===store.storeId);if(rows.some(row=>row.profileIds.some(id=>!store.profiles.some(p=>p.id===id))))fail();return rows;}
  function forProfile(results,storeId,profileId){
@@ -68,7 +75,7 @@
    total.matches++;total[outcome]++;total.tiebreaks+=Number(row.tiebreak);
    for(const field of ['setter','guesser','shared'])total[field]+=row.roles[i][field];
    for(const [mode,stats]of Object.entries(row.modes[i])){const t=total.modes[mode]||(total.modes[mode]={setter:0,guesser:0,setterSuccess:0,guesserSuccess:0,shared:0});for(const field of Object.keys(t))t[field]+=stats[field];}
-   total.recent.push({id:row.id,team:team+1,scores:row.scores.slice(),outcome});
+   total.recent.push({id:row.id,team:team+1,...(row.teamNames?{teamName:row.teamNames[team]}:{}),scores:row.scores.slice(),outcome});
   }
   total.recent=total.recent.slice(-10);return total;
  }

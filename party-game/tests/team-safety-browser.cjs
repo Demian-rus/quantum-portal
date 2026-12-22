@@ -36,6 +36,11 @@ const duel=p=>p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:lo
    const beforeReceipt=await raw(p);await p.evaluate(()=>{window.originalPut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(value,key){if(this.transaction.db.name===QuipTeamStorage.RECEIPT_DB&&JSON.parse(value).pendingJournal===null)throw new DOMException('receipt quota','QuotaExceededError');return originalPut.call(this,value,key);};});
    await p.locator('[data-action="toggle-word"]').click();await p.evaluate(()=>QuipTeams.whenIdle());assert.equal(await p.evaluate(()=>QuipTeams.blocked),true);const afterReceipt=await raw(p);assert.notEqual(afterReceipt,beforeReceipt);assert.equal(await p.evaluate(()=>localStorage.getItem(QuipTeamStorage.JOURNAL_KEY)),null);await p.evaluate(()=>{IDBObjectStore.prototype.put=originalPut});
    await p.locator('#team-reload').click();await p.locator('#team-recover-after:visible').waitFor();await p.locator('#team-recover-after').click();await p.locator('#team-data-backdrop').waitFor({state:'hidden'});assert.equal(await raw(p),afterReceipt);await click(p,'#continue-teams');
+   // First tap uncovers the restored visible card without a storage transaction.
+   if(await p.evaluate(()=>game.current.visible)){
+    const durable=await raw(p);assert.equal(await p.locator('.challenge-card').getAttribute('aria-pressed'),'false');
+    await click(p,'[data-action="toggle-word"]');assert.equal(await raw(p),durable);
+   }
    // Failure AFTER primary write keeps a validated before/after journal. Only
    // explicit recovery may choose either action; no automatic blind rollback.
    const beforePending=await raw(p);await p.evaluate(()=>{window.originalRemove=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k===QuipTeamStorage.JOURNAL_KEY)throw Error('cleanup fault');return originalRemove.call(this,k)}});

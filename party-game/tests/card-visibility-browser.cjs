@@ -77,7 +77,7 @@ async function state(page,visible){
      const deadline=await page.evaluate(()=>game.current.deadline);await card(page).tap();await state(page,false);
      await page.locator('[data-action="blitz-skip"]').click();await state(page,true);
      assert.equal(await page.evaluate(()=>game.current.deadline),deadline);assert.equal(await page.evaluate(()=>game.current.blitzCorrect),0);
-     await card(page).tap();await page.locator('[data-action="blitz-correct"]').click();await state(page,true);
+     await card(page).tap();await page.waitForTimeout(260);await page.locator('[data-action="blitz-correct"]').click();await state(page,true);
      assert.equal(await page.evaluate(()=>game.current.blitzCorrect),1);assert.equal(await page.evaluate(()=>game.current.deadline),deadline);
      if(width===844&&difficulty==='mixed'){await card(page).tap();await page.screenshot({path:'artifacts/quip-card-visibility/blitz-landscape.png',animations:'disabled'});}
     }

@@ -104,8 +104,47 @@ function toast(message) {
 }
 // The rules guide is implemented in rules-guide.js (loaded before app.js).
 // Menu navigation and theme/setup routing live in menu-navigation.js.
+// Presentation only. Never write a different deadline, prompt or visible bit to a save.
+let coveredTask=null;
+function taskIsCovered(){
+  return !!game?.current && coveredTask===game.current;
+}
+function coverCurrentTask(){
+  if(!game?.current||game.current.modeId==='approx'||!['task','play','countdown','judge'].includes(game.phase))return;
+  coveredTask=game.current;
+  const card=$('play-content').querySelector?.('.challenge-card');
+  if(card)card.outerHTML=taskMarkup(true);
+  const answer=$('play-content').querySelector?.('.judge-copy .score-note b');
+  if(answer)answer.textContent='Задание скрыто';
+}
+function installRoundInputGuard(){
+  let lastBlitz=null;
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)coverCurrentTask();});
+  document.addEventListener('freeze',coverCurrentTask);
+  window.addEventListener?.('pagehide',coverCurrentTask);
+  // Capture the original user event before the team transaction replays its click.
+  document.addEventListener('click',event=>{
+    const action=event.target.closest?.('[data-action]')?.dataset.action;
+    if(!action||!game?.current||window.QuipTeams?.busy)return;
+    const block=()=>{event.preventDefault();event.stopImmediatePropagation();};
+    if(action==='toggle-word'&&taskIsCovered()){
+      coveredTask=null;
+      if(game.current.visible){
+        block();
+        const card=event.target.closest('.challenge-card');
+        if(card){card.outerHTML=taskMarkup(false);if(!event.detail)focusTaskCard();}
+        return;
+      }
+    }
+    if(!['blitz-skip','blitz-correct'].includes(action)||game.phase!=='play'||game.current.paused)return;
+    const now=performance.now();
+    if(lastBlitz?.round===game.current&&now-lastBlitz.time<240){block();return;}
+    lastBlitz={round:game.current,time:now};
+  },true);
+}
 function continueGame() {
   if(!hasUnfinishedGame())return;
+  coverCurrentTask();
   if(game.phase==='rolling')game.phase=game.current?'task':'ready';
   if(game.phase==='countdown'&&!game.current.feedbackHold&&Date.now()>=game.current.autoStartAt)beginAutomaticRound();
   if(game.phase==='play'&&!game.current.paused&&game.current.deadline<=Date.now())
@@ -291,6 +330,7 @@ function setupEvents() {
   $('advanced-back').addEventListener('click',closeAdvanced);
   $('advanced-done').addEventListener('click',closeAdvanced);
   $('start-game').addEventListener('click',newGame);
+  installRoundInputGuard();
   $('play-content').addEventListener('click',event=>{
     const button=event.target.closest('[data-action]');
     if(button){
@@ -317,7 +357,7 @@ function setupEvents() {
   document.addEventListener('keydown',rulesKeydown);
   // Disallow native Android selection handles and context menus on every scene,
   // including settings buttons. Keyboard editing of team names still works.
-  document.addEventListener('selectstart',event=>{if(event.target.id!=='report-comment')event.preventDefault();});
+  document.addEventListener('selectstart',event=>{if(event.target.id!=='report-comment'&&!event.target.matches?.('.team-title'))event.preventDefault();});
   document.addEventListener('contextmenu',event=>{if(event.target.id!=='report-comment')event.preventDefault();});
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden&&game?.phase==='play')tick();

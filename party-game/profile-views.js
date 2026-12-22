@@ -86,7 +86,7 @@ function renderTeamProfileStatistics(profile){
     const rows=[['Игр',total.matches],['Побед',total.wins],['Поражений',total.losses],['Ничьих',total.draws],['Загадывал',total.setter],['Отгадывал',total.guesser],['Совместных вопросов',total.shared],['Командных тай-брейков',total.tiebreaks]];
     $('statistics-teams-metrics').innerHTML=rows.map(([title,value])=>'<div class="stat-metric"><b>'+value+'</b><span>'+title+'</span></div>').join('');
     $('statistics-teams-modes').innerHTML=Object.entries(total.modes).map(([id,s])=>'<div class="stat-mode"><strong>'+escapeHTML(getMode(id)?.title||id)+'</strong><span>'+(id==='approx'?'Совместных вопросов: '+s.shared:'Загадывал: '+s.setter+' · Отгадывал: '+s.guesser+'<br>Командных успехов в этих ролях: '+s.setterSuccess+' / '+s.guesserSuccess)+'</span></div>').join('')||'<p class="profile-muted">Пока нет данных</p>';
-    $('statistics-teams-recent').innerHTML=total.recent.slice().reverse().map(row=>'<p class="profile-muted">Команда '+row.team+' · командный счёт '+row.scores.join(' : ')+' · '+({wins:'Победа',losses:'Поражение',draws:'Ничья'})[row.outcome]+'</p>').join('')||'<p class="profile-muted">Пока нет завершённых партий</p>';
+    $('statistics-teams-recent').innerHTML=total.recent.slice().reverse().map(row=>'<p class="profile-muted">'+escapeHTML(row.teamName||('Команда '+row.team))+' · командный счёт '+row.scores.join(' : ')+' · '+({wins:'Победа',losses:'Поражение',draws:'Ничья'})[row.outcome]+'</p>').join('')||'<p class="profile-muted">Пока нет завершённых партий</p>';
   }catch(error){
     $('statistics-teams-notice').textContent=error.message;
     for(const id of ['statistics-teams-metrics','statistics-teams-modes','statistics-teams-recent'])$(id).textContent='';

@@ -31,6 +31,12 @@
  const deepFreeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(deepFreeze);Object.freeze(value);}return value;};
  function identity(id){if(typeof id!=='string'||!/^[-A-Za-z0-9_]{16,80}$/.test(id))fail('invalid match ID');return id;}
  function bit(value){if(value!==0&&value!==1)fail('invalid opening position');return value;}
+ function titles(values=['','']){
+  if(!Array.isArray(values)||values.length!==2)fail('two titles required');
+  const pair=[0,1].map(i=>typeof values[i]==='string'&&!values[i].trim()?'Команда '+(i+1):name(values[i]));
+  if(nameKey(pair[0])===nameKey(pair[1]))fail('distinct titles required');
+  return pair;
+ }
  function validate(header){
   const bound=header?.version===PROFILE_VERSION;
   keys(header,['version','format','id','teams','opening','statsPolicy',...(bound?['profileBinding']:[])]);
@@ -43,11 +49,12 @@
   if(!Array.isArray(header.teams)||header.teams.length!==2)fail('two teams required');
   header.teams.forEach(team=>keys(team,['name','members']));
   const names=bound?binding.participants.map(team=>team.map(p=>p.name)):members(header.teams.map(team=>team.members));
+  const labels=titles(bound?header.teams.map(team=>team.name):undefined);
   for(let i=0;i<2;i++){
-   if(header.teams[i].name!=='Команда '+(i+1)||!Array.isArray(header.teams[i].members)||header.teams[i].members.length!==2||names[i].some((n,j)=>n!==header.teams[i].members[j]))fail('noncanonical team names');
+   if(header.teams[i].name!==labels[i]||!Array.isArray(header.teams[i].members)||header.teams[i].members.length!==2||names[i].some((n,j)=>n!==header.teams[i].members[j]))fail('noncanonical team names');
   }
   return deepFreeze({version:header.version,format:FORMAT,id:header.id,
-   teams:names.map((list,i)=>({name:'Команда '+(i+1),members:list})),
+   teams:names.map((list,i)=>({name:labels[i],members:list})),
    opening:{teamIndex:header.opening.teamIndex,setterPlayerIndices:header.opening.setterPlayerIndices.slice()},statsPolicy:header.statsPolicy,...(bound?{profileBinding:binding}:{})});
  }
  function create(input,{id,random=Math.random}={}){
@@ -60,10 +67,10 @@
  }
  function statistics(){return typeof module==='object'&&module.exports?require('./team-statistics.js'):globalThis.QuipTeamStatistics;}
  function createBound(binding,options={}){
-  const b=statistics().binding(binding);
+  const b=statistics().binding(binding),labels=titles(options.teamNames);
   // Reuse the exact three opening draws; identities do not consume gameplay RNG.
   const legacy=create([['profile-slot-a','profile-slot-b'],['profile-slot-c','profile-slot-d']],options);
-  return validate({...legacy,version:PROFILE_VERSION,statsPolicy:PROFILE_STATS_POLICY,profileBinding:b,teams:b.participants.map((team,i)=>({name:'Команда '+(i+1),members:team.map(p=>p.name)}))});
+  return validate({...legacy,version:PROFILE_VERSION,statsPolicy:PROFILE_STATS_POLICY,profileBinding:b,teams:b.participants.map((team,i)=>({name:labels[i],members:team.map(p=>p.name)}))});
  }
  function roles(header,turnIndex){
   const h=validate(header);
@@ -83,5 +90,5 @@
   for(const key of Object.keys(expected))if(value[key]!==expected[key])fail('inconsistent '+key);
   return expected;
  }
- return Object.freeze({VERSION,PROFILE_VERSION,FORMAT,STATS_POLICY,PROFILE_STATS_POLICY,createBound,name,nameKey,members,create,validate,roles,turnIdentity,validateTurnIdentity});
+ return Object.freeze({VERSION,PROFILE_VERSION,FORMAT,STATS_POLICY,PROFILE_STATS_POLICY,createBound,titles,name,nameKey,members,create,validate,roles,turnIdentity,validateTurnIdentity});
 });

@@ -102,7 +102,7 @@ module.exports=async function outcomes(browser,url){
     assert.equal(timer.oldPause,0,'No separate pause control');assert.ok(timer.ring.w>=44&&timer.ring.h>=44,'The ring retains a reachable pause hit area');
     for(const rating of timer.ratings)assert.ok(timer.ring.bottom<=rating.top||timer.ring.right<=rating.left||timer.ring.left>=rating.right||timer.ring.top>=rating.bottom,'Timer control overlaps rating: '+JSON.stringify({timer,rating}));
    }
-   for(let i=0;i<3;i++)await page.locator('[data-action="blitz-correct"]').click();
+   for(let i=0;i<3;i++){if(i)await page.waitForTimeout(260);await page.locator('[data-action="blitz-correct"]').click();}
    await controls(page,'judge',true);await page.locator('[data-action="base"]').click();assert.deepEqual(await page.evaluate(()=>game.scores),[2,0]);
    await fixture(page,{mode:'blitz'});await expire(page);
    assert.equal(await page.locator('[data-action="base"]').count(),0);assert.equal(await page.locator('[data-action="yes"]').count(),0);

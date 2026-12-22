@@ -215,6 +215,7 @@ function focusTaskCard(){
   $('play-content').querySelector('.challenge-card[data-action="toggle-word"]')?.focus({preventScroll:true});
 }
 function taskMarkup(hidden) {
+  hidden=hidden||taskIsCovered()||document.hidden===true;
   const word=displayPrompt(game.current.word);
   const wordLength=game.current.word.length;
   const lengthStyle=wordLength>45?' challenge-word--very-long':wordLength>23?' challenge-word--long':'';

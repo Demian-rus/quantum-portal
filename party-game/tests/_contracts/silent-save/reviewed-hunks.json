@@ -1,0 +1,87 @@
+[
+  {
+    "file": "team-controller.js",
+    "before": " const continueTeamsButton=home.querySelector('#continue-teams'),archiveTeamsButton=home.querySelector('#team-archive-open');\n const busy=document.createElement('div');busy.id='team-saving';busy.hidden=true;busy.setAttribute('role','status');busy.setAttribute('aria-live','polite');busy.textContent='СОХРАНЯЕМ 2 НА 2…';document.body.append(busy);\n const error=document.createElement('aside');error.id='team-save-error';",
+    "after": " const continueTeamsButton=home.querySelector('#continue-teams'),archiveTeamsButton=home.querySelector('#team-archive-open');\n const error=document.createElement('aside');error.id='team-save-error';"
+  },
+  {
+    "file": "team-controller.js",
+    "before": " function setBusy(value){s.busy=value;busy.hidden=!value;document.body.setAttribute('aria-busy',String(value));}",
+    "after": " function setBusy(value){s.busy=value;}"
+  },
+  {
+    "file": "team-controller.js",
+    "before": " function run(action,{replace=false}={}){",
+    "after": " function run(action,{replace=false,saveOnly=false}={}){"
+  },
+  {
+    "file": "team-controller.js",
+    "before": "};setBusy(true);stopTicking();",
+    "after": "};setBusy(true);if(!saveOnly)stopTicking();"
+  },
+  {
+    "file": "team-controller.js",
+    "before": "    if(tx.leave){useDuel();",
+    "after": "    // A standalone flush has no view transition. Keep the current DOM, focus\n    // and timer interval. Errors still take the durable rollback path below.\n    if(saveOnly)return true;\n    if(tx.leave){useDuel();"
+  },
+  {
+    "file": "team-controller.js",
+    "before": "  if(!s.context)return old.persist();",
+    "after": "  if(!s.context){\n   const saved=old.persist();\n   if(!saved&&activeScene==='game')old.toast('Не удалось сохранить партию. Проверьте свободное место и доступ к хранилищу.');\n   return saved;\n  }"
+  },
+  {
+    "file": "team-controller.js",
+    "before": "if(!s.busy&&!s.blocked)run(()=>{});return false;",
+    "after": "if(!s.busy&&!s.blocked)run(()=>{},{saveOnly:true});return false;"
+  },
+  {
+    "file": "team-game.css",
+    "before": "#team-home[hidden],#team-saving[hidden],#team-save-error[hidden]",
+    "after": "#team-home[hidden],#team-save-error[hidden]"
+  },
+  {
+    "file": "team-game.css",
+    "before": ".scene--home.has-team-save .home-menu{top:34%}\n#team-saving{position:fixed;z-index:2000;inset:auto 10px 10px;padding:12px 18px;border-radius:12px;background:#132a39;color:white;text-align:center;box-shadow:0 0 0 100vmax #0006;pointer-events:all}\n#team-save-error{position:fixed;",
+    "after": ".scene--home.has-team-save .home-menu{top:34%}\n#team-save-error{position:fixed;"
+  },
+  {
+    "file": "index.html",
+    "before": "team-controller.js?v=20",
+    "after": "team-controller.js?v=21"
+  },
+  {
+    "file": "index.html",
+    "before": "team-game.css?v=4",
+    "after": "team-game.css?v=5"
+  },
+  {
+    "file": "sw.js",
+    "before": "team-controller.js?v=20",
+    "after": "team-controller.js?v=21"
+  },
+  {
+    "file": "sw.js",
+    "before": "team-game.css?v=4",
+    "after": "team-game.css?v=5"
+  },
+  {
+    "file": "sw.js",
+    "before": "kvip-pwa-v122-20261222-catalog",
+    "after": "kvip-pwa-v123-20261222-silent"
+  },
+  {
+    "file": "task042-round.css",
+    "before": "/* Reserve the full counter height before and after revealing a task. */",
+    "after": "/* The global reduced-motion rule gives even unanimated grid gaps a\n   transition. Use the final gap from the first frame of the task. */\n@media (prefers-reduced-motion: reduce){\n .scene--game .play-inner.stable-round{transition-duration:0s!important}\n}\n/* Reserve the full counter height before and after revealing a task. */"
+  },
+  {
+    "file": "index.html",
+    "before": "task042-round.css?v=8",
+    "after": "task042-round.css?v=9"
+  },
+  {
+    "file": "sw.js",
+    "before": "task042-round.css?v=8",
+    "after": "task042-round.css?v=9"
+  }
+]

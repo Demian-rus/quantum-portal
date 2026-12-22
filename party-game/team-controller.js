@@ -12,20 +12,33 @@
  const clone=value=>JSON.parse(JSON.stringify(value)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const $q=selector=>document.querySelector(selector);
  const panel=document.createElement('section');panel.id='team-setup';panel.hidden=true;
- panel.innerHTML='<div class="team-profile-grid">'+[0,1].map(t=>'<fieldset><legend>КОМАНДА '+(t+1)+'</legend>'+[0,1].map(p=>'<div class="team-profile-slot participant-card"><span id="team-profile-label-'+t+'-'+p+'">Игрок '+(p+1)+'</span><button id="team-profile-'+t+'-'+p+'" data-team-profile="'+(t*2+p)+'" type="button" class="profile-selector" aria-haspopup="dialog" aria-labelledby="team-profile-label-'+t+'-'+p+' team-profile-'+t+'-'+p+'">ВЫБРАТЬ ПРОФИЛЬ</button></div>').join('')+'</fieldset>').join('')+'</div><p id="team-name-error" role="status"></p><p class="profile-muted">Выберите четыре разных постоянных профиля. Результаты 2 НА 2 учитываются отдельно от дуэлей. Настройки сохранятся при старте.</p>';
+ panel.innerHTML='<div class="team-profile-grid">'+[0,1].map(t=>'<fieldset><legend>КОМАНДА '+(t+1)+'</legend><input class="team-title" id="team-title-'+t+'" aria-label="Название команды '+(t+1)+'" placeholder="Команда '+(t+1)+'" maxlength="24" autocomplete="off" enterkeyhint="done">'+[0,1].map(p=>'<div class="team-profile-slot participant-card"><span id="team-profile-label-'+t+'-'+p+'">Игрок '+(p+1)+'</span><button id="team-profile-'+t+'-'+p+'" data-team-profile="'+(t*2+p)+'" type="button" class="profile-selector" aria-haspopup="dialog" aria-labelledby="team-profile-label-'+t+'-'+p+' team-profile-'+t+'-'+p+'">ВЫБРАТЬ ПРОФИЛЬ</button></div>').join('')+'</fieldset>').join('')+'</div><p id="team-name-error" role="status"></p><p class="profile-muted">Выберите четыре разных постоянных профиля. Результаты 2 НА 2 учитываются отдельно от дуэлей. Настройки сохранятся при старте.</p>';
  $('wizard-players').after(panel);
+ const fields=[0,1].map(i=>$('team-title-'+i));
+ let editedTitles=false;
+ function readTitles(){
+  try{return QuipTeamFormat.titles(fields.map(field=>field.value));}
+  catch{return null;}
+ }
+ for(const field of fields){
+  field.addEventListener('input',()=>{editedTitles=true;paintSetup();});
+  field.addEventListener('keydown',event=>{if(event.key==='Enter')field.blur();});
+ }
+ function loadTitles(record){
+  if(editedTitles||!record)return;
+  fields.forEach((field,i)=>{const label=record.teamFormat.teams[i].name;field.value=label===field.placeholder?'':label;});
+ }
  const unavailable=document.createElement('p');unavailable.id='team-format-unavailable';unavailable.className='profile-muted';unavailable.hidden=true;$q('.wizard-formats').after(unavailable);
  const home=document.createElement('div');home.id='team-home';home.hidden=true;
  home.innerHTML='<button id="continue-teams" type="button" class="button button-secondary">ПРОДОЛЖИТЬ 2 НА 2</button><button id="team-archive-open" type="button" class="button button-secondary">ПАРТИИ 2 НА 2</button>';
  const continueTeamsButton=home.querySelector('#continue-teams'),archiveTeamsButton=home.querySelector('#team-archive-open');
- const busy=document.createElement('div');busy.id='team-saving';busy.hidden=true;busy.setAttribute('role','status');busy.setAttribute('aria-live','polite');busy.textContent='СОХРАНЯЕМ 2 НА 2…';document.body.append(busy);
  const error=document.createElement('aside');error.id='team-save-error';error.hidden=true;error.setAttribute('role','alert');
  error.innerHTML='<p id="team-save-message"></p><button id="team-reload" type="button" class="button button-primary">ОТКРЫТЬ СОХРАНЕНИЕ 2 НА 2</button><button id="team-safe-menu" type="button" class="button button-secondary">К ИГРЕ 1 НА 1</button>';
  document.body.append(error);
  const dialog=document.createElement('div');dialog.id='team-data-backdrop';dialog.hidden=true;dialog.className='dialog-backdrop';
  dialog.innerHTML='<section class="team-data-dialog" role="dialog" aria-modal="true" aria-labelledby="team-data-title"><h2 id="team-data-title">ПАРТИИ 2 НА 2</h2><div id="team-data-body" tabindex="0"></div><p id="team-data-status" role="status"></p><div class="team-data-actions"><button id="team-export" type="button" class="button button-secondary">СКАЧАТЬ ПАРТИИ 2 НА 2</button><button id="team-recover-before" type="button" class="button button-secondary" hidden>ВЕРНУТЬ ПРЕДЫДУЩЕЕ СОСТОЯНИЕ</button><button id="team-recover-after" type="button" class="button button-primary" hidden>ПРИНЯТЬ НОВОЕ СОСТОЯНИЕ</button><button id="team-clear-archive" type="button" class="button button-secondary" hidden>УДАЛИТЬ ТОЛЬКО АРХИВ 2 НА 2</button><button id="team-data-close" type="button" class="button button-primary">ЗАКРЫТЬ</button></div></section>';
  document.body.append(dialog);const homeFootnote=$q('.home-footnote'),originalHomeFootnote=homeFootnote.textContent;let dataFocus=null,pendingJournal=null,dataURL=null,dataInert=false,revealToken=0;
- function setBusy(value){s.busy=value;busy.hidden=!value;document.body.setAttribute('aria-busy',String(value));}
+ function setBusy(value){s.busy=value;}
  function fault(e){s.blocked=true;error.hidden=false;$('team-save-message').textContent='Изменение не подтверждено. Игра остановлена; сохранённые данные защищены от дальнейшей записи. Откройте сохранение заново. '+String(e?.message||e).replace(/^TEAM_(?:GAME|FORMAT):\s*/,'');stopTicking();}
  function root(){const base=s.tx?.proposal||s.record;if(!base||!E.isGame(game))throw Error('Нет активной командной партии.');return {...base,teamFormat:game.teamFormat,game,taskMemory};}
  function snapshotDuel(){return {game,options,taskMemory,storageBlocked,storageProblem,loadedSaveRaw,profileResultProblem};}
@@ -41,6 +54,7 @@
   if(!s.context)s.duel=snapshotDuel();s.context=true;s.inSetup=setup;stopTicking();
   game=record?clone(record.game):null;taskMemory=record?clone(record.taskMemory):freshTaskMemory();options=E.optionsFor(record?.options||s.duel.options);
   if(setup)readSetupRanges();
+  loadTitles(record);
   storageBlocked=false;storageProblem=null;loadedSaveRaw=null;profileResultProblem=null;
   document.body.classList.toggle('teams-active',!setup);paintSetup();
  }
@@ -55,11 +69,11 @@
   document.body.classList.toggle('teams-active',!s.inSetup);
  }
  function focusHint(node){if(node?.matches?.('.timer-ring[role="button"]'))return '.timer-ring[role="button"]';if(node?.dataset?.reportHistory!=null)return '[data-report-history="'+node.dataset.reportHistory+'"]'+(node.dataset.reportBlitz!=null?'[data-report-blitz="'+node.dataset.reportBlitz+'"]':'');return reviewFocusSelector(node)||(node?.id?'#'+CSS.escape(node.id):node?.dataset?.action?'[data-action="'+node.dataset.action+'"]':node?.dataset?.feedback?'[data-feedback="'+node.dataset.feedback+'"]':null);}
- function run(action,{replace=false}={}){
+ function run(action,{replace=false,saveOnly=false}={}){
   if(s.tx?.executing)return action();
   if(s.busy||s.blocked)return Promise.resolve(false);
   const focused=document.activeElement,focusSelector=focusHint(focused);
-  const before={inSetup:s.inSetup,report:!$('report-backdrop').hidden,history:!$('result-history-backdrop').hidden,returnFocus:!$('report-backdrop').hidden?focusHint(reportView.focus):!$('result-history-backdrop').hidden?focusHint(resultHistoryFocus):null,pending:game?.phase==='review'?{player:game.pendingReview.playerIndex??0,scroll:$q('.pending-review-rows')?.scrollTop||0}:null};setBusy(true);stopTicking();
+  const before={inSetup:s.inSetup,report:!$('report-backdrop').hidden,history:!$('result-history-backdrop').hidden,returnFocus:!$('report-backdrop').hidden?focusHint(reportView.focus):!$('result-history-backdrop').hidden?focusHint(resultHistoryFocus):null,pending:game?.phase==='review'?{player:game.pendingReview.playerIndex??0,scroll:$q('.pending-review-rows')?.scrollTop||0}:null};setBusy(true);if(!saveOnly)stopTicking();
   s.idle=(async()=>{
    let tx;
    try{
@@ -76,6 +90,9 @@
      }
     }));
     s.tx=null;setBusy(false);s.blocked=false;error.hidden=true;
+    // A standalone flush has no view transition. Keep the current DOM, focus
+    // and timer interval. Errors still take the durable rollback path below.
+    if(saveOnly)return true;
     if(tx.leave){useDuel();old.setScene('home');}
     else if(s.context&&!s.inSetup){old.render();paintGame();if(before.pending&&game.phase==='review'&&(game.pendingReview.playerIndex??0)===before.pending.player){const list=$q('.pending-review-rows');if(list)list.scrollTop=before.pending.scroll;}if(!$('result-history-backdrop').hidden)old.renderResultHistory();}
     else old.renderOptions();
@@ -91,10 +108,14 @@
  }
  function stageError(e){if(s.tx)s.tx.failure=e;throw e;}
  persist=function(){
-  if(!s.context)return old.persist();
+  if(!s.context){
+   const saved=old.persist();
+   if(!saved&&activeScene==='game')old.toast('Не удалось сохранить партию. Проверьте свободное место и доступ к хранилищу.');
+   return saved;
+  }
   if(s.inSetup)return false; // This screen is a draft; START commits its full configuration.
   if(s.tx?.executing){s.tx.dirty=true;return true;} // Staging only, never a durable acknowledgement.
-  if(!s.busy&&!s.blocked)run(()=>{});return false;
+  if(!s.busy&&!s.blocked)run(()=>{},{saveOnly:true});return false;
  };
  commitReviewState=function(next,memory=taskMemory){
   if(!s.context)return old.commitReviewState(next,memory);
@@ -197,10 +218,12 @@
    const selected=profileStore?.profiles.find(profile=>profile.id===s.profileIds[t*2+p]);
    $('team-profile-'+t+'-'+p).innerHTML=profileLabel(selected)+'<span class="profile-chevron" aria-hidden="true">⌄</span>';
   }
-  $('team-name-error').textContent=profileStoreProblem||(profiles?'':'Выберите четыре разных профиля, чтобы начать партию.');
-  $('start-game').disabled=!names||!$('setup-mode-notice').hidden||!!setupCategoryProblem(options.contentPack)||s.blocked||s.busy;
+  const titles=readTitles();
+  for(const field of fields)field.setAttribute('aria-invalid',String(!titles));
+  $('team-name-error').textContent=!titles?'Введите разные названия до 24 символов или оставьте поля пустыми.':profileStoreProblem||(profiles?'':'Выберите четыре разных профиля, чтобы начать партию.');
+  $('start-game').disabled=!titles||!names||!$('setup-mode-notice').hidden||!!setupCategoryProblem(options.contentPack)||s.blocked||s.busy;
   if(s.status==='blocked'){$('team-name-error').textContent='Сохранение 2 на 2 защищено. Сначала откройте восстановление через меню.';$('start-game').disabled=true;}
-  const rows=[...$('wizard-summary').children];for(const row of rows){const title=row.querySelector('dt')?.textContent,dd=row.querySelector('dd');if(title==='Игроки')dd.textContent=names?names.map((n,i)=>'Команда '+(i+1)+': '+n.join(' + ')).join(' · '):'Выберите четыре разных профиля';if(title==='Очки получает')dd.textContent='Активная команда. Статистика 2 НА 2 — отдельно.';}
+  const rows=[...$('wizard-summary').children];for(const row of rows){const title=row.querySelector('dt')?.textContent,dd=row.querySelector('dd');if(title==='Игроки')dd.textContent=names&&titles?names.map((n,i)=>titles[i]+': '+n.join(' + ')).join(' · '):'Выберите четыре разных профиля';if(title==='Очки получает')dd.textContent='Активная команда. Статистика 2 НА 2 — отдельно.';}
   $('wizard-summary').querySelector('[data-team-format-summary]')?.remove();const row=document.createElement('div');row.dataset.teamFormatSummary='';row.innerHTML='<dt>Формат</dt><dd>2 НА 2 · две команды по два участника</dd>';$('wizard-summary').prepend(row);
   for(const copy of panel.ownerDocument.querySelectorAll('#wizard-rule-list .wizard-rule-copy p'))copy.textContent=copy.textContent.replace(/Соперник/g,'Партнёр').replace(/соперник/g,'партнёр');
  }
@@ -208,22 +231,36 @@
   home.hidden=!s.record&&s.status!=='blocked';if(home.hidden)home.remove();else if(!home.isConnected)$('continue-game').after(home);$('scene-home').classList.toggle('has-team-save',!home.hidden);homeFootnote.textContent=home.hidden?originalHomeFootnote:'1 НА 1 ИЛИ 2 НА 2 · ОДИН ТЕЛЕФОН';continueTeamsButton.textContent=s.status==='blocked'?'ВОССТАНОВИТЬ 2 НА 2':s.record?.game.phase==='results'?'ИТОГИ 2 НА 2':'ПРОДОЛЖИТЬ 2 НА 2';
   archiveTeamsButton.hidden=!s.record;paintSetup();
  }
- function rosterMarkup(){return game.teamFormat.teams.map((team,i)=>'<section><h3>'+escapeHTML(team.name)+' · '+game.scores[i]+'</h3><p>'+team.members.map(escapeHTML).join(' + ')+'</p></section>').join('');}
  function paintHeader(){
   if(!E.isGame(game))return;
   for(const [i,id]of ['a','b'].entries()){
+   const label=$('label-team-'+id),title=game.teams[i];
+   label.title=title;
+   label.textContent=title==='Команда '+(i+1)&&innerWidth<360?'К'+(i+1):title;
+   $('match-team-'+id).classList.toggle('team-turn',game.phase!=='results'&&game.phase!=='review'&&game.phase!=='tiebreak'&&game.current?.modeId!=='approx'&&E.roles(game).teamIndex===i);
    const roster=game.teamFormat.teams[i].members.join(' + ');$('role-'+id).textContent=roster;$('role-'+id).title=roster;
    $('match-team-'+id).setAttribute('aria-label',game.teams[i]+', '+roster+', '+ruPoints(game.scores[i])+' — история ходов');
   }
  }
  function teamReady(){
   const r=E.roles(game);$('play-content').className='play-inner is-ready';$('play-step').textContent='2 НА 2 · ПЕРЕДАЙТЕ ТЕЛЕФОН ЗАГАДЫВАЮЩЕМУ';
-  $('play-content').innerHTML='<div class="ready-content team-handoff" tabindex="0" role="region" aria-label="Передача телефона"><span class="game-eyebrow">'+escapeHTML(r.teamName)+' · ЗАГАДЫВАЕТ</span><h2 class="play-title">'+escapeHTML(r.setterName)+'<br><em>ОТГАДЫВАЕТ: '+escapeHTML(r.guesserName)+'</em></h2><p class="play-subtitle">Задание видит только '+escapeHTML(r.setterName)+'. Отгадывает партнёр этой же команды.</p><div class="team-roster">'+rosterMarkup()+'</div></div><div class="ready-action-slot">'+makeButton(game.dice?'ВЫБРАТЬ РЕЖИМ':'ПОЛУЧИТЬ ЗАДАНИЕ','roll','button-primary button-big')+'</div>';
+  $('play-content').innerHTML='<div class="ready-content team-handoff" tabindex="0" role="region" aria-label="Передача телефона">'+
+   '<span class="game-eyebrow">'+escapeHTML(r.teamName)+'</span>'+
+   '<div class="pass-pair"><div><span>Телефон берёт</span><h2 class="play-title">'+escapeHTML(r.setterName)+'</h2><b>ЗАГАДЫВАЕТ</b></div>'+
+   '<div><span>Отгадывает</span><strong>'+escapeHTML(r.guesserName)+'</strong></div></div>'+
+   '<p class="play-subtitle">Задание видит только '+escapeHTML(r.setterName)+'.</p></div>'+
+   '<div class="ready-action-slot">'+makeButton(game.dice?'ВЫБРАТЬ РЕЖИМ':'ПОЛУЧИТЬ ЗАДАНИЕ','roll','button-primary button-big')+'</div>';
  }
  function paintResults(){
   if(!E.isGame(game)||$('team-result-roster'))return;
-  const block=document.createElement('div');block.id='team-result-roster';block.innerHTML='<p class="profile-muted">'+(game.teamFormat.version===2?'2 НА 2: статистика четырёх профилей обновлена. Дуэльные показатели учитываются отдельно.':'2 НА 2. Историческая партия без привязки профилей; личная статистика не меняется.')+'</p><div class="team-roster">'+rosterMarkup()+'</div>';
-  $('results-content').querySelector('.inline-actions').after(block);
+  const block=document.createElement('div');block.id='team-result-roster';block.innerHTML='<p class="profile-muted">'+(game.teamFormat.version===2?'2 НА 2: статистика четырёх профилей обновлена. Дуэльные показатели учитываются отдельно.':'2 НА 2. Историческая партия без привязки профилей; личная статистика не меняется.')+'</p>';
+  const results=$('results-content'),heading=results.querySelector('.match-finished');
+  const winner=heading.querySelector('span');
+  if(winner)heading.firstChild.textContent='ПОБЕДА';
+  results.querySelectorAll('.final-score-item').forEach((item,i)=>{
+   item.lastElementChild.textContent=game.teamFormat.teams[i].members.join(' + ');
+  });
+  results.querySelector('.inline-actions').after(block);
  }
  function paintGame(){
   if(!E.isGame(game))return;for(const tabs of document.querySelectorAll('.review-tabs'))tabs.setAttribute('aria-label','История команд');
@@ -236,6 +273,7 @@
   else if(!['review'].includes(game.phase)){const r=E.roles(game),text=r.teamName+' · '+r.setterName+' → '+r.guesserName;$('play-step').textContent=text;$('play-step').title=text;}
  }
  function normaliseRestored(){
+  coverCurrentTask();
   if(game.phase==='rolling')game.phase=game.current?'task':'ready';
   const c=game.current;if(game.phase==='countdown'&&!c.feedbackHold&&c.autoStartAt<=Date.now()){game.phase='play';c.deadline=c.autoStartAt+c.seconds*1000;c.autoStartAt=null;c.paused=false;c.remainingMs=null;}
   if(game.phase==='play'&&!c.paused&&!c.feedbackHold&&c.deadline<=Date.now()){game.phase='judge';c.deadline=null;c.finishedReason='timeout';}
@@ -289,11 +327,12 @@
  }
  function startTeam(){
   flushSetupRangeWrite();
-  if(!selectedTeamProfiles()){paintSetup();return;}
+  const teamNames=readTitles();
+  if(!teamNames||!selectedTeamProfiles()){paintSetup();return;}
   if(s.record&&!window.confirm('Текущая партия 2 на 2 будет полностью сохранена в отдельном архиве на этом устройстве. Начать новую?'))return;
   run(()=>{
    const binding=profileBindingNow(),names=binding.participants.map(team=>team.map(p=>p.name));
-   const proposal=E.createRecord(options,names,{id:crypto.randomUUID(),previous:s.record,profileBinding:binding});s.tx.proposal=proposal;
+   const proposal=E.createRecord(options,names,{id:crypto.randomUUID(),previous:s.record,profileBinding:binding,teamNames});s.tx.proposal=proposal;
    // The success path paints after durability is confirmed. Do not render
    // the uncommitted game and then render the same state a second time.
    game=proposal.game;taskMemory=proposal.taskMemory;options=proposal.options;s.inSetup=false;document.body.classList.add('teams-active');persist();sfx('go');
@@ -310,7 +349,7 @@
    else{
     const loaded=await readStore();if(loaded.status==='blocked')$('team-data-body').textContent='Сохранение повреждено или создано другой версией. Оно защищено от перезаписи. Скачайте исходные данные для проверки. '+(loaded.message||'');
     else if(!s.record)$('team-data-body').textContent='Сохранённых партий 2 на 2 пока нет.';
-    else{$('team-data-body').innerHTML='<p>Текущая партия: '+s.record.game.scores.join(' : ')+' · '+ruTurns(s.record.game.roundIndex)+'.</p><p>'+(s.record.teamFormat.version===2?'Участники выбраны из профилей. Итоги учитываются в разделе «2 НА 2».':'Партия создана по именам. Её результаты не приписываются профилям.')+'</p><p>Командные результаты учитываются отдельно от дуэлей. Экспорт профилей включает записанную статистику обоих форматов; этот файл партий также содержит игровой архив.</p>'+s.record.archives.map((e,i)=>'<p>Партия '+(i+1)+': '+e.teamFormat.teams.map(t=>t.members.map(escapeHTML).join(' + ')).join(' / ')+' · '+e.game.scores.join(' : ')+' · '+ruTurns(e.game.roundIndex)+'.</p>').join('');$('team-clear-archive').hidden=!s.record.archives.length;}
+    else{$('team-data-body').innerHTML='<p>Текущая партия: '+s.record.game.teams.map(escapeHTML).join(' / ')+' · '+s.record.game.scores.join(' : ')+' · '+ruTurns(s.record.game.roundIndex)+'.</p><p>'+(s.record.teamFormat.version===2?'Участники выбраны из профилей. Итоги учитываются в разделе «2 НА 2».':'Партия создана по именам. Её результаты не приписываются профилям.')+'</p><p>Командные результаты учитываются отдельно от дуэлей. Экспорт профилей включает записанную статистику обоих форматов; этот файл партий также содержит игровой архив.</p>'+s.record.archives.map((e,i)=>'<p>Партия '+(i+1)+': '+e.teamFormat.teams.map(t=>escapeHTML(t.name)+' · '+t.members.map(escapeHTML).join(' + ')).join(' / ')+' · '+e.game.scores.join(' : ')+' · '+ruTurns(e.game.roundIndex)+'.</p>').join('');$('team-clear-archive').hidden=!s.record.archives.length;}
    }
   }catch(e){$('team-data-status').textContent=e.message;}
   $('team-data-close').focus();

@@ -295,11 +295,11 @@ const QuipTeamsEngine=(function teamEngine(){
   const archived=immutableArchiveEntry(before);
   return after.archives.some(e=>equal(e,archived||entry(before)))&&before.archives.every(e=>after.archives.some(n=>equal(n,e)))&&preservesResults(before,after);
  }
- function createRecord(settings,names,{id,random=Math.random,previous=null,profileBinding=null}={}){
+ function createRecord(settings,names,{id,random=Math.random,previous=null,profileBinding=null,teamNames}={}){
   assert(installed,'командный движок не подключён');if(previous)validateRecord(previous);
   const o=optionsFor(settings),songPolicy=setupSongPolicy(o),pack=pinEditorialSelection(setupCategorySelection(latestContentPackSelection(getContentPack(o.contentPack).id))),available=checkContentPack(pack,{...o,...songPolicy});
   assert(available.available,available.problems[0]||'набор недоступен');
-  const header=profileBinding?QuipTeamFormat.createBound(profileBinding,{id,random}):QuipTeamFormat.create(names,{id,random});let memory=previous?archiveTaskHistory(copy(previous.taskMemory),previous.game.taskHistory):freshTaskMemory();
+  const header=profileBinding?QuipTeamFormat.createBound(profileBinding,{id,random,teamNames}):QuipTeamFormat.create(names,{id,random});let memory=previous?archiveTaskHistory(copy(previous.taskMemory),previous.game.taskHistory):freshTaskMemory();
   const started=startTaskHistory(memory);memory=started.memory;
   const match={matchId:header.id,teamFormat:header,teamPolicyVersion:VERSION,teams:header.teams.map(t=>t.name),scores:[0,0],roundIndex:0,startingTeamIndex:header.opening.teamIndex,
    resultReviewVersion:1,reviewRevision:0,reviewConfirmed:false,...songPolicy,timerPolicyVersion:1,finishPolicyVersion:1,taskHistoryVersion:1,taskHistory:started.history,

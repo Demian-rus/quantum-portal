@@ -1,3 +1,8 @@
+/* The global reduced-motion rule gives even unanimated grid gaps a
+   transition. Use the final gap from the first frame of the task. */
+@media (prefers-reduced-motion: reduce){
+ .scene--game .play-inner.stable-round{transition-duration:0s!important}
+}
 /* Reserve the full counter height before and after revealing a task. */
 .scene--game .play-inner.stable-round{--round-slot-size:clamp(92px,20cqh,154px)}
 /* TASK042A — gameplay-only geometry. Kept separate from legacy styles. */

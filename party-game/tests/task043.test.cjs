@@ -52,7 +52,7 @@ for(const teams of [false,true])test('TASK043 '+(teams?'2x2':'1x1')+' main→can
  for(const h of [old,current]){h.context.save043=save;h.context.memory043=memory;h.context.options043=settings;h.context.rng043=seededRandom(43043);h.eval('game=JSON.parse(save043);taskMemory=JSON.parse(memory043);options=JSON.parse(options043);Math.random=rng043;game.current=null;game.phase="ready";');}
  assert.equal(current.eval('game.contentPack.edition.version'),1);assert.equal(current.eval('JSON.stringify(editorialPool(game,"blitz","medium").map(r=>r.id))'),old.eval('JSON.stringify(editorialPool(game,"blitz","medium").map(r=>r.id))'));
  for(let i=0;i<10;i++)assert.equal(current.eval('JSON.stringify(rollOutcome())'),old.eval('JSON.stringify(rollOutcome())'));
- current.eval("options.contentPack=latestGeneralPackSelection();options.modes=['talk'];newGame()");assert.equal(current.eval('game.contentPack.edition.version'),2);assert.equal(current.eval('game.contentPack.pack.version'),69);
+ current.eval("options.contentPack=latestGeneralPackSelection();options.modes=['talk'];newGame()");assert.equal(current.eval('game.contentPack.edition.version'),3);assert.equal(current.eval('game.contentPack.pack.version'),69);
  assert(current.eval("editorialPool(game,'talk','medium').some(r=>/-910[0-9]{3}$/.test(r.id))"));
  current.eval('game.contentPack.edition.digest="0".repeat(64)');assert.throws(()=>current.eval('validateEditorialGame(game)'));
 });
@@ -60,9 +60,9 @@ test('TASK043 exact additive source guard rejects unrelated changes and altered 
  const {hunks,normalizeTask043}=require('../../diagnostics/task043/source-contract.cjs');
  for(const h of hunks){const now=require('../../diagnostics/task044/source-contract.cjs').normalizeTask044(fs.readFileSync('party-game/'+h.file,'utf8')),before=git('party-game/'+h.file).toString();assert.equal(normalizeTask043(now),before);assert.notEqual(normalizeTask043(now+'/* forbidden */'),before);assert.notEqual(normalizeTask043(now.replace(h.after,h.after+'/* changed */')),before);}
 });
-test('TASK043 rollback protects a v2 save in the old reader and restores it exactly when upgraded again',()=>{
+test('TASK043 rollback protects a current save in the old reader and restores it exactly when upgraded again',()=>{
  const current=createSimulation(430);current.eval("options.modes=['blitz'];options.dice=false;options.complications=false;newGame();roll();persist()");
- const raw=current.storage.get('iskra-party:v1'),snapshot=current.eval('JSON.stringify(game.current)'),before=[...current.storage];assert.equal(current.eval('game.contentPack.edition.version'),2);
+ const raw=current.storage.get('iskra-party:v1'),snapshot=current.eval('JSON.stringify(game.current)'),before=[...current.storage];assert.equal(current.eval('game.contentPack.edition.version'),3);
  const old=createSimulation(431,new Map(current.storage),baselineRoot());assert.equal(old.eval('storageBlocked'),true);assert.deepEqual([...old.storage],before);old.eval('newGame();persist()');assert.deepEqual([...old.storage],before);
  const again=createSimulation(432,new Map(old.storage));assert.equal(again.eval('storageBlocked'),false);assert.equal(again.storage.get('iskra-party:v1'),raw);assert.equal(again.eval('JSON.stringify(game.current)'),snapshot);
 });

@@ -2,6 +2,12 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {readDataset,validate,normalize}=require('../scripts/content.cjs'),{createSimulation:productionSimulation}=require('../scripts/game-simulation.cjs'),H=require('../task-history.js');
 const plain=x=>JSON.parse(JSON.stringify(x));
+function languageLedger(){
+ const data=require('./_contracts/song-languages.json');
+ const ledger=new Map(require('../../editorial/quip/baselines/song-languages-v1.json').map(row=>[row.id,row.language]));
+ for(const {id,language} of data){assert.equal(ledger.has(id),false);ledger.set(id,language);}
+ return ledger;
+}
 function createSimulation(...args){
  const h=productionSimulation(...args);
  h.eval('function pinHistoricalSongFixture(){game.contentPack=baseContentPackSelection(game.contentPack);delete game.taskDifficultyPolicy;}function testedSongPool(level,mode="sing"){return editorialSelection(game.contentPack)?editorialPool(game,mode,level,mode==="secret"?"sing":null):getPackCardPool(game.contentPack,"songs",level)}');
@@ -27,7 +33,7 @@ test('TASK012 C mode preferences normalize to an independent nonempty language s
  assert.deepEqual(plain(h.eval('options.modeSettings')),{sing:{songLanguages:['en']}});
 });
 test('TASK012 C selected ru en and both preferences become immutable party snapshots and real pools',()=>{
- const ledger=new Map(require('../../editorial/quip/baselines/song-languages-v1.json').map(row=>[row.id,row.language]));
+ const ledger=languageLedger();
  for(const languages of [['ru'],['en'],['ru','en']]){
   const h=createSimulation(22);h.context.languages=languages;
   h.eval('Object.assign(options,{modes:["sing"],difficulty:"hard",dice:false,complications:false,modeSettings:{sing:{songLanguages:languages.slice()}}});newGame();roll()');
@@ -81,7 +87,7 @@ test('TASK012 C old and active language snapshots restore independently of futur
  }
 });
 test('TASK012 B new sing rounds select only reviewed Russian songs at every difficulty',()=>{
- const languages=new Map(require('../../editorial/quip/baselines/song-languages-v1.json').map(row=>[row.id,row.language]));
+ const languages=languageLedger();
  for(const level of ['easy','medium','hard','mixed']){
   const h=createSimulation(20261023);let now=1792756800000;
   h.context.Date=class extends Date{static now(){return now}};
@@ -111,7 +117,7 @@ test('TASK012 B generated languages preserve all 118 reviewed Russian and 106 fo
  assert.equal(full.filter(card=>!russian.some(row=>row.id===card.id)).length,106);
 });
 test('TASK012 B both song selectors exhaust eligible pools without foreign fallback or lost legacy IDs',()=>{
- const ledger=new Map(require('../../editorial/quip/baselines/song-languages-v1.json').map(row=>[row.id,row.language]));
+ const ledger=languageLedger();
  for(const history of [false,true])for(const languages of [['ru'],['en'],['ru','en']])for(const level of ['easy','medium','hard']){
   const h=createSimulation(12);h.context.request={languages,level};
   h.eval('Object.assign(options,{modes:["sing"],dice:false,difficulty:request.level});newGame();game.songLanguages=[...request.languages]');
@@ -153,7 +159,7 @@ test('TASK012 B pre-policy V1-V5 songs and all pinned general packs restore with
   assert.equal(again.eval('JSON.stringify(getPromptPool("songs","hard"))'),pool);
   again.eval('Math.random=()=>{throw Error("Legacy restore selected a song")};continueGame();render()');
   assert.equal(stored.get('iskra-party:v1'),raw);assert.equal(writes,0);
-  if(pack>=4)assert.equal(again.eval('QUIP_SONG_LANGUAGES[testedSongPool("hard").find(row=>row.text===game.current.word).id]'),'en');
+  if(pack>=4)assert.equal(again.eval('editorialSelection(game.contentPack)?editorialRecordForId(game,testedSongPool("hard").find(row=>row.text===game.current.word).id)[4]:QUIP_SONG_LANGUAGES[testedSongPool("hard").find(row=>row.text===game.current.word).id]'),'en');
   for(const current of [h,again])current.eval('Math.random=()=>.999999;game.phase="judge";judge(false);game.dice=false;roll()');
   assert.equal(again.eval('JSON.stringify(game)'),h.eval('JSON.stringify(game)'));
  }
@@ -176,7 +182,7 @@ test('historical V1 Secret singing keeps its full source and RNG independently o
   if(index)h.eval('delete game.songLanguagePolicyVersion;delete game.songLanguages');
   h.context.Math.random=()=>{calls[index]++;return .999999};h.eval('roll()');
   assert.equal(h.eval('game.current.methodId'),'sing');
-  assert.equal(h.eval('QUIP_SONG_LANGUAGES[testedSongPool("hard").find(row=>row.text===game.current.word).id]'),'en');
+  assert.equal(h.eval('editorialSelection(game.contentPack)?editorialRecordForId(game,testedSongPool("hard").find(row=>row.text===game.current.word).id)[4]:QUIP_SONG_LANGUAGES[testedSongPool("hard").find(row=>row.text===game.current.word).id]'),'en');
  }
  assert.equal(calls[0],calls[1]);assert.equal(pair[0].eval('JSON.stringify(game.current)'),pair[1].eval('JSON.stringify(game.current)'));
  assert.equal(pair[0].eval('JSON.stringify(game.taskHistory)'),pair[1].eval('JSON.stringify(game.taskHistory)'));
@@ -209,7 +215,7 @@ test('TASK009 D2 rule copy and saved song stay pinned, new parties alone adopt m
 });
 
 test('TASK013 B real song selection applies V2 to direct sing, Secret and solo Secret at every tier',()=>{
- const ledger=new Map(require('../../editorial/quip/baselines/song-languages-v1.json').map(row=>[row.id,row.language]));
+ const ledger=languageLedger();
  let songs=0,secretSongs=0;
  for(const history of [false,true])for(const languages of [['ru'],['en'],['ru','en']])
  for(const difficulty of ['easy','medium','hard','mixed'])for(const modes of [['sing'],['sing','secret'],['secret']]){
@@ -237,7 +243,7 @@ test('TASK013 B real song selection applies V2 to direct sing, Secret and solo S
  assert.ok(songs>100);assert.ok(secretSongs>30,'The matrix must exercise actual singing inside Secret');
 });
 test('TASK013 B both word selectors exhaust Secret language pools and replacements keep the snapshot',()=>{
- const ledger=new Map(require('../../editorial/quip/baselines/song-languages-v1.json').map(row=>[row.id,row.language]));
+ const ledger=languageLedger();
  for(const history of [false,true])for(const languages of [['ru'],['en'],['ru','en']])for(const level of ['easy','medium','hard']){
   const h=createSimulation(41);h.context.fixture={languages,level};
   h.eval('Object.assign(options,{modes:["secret"],difficulty:fixture.level,dice:false,awardTo:"guesser",modeSettings:{sing:{songLanguages:fixture.languages}}});newGame()');
@@ -280,7 +286,7 @@ test('TASK013 B v69-v71 V1 and pre-policy Secret snapshots retain full pools, RA
   const stored=new Map([['iskra-party:v1',raw]]),set=stored.set;stored.set=function(...args){writes++;return Reflect.apply(set,this,args)};
   const next=createSimulation(44,stored);next.eval('continueGame();render()');
   assert.deepEqual(plain(next.eval('[game,options,taskMemory]')),JSON.parse(before));assert.equal(stored.get('iskra-party:v1'),raw);assert.equal(writes,0);
-  assert.equal(next.eval('QUIP_SONG_LANGUAGES[testedSongPool("hard").find(row=>row.text===game.current.word).id]'),'en');
+  assert.equal(next.eval('editorialSelection(game.contentPack)?editorialRecordForId(game,testedSongPool("hard").find(row=>row.text===game.current.word).id)[4]:QUIP_SONG_LANGUAGES[testedSongPool("hard").find(row=>row.text===game.current.word).id]'),'en');
   assert.equal(next.eval('getPromptPool("songs","hard","secret","sing").length'),h.eval('testedSongPool("hard").length'));
   for(const simulation of [h,next])simulation.eval('Math.random=()=>.999999;game.phase="judge";judge(false);game.dice=false;pickMode=()=>getMode("secret");roll()');
   assert.equal(next.eval('JSON.stringify(game)'),h.eval('JSON.stringify(game)'));

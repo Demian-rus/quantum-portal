@@ -3,7 +3,7 @@ const {setupStep,setupRules,setupPlayers,startFromSetup,setupBack,setupFold,mode
 const {provisionProfiles,historicalRuntimeFiles}=require('./profile-fixtures.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {capture}=require('./screenshots.cjs');
-const ledger=require('../content/editorial/music-theme-review.json');
+const ledger=require('../content/editorial/music-theme-review.json').concat(require('./_contracts/song-languages.json'));
 const language=id=>ledger.find(row=>row.id===id)?.language;
 const devices=[{name:'narrow',width:320,height:568},{name:'phone',width:390,height:844},
  {name:'desktop',width:1280,height:800},{name:'landscape',width:640,height:360}];
@@ -13,7 +13,7 @@ async function sources(page,languages){
  for(const value of languages){const button=page.locator('[data-song-language="'+value+'"]');if(await button.getAttribute('aria-pressed')!=='true')await button.click()}
  for(const value of ['ru','en'].filter(value=>!languages.includes(value))){const button=page.locator('[data-song-language="'+value+'"]');if(await button.getAttribute('aria-pressed')==='true')await button.click()}
 }
-async function selected(page){return page.evaluate(()=>getPackCardPool(game.contentPack,'songs',game.current.difficulty).find(row=>row.text===game.current.word).id)}
+async function selected(page){return page.evaluate(()=>(editorialSelection(game.contentPack)?editorialPool(game,game.current.modeId,game.current.difficulty,game.current.modeId==='secret'?'sing':null):getPackCardPool(game.contentPack,'songs',game.current.difficulty)).find(row=>row.text===game.current.word).id)}
 async function ui(browser,url,device){
  const context=await browser.newContext({viewport:{width:device.width,height:device.height},hasTouch:device.width<500});
  const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));

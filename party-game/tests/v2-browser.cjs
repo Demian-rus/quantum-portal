@@ -100,7 +100,7 @@ async function configureOnly(page,id) {
     assert.equal(await blitz.locator('.blitz-status').count(),1);
     const start=await blitz.evaluate(()=>game.current.deadline);
     for(const action of ['blitz-correct','blitz-skip','blitz-correct']){
-      await blitz.locator('[data-action="'+action+'"]').click();
+      await blitz.locator('[data-action="'+action+'"]').click();await blitz.waitForTimeout(260);
     }
     assert.equal(await blitz.locator('[data-action="yes"]').count(),0,'Skipped words must return');
     await blitz.locator('[data-action="blitz-correct"]').click();

@@ -33,7 +33,7 @@ function fits(g){
  // after a different selector warmed Skia's fractional glyph cache (b52125f).
  // Snap font positions in BOTH pages; retain the byte-exact screenshot gate.
  // https://playwright.dev/docs/api/class-browsertype#browser-type-launch-option-executable-path
- const browser=await chromium.launch({executablePath:chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-font-subpixel-positioning']});
+ const browser=await chromium.launch({executablePath:chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-font-subpixel-positioning','--disable-gpu','--disable-partial-raster','--deterministic-mode','--disable-threaded-animation','--disable-threaded-scrolling','--run-all-compositor-stages-before-draw','--font-render-hinting=none','--num-raster-threads=1','--disable-lcd-text','--force-color-profile=srgb']});
  console.log('TASK024 exact raster environment',JSON.stringify({playwright:require('playwright-core/package.json').version,chromium:browser.version()}));
  try{for(const[w,h]of devices){
   const contexts=[];try{
@@ -47,18 +47,26 @@ function fits(g){
    const approxBrowsers=[],approxPages=[],approxImages=[];
    try{
     for(const version of ['before','after']){
-     const isolated=await chromium.launch({executablePath:chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-font-subpixel-positioning']});approxBrowsers.push(isolated);
+     const isolated=await chromium.launch({executablePath:chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-font-subpixel-positioning','--disable-gpu','--disable-partial-raster','--deterministic-mode','--disable-threaded-animation','--disable-threaded-scrolling','--run-all-compositor-stages-before-draw','--font-render-hinting=none','--num-raster-threads=1','--disable-lcd-text','--force-color-profile=srgb']});approxBrowsers.push(isolated);
      const context=await isolated.newContext({viewport:{width:w,height:h},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=await context.newPage();approxPages.push(page);
      await page.route('**/party-game/**',route=>{const name=new globalThis.URL(route.request().url()).pathname.split('/party-game/')[1]||'index.html',source=version==='before'?oldFiles.get(name):name==='index.html'?fs.readFileSync(path.join(__dirname,'../index.html')):null;
       if(!source)return route.continue();const body=name==='index.html'?source.toString().replace('<head>','<head><style id="approx-first-paint">html{visibility:hidden!important}</style>'):source;return route.fulfill({body,contentType:name.endsWith('.js')?'application/javascript':name.endsWith('.css')?'text/css':'text/html'});});
      await F.setup(page,URL);
-     await page.evaluate(()=>{Object.assign(options,{modes:['approx'],dice:false,difficulty:'easy'});newGame();game.dice=false;roll();const q=QUIP_APPROX_QUESTIONS.find(q=>q.id==='approx-0007');if(!q)throw Error('Missing published question fixture');game.current.question={...q};game.current.word=q.question;game.current.cardId=q.id;render();stopTicking()});
+     // Both comparisons enter the same fixture before revealing the page.
+     await page.evaluate(()=>{Math.random=()=>0;Object.assign(options,{modes:['approx'],dice:false,difficulty:'easy'});newGame();game.dice=false;roll();const q=QUIP_APPROX_QUESTIONS.find(q=>q.id==='approx-0007');if(!q)throw Error('Missing published question fixture');game.current.question={...q};game.current.word=q.question;game.current.cardId=q.id;render();stopTicking()});
+     // Resolve web fonts and layout while hidden to avoid caching fallback glyphs.
+     await page.evaluate(async()=>{await Promise.all([...document.fonts].map(face=>face.load()));await document.fonts.ready;});
+     await F.settled(page);
      await page.locator('#approx-first-paint').evaluate(n=>n.remove());await F.settled(page);
      // Animation.finished resolves before its final composited frame. The
      // 412px failure captured an incomplete scene (same-page repeat differed).
      // Present the settled scene before the FIRST screenshot; never retry a
      // failed pixel comparison or relax its all-pixel assertion.
      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(resolve,0)))));
+     // A hidden scene may not send a compositor frame until it becomes visible.
+     // Wait one complete 450ms scene-enter interval and flush the visible layout.
+     await page.waitForTimeout(500);
+     await F.settled(page);
      approxImages.push(await page.screenshot({path:folder+'/'+w+'-approx-'+version+'.png',animations:'disabled'}));
     }
     if(!approxImages[0].equals(approxImages[1])){

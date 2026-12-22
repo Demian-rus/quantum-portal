@@ -55,7 +55,7 @@ module.exports=async function thematicUI(browser,url){
      if(mode==='secret')assert.notEqual(await page.evaluate(()=>game.current.methodId),'sing');
      if(mode==='blitz'){
       assert.equal(await page.evaluate(()=>new Set(game.current.blitzWords).size),3);await page.locator('[data-action="toggle-word"]').click();await page.waitForFunction(()=>game.phase==='play');
-      for(let i=0;i<3;i++)await page.locator('[data-action="blitz-correct"]').click();
+      for(let i=0;i<3;i++){if(i)await page.waitForTimeout(260);await page.locator('[data-action="blitz-correct"]').click();}
       await page.locator('[data-action="base"]').click();assert.equal(await page.evaluate(()=>game.history[0].reward),2);
      }else if(mode==='approx'){
       await screenshot(page,topic,'phone-approx-question');await page.locator('[data-action="reveal-approx"]').click();await screenshot(page,topic,'phone-approx-answer');
