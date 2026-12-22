@@ -43,7 +43,7 @@ test('TASK043 every rating/category/theme is explicit and the real compiled pool
 let historicalRoot;
 function baselineRoot(){if(historicalRoot)return historicalRoot;historicalRoot=fs.mkdtempSync(path.join(os.tmpdir(),'quip043-baseline-'));const html=git('party-game/index.html').toString();fs.writeFileSync(path.join(historicalRoot,'index.html'),html);for(const m of html.matchAll(/<script src="\.\/([^?"/]+\.js)/g))fs.writeFileSync(path.join(historicalRoot,m[1]),git('party-game/'+m[1]));return historicalRoot;}
 after(()=>{if(historicalRoot)fs.rmSync(historicalRoot,{recursive:true,force:true});});
-for(const teams of [false,true])test('TASK043 '+(teams?'2x2':'1x1')+' main→candidate restores exact v1 snapshot, RAW and seeded selections; new parties pin the current v4 edition',()=>{
+for(const teams of [false,true])test('TASK043 '+(teams?'2x2':'1x1')+' main→candidate restores exact v1 snapshot, RAW and seeded selections; new parties pin the current v5 edition',()=>{
  const old=createSimulation(43,new Map(),baselineRoot());old.eval("options.modes=['blitz','talk','draw','secret'];options.complications=false;options.riskRounds=false;options.difficulty='medium';");
  if(teams)old.eval("QuipTeamsEngine.install();var rec043=QuipTeamsEngine.createRecord({...options,awardTo:'setter'},[['А','Б'],['В','Г']],{id:'task043-history-match-0001'});game=rec043.game;taskMemory=rec043.taskMemory;options=rec043.options");else old.eval('newGame()');
  old.eval('game.current=rollOutcome();game.phase="task";');if(!teams)old.eval('persist()');
@@ -52,7 +52,7 @@ for(const teams of [false,true])test('TASK043 '+(teams?'2x2':'1x1')+' main→can
  for(const h of [old,current]){h.context.save043=save;h.context.memory043=memory;h.context.options043=settings;h.context.rng043=seededRandom(43043);h.eval('game=JSON.parse(save043);taskMemory=JSON.parse(memory043);options=JSON.parse(options043);Math.random=rng043;game.current=null;game.phase="ready";');}
  assert.equal(current.eval('game.contentPack.edition.version'),1);assert.equal(current.eval('JSON.stringify(editorialPool(game,"blitz","medium").map(r=>r.id))'),old.eval('JSON.stringify(editorialPool(game,"blitz","medium").map(r=>r.id))'));
  for(let i=0;i<10;i++)assert.equal(current.eval('JSON.stringify(rollOutcome())'),old.eval('JSON.stringify(rollOutcome())'));
- current.eval("options.contentPack=latestGeneralPackSelection();options.modes=['talk'];newGame()");assert.equal(current.eval('game.contentPack.edition.version'),4);assert.equal(current.eval('game.contentPack.pack.version'),69);
+ current.eval("options.contentPack=latestGeneralPackSelection();options.modes=['talk'];newGame()");assert.equal(current.eval('game.contentPack.edition.version'),5);assert.equal(current.eval('game.contentPack.pack.version'),69);
  assert(current.eval("editorialPool(game,'talk','medium').some(r=>/-910[0-9]{3}$/.test(r.id))"));
  current.eval('game.contentPack.edition.digest="0".repeat(64)');assert.throws(()=>current.eval('validateEditorialGame(game)'));
 });
@@ -62,7 +62,7 @@ test('TASK043 exact additive source guard rejects unrelated changes and altered 
 });
 test('TASK043 rollback protects a current save in the old reader and restores it exactly when upgraded again',()=>{
  const current=createSimulation(430);current.eval("options.modes=['blitz'];options.dice=false;options.complications=false;newGame();roll();persist()");
- const raw=current.storage.get('iskra-party:v1'),snapshot=current.eval('JSON.stringify(game.current)'),before=[...current.storage];assert.equal(current.eval('game.contentPack.edition.version'),4);
+ const raw=current.storage.get('iskra-party:v1'),snapshot=current.eval('JSON.stringify(game.current)'),before=[...current.storage];assert.equal(current.eval('game.contentPack.edition.version'),5);
  const old=createSimulation(431,new Map(current.storage),baselineRoot());assert.equal(old.eval('storageBlocked'),true);assert.deepEqual([...old.storage],before);old.eval('newGame();persist()');assert.deepEqual([...old.storage],before);
  const again=createSimulation(432,new Map(old.storage));assert.equal(again.eval('storageBlocked'),false);assert.equal(again.storage.get('iskra-party:v1'),raw);assert.equal(again.eval('JSON.stringify(game.current)'),snapshot);
 });

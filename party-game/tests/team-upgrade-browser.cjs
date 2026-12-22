@@ -32,7 +32,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
    else{await start(p,{mode:'secret',rounds:8,complications:true},[1,1,0]);await answer(p);await select(p);await begin(p);await click(p,'.timer-ring[role="button"]');}
    const protectedDuel=await p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)})),teamRaw=await raw(p),teamGame=await p.evaluate(()=>JSON.stringify(game)),receiptRaw=await receipt(p);assert.equal(typeof receiptRaw,'string');
    await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-   const cached=await p.evaluate(async()=>{const cache=await caches.open('kvip-pwa-v124-20261222-evolution');return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>!!await cache.match(s.src)));});assert.equal(cached.length,66);assert.ok(cached.every(Boolean));
+   const cached=await p.evaluate(async()=>{const cache=await caches.open('kvip-pwa-v124-20261222-evolution');return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>!!await cache.match(s.src)));});assert.equal(cached.length,68);assert.ok(cached.every(Boolean));
    await ctx.setOffline(true);await p.reload();await click(p,'#continue-teams');assert.equal(await raw(p),teamRaw);assert.equal(await p.evaluate(()=>JSON.stringify(game)),teamGame);await click(p,'#exit-game');
    // Serve the exact published v89 bytes; its worker and old code know nothing
    // about team sessions. Both slots must survive a real cold offline rollback.

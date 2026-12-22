@@ -16,6 +16,9 @@ test('GE01 merged application: exact known changes preserve the v123 contract; e
 test('GE01 actual v4 records: all selected IDs are reachable and category/theme/language/difficulty match',()=>{
  const h=createSimulation(61),read=s=>JSON.parse(h.eval('JSON.stringify('+s+')'));
  h.eval("options.modes=['talk'];newGame();game.taskDifficultyPolicy={version:1,choices:{talk:'general',mime:'general',draw:'general',sing:'general',yesno:'general',secret:'method',blitz:'general',approx:'general'}};game.promptTypes=['word','phrase','idiom'];game.songLanguagePolicyVersion=2;game.songLanguages=['ru','en'];");
+ assert.equal(h.eval('game.contentPack.edition.version'),5);
+ // Check the retained v4 edition against its exact historical contract.
+ h.eval('game.contentPack.edition={id:"quip",version:4,digest:QUIP_CATALOG_DELTA_V4.digest}');
  assert.equal(h.eval('game.contentPack.edition.version'),4);
  const data=read('QUIP_CATALOG_DELTA_V4'),themes=read('QUIP_EDITORIAL_EDITION_V2.themes'),modes=read('QuipEditorialSelection.STORED_MODES');
  const reached=new Set(),newIDs=new Set(data.rows.map(r=>r[0]));

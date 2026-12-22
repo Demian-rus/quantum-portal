@@ -73,5 +73,15 @@
     "file": "responsive-layout.css",
     "before": "",
     "after": "\n/* The first frame of the scene entrance shifts every touch target by 7px.\n   With reduced motion, return directly to the saved card's final coordinates. */\n@media (prefers-reduced-motion:reduce){\n /* Keep the finished opacity/transform compositing used by the glass panels. */\n .scene--game{animation-delay:-1s}\n}\n"
+  },
+  {
+    "file": "index.html",
+    "before": "",
+    "after": "  <script src=\"./catalog-persons-v5.js?v=1\" defer></script>\n  <script src=\"./editorial-release-v5.js?v=1\" defer></script>\n"
+  },
+  {
+    "file": "sw.js",
+    "before": "",
+    "after": ",'./catalog-persons-v5.js?v=1','./editorial-release-v5.js?v=1'"
   }
 ]

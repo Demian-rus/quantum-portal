@@ -5,7 +5,7 @@ const {createSimulation}=require('../scripts/game-simulation.cjs'),read=f=>fs.re
 const old=f=>cp.execFileSync('git',['show',base+':party-game/'+f],{cwd:repo,maxBuffer:30e6});
 function fixture(t,gen,rows){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'quip-ge01-edition-'));t.after(()=>fs.rmSync(dir,{force:true,recursive:true}));
- const html=gen==='old'?old('index.html').toString():read('index.html');fs.writeFileSync(path.join(dir,'index.html'),html);
+ const html=gen==='old'?old('index.html').toString():read('index.html').replace(/^\s*<script src="\.\/(?:catalog-persons-v5|editorial-release-v5)\.js\?v=1" defer><\/script>\s*$/gm,'');fs.writeFileSync(path.join(dir,'index.html'),html);
  for(const [,name] of html.matchAll(/<script src="\.\/([^?"]+)\?/g)){
   if(gen==='old')fs.writeFileSync(path.join(dir,name),old(name));else if(!rows||name!=='catalog-delta-v4.js')fs.symlinkSync(path.join(root,name),path.join(dir,name));
  }

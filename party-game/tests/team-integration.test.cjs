@@ -122,6 +122,7 @@ test('published historical source JSON remains byte-exact; explicit G37–VG6 ad
   'party-game/content/ge01/core-SOURCES.md',
   'party-game/content/ge01/core-origins.json',
   'party-game/content/ge01/core-person-reserve.json',
+  'party-game/content/ge01/person-v5-decisions.json',
   'party-game/content/ge01/core-rows.json',
   'party-game/content/ge01/engine-extra-rows.json',
   'party-game/content/ge01/special/numbers-evidence.json',

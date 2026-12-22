@@ -30,8 +30,9 @@ jobs:
         with:
           node-version: '22'
       - run: node party-game/scripts/ge01-build.cjs --check
+      - run: node party-game/scripts/final-persons-build.cjs --check
       - run: node party-game/scripts/ge01-precache-integrity.cjs
-      - run: node --test party-game/tests/ge01-infra.test.cjs party-game/tests/ge01-engine.test.cjs party-game/tests/ge01-integration.test.cjs party-game/tests/ge01-core.test.cjs party-game/tests/ge01-history-cache.test.cjs party-game/tests/ge01-special.test.cjs
+      - run: node --test party-game/tests/ge01-infra.test.cjs party-game/tests/ge01-engine.test.cjs party-game/tests/ge01-integration.test.cjs party-game/tests/ge01-core.test.cjs party-game/tests/ge01-history-cache.test.cjs party-game/tests/ge01-special.test.cjs party-game/tests/ge01-persons.test.cjs
       - run: node party-game/tests/ge01-engine-soak.cjs
       - run: for file in party-game/tests/*.cjs; do node --check "$file"; done
       - run: node party-game/scripts/content.cjs check
@@ -44,6 +45,17 @@ jobs:
       - run: node --test party-game/tests/team-foundation.test.cjs party-game/tests/team-engine.test.cjs party-game/tests/team-integration.test.cjs party-game/tests/catalog-counts.test.cjs
       - run: node --test party-game/tests/task024.test.cjs party-game/tests/v89-content-release.test.cjs party-game/tests/g27-content.test.cjs party-game/tests/g28-content.test.cjs party-game/tests/g29-content.test.cjs party-game/tests/g30-content.test.cjs party-game/tests/g31-content.test.cjs party-game/tests/g32-content.test.cjs party-game/tests/g33-content.test.cjs party-game/tests/g34-content.test.cjs party-game/tests/g35-content.test.cjs party-game/tests/g36-content.test.cjs party-game/tests/g37-content.test.cjs party-game/tests/g38-content.test.cjs party-game/tests/g39-content.test.cjs party-game/tests/g40-content.test.cjs party-game/tests/g41-content.test.cjs party-game/tests/g42-content.test.cjs party-game/tests/g43-content.test.cjs party-game/tests/g44-content.test.cjs party-game/tests/g45-content.test.cjs party-game/tests/g46-editorial.test.cjs
       - run: node --test party-game/tests/logic.test.cjs party-game/tests/content-foundation.test.cjs party-game/tests/task-history.test.cjs party-game/tests/modifiers-v2.test.cjs party-game/tests/dictionary.test.cjs party-game/tests/music-themes.test.cjs party-game/tests/estimation.test.cjs party-game/tests/estimation-editorial.test.cjs party-game/tests/mode-compatibility.test.cjs party-game/tests/mode-planner.test.cjs party-game/tests/player-profiles.test.cjs party-game/tests/card-visibility.test.cjs party-game/tests/profile-backup.test.cjs party-game/tests/card-reports.test.cjs party-game/tests/backup-reports-integration.test.cjs party-game/tests/card-feedback.test.cjs party-game/tests/approx-units.test.cjs party-game/tests/v83-content-guard.test.cjs party-game/tests/task021.test.cjs party-game/tests/result-review.test.cjs party-game/tests/risk-planner.test.cjs party-game/tests/compact-history.test.cjs
+  logic-additional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Full final-release gate includes every previously unlisted unit suite.
+      - run: node --test --test-concurrency=2 party-game/tests/animals-content.test.cjs party-game/tests/approx-games-v1.test.cjs party-game/tests/approx-games-v2.test.cjs party-game/tests/approx-games-v3.test.cjs party-game/tests/approx-games-v4.test.cjs party-game/tests/approx-games-v5.test.cjs party-game/tests/approx-games-v6.test.cjs party-game/tests/catalog-v3.test.cjs party-game/tests/g47-editorial.test.cjs party-game/tests/general-games-audience-v1.test.cjs party-game/tests/general-games-v1.test.cjs party-game/tests/general-games-v10.test.cjs party-game/tests/general-games-v11.test.cjs party-game/tests/general-games-v2.test.cjs party-game/tests/general-games-v3.test.cjs party-game/tests/general-games-v4.test.cjs party-game/tests/general-games-v5.test.cjs party-game/tests/general-games-v7.test.cjs party-game/tests/general-games-v8.test.cjs party-game/tests/general-games-v9.test.cjs party-game/tests/general-memes-v1.test.cjs party-game/tests/new-year.test.cjs party-game/tests/silent-save.test.cjs party-game/tests/task041-runtime.test.cjs party-game/tests/task042a.test.cjs party-game/tests/task042b.test.cjs party-game/tests/task043.test.cjs party-game/tests/task044.test.cjs
   browser:
     runs-on: ubuntu-24.04
     strategy:

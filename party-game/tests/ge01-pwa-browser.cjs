@@ -27,9 +27,19 @@ async function run(){
   const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'allow'}),p=await ctx.newPage(),errors=[];
   p.setDefaultTimeout(20000);p.on('pageerror',e=>errors.push(e.message));
   const entry='http://127.0.0.1:'+server.address().port+prefix,sel=gen=>/const CACHE='([^']+)'/.exec(bytes(gen,'sw.js').toString())[1];
+  // Existing Android installs retain their identity and open the very same scope/URL.
+  const manifests=['old','new'].map(gen=>JSON.parse(bytes(gen,'manifest.webmanifest')));
+  const identity=m=>({start:new URL(m.start_url,entry).href,scope:new URL(m.scope,entry).href,id:new URL(m.id||m.start_url,entry).href});
+  assert.deepEqual(identity(manifests[1]),identity(manifests[0]));assert.equal(identity(manifests[0]).start,entry);
+  const localSnapshot=()=>p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
   await p.goto(entry);await p.evaluate(()=>QuipTeams.whenReady());await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   assert(await p.evaluate(key=>caches.has(key),sel('old')));
-  const {seedDuel}=require('./team-game-browser.cjs');await seedDuel(p);
+  const teams=require('./team-game-browser.cjs');await teams.seedDuel(p);
+  // Real in-progress states in both namespaces, from the public v123 UI/engine.
+  await teams.start(p,{mode:'blitz',rounds:4});await teams.select(p);await teams.begin(p);
+  await teams.click(p,'#timer-pause-control');assert.equal(await p.evaluate(()=>game.current.paused),true);
+  await teams.click(p,'#exit-game');const teamRAW=await teams.raw(p);assert(teamRAW);
+  const allBefore=await localSnapshot();
   const old=await p.evaluate(()=>({game:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)}));
   assert.equal(JSON.parse(old.game).game.contentPack.edition.version,3);assert(old.profiles);
   // A separate app's cache is never storage owned by this release.
@@ -50,7 +60,7 @@ async function run(){
   await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.contentPack.edition.version),3);await p.locator('#exit-game').click();
   // A normal tap on the existing shortcut is distinct from an explicit reg.update():
   // v123 serves fresh HTML and overwrites its index entry BEFORE v124 can claim the page.
-  for(const missing of ['catalog-delta-v4.js',bytes('new','index.html').includes('timer-controller.js?v=2\"')?'editorial-release-v4.js':'timer-controller.js']){
+  for(const missing of ['catalog-delta-v4.js',bytes('new','index.html').includes('timer-controller.js?v=2\"')?'editorial-release-v4.js':'timer-controller.js','catalog-persons-v5.js','editorial-release-v5.js']){
    unavailable=missing;await ctx.setOffline(false);
    for(const online of [true,false]){
     if(!online)await ctx.setOffline(true);
@@ -58,9 +68,9 @@ async function run(){
     await p.waitForFunction(()=>document.documentElement.dataset.quipFallback==='123'&&typeof QuipTeams==='object'&&document.querySelector('#continue-game')&&!document.querySelector('#continue-game').disabled);
     await p.evaluate(()=>QuipTeams.whenReady());
     assert.match(await p.locator('[data-quip-update-notice]').innerText(),/установленная версия/);
-    const gen=await p.evaluate(()=>({v4:typeof QUIP_CATALOG_DELTA_V4,edition:pinEditorialSelection(options.contentPack).edition.version,scripts:[...document.scripts].filter(n=>n.src).map(n=>n.src.startsWith('blob:')),saved:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)}));
-    assert.equal(gen.v4,'undefined');assert.equal(gen.edition,3);assert.equal(gen.scripts.length,64);assert(gen.scripts.every(Boolean));
-    assert.equal(gen.saved,old.game);assert.equal(gen.profiles,old.profiles);
+    const gen=await p.evaluate(()=>({v4:typeof QUIP_CATALOG_DELTA_V4,v5:typeof QUIP_PERSONS_V5,edition:pinEditorialSelection(options.contentPack).edition.version,scripts:[...document.scripts].filter(n=>n.src).map(n=>n.src.startsWith('blob:')),saved:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)}));
+    assert.equal(gen.v4,'undefined');assert.equal(gen.v5,'undefined');assert.equal(gen.edition,3);assert.equal(gen.scripts.length,64);assert(gen.scripts.every(Boolean));
+    assert.equal(gen.saved,old.game);assert.equal(gen.profiles,old.profiles);assert.deepEqual(await localSnapshot(),allBefore);
     await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);await p.locator('#exit-game').click();
     assert.deepEqual(errors,[]);
    }
@@ -90,6 +100,12 @@ async function run(){
   await ctx.setOffline(true);await p.goto(entry+'?installed=1');await p.evaluate(()=>QuipTeams.whenReady());
   const state=await p.evaluate(()=>({game:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)}));
   assert.deepEqual(state,old,'update/reopen preserves paused duel and profiles byte for byte');
+  assert.deepEqual(await localSnapshot(),allBefore,'cold upgrade preserves every existing storage key verbatim');
+  assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'124');
+  assert.equal(await p.evaluate(()=>Array.isArray(QUIP_PERSONS_V5.rows)&&QUIP_PERSONS_V5.rows.length>0),true);
+  await teams.click(p,'#continue-teams');
+  assert.deepEqual(await p.evaluate(()=>[game.current.paused,game.current.modeId,game.contentPack.edition.version]),[true,'blitz',3]);
+  assert.equal(await teams.raw(p),teamRAW);await teams.click(p,'#exit-game');
   assert.deepEqual(await p.evaluate(()=>caches.keys().then(a=>a.sort())),['other-app-cache',sel('new')].sort());
   const items=await p.evaluate(async name=>{
    const cache=await caches.open(name),rows=[];
@@ -101,10 +117,11 @@ async function run(){
   for(const [url,digest]of items){const rel=new URL(url).pathname.slice(prefix.length)||'index.html';assert.equal(digest,sha(bytes('new',rel)),rel);}
   const loaded=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet],link[rel=manifest]')].map(e=>e.src||e.href));
   for(const url of loaded)assert(items.some(([u])=>u===url),url);
+  for(const rel of ['catalog-persons-v5.js?v=1','editorial-release-v5.js?v=1'])assert(loaded.includes(new URL(rel,entry).href),rel);
   await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
   assert.equal(await p.evaluate(()=>game.contentPack.edition.version),3,'historical party does not advance edition on resume');
   await p.locator('#exit-game').click();await p.locator('#new-game-menu').click();await p.locator('#standard-game').click();
-  const pin=await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version);assert.equal(pin,4);
+  const pin=await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version);assert.equal(pin,5);
   // Ordinary navigation while an already active v124 has lost a named entry.
   // The host ignores ?v (as Pages does), so a successful but different 200 must
   // be rejected before stamping HTML or executing any part of either app.
@@ -130,7 +147,7 @@ async function run(){
   generation='old';await ctx.setOffline(false);assert.equal(await update(),'activated');await ctx.setOffline(true);
   await p.goto(entry);await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
   assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({success:true,base,release:sel('new'),exactCachedResponses:items.length,dependencies:loaded.length,oldEdition:3,newEdition:4,onlineAndOfflineMixedLaunches:4,damagedPriorCache:"fail-closed",mixed200Install:"rejected",damagedActiveCache:"2 rejected then precisely repaired",incompleteUpdate:'old app resumed offline',rollback:true}));
+  console.log(JSON.stringify({success:true,base,release:sel('new'),exactCachedResponses:items.length,dependencies:loaded.length,oldEdition:3,newEdition:5,onlineAndOfflineMixedLaunches:8,teamSavePreserved:true,launcherIdentityPreserved:true,damagedPriorCache:"fail-closed",mixed200Install:"rejected",damagedActiveCache:"2 rejected then precisely repaired",incompleteUpdate:'old app resumed offline',rollback:true}));
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
