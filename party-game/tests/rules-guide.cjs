@@ -53,9 +53,21 @@ async function geometry(page,device,height){
  return g.dialog.h;
 }
 async function gesture(cdp,from,to){
- await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:from.x,y:from.y}]});
- for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:from.x+(to.x-from.x)*i/6,y:from.y+(to.y-from.y)*i/6}]});
- await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ // A quick finger drag spans 175ms, regardless of how long a busy CI runner
+ // takes to deliver eight CDP commands. The app deliberately ignores >=1s drags.
+ const start=Date.now()/1000;
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',timestamp:start,touchPoints:[{x:from.x,y:from.y}]});
+ for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',timestamp:start+i*.025,touchPoints:[{x:from.x+(to.x-from.x)*i/6,y:from.y+(to.y-from.y)*i/6}]});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',timestamp:start+.175,touchPoints:[]});
+}
+async function swipePage(page,cdp,forward,expected){
+ // renderRulesPage replaces the inner scroller. Aim inside its current rectangle,
+ // send one native gesture, then wait for its one expected page change (no retries).
+ const box=await page.locator('.rules-copy').boundingBox();
+ const y=box.y+Math.min(65,box.height/2),right=box.x+box.width-20,left=box.x+20;
+ await gesture(cdp,{x:forward?right:left,y},{x:forward?left:right,y:y+3});
+ await page.waitForFunction(id=>document.querySelector('#rules-card').dataset.page===id,expected,{timeout:2500});
+ assert.equal(await page.locator('#rules-card').getAttribute('data-page'),expected);
 }
 module.exports=async function rulesGuide(browser,url){
  fs.mkdirSync('artifacts/quip-mobile-layout',{recursive:true});
@@ -108,10 +120,9 @@ module.exports=async function rulesGuide(browser,url){
    // CSS touch arbitration is bounded by the scroller: the parent card alone is not enough.
    const copyGestures=await page.locator('.rules-copy').evaluate(el=>getComputedStyle(el).touchAction.split(/\s+/).sort());
    assert.deepEqual(copyGestures,['pan-y','pinch-zoom'],'Keep native vertical scroll/zoom without claiming horizontal page drags');
-   const cdp=await context.newCDPSession(page),box=await page.locator('.rules-copy').boundingBox();
-   const y=box.y+Math.min(65,box.height/2),right=box.x+box.width-20,left=box.x+20;
-   await gesture(cdp,{x:right,y},{x:left,y:y+4});assert.equal(await page.locator('#rules-card').getAttribute('data-page'),'talk');
-   await gesture(cdp,{x:left,y},{x:right,y:y+3});assert.equal(await page.locator('#rules-card').getAttribute('data-page'),'general');
+   const cdp=await context.newCDPSession(page);
+   await swipePage(page,cdp,true,'talk');
+   await swipePage(page,cdp,false,'general');
    const scrollBox=await page.locator('.rules-copy').boundingBox();
    await gesture(cdp,{x:scrollBox.x+scrollBox.width/2,y:scrollBox.y+scrollBox.height-15},{x:scrollBox.x+scrollBox.width/2+5,y:scrollBox.y+15});
    assert.equal(await page.locator('#rules-card').getAttribute('data-page'),'general','Vertical scroll changed page');
