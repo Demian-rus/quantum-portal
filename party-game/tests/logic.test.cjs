@@ -2304,7 +2304,13 @@ test('TASK008 geography Secret-only never chooses singing or common-catalog cont
  assert.deepEqual(Array.from(result.methods),['draw','mime','talk','yesno']);assert.deepEqual(JSON.parse(JSON.stringify(result.levels)),{easy:20,medium:20,hard:20});
 });
 test('TASK008 geography pools exhaust only after unused alternatives and Blitz stays unique',()=>{
- const {createSimulation}=require('../scripts/game-simulation.cjs'),h=createSimulation(82);h.eval('selectTheme("geography",2);options.dice=false;options.modes=["talk"];newGame()');
+ const {createSimulation}=require('../scripts/game-simulation.cjs'),h=createSimulation(82);
+ // A retired geography@2 is rejected on purpose; it must not silently turn this
+ // thematic exhaustion fixture into a general-catalog test. Retain the legacy
+ // rejection and assert the live thematic selection before exhausting its pools.
+ assert.equal(h.eval('selectTheme("geography",2)'),false);
+ h.eval('selectTheme("geography",QUIP_EDITORIAL_PACK_VERSIONS.geography);options.dice=false;options.modes=["talk"];newGame()');
+ assert.equal(h.eval('baseContentPackSelection(game.contentPack).id'),'geography');
  for(const kind of ['words','people','blitz'])for(const level of ['easy','medium','hard']){
   h.context.kind=kind;h.context.tier=level;const result=h.eval('(()=>{const pool=getPromptPool(kind,tier),seen=[];for(let i=0;i<pool.length;i++)seen.push(pullWord(kind,tier));return {count:pool.length,unique:new Set(seen).size}})()');assert.equal(result.unique,result.count,kind+'/'+level);
  }
