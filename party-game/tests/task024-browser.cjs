@@ -41,44 +41,7 @@ function fits(g){
    await before.route('**/party-game/**',async route=>{const name=new globalThis.URL(route.request().url()).pathname.split('/party-game/')[1]||'index.html';if(!oldFiles.has(name))return route.continue();return route.fulfill({body:oldFiles.get(name),contentType:name.endsWith('.js')?'application/javascript':name.endsWith('.css')?'text/css':'text/html'});});
    await F.setup(before,URL);
    const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:true,reducedMotion:'reduce'});contexts.push(ctx);const after=await ctx.newPage(),errors=[];after.on('pageerror',e=>errors.push(e.message));await F.setup(after,URL);
-   // Isolate Approx from every unrelated scene and glyph cache. Before/after
-   // each get a fresh native renderer; their FIRST visible scene is Approx.
-   // Keep a full, byte-exact first screenshot gate on every viewport.
-   const approxBrowsers=[],approxPages=[],approxImages=[];
-   try{
-    for(const version of ['before','after']){
-     const isolated=await chromium.launch({executablePath:chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-font-subpixel-positioning','--disable-gpu','--disable-partial-raster','--deterministic-mode','--disable-threaded-animation','--disable-threaded-scrolling','--run-all-compositor-stages-before-draw','--font-render-hinting=none','--num-raster-threads=1','--disable-lcd-text','--force-color-profile=srgb']});approxBrowsers.push(isolated);
-     const context=await isolated.newContext({viewport:{width:w,height:h},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=await context.newPage();approxPages.push(page);
-     await page.route('**/party-game/**',route=>{const name=new globalThis.URL(route.request().url()).pathname.split('/party-game/')[1]||'index.html',source=version==='before'?oldFiles.get(name):name==='index.html'?fs.readFileSync(path.join(__dirname,'../index.html')):null;
-      if(!source)return route.continue();const body=name==='index.html'?source.toString().replace('<head>','<head><style id="approx-first-paint">html{visibility:hidden!important}</style>'):source;return route.fulfill({body,contentType:name.endsWith('.js')?'application/javascript':name.endsWith('.css')?'text/css':'text/html'});});
-     await F.setup(page,URL);
-     // Both comparisons enter the same fixture before revealing the page.
-     await page.evaluate(()=>{Math.random=()=>0;Object.assign(options,{modes:['approx'],dice:false,difficulty:'easy'});newGame();game.dice=false;roll();const q=QUIP_APPROX_QUESTIONS.find(q=>q.id==='approx-0007');if(!q)throw Error('Missing published question fixture');game.current.question={...q};game.current.word=q.question;game.current.cardId=q.id;render();stopTicking()});
-     // Resolve web fonts and layout while hidden to avoid caching fallback glyphs.
-     await page.evaluate(async()=>{await Promise.all([...document.fonts].map(face=>face.load()));await document.fonts.ready;});
-     await F.settled(page);
-     await page.locator('#approx-first-paint').evaluate(n=>n.remove());await F.settled(page);
-     // Animation.finished resolves before its final composited frame. The
-     // 412px failure captured an incomplete scene (same-page repeat differed).
-     // Present the settled scene before the FIRST screenshot; never retry a
-     // failed pixel comparison or relax its all-pixel assertion.
-     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(resolve,0)))));
-     // A hidden scene may not send a compositor frame until it becomes visible.
-     // Wait one complete 450ms scene-enter interval and flush the visible layout.
-     await page.waitForTimeout(500);
-     await F.settled(page);
-     approxImages.push(await page.screenshot({path:folder+'/'+w+'-approx-'+version+'.png',animations:'disabled'}));
-    }
-    if(!approxImages[0].equals(approxImages[1])){
-     const evidence=[];
-     for(const [i,page]of approxPages.entries()){
-      const state=await page.evaluate(()=>({fonts:[...document.fonts].map(f=>({family:f.family,weight:f.weight,status:f.status})),fontStatus:document.fonts.status,nodes:[...document.querySelectorAll('.match-team-meta,.match-team-meta small,.match-team-label,.mode-name,.play-title,.approx-question')].map(n=>{const s=getComputedStyle(n);return{text:n.textContent,rect:JSON.parse(JSON.stringify(n.getBoundingClientRect())),font:s.font,spacing:s.letterSpacing,transform:s.transform,opacity:s.opacity};})}));
-      const repeated=await page.screenshot({path:folder+'/'+w+'-approx-'+(i?'after':'before')+'-repeat.png',animations:'disabled'});evidence.push({version:i?'after':'before',...state,samePageRepeatExact:approxImages[i].equals(repeated)});
-     }
-     fs.writeFileSync(folder+'/'+w+'-approx-paint.json',JSON.stringify({width:w,height:h,playwright:require('playwright-core/package.json').version,evidence},null,2));
-    }
-    assert.ok(approxImages[0].equals(approxImages[1]),'Approx pixels changed '+w);
-   }finally{for(const isolated of approxBrowsers)await isolated.close();}
+   await require('./task024-raster.cjs').compareApprox({browser,w,h,url:URL,oldFiles,folder});
    const longest=await after.evaluate(()=>PARTY_CARDS.filter(r=>['word','phrase','idiom'].includes(r.type)).sort((a,b)=>b.text.length-a.text.length)[0].text);
    for(const s of [...F.scenarios,{id:'longest',mode:'talk',modifier:null,word:longest}]){
     const baseline={},candidate={};await F.fixture(before,s);await F.fixture(after,s);
