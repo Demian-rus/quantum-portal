@@ -68,5 +68,10 @@
     "file": "responsive-layout.css",
     "before": "",
     "after": "/* Touch arbitration stops at this inner scroller, not the surrounding rules card. */\n.rules-copy{touch-action:pan-y pinch-zoom}\n\n"
+  },
+  {
+    "file": "responsive-layout.css",
+    "before": "",
+    "after": "\n/* The first frame of the scene entrance shifts every touch target by 7px.\n   With reduced motion, return directly to the saved card's final coordinates. */\n@media (prefers-reduced-motion:reduce){\n .scene--game{animation-name:none}\n}\n"
   }
 ]

@@ -83,3 +83,9 @@
 textarea,input:not([type]),input:is([type=text],[type=search],[type=url],[type=email],[type=tel],[type=number]){
   -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;
 }
+
+/* The first frame of the scene entrance shifts every touch target by 7px.
+   With reduced motion, return directly to the saved card's final coordinates. */
+@media (prefers-reduced-motion:reduce){
+ .scene--game{animation-name:none}
+}

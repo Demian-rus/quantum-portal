@@ -25,6 +25,10 @@ const profiles=require('./team-profile-fixtures.cjs');
    await t.click(p,'#start-game');
    const labels=['Север','Звёзды <&>'];
    assert.deepEqual(await p.evaluate(()=>game.teams),labels);
+   // A reduced-duration translateY still paints its first frame on some returns.
+   // Test the applied scene animation too: checking only the eventual bounds races a frame.
+   assert.equal(await p.locator('#scene-game').evaluate(n=>getComputedStyle(n).animationName),'none',
+    'Reduced motion must not slide the whole playable scene into place');
    await t.select(p);
    const card=p.locator('.challenge-card'),bounds=await card.boundingBox();
    await t.begin(p);
