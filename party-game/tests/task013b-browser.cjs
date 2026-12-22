@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const BASELINE='007abb864aa727fcdf4249662af732df819bf73b';
 const ART='artifacts/quip-mobile-layout/task013b-';
 const LONG='Не рисуй горизонтальные и вертикальные линии. Рисуй только изогнутые линии, сохраняя понятность рисунка. '.repeat(4)+'Конец условия.';
-const ledger=new Map(require('../content/editorial/music-theme-review.json').concat(require('./_contracts/song-languages.json')).map(row=>[row.id,row.language]));
+const ledger=new Map(require('../content/editorial/music-theme-review.json').concat(require('./_contracts/song-languages.json'),require('../content/ge01/special/songs-evidence.json')).map(row=>[row.id,row.language]));
 async function settle(page){await page.locator('#scene-game').evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));await page.evaluate(()=>document.fonts.ready)}
 async function setup(page){await page.locator('#new-game-menu').click();await page.locator('#standard-game').click()}
 // Compare the card in its game surface even when an exceptional historical

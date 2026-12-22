@@ -3,7 +3,7 @@ const {setupStep,setupRules,setupPlayers,startFromSetup,setupBack,setupFold,mode
 const {provisionProfiles,historicalRuntimeFiles}=require('./profile-fixtures.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {capture}=require('./screenshots.cjs');
-const ledger=require('../content/editorial/music-theme-review.json').concat(require('./_contracts/song-languages.json'));
+const ledger=require('../content/editorial/music-theme-review.json').concat(require('./_contracts/song-languages.json'),require('../content/ge01/special/songs-evidence.json'));
 const language=id=>ledger.find(row=>row.id===id)?.language;
 const devices=[{name:'narrow',width:320,height:568},{name:'phone',width:390,height:844},
  {name:'desktop',width:1280,height:800},{name:'landscape',width:640,height:360}];

@@ -118,12 +118,12 @@ test('TASK038 deciding questions use the pinned category filter; an empty numeri
   h.context.format=format;
   const result=plain(h.eval(`(()=>{writeGeneralCategoryPreferences(['science']);const settings={...options,modes:['talk'],difficulty:'easy',finishType:'score',contentPack:latestGeneralPackSelection()};if(format==='duel'){Object.assign(options,settings);newGame();}else{const r=QuipTeamsEngine.createRecord(settings,[['А','Б'],['В','Г']],{id:'task038-tie-'+format,random:()=>.1});game=r.game;taskMemory=r.taskMemory;options=r.options;}const q=nextTiebreakQuestion(),
    source=QUIP_APPROX_QUESTIONS.find(row=>row.id===q?.id),
-   extra=QUIP_CATALOG_DELTA.rows.find(row=>row[0]===q?.id&&row[0].startsWith('approx-')),
+   extra=[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows].find(row=>row[0]===q?.id&&row[0].startsWith('approx-')),
    valid=source?!source.categories.includes('science'):!!extra&&extra[2]!=='science'&&extra[1]===q.question&&extra[5]===q.answer;
    writeGeneralCategoryPreferences([]);const same=validateGeneralCategorySelection(game.contentPack).excluded[0]==='science';const numericIds=new Set(getContentPack(latestGeneralPackSelection()).criteria.cardIds),
    numericTags=[...new Set([
     ...QUIP_APPROX_QUESTIONS.filter(q=>numericIds.has(q.id)).flatMap(q=>q.categories),
-    ...QUIP_CATALOG_DELTA.rows.filter(row=>row[0].startsWith('approx-')).map(row=>row[2])
+    ...[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows].filter(row=>row[0].startsWith('approx-')).map(row=>row[2])
    ])];writeGeneralCategoryPreferences(numericTags);const emptySelection=setupCategorySelection(latestGeneralPackSelection());if(!getPackCardPool(emptySelection,'words','easy',PROMPT_TYPES).length||PARTY_CARD_LEVELS.some(level=>getPackQuestionPool(emptySelection,level).length))throw Error('fixture must retain playable words and exclude every numeric tier');if(format==='duel')newGame();else{const r=QuipTeamsEngine.createRecord(settings,[['А','Б'],['В','Г']],{id:'task038-empty-tie-'+format,random:()=>.1});game=r.game;taskMemory=r.taskMemory;options=r.options;}
    if(!editorialPool(game,'talk','easy').length||PARTY_CARD_LEVELS.some(level=>editorialPool(game,'approx',level).length))throw Error('current fixture must retain words and exclude every numeric tier');
    const before=JSON.stringify(game);const random=Math.random;Math.random=()=>{throw Error('empty tie consumed RNG')};let empty;try{empty=nextTiebreakQuestion()===null;}finally{Math.random=random;}return {valid,same,empty,unchanged:JSON.stringify(game)===before}})()`));

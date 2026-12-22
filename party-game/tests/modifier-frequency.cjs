@@ -73,7 +73,7 @@ async function songLanguageUpgrade(browser,url){
  const previous=new Map(files.map(name=>[name,git(['show',baseline+':party-game/'+name])]));
  const cache=source=>source.toString().match(/const CACHE='([^']+)'/)[1];
  const oldCache=cache(previous.get('sw.js')),newCache=cache(current.get('sw.js'));
- const ledger=require('../content/editorial/music-theme-review.json').concat(require('./_contracts/song-languages.json'));
+ const ledger=require('../content/editorial/music-theme-review.json').concat(require('./_contracts/song-languages.json'),require('../content/ge01/special/songs-evidence.json'));
  const english=ledger.filter(row=>row.language==='en').map(row=>row.id),russian=ledger.filter(row=>row.language==='ru').map(row=>row.id);
  const write=sources=>{for(const [name,source]of sources)fs.writeFileSync(path.join(root,'party-game',name),source)};
  const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage(),errors=[];

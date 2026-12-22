@@ -116,6 +116,23 @@ test('published historical source JSON remains byte-exact; explicit G37–VG6 ad
    'party-game/content/packs/approx-games-v6.json',
    'party-game/content/editorial/approx-games-v6-sources.json',
    'party-game/content/editorial/approx-games-v6-review.md']);
+ // Permit only these explicit new edition-4 source/evidence paths; the previous
+ // manifest, locked sources and bytes above remain unchanged.
+ for(const f of [
+  'party-game/content/ge01/core-SOURCES.md',
+  'party-game/content/ge01/core-origins.json',
+  'party-game/content/ge01/core-person-reserve.json',
+  'party-game/content/ge01/core-rows.json',
+  'party-game/content/ge01/engine-extra-rows.json',
+  'party-game/content/ge01/special/numbers-evidence.json',
+  'party-game/content/ge01/special/numbers.json',
+  'party-game/content/ge01/special/songs-evidence.json',
+  'party-game/content/ge01/special/songs.json',
+  'party-game/content/ge01/special/sources.json',
+  'party-game/content/ge01/theme-rows.json',
+  'party-game/content/ge01/theme-sources.md',
+  'party-game/content/ge01/ux-extra-rows.json',
+ ])allowed.add(f);
  for(const f of diff)assert.ok(allowed.has(f),'Unexpected published content change '+f);
  require('./content-integration-guard.cjs').verifyApprovedCatalogEvolution(root);
  assert.equal(data.packs.find(p=>p.id==='general'&&p.version===38).criteria.cardIds.length,6550);

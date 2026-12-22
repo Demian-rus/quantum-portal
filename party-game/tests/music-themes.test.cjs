@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const {readDataset,validate,normalize}=require('../scripts/content.cjs'),{createSimulation:productionSimulation}=require('../scripts/game-simulation.cjs'),H=require('../task-history.js');
 const plain=x=>JSON.parse(JSON.stringify(x));
 function languageLedger(){
- const data=require('./_contracts/song-languages.json');
+ const data=require('./_contracts/song-languages.json').concat(require('../content/ge01/special/songs-evidence.json'));
  const ledger=new Map(require('../../editorial/quip/baselines/song-languages-v1.json').map(row=>[row.id,row.language]));
  for(const {id,language} of data){assert.equal(ledger.has(id),false);ledger.set(id,language);}
  return ledger;
