@@ -25,10 +25,17 @@ const profiles=require('./team-profile-fixtures.cjs');
    await t.click(p,'#start-game');
    const labels=['Север','Звёзды <&>'];
    assert.deepEqual(await p.evaluate(()=>game.teams),labels);
-   // A reduced-duration translateY still paints its first frame on some returns.
-   // Test the applied scene animation too: checking only the eventual bounds races a frame.
-   assert.equal(await p.locator('#scene-game').evaluate(n=>getComputedStyle(n).animationName),'none',
-    'Reduced motion must not slide the whole playable scene into place');
+   // Probe scene time zero, not just settled geometry: even a .01ms entrance can
+   // initially hide and displace the card. Keep the historical final compositor.
+   const firstFrame=await p.locator('#scene-game').evaluate(n=>{
+    const animations=n.getAnimations().filter(a=>a.currentTime!==null),times=animations.map(a=>a.currentTime);
+    try{
+     animations.forEach(a=>a.currentTime=0);
+     const s=getComputedStyle(n),m=new DOMMatrixReadOnly(s.transform==='none'?undefined:s.transform);
+     return [Number(s.opacity),m.m41,m.m42];
+    }finally{animations.forEach((a,i)=>a.currentTime=times[i]);}
+   });
+   assert.deepEqual(firstFrame,[1,0,0],'Reduced motion must start fully visible at the final position');
    await t.select(p);
    const card=p.locator('.challenge-card'),bounds=await card.boundingBox();
    await t.begin(p);

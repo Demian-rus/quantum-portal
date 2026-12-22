@@ -87,5 +87,6 @@ textarea,input:not([type]),input:is([type=text],[type=search],[type=url],[type=e
 /* The first frame of the scene entrance shifts every touch target by 7px.
    With reduced motion, return directly to the saved card's final coordinates. */
 @media (prefers-reduced-motion:reduce){
- .scene--game{animation-name:none}
+ /* Keep the finished opacity/transform compositing used by the glass panels. */
+ .scene--game{animation-delay:-1s}
 }
