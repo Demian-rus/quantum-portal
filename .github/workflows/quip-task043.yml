@@ -17,7 +17,7 @@ jobs:
       - run: node editorial/quip/build-runtime.cjs --edition=2 --check
       - run: node --test party-game/tests/task043.test.cjs
   candidate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix: {engine: [chromium, webkit]}

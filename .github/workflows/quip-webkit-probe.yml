@@ -7,7 +7,7 @@ on:
 permissions: {contents: read}
 jobs:
   timer-layout:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
           name: quip-task034-timer-layout-diagnosis
           path: artifacts/quip-task034-timer-probe
   diagnose:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     strategy:
       fail-fast: false

@@ -1,0 +1,5938 @@
+[
+ {
+  "id": "person-930001",
+  "text": "АВГУСТ СТРИНДБЕРГ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "August Strindberg",
+  "sourceTitleRu": "Стриндберг, Август"
+ },
+ {
+  "id": "person-930002",
+  "text": "АВРААМ ЛИНКОЛЬН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Abraham Lincoln",
+  "sourceTitleRu": "Линкольн, Авраам"
+ },
+ {
+  "id": "person-930003",
+  "text": "АВРИЛ ЛАВИН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Avril Lavigne",
+  "sourceTitleRu": "Лавин, Аврил"
+ },
+ {
+  "id": "person-930004",
+  "text": "АДАМ МИЦКЕВИЧ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Adam Mickiewicz",
+  "sourceTitleRu": "Мицкевич, Адам"
+ },
+ {
+  "id": "person-930005",
+  "text": "АДАМ СЭНДЛЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Adam Sandler",
+  "sourceTitleRu": "Сэндлер, Адам"
+ },
+ {
+  "id": "person-930006",
+  "text": "АДРИАНО ЧЕЛЕНТАНО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Adriano Celentano",
+  "sourceTitleRu": "Челентано, Адриано"
+ },
+ {
+  "id": "person-930007",
+  "text": "АЙЗЕК АЗИМОВ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Isaac Asimov",
+  "sourceTitleRu": "Азимов, Айзек"
+ },
+ {
+  "id": "person-930008",
+  "text": "АКИРА КУРОСАВА",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Akira Kurosawa",
+  "sourceTitleRu": "Куросава, Акира"
+ },
+ {
+  "id": "person-930009",
+  "text": "АЛАН МИЛН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "A. A. Milne",
+  "sourceTitleRu": "Милн, Алан Александр"
+ },
+ {
+  "id": "person-930010",
+  "text": "АЛАН РИКМАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Alan Rickman",
+  "sourceTitleRu": "Рикман, Алан"
+ },
+ {
+  "id": "person-930011",
+  "text": "АЛАНИС МОРИССЕТТ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Alanis Morissette",
+  "sourceTitleRu": "Мориссетт, Аланис"
+ },
+ {
+  "id": "person-930012",
+  "text": "АЛЕК БОЛДУИН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Alec Baldwin",
+  "sourceTitleRu": "Болдуин, Алек"
+ },
+ {
+  "id": "person-930013",
+  "text": "АЛЕКСАНДР ЛУКАШЕНКО",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Alexander Lukashenko",
+  "sourceTitleRu": "Лукашенко, Александр Григорьевич"
+ },
+ {
+  "id": "person-930014",
+  "text": "АЛЕН ДЕЛОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Alain Delon",
+  "sourceTitleRu": "Делон, Ален"
+ },
+ {
+  "id": "person-930015",
+  "text": "АЛИША КИЗ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Alicia Keys",
+  "sourceTitleRu": "Киз, Алиша"
+ },
+ {
+  "id": "person-930016",
+  "text": "АЛЬ ПАЧИНО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Al Pacino",
+  "sourceTitleRu": "Пачино, Аль"
+ },
+ {
+  "id": "person-930017",
+  "text": "АЛЬБЕР КАМЮ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Albert Camus",
+  "sourceTitleRu": "Камю, Альбер"
+ },
+ {
+  "id": "person-930018",
+  "text": "АЛЬБРЕХТ ДЮРЕР",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Albrecht Dürer",
+  "sourceTitleRu": "Дюрер, Альбрехт"
+ },
+ {
+  "id": "person-930019",
+  "text": "АЛЬФОНС ДОДЕ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Alphonse Daudet",
+  "sourceTitleRu": "Доде, Альфонс"
+ },
+ {
+  "id": "person-930020",
+  "text": "АЛЬФОНС МУХА",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Alphonse Mucha",
+  "sourceTitleRu": "Муха, Альфонс"
+ },
+ {
+  "id": "person-930021",
+  "text": "АЛЬФРЕД ХИЧКОК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Alfred Hitchcock",
+  "sourceTitleRu": "Хичкок, Альфред"
+ },
+ {
+  "id": "person-930022",
+  "text": "АМЕДЕО МОДИЛЬЯНИ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Amedeo Modigliani",
+  "sourceTitleRu": "Модильяни, Амедео"
+ },
+ {
+  "id": "person-930023",
+  "text": "АМИТАБХ БАЧЧАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Amitabh Bachchan",
+  "sourceTitleRu": "Баччан, Амитабх"
+ },
+ {
+  "id": "person-930024",
+  "text": "АНАСТЕЙША",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Anastacia",
+  "sourceTitleRu": "Анастейша"
+ },
+ {
+  "id": "person-930025",
+  "text": "АНАТОЛЬ ФРАНС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Anatole France",
+  "sourceTitleRu": "Франс, Анатоль"
+ },
+ {
+  "id": "person-930026",
+  "text": "АНГЕЛА МЕРКЕЛЬ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Angela Merkel",
+  "sourceTitleRu": "Меркель, Ангела"
+ },
+ {
+  "id": "person-930027",
+  "text": "АНГУС ЯНГ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Angus Young",
+  "sourceTitleRu": "Янг, Ангус"
+ },
+ {
+  "id": "person-930028",
+  "text": "АНДЖЕЙ САПКОВСКИЙ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Andrzej Sapkowski",
+  "sourceTitleRu": "Сапковский, Анджей"
+ },
+ {
+  "id": "person-930029",
+  "text": "АНДЖЕЛА ЛЭНСБЕРИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Angela Lansbury",
+  "sourceTitleRu": "Лэнсбери, Анджела"
+ },
+ {
+  "id": "person-930030",
+  "text": "АНДЖЕЛИНА ДЖОЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Angelina Jolie",
+  "sourceTitleRu": "Джоли, Анджелина"
+ },
+ {
+  "id": "person-930031",
+  "text": "АНДРЕ АГАССИ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Andre Agassi",
+  "sourceTitleRu": "Агасси, Андре"
+ },
+ {
+  "id": "person-930032",
+  "text": "АНДРЕ МОРУА",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "André Maurois",
+  "sourceTitleRu": "Андре Моруа"
+ },
+ {
+  "id": "person-930033",
+  "text": "АНДРЕА БОЧЕЛЛИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Andrea Bocelli",
+  "sourceTitleRu": "Бочелли, Андреа"
+ },
+ {
+  "id": "person-930034",
+  "text": "АННА ФРАНК",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Anne Frank",
+  "sourceTitleRu": "Франк, Анна"
+ },
+ {
+  "id": "person-930035",
+  "text": "АНРИ КАРТЬЕ-БРЕССОН",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Henri Cartier-Bresson",
+  "sourceTitleRu": "Картье-Брессон, Анри"
+ },
+ {
+  "id": "person-930036",
+  "text": "АНРИ МАТИСС",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Henri Matisse",
+  "sourceTitleRu": "Матисс, Анри"
+ },
+ {
+  "id": "person-930037",
+  "text": "АНРИ ДЕ ТУЛУЗ-ЛОТРЕК",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Henri de Toulouse-Lautrec",
+  "sourceTitleRu": "Тулуз-Лотрек, Анри де"
+ },
+ {
+  "id": "person-930038",
+  "text": "АНТОНИН ДВОРЖАК",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Antonín Dvořák",
+  "sourceTitleRu": "Дворжак, Антонин"
+ },
+ {
+  "id": "person-930039",
+  "text": "АНТОНИО БАНДЕРАС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Antonio Banderas",
+  "sourceTitleRu": "Бандерас, Антонио"
+ },
+ {
+  "id": "person-930040",
+  "text": "АНТОНИО ВИВАЛЬДИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Antonio Vivaldi",
+  "sourceTitleRu": "Вивальди, Антонио"
+ },
+ {
+  "id": "person-930041",
+  "text": "АНТОНИО ГАУДИ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Antoni Gaudí",
+  "sourceTitleRu": "Гауди, Антонио"
+ },
+ {
+  "id": "person-930042",
+  "text": "АНТОНИО КАНОВА",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Antonio Canova",
+  "sourceTitleRu": "Канова, Антонио"
+ },
+ {
+  "id": "person-930043",
+  "text": "АНТОНИС ВАН ДЕЙК",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Anthony van Dyck",
+  "sourceTitleRu": "Ван Дейк, Антонис"
+ },
+ {
+  "id": "person-930044",
+  "text": "АНТУАН ДЕ СЕНТ-ЭКЗЮПЕРИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Antoine de Saint-Exupéry",
+  "sourceTitleRu": "Сент-Экзюпери, Антуан де"
+ },
+ {
+  "id": "person-930045",
+  "text": "АРЕТА ФРАНКЛИН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Aretha Franklin",
+  "sourceTitleRu": "Франклин, Арета"
+ },
+ {
+  "id": "person-930046",
+  "text": "АРМИН ВАН БЮРЕН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Armin van Buuren",
+  "sourceTitleRu": "Ван Бюрен, Армин"
+ },
+ {
+  "id": "person-930047",
+  "text": "АРТ ГАРФАНКЕЛ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Art Garfunkel",
+  "sourceTitleRu": "Гарфанкел, Арт"
+ },
+ {
+  "id": "person-930048",
+  "text": "АРТУР КЛАРК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Arthur C. Clarke",
+  "sourceTitleRu": "Кларк, Артур Чарльз"
+ },
+ {
+  "id": "person-930049",
+  "text": "АРТЮР РЕМБО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Arthur Rimbaud",
+  "sourceTitleRu": "Рембо, Артюр"
+ },
+ {
+  "id": "person-930050",
+  "text": "АСТРИД ЛИНДГРЕН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Astrid Lindgren",
+  "sourceTitleRu": "Линдгрен, Астрид"
+ },
+ {
+  "id": "person-930051",
+  "text": "АСТРУД ЖИЛБЕРТУ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Astrud Gilberto",
+  "sourceTitleRu": "Жилберту, Аструд"
+ },
+ {
+  "id": "person-930052",
+  "text": "АУГУСТО ПИНОЧЕТ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Augusto Pinochet",
+  "sourceTitleRu": "Пиночет, Аугусто"
+ },
+ {
+  "id": "person-930053",
+  "text": "БАДДИ ГАЙ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Buddy Guy",
+  "sourceTitleRu": "Гай, Бадди"
+ },
+ {
+  "id": "person-930054",
+  "text": "БАДДИ ХОЛЛИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Buddy Holly",
+  "sourceTitleRu": "Холли, Бадди"
+ },
+ {
+  "id": "person-930055",
+  "text": "БАЗЗ ОЛДРИН",
+  "category": "science",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Buzz Aldrin",
+  "sourceTitleRu": "Олдрин, Базз"
+ },
+ {
+  "id": "person-930056",
+  "text": "БАРАК ОБАМА",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Barack Obama",
+  "sourceTitleRu": "Обама, Барак"
+ },
+ {
+  "id": "person-930057",
+  "text": "БАРБРА СТРЕЙЗАНД",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Barbra Streisand",
+  "sourceTitleRu": "Стрейзанд, Барбра"
+ },
+ {
+  "id": "person-930058",
+  "text": "БАСТЕР КИТОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Buster Keaton",
+  "sourceTitleRu": "Китон, Бастер"
+ },
+ {
+  "id": "person-930059",
+  "text": "БЕАТРИС ПОТТЕР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Beatrix Potter",
+  "sourceTitleRu": "Поттер, Беатрис"
+ },
+ {
+  "id": "person-930060",
+  "text": "БЕЙОНСЕ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Beyoncé",
+  "sourceTitleRu": "Бейонсе"
+ },
+ {
+  "id": "person-930061",
+  "text": "БЕН АФФЛЕК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ben Affleck",
+  "sourceTitleRu": "Аффлек, Бен"
+ },
+ {
+  "id": "person-930062",
+  "text": "БЕН КИНГСЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ben Kingsley",
+  "sourceTitleRu": "Бен Кингсли"
+ },
+ {
+  "id": "person-930063",
+  "text": "БЕН СТИЛЛЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ben Stiller",
+  "sourceTitleRu": "Стиллер, Бен"
+ },
+ {
+  "id": "person-930064",
+  "text": "БЕНЕДИКТ КАМБЕРБЭТЧ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Benedict Cumberbatch",
+  "sourceTitleRu": "Камбербэтч, Бенедикт"
+ },
+ {
+  "id": "person-930065",
+  "text": "БЕННИ ГУДМЕН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Benny Goodman",
+  "sourceTitleRu": "Гудмен, Бенни"
+ },
+ {
+  "id": "person-930066",
+  "text": "БЕРНАРДО БЕРТОЛУЧЧИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bernardo Bertolucci",
+  "sourceTitleRu": "Бертолуччи, Бернардо"
+ },
+ {
+  "id": "person-930067",
+  "text": "БЕРТОЛЬТ БРЕХТ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bertolt Brecht",
+  "sourceTitleRu": "Брехт, Бертольт"
+ },
+ {
+  "id": "person-930068",
+  "text": "БЕТТ ДЕЙВИС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bette Davis",
+  "sourceTitleRu": "Дейвис, Бетт"
+ },
+ {
+  "id": "person-930069",
+  "text": "БИ БИ КИНГ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "B.B. King",
+  "sourceTitleRu": "Кинг, Би Би"
+ },
+ {
+  "id": "person-930070",
+  "text": "БИЛЛ КЛИНТОН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bill Clinton",
+  "sourceTitleRu": "Клинтон, Билл"
+ },
+ {
+  "id": "person-930071",
+  "text": "БИЛЛ МЮРРЕЙ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bill Murray",
+  "sourceTitleRu": "Мюррей, Билл"
+ },
+ {
+  "id": "person-930072",
+  "text": "БИЛЛИ ХОЛИДЕЙ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Billie Holiday",
+  "sourceTitleRu": "Билли Холидей"
+ },
+ {
+  "id": "person-930073",
+  "text": "БОБ ДИЛАН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Bob Dylan",
+  "sourceTitleRu": "Боб Дилан"
+ },
+ {
+  "id": "person-930074",
+  "text": "БОБ МАРЛИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bob Marley",
+  "sourceTitleRu": "Марли, Боб"
+ },
+ {
+  "id": "person-930075",
+  "text": "БОЛЕСЛАВ ПРУС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bolesław Prus",
+  "sourceTitleRu": "Прус, Болеслав"
+ },
+ {
+  "id": "person-930076",
+  "text": "БОН СКОТТ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Bon Scott",
+  "sourceTitleRu": "Скотт, Бон"
+ },
+ {
+  "id": "person-930077",
+  "text": "БОНО",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Bono",
+  "sourceTitleRu": "Боно"
+ },
+ {
+  "id": "person-930078",
+  "text": "БРАЙАН АДАМС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Bryan Adams",
+  "sourceTitleRu": "Адамс, Брайан"
+ },
+ {
+  "id": "person-930079",
+  "text": "БРАЙАН МЭЙ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Brian May",
+  "sourceTitleRu": "Мэй, Брайан"
+ },
+ {
+  "id": "person-930080",
+  "text": "БРАЙАН ФЕРРИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Bryan Ferry",
+  "sourceTitleRu": "Ферри, Брайан"
+ },
+ {
+  "id": "person-930081",
+  "text": "БРЕНДАН ГЛИСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Brendan Gleeson",
+  "sourceTitleRu": "Глисон, Брендан"
+ },
+ {
+  "id": "person-930082",
+  "text": "БРИЖИТ БАРДО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Brigitte Bardot",
+  "sourceTitleRu": "Бардо, Брижит"
+ },
+ {
+  "id": "person-930083",
+  "text": "БРУНО МАРС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Bruno Mars",
+  "sourceTitleRu": "Бруно Марс"
+ },
+ {
+  "id": "person-930084",
+  "text": "БРЭД ПИТТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Brad Pitt",
+  "sourceTitleRu": "Питт, Брэд"
+ },
+ {
+  "id": "person-930085",
+  "text": "БРЭМ СТОКЕР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bram Stoker",
+  "sourceTitleRu": "Стокер, Брэм"
+ },
+ {
+  "id": "person-930086",
+  "text": "БРЮС ДИКИНСОН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bruce Dickinson",
+  "sourceTitleRu": "Дикинсон, Брюс"
+ },
+ {
+  "id": "person-930087",
+  "text": "БРЮС СПРИНГСТИН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bruce Springsteen",
+  "sourceTitleRu": "Спрингстин, Брюс"
+ },
+ {
+  "id": "person-930088",
+  "text": "БРЮС УИЛЛИС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bruce Willis",
+  "sourceTitleRu": "Уиллис, Брюс"
+ },
+ {
+  "id": "person-930089",
+  "text": "БЬОРК",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Björk",
+  "sourceTitleRu": "Бьорк"
+ },
+ {
+  "id": "person-930090",
+  "text": "ВАЙНОНА РАЙДЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Winona Ryder",
+  "sourceTitleRu": "Райдер, Вайнона"
+ },
+ {
+  "id": "person-930091",
+  "text": "ВАЛЬТЕР СКОТТ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Walter Scott",
+  "sourceTitleRu": "Скотт, Вальтер"
+ },
+ {
+  "id": "person-930092",
+  "text": "ВАНГЕЛИС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Vangelis",
+  "sourceTitleRu": "Вангелис"
+ },
+ {
+  "id": "person-930093",
+  "text": "ВАНЕССА МЭЙ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Vanessa-Mae",
+  "sourceTitleRu": "Ванесса Мэй"
+ },
+ {
+  "id": "person-930094",
+  "text": "ВЕНСАН КАССЕЛЬ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Vincent Cassel",
+  "sourceTitleRu": "Кассель, Венсан"
+ },
+ {
+  "id": "person-930095",
+  "text": "ВЕРНЕР ХЕРЦОГ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Werner Herzog",
+  "sourceTitleRu": "Херцог, Вернер"
+ },
+ {
+  "id": "person-930096",
+  "text": "ВИВЬЕН ЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Vivien Leigh",
+  "sourceTitleRu": "Вивьен Ли"
+ },
+ {
+  "id": "person-930097",
+  "text": "ВИКТОР ГЮГО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Victor Hugo",
+  "sourceTitleRu": "Гюго, Виктор"
+ },
+ {
+  "id": "person-930098",
+  "text": "ВИЛЛИ БРАНДТ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Willy Brandt",
+  "sourceTitleRu": "Брандт, Вилли"
+ },
+ {
+  "id": "person-930099",
+  "text": "ВИЛЛИ НЕЛЬСОН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Willie Nelson",
+  "sourceTitleRu": "Нельсон, Вилли"
+ },
+ {
+  "id": "person-930100",
+  "text": "ВИМ ВЕНДЕРС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Wim Wenders",
+  "sourceTitleRu": "Вендерс, Вим"
+ },
+ {
+  "id": "person-930101",
+  "text": "ВИН ДИЗЕЛЬ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Vin Diesel",
+  "sourceTitleRu": "Вин Дизель"
+ },
+ {
+  "id": "person-930102",
+  "text": "ВИНС ГИЛЛИГАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Vince Gilligan",
+  "sourceTitleRu": "Гиллиган, Винс"
+ },
+ {
+  "id": "person-930103",
+  "text": "ВИРДЖИНИЯ ВУЛФ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Virginia Woolf",
+  "sourceTitleRu": "Вулф, Вирджиния"
+ },
+ {
+  "id": "person-930104",
+  "text": "ВИТТОРИО ДЕ СИКА",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Vittorio De Sica",
+  "sourceTitleRu": "Де Сика, Витторио"
+ },
+ {
+  "id": "person-930105",
+  "text": "ВЛАДИМИР ВЫСОЦКИЙ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Vladimir Vysotsky",
+  "sourceTitleRu": "Высоцкий, Владимир Семёнович"
+ },
+ {
+  "id": "person-930106",
+  "text": "ВЛАДИМИР ЛЕНИН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Vladimir Lenin",
+  "sourceTitleRu": "Ленин, Владимир Ильич"
+ },
+ {
+  "id": "person-930107",
+  "text": "ВЛАДИМИР ПУТИН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Vladimir Putin",
+  "sourceTitleRu": "Путин, Владимир Владимирович"
+ },
+ {
+  "id": "person-930108",
+  "text": "ВОНГ КАРВАЙ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Wong Kar-wai",
+  "sourceTitleRu": "Вонг Карвай"
+ },
+ {
+  "id": "person-930109",
+  "text": "ВУДИ АЛЛЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Woody Allen",
+  "sourceTitleRu": "Аллен, Вуди"
+ },
+ {
+  "id": "person-930110",
+  "text": "ВУПИ ГОЛДБЕРГ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Whoopi Goldberg",
+  "sourceTitleRu": "Вупи Голдберг"
+ },
+ {
+  "id": "person-930111",
+  "text": "ГАБРИЭЛЬ ГАРСИА МАРКЕС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gabriel García Márquez",
+  "sourceTitleRu": "Гарсиа Маркес, Габриэль"
+ },
+ {
+  "id": "person-930112",
+  "text": "ГАЙ РИЧИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Guy Ritchie",
+  "sourceTitleRu": "Ричи, Гай"
+ },
+ {
+  "id": "person-930113",
+  "text": "ГАЛЬ ГАДОТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gal Gadot",
+  "sourceTitleRu": "Гадот, Галь"
+ },
+ {
+  "id": "person-930114",
+  "text": "ГАРОЛЬД ЛЛОЙД",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Harold Lloyd",
+  "sourceTitleRu": "Ллойд, Гарольд"
+ },
+ {
+  "id": "person-930115",
+  "text": "ГВЕН СТЕФАНИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Gwen Stefani",
+  "sourceTitleRu": "Стефани, Гвен"
+ },
+ {
+  "id": "person-930116",
+  "text": "ГЕКТОР БЕРЛИОЗ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hector Berlioz",
+  "sourceTitleRu": "Берлиоз, Гектор"
+ },
+ {
+  "id": "person-930117",
+  "text": "ГЕЛЬМУТ КОЛЬ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Helmut Kohl",
+  "sourceTitleRu": "Коль, Гельмут"
+ },
+ {
+  "id": "person-930118",
+  "text": "ГЕНРИ УОДСВОРТ ЛОНГФЕЛЛО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Henry Wadsworth Longfellow",
+  "sourceTitleRu": "Лонгфелло, Генри Уодсворт"
+ },
+ {
+  "id": "person-930119",
+  "text": "ГЕНРИ ФОРД",
+  "category": "technology",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Henry Ford",
+  "sourceTitleRu": "Форд, Генри"
+ },
+ {
+  "id": "person-930120",
+  "text": "ГЕНРИК ИБСЕН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Henrik Ibsen",
+  "sourceTitleRu": "Ибсен, Генрик"
+ },
+ {
+  "id": "person-930121",
+  "text": "ГЕНРИК СЕНКЕВИЧ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Henryk Sienkiewicz",
+  "sourceTitleRu": "Сенкевич, Генрик"
+ },
+ {
+  "id": "person-930122",
+  "text": "ГЕНРИХ ГЕЙНЕ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Heinrich Heine",
+  "sourceTitleRu": "Гейне, Генрих"
+ },
+ {
+  "id": "person-930123",
+  "text": "ГЕНРИХ МАНН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Heinrich Mann",
+  "sourceTitleRu": "Манн, Генрих"
+ },
+ {
+  "id": "person-930124",
+  "text": "ГЕОРГ СИМОН ОМ",
+  "category": "science",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Georg Ohm",
+  "sourceTitleRu": "Ом, Георг Симон"
+ },
+ {
+  "id": "person-930125",
+  "text": "ГЕОРГ ФРИДРИХ ГЕНДЕЛЬ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "George Frideric Handel",
+  "sourceTitleRu": "Гендель, Георг Фридрих"
+ },
+ {
+  "id": "person-930126",
+  "text": "ГЕРБЕРТ УЭЛЛС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "H. G. Wells",
+  "sourceTitleRu": "Уэллс, Герберт Джордж"
+ },
+ {
+  "id": "person-930127",
+  "text": "ГЕРМАН ГЕССЕ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hermann Hesse",
+  "sourceTitleRu": "Гессе, Герман"
+ },
+ {
+  "id": "person-930128",
+  "text": "ГЕРМАН МЕЛВИЛЛ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Herman Melville",
+  "sourceTitleRu": "Мелвилл, Герман"
+ },
+ {
+  "id": "person-930129",
+  "text": "ГЕРХАРД ШРЁДЕР",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gerhard Schröder",
+  "sourceTitleRu": "Шрёдер, Герхард"
+ },
+ {
+  "id": "person-930130",
+  "text": "ГИ ДЕ МОПАССАН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Guy de Maupassant",
+  "sourceTitleRu": "Мопассан, Ги де"
+ },
+ {
+  "id": "person-930131",
+  "text": "ГЛЕНН КЛОУЗ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Glenn Close",
+  "sourceTitleRu": "Клоуз, Гленн"
+ },
+ {
+  "id": "person-930132",
+  "text": "ГЛЕНН МИЛЛЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Glenn Miller",
+  "sourceTitleRu": "Миллер, Гленн"
+ },
+ {
+  "id": "person-930133",
+  "text": "ГЛОРИЯ ЭСТЕФАН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gloria Estefan",
+  "sourceTitleRu": "Эстефан, Глория"
+ },
+ {
+  "id": "person-930134",
+  "text": "ГОВАРД ЛАВКРАФТ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "H. P. Lovecraft",
+  "sourceTitleRu": "Лавкрафт, Говард Филлипс"
+ },
+ {
+  "id": "person-930135",
+  "text": "ГОРАН БРЕГОВИЧ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Goran Bregović",
+  "sourceTitleRu": "Брегович, Горан"
+ },
+ {
+  "id": "person-930136",
+  "text": "ГРАНТ ВУД",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Grant Wood",
+  "sourceTitleRu": "Вуд, Грант"
+ },
+ {
+  "id": "person-930137",
+  "text": "ГРЕГОРИ ПЕК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gregory Peck",
+  "sourceTitleRu": "Пек, Грегори"
+ },
+ {
+  "id": "person-930138",
+  "text": "ГРЕЙС КЕЛЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Grace Kelly",
+  "sourceTitleRu": "Келли, Грейс"
+ },
+ {
+  "id": "person-930139",
+  "text": "ГРЕТА ГАРБО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Greta Garbo",
+  "sourceTitleRu": "Гарбо, Грета"
+ },
+ {
+  "id": "person-930140",
+  "text": "ГУН ЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gong Li",
+  "sourceTitleRu": "Гун Ли"
+ },
+ {
+  "id": "person-930141",
+  "text": "ГУСТАВ КЛИМТ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gustav Klimt",
+  "sourceTitleRu": "Климт, Густав"
+ },
+ {
+  "id": "person-930142",
+  "text": "ГУСТАВ МАЛЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gustav Mahler",
+  "sourceTitleRu": "Малер, Густав"
+ },
+ {
+  "id": "person-930143",
+  "text": "ГЭРИ ОЛДМЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gary Oldman",
+  "sourceTitleRu": "Олдмен, Гэри"
+ },
+ {
+  "id": "person-930144",
+  "text": "ГЮНТЕР ГРАСС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Günter Grass",
+  "sourceTitleRu": "Грасс, Гюнтер"
+ },
+ {
+  "id": "person-930145",
+  "text": "ГЮСТАВ ДОРЕ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gustave Doré",
+  "sourceTitleRu": "Доре, Гюстав"
+ },
+ {
+  "id": "person-930146",
+  "text": "ГЮСТАВ ФЛОБЕР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gustave Flaubert",
+  "sourceTitleRu": "Флобер, Гюстав"
+ },
+ {
+  "id": "person-930147",
+  "text": "ДАЙАН КИТОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Diane Keaton",
+  "sourceTitleRu": "Китон, Дайан"
+ },
+ {
+  "id": "person-930148",
+  "text": "ДАЙАНА РОСС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Diana Ross",
+  "sourceTitleRu": "Росс, Дайана"
+ },
+ {
+  "id": "person-930149",
+  "text": "ДАЙДО",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Dido (singer)",
+  "sourceTitleRu": "Дайдо"
+ },
+ {
+  "id": "person-930150",
+  "text": "ДАНИЕЛЬ ДЕФО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Daniel Defoe",
+  "sourceTitleRu": "Дефо, Даниель"
+ },
+ {
+  "id": "person-930151",
+  "text": "ДАНИЭЛЬ ОТЁЙ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Daniel Auteuil",
+  "sourceTitleRu": "Отёй, Даниэль"
+ },
+ {
+  "id": "person-930152",
+  "text": "ДАНТЕ АЛИГЬЕРИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Dante Alighieri",
+  "sourceTitleRu": "Данте Алигьери"
+ },
+ {
+  "id": "person-930153",
+  "text": "ДАСТИН ХОФФМАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Dustin Hoffman",
+  "sourceTitleRu": "Хоффман, Дастин"
+ },
+ {
+  "id": "person-930154",
+  "text": "ДЕББИ ХАРРИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Debbie Harry",
+  "sourceTitleRu": "Харри, Дебби"
+ },
+ {
+  "id": "person-930155",
+  "text": "ДЕМИС РУССОС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Demis Roussos",
+  "sourceTitleRu": "Руссос, Демис"
+ },
+ {
+  "id": "person-930156",
+  "text": "ДЕНЗЕЛ ВАШИНГТОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Denzel Washington",
+  "sourceTitleRu": "Вашингтон, Дензел"
+ },
+ {
+  "id": "person-930157",
+  "text": "ДЕНИ ДИДРО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Denis Diderot",
+  "sourceTitleRu": "Дидро, Дени"
+ },
+ {
+  "id": "person-930158",
+  "text": "ДЖАВАХАРЛАЛ НЕРУ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jawaharlal Nehru",
+  "sourceTitleRu": "Неру, Джавахарлал"
+ },
+ {
+  "id": "person-930159",
+  "text": "ДЖАКОМО ПУЧЧИНИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Giacomo Puccini",
+  "sourceTitleRu": "Пуччини, Джакомо"
+ },
+ {
+  "id": "person-930160",
+  "text": "ДЖАННИ РОДАРИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gianni Rodari",
+  "sourceTitleRu": "Родари, Джанни"
+ },
+ {
+  "id": "person-930161",
+  "text": "ДЖАСТИН ТИМБЕРЛЕЙК",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Justin Timberlake",
+  "sourceTitleRu": "Тимберлейк, Джастин"
+ },
+ {
+  "id": "person-930162",
+  "text": "ДЖЕЙК ДЖИЛЛЕНХОЛ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jake Gyllenhaal",
+  "sourceTitleRu": "Джилленхол, Джейк"
+ },
+ {
+  "id": "person-930163",
+  "text": "ДЖЕЙМИ ФОКС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jamie Foxx",
+  "sourceTitleRu": "Джейми Фокс"
+ },
+ {
+  "id": "person-930164",
+  "text": "ДЖЕЙМС ХЕТФИЛД",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "James Hetfield",
+  "sourceTitleRu": "Хетфилд, Джеймс Алан"
+ },
+ {
+  "id": "person-930165",
+  "text": "ДЖЕЙМС БРАУН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "James Brown",
+  "sourceTitleRu": "Браун, Джеймс"
+ },
+ {
+  "id": "person-930166",
+  "text": "ДЖЕЙМС ДЖОЙС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "James Joyce",
+  "sourceTitleRu": "Джойс, Джеймс"
+ },
+ {
+  "id": "person-930167",
+  "text": "ДЖЕЙМС КЭМЕРОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "James Cameron",
+  "sourceTitleRu": "Кэмерон, Джеймс"
+ },
+ {
+  "id": "person-930168",
+  "text": "ДЖЕЙМС МЭТЬЮ БАРРИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "J. M. Barrie",
+  "sourceTitleRu": "Барри, Джеймс Мэтью"
+ },
+ {
+  "id": "person-930169",
+  "text": "ДЖЕЙН ОСТИН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jane Austen",
+  "sourceTitleRu": "Остин, Джейн"
+ },
+ {
+  "id": "person-930170",
+  "text": "ДЖЕЙСОН МОМОА",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jason Momoa",
+  "sourceTitleRu": "Момоа, Джейсон"
+ },
+ {
+  "id": "person-930171",
+  "text": "ДЖЕЙСОН СТЕЙТЕМ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jason Statham",
+  "sourceTitleRu": "Стейтем, Джейсон"
+ },
+ {
+  "id": "person-930172",
+  "text": "ДЖЕК КЕРУАК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jack Kerouac",
+  "sourceTitleRu": "Керуак, Джек"
+ },
+ {
+  "id": "person-930173",
+  "text": "ДЖЕК ЛОНДОН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jack London",
+  "sourceTitleRu": "Джек Лондон"
+ },
+ {
+  "id": "person-930174",
+  "text": "ДЖЕК НИКОЛСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Jack Nicholson",
+  "sourceTitleRu": "Николсон, Джек"
+ },
+ {
+  "id": "person-930175",
+  "text": "ДЖЕКИ СТЮАРТ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jackie Stewart",
+  "sourceTitleRu": "Стюарт, Джеки"
+ },
+ {
+  "id": "person-930176",
+  "text": "ДЖЕКСОН ПОЛЛОК",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jackson Pollock",
+  "sourceTitleRu": "Поллок, Джексон"
+ },
+ {
+  "id": "person-930177",
+  "text": "ДЖЕНИС ДЖОПЛИН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Janis Joplin",
+  "sourceTitleRu": "Джоплин, Дженис"
+ },
+ {
+  "id": "person-930178",
+  "text": "ДЖЕННИФЕР ЛОПЕС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jennifer Lopez",
+  "sourceTitleRu": "Лопес, Дженнифер"
+ },
+ {
+  "id": "person-930179",
+  "text": "ДЖЕННИФЕР ЛОУРЕНС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jennifer Lawrence",
+  "sourceTitleRu": "Лоуренс, Дженнифер"
+ },
+ {
+  "id": "person-930180",
+  "text": "ДЖЕННИФЕР ЭНИСТОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Jennifer Aniston",
+  "sourceTitleRu": "Энистон, Дженнифер"
+ },
+ {
+  "id": "person-930181",
+  "text": "ДЖЕРЕМИ АЙРОНС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jeremy Irons",
+  "sourceTitleRu": "Айронс, Джереми"
+ },
+ {
+  "id": "person-930182",
+  "text": "ДЖЕРОМ КЛАПКА ДЖЕРОМ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jerome K. Jerome",
+  "sourceTitleRu": "Джером, Джером Клапка"
+ },
+ {
+  "id": "person-930183",
+  "text": "ДЖЕРРИ ЛИ ЛЬЮИС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jerry Lee Lewis",
+  "sourceTitleRu": "Льюис, Джерри Ли"
+ },
+ {
+  "id": "person-930184",
+  "text": "ДЖЕССИКА ЛЭНГ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jessica Lange",
+  "sourceTitleRu": "Лэнг, Джессика"
+ },
+ {
+  "id": "person-930185",
+  "text": "ДЖЕТ ЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jet Li",
+  "sourceTitleRu": "Ли, Джет"
+ },
+ {
+  "id": "person-930186",
+  "text": "ДЖЕФРИ ЧОСЕР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Geoffrey Chaucer",
+  "sourceTitleRu": "Чосер, Джефри"
+ },
+ {
+  "id": "person-930187",
+  "text": "ДЖЕФФ БРИДЖЕС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jeff Bridges",
+  "sourceTitleRu": "Бриджес, Джефф"
+ },
+ {
+  "id": "person-930188",
+  "text": "ДЖЕФФ ГОЛДБЛЮМ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jeff Goldblum",
+  "sourceTitleRu": "Голдблюм, Джефф"
+ },
+ {
+  "id": "person-930189",
+  "text": "ДЖИМ КЕРРИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Jim Carrey",
+  "sourceTitleRu": "Керри, Джим"
+ },
+ {
+  "id": "person-930190",
+  "text": "ДЖИМИ ХЕНДРИКС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jimi Hendrix",
+  "sourceTitleRu": "Хендрикс, Джими"
+ },
+ {
+  "id": "person-930191",
+  "text": "ДЖИММИ ПЕЙДЖ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Jimmy Page",
+  "sourceTitleRu": "Пейдж, Джимми"
+ },
+ {
+  "id": "person-930192",
+  "text": "ДЖИММИ УЭЙЛС",
+  "category": "technology",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jimmy Wales",
+  "sourceTitleRu": "Уэйлс, Джимми"
+ },
+ {
+  "id": "person-930193",
+  "text": "ДЖИН КЕЛЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gene Kelly",
+  "sourceTitleRu": "Келли, Джин"
+ },
+ {
+  "id": "person-930194",
+  "text": "ДЖИНА ЛОЛЛОБРИДЖИДА",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gina Lollobrigida",
+  "sourceTitleRu": "Лоллобриджида, Джина"
+ },
+ {
+  "id": "person-930195",
+  "text": "ДЖИНДЖЕР РОДЖЕРС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ginger Rogers",
+  "sourceTitleRu": "Джинджер Роджерс"
+ },
+ {
+  "id": "person-930196",
+  "text": "ДЖО БАЙДЕН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joe Biden",
+  "sourceTitleRu": "Байден, Джо"
+ },
+ {
+  "id": "person-930197",
+  "text": "ДЖО ДАССЕН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Joe Dassin",
+  "sourceTitleRu": "Дассен, Джо"
+ },
+ {
+  "id": "person-930198",
+  "text": "ДЖО КОКЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joe Cocker",
+  "sourceTitleRu": "Кокер, Джо"
+ },
+ {
+  "id": "person-930199",
+  "text": "ДЖОАН БАЭЗ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joan Baez",
+  "sourceTitleRu": "Баэз, Джоан"
+ },
+ {
+  "id": "person-930200",
+  "text": "ДЖОВАННИ БОККАЧЧО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Giovanni Boccaccio",
+  "sourceTitleRu": "Джованни Боккаччо"
+ },
+ {
+  "id": "person-930201",
+  "text": "ДЖОВАННИ ЛОРЕНЦО БЕРНИНИ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gian Lorenzo Bernini",
+  "sourceTitleRu": "Бернини, Джованни Лоренцо"
+ },
+ {
+  "id": "person-930202",
+  "text": "ДЖОДИ ФОСТЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jodie Foster",
+  "sourceTitleRu": "Фостер, Джоди"
+ },
+ {
+  "id": "person-930203",
+  "text": "ДЖОН БОН ДЖОВИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jon Bon Jovi",
+  "sourceTitleRu": "Бон Джови, Джон"
+ },
+ {
+  "id": "person-930204",
+  "text": "ДЖОН ВУ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "John Woo",
+  "sourceTitleRu": "Ву, Джон"
+ },
+ {
+  "id": "person-930205",
+  "text": "ДЖОН ГОЛСУОРСИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "John Galsworthy",
+  "sourceTitleRu": "Голсуорси, Джон"
+ },
+ {
+  "id": "person-930206",
+  "text": "ДЖОН ГУДМЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "John Goodman",
+  "sourceTitleRu": "Гудмен, Джон"
+ },
+ {
+  "id": "person-930207",
+  "text": "ДЖОН КАРПЕНТЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "John Carpenter",
+  "sourceTitleRu": "Карпентер, Джон"
+ },
+ {
+  "id": "person-930208",
+  "text": "ДЖОН КИТС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "John Keats",
+  "sourceTitleRu": "Китс, Джон"
+ },
+ {
+  "id": "person-930209",
+  "text": "ДЖОН КОЛТРЕЙН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "John Coltrane",
+  "sourceTitleRu": "Колтрейн, Джон"
+ },
+ {
+  "id": "person-930210",
+  "text": "ДЖОН ЛЕННОН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "John Lennon",
+  "sourceTitleRu": "Леннон, Джон"
+ },
+ {
+  "id": "person-930211",
+  "text": "ДЖОН СТЕЙНБЕК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "John Steinbeck",
+  "sourceTitleRu": "Стейнбек, Джон"
+ },
+ {
+  "id": "person-930212",
+  "text": "ДЖОН ТРАВОЛТА",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "John Travolta",
+  "sourceTitleRu": "Траволта, Джон"
+ },
+ {
+  "id": "person-930213",
+  "text": "ДЖОН УИЛЬЯМС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "John Williams",
+  "sourceTitleRu": "Уильямс, Джон (композитор)"
+ },
+ {
+  "id": "person-930214",
+  "text": "ДЖОНАТАН СВИФТ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jonathan Swift",
+  "sourceTitleRu": "Свифт, Джонатан"
+ },
+ {
+  "id": "person-930215",
+  "text": "ДЖОНИ МИТЧЕЛЛ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joni Mitchell",
+  "sourceTitleRu": "Джони Митчелл"
+ },
+ {
+  "id": "person-930216",
+  "text": "ДЖОННИ КЭШ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Johnny Cash",
+  "sourceTitleRu": "Кэш, Джонни"
+ },
+ {
+  "id": "person-930217",
+  "text": "БЕРНАРД ШОУ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "George Bernard Shaw",
+  "sourceTitleRu": "Шоу, Джордж Бернард"
+ },
+ {
+  "id": "person-930218",
+  "text": "ДЖОРДЖ БУШ-МЛАДШИЙ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "George W. Bush",
+  "sourceTitleRu": "Буш, Джордж Уокер"
+ },
+ {
+  "id": "person-930219",
+  "text": "ДЖОРДЖ ВАШИНГТОН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "George Washington",
+  "sourceTitleRu": "Вашингтон, Джордж"
+ },
+ {
+  "id": "person-930220",
+  "text": "ДЖОРДЖ БАЙРОН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lord Byron",
+  "sourceTitleRu": "Байрон, Джордж Гордон"
+ },
+ {
+  "id": "person-930221",
+  "text": "ДЖОРДЖ КЛУНИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "George Clooney",
+  "sourceTitleRu": "Клуни, Джордж"
+ },
+ {
+  "id": "person-930222",
+  "text": "ДЖОРДЖ МАЙКЛ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "George Michael",
+  "sourceTitleRu": "Джордж Майкл"
+ },
+ {
+  "id": "person-930223",
+  "text": "ДЖОРДЖ МАРТИН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "George R. R. Martin",
+  "sourceTitleRu": "Мартин, Джордж Рэймонд Ричард"
+ },
+ {
+  "id": "person-930224",
+  "text": "ДЖОРДЖ ХАРРИСОН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "George Harrison",
+  "sourceTitleRu": "Харрисон, Джордж"
+ },
+ {
+  "id": "person-930225",
+  "text": "ДЖУД ЛОУ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jude Law",
+  "sourceTitleRu": "Лоу, Джуд"
+ },
+ {
+  "id": "person-930226",
+  "text": "ДЖУДИ ГАРЛЕНД",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Judy Garland",
+  "sourceTitleRu": "Джуди Гарленд"
+ },
+ {
+  "id": "person-930227",
+  "text": "ДЖУДИ ДЕНЧ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Judi Dench",
+  "sourceTitleRu": "Денч, Джуди"
+ },
+ {
+  "id": "person-930228",
+  "text": "ДЖУЗЕППЕ АРЧИМБОЛЬДО",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Giuseppe Arcimboldo",
+  "sourceTitleRu": "Арчимбольдо, Джузеппе"
+ },
+ {
+  "id": "person-930229",
+  "text": "ДЖУЗЕППЕ ВЕРДИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Giuseppe Verdi",
+  "sourceTitleRu": "Верди, Джузеппе"
+ },
+ {
+  "id": "person-930230",
+  "text": "ДЖУЗЕППЕ ГАРИБАЛЬДИ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Giuseppe Garibaldi",
+  "sourceTitleRu": "Гарибальди, Джузеппе"
+ },
+ {
+  "id": "person-930231",
+  "text": "ДЖУЛИ ЭНДРЮС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Julie Andrews",
+  "sourceTitleRu": "Эндрюс, Джули"
+ },
+ {
+  "id": "person-930232",
+  "text": "ДЖУЛИАН АССАНЖ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Julian Assange",
+  "sourceTitleRu": "Ассанж, Джулиан"
+ },
+ {
+  "id": "person-930233",
+  "text": "ДЖУЛИАННА МУР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Julianne Moore",
+  "sourceTitleRu": "Джулианна Мур"
+ },
+ {
+  "id": "person-930234",
+  "text": "ДЖУЛИЯ РОБЕРТС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Julia Roberts",
+  "sourceTitleRu": "Робертс, Джулия"
+ },
+ {
+  "id": "person-930235",
+  "text": "ДИЕГО ВЕЛАСКЕС",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Diego Velázquez",
+  "sourceTitleRu": "Веласкес, Диего"
+ },
+ {
+  "id": "person-930236",
+  "text": "ДИЕГО РИВЕРА",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Diego Rivera",
+  "sourceTitleRu": "Ривера, Диего"
+ },
+ {
+  "id": "person-930237",
+  "text": "ДОЛЛИ ПАРТОН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Dolly Parton",
+  "sourceTitleRu": "Партон, Долли"
+ },
+ {
+  "id": "person-930238",
+  "text": "ДОНАЛЬД ТУСК",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Donald Tusk",
+  "sourceTitleRu": "Туск, Дональд"
+ },
+ {
+  "id": "person-930239",
+  "text": "ДОНАТЕЛЛО",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Donatello",
+  "sourceTitleRu": "Донателло"
+ },
+ {
+  "id": "person-930240",
+  "text": "ДОННИ ЙЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Donnie Yen",
+  "sourceTitleRu": "Донни Йен"
+ },
+ {
+  "id": "person-930241",
+  "text": "ДУГЛАС АДАМС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Douglas Adams",
+  "sourceTitleRu": "Адамс, Дуглас"
+ },
+ {
+  "id": "person-930242",
+  "text": "ДЭВИД БОУИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "David Bowie",
+  "sourceTitleRu": "Боуи, Дэвид"
+ },
+ {
+  "id": "person-930243",
+  "text": "ДЭВИД ГЕТТА",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "David Guetta",
+  "sourceTitleRu": "Гетта, Дэвид"
+ },
+ {
+  "id": "person-930244",
+  "text": "ДЭВИД ГИЛМОР",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "David Gilmour",
+  "sourceTitleRu": "Гилмор, Дэвид"
+ },
+ {
+  "id": "person-930245",
+  "text": "ДЭВИД КОВЕРДЭЙЛ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "David Coverdale",
+  "sourceTitleRu": "Ковердэйл, Дэвид"
+ },
+ {
+  "id": "person-930246",
+  "text": "ДЭВИД КЭМЕРОН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "David Cameron",
+  "sourceTitleRu": "Кэмерон, Дэвид"
+ },
+ {
+  "id": "person-930247",
+  "text": "ДЭВИД ЛИНЧ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "David Lynch",
+  "sourceTitleRu": "Линч, Дэвид"
+ },
+ {
+  "id": "person-930248",
+  "text": "ДЭВИД ФИНЧЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "David Fincher",
+  "sourceTitleRu": "Финчер, Дэвид"
+ },
+ {
+  "id": "person-930249",
+  "text": "ДЭЙВ БРУБЕК",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Dave Brubeck",
+  "sourceTitleRu": "Брубек, Дэйв"
+ },
+ {
+  "id": "person-930250",
+  "text": "ДЭЙВ ГРОЛ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Dave Grohl",
+  "sourceTitleRu": "Грол, Дэйв"
+ },
+ {
+  "id": "person-930251",
+  "text": "ДЭН БРАУН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Dan Brown",
+  "sourceTitleRu": "Браун, Дэн"
+ },
+ {
+  "id": "person-930252",
+  "text": "ДЭНИЕЛ ДЭЙ-ЛЬЮИС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Daniel Day-Lewis",
+  "sourceTitleRu": "Дэй-Льюис, Дэниел"
+ },
+ {
+  "id": "person-930253",
+  "text": "ДЭНИЕЛ КРЭЙГ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Daniel Craig",
+  "sourceTitleRu": "Крэйг, Дэниел"
+ },
+ {
+  "id": "person-930254",
+  "text": "ДЭНИЕЛ РЭДКЛИФФ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Daniel Radcliffe",
+  "sourceTitleRu": "Рэдклифф, Дэниел"
+ },
+ {
+  "id": "person-930255",
+  "text": "ДЭННИ ДЕ ВИТО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Danny DeVito",
+  "sourceTitleRu": "Де Вито, Дэнни"
+ },
+ {
+  "id": "person-930256",
+  "text": "ДЮК ЭЛЛИНГТОН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Duke Ellington",
+  "sourceTitleRu": "Эллингтон, Дюк"
+ },
+ {
+  "id": "person-930257",
+  "text": "ЕВА ГРИН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Eva Green",
+  "sourceTitleRu": "Грин, Ева"
+ },
+ {
+  "id": "person-930258",
+  "text": "ЕВГЕНИЙ КАСПЕРСКИЙ",
+  "category": "technology",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Eugene Kaspersky",
+  "sourceTitleRu": "Касперский, Евгений Валентинович"
+ },
+ {
+  "id": "person-930259",
+  "text": "ЕЛЕНА ИСИНБАЕВА",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Yelena Isinbayeva",
+  "sourceTitleRu": "Исинбаева, Елена Гаджиевна"
+ },
+ {
+  "id": "person-930260",
+  "text": "ЖАК БРЕЛЬ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jacques Brel",
+  "sourceTitleRu": "Брель, Жак"
+ },
+ {
+  "id": "person-930261",
+  "text": "ЖАК ШИРАК",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jacques Chirac",
+  "sourceTitleRu": "Ширак, Жак"
+ },
+ {
+  "id": "person-930262",
+  "text": "ЖАМЕЛЬ ДЕББУЗ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jamel Debbouze",
+  "sourceTitleRu": "Деббуз, Жамель"
+ },
+ {
+  "id": "person-930263",
+  "text": "ЖАН ДЮЖАРДЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jean Dujardin",
+  "sourceTitleRu": "Дюжарден, Жан"
+ },
+ {
+  "id": "person-930264",
+  "text": "ЖАН РАСИН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jean Racine",
+  "sourceTitleRu": "Расин, Жан"
+ },
+ {
+  "id": "person-930265",
+  "text": "ЖАН РЕНО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Jean Reno",
+  "sourceTitleRu": "Жан Рено"
+ },
+ {
+  "id": "person-930266",
+  "text": "ЖАН-ЛЮК ГОДАР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jean-Luc Godard",
+  "sourceTitleRu": "Годар, Жан-Люк"
+ },
+ {
+  "id": "person-930267",
+  "text": "ЖАН-ПОЛЬ БЕЛЬМОНДО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Jean-Paul Belmondo",
+  "sourceTitleRu": "Бельмондо, Жан-Поль"
+ },
+ {
+  "id": "person-930268",
+  "text": "ЖАН-ПОЛЬ САРТР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jean-Paul Sartre",
+  "sourceTitleRu": "Сартр, Жан-Поль"
+ },
+ {
+  "id": "person-930269",
+  "text": "ЖЕРАР ДЕПАРДЬЁ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Gérard Depardieu",
+  "sourceTitleRu": "Депардьё, Жерар"
+ },
+ {
+  "id": "person-930270",
+  "text": "ЖИЛБЕРТУ ЖИЛ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Gilberto Gil",
+  "sourceTitleRu": "Жил, Жилберту"
+ },
+ {
+  "id": "person-930271",
+  "text": "ЖОАН МИРО",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joan Miró",
+  "sourceTitleRu": "Миро, Жоан"
+ },
+ {
+  "id": "person-930272",
+  "text": "ЖОРЖ ПОМПИДУ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Georges Pompidou",
+  "sourceTitleRu": "Помпиду, Жорж"
+ },
+ {
+  "id": "person-930273",
+  "text": "ЖОРЖ-ПЬЕР СЁРА",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Georges Seurat",
+  "sourceTitleRu": "Сёра, Жорж-Пьер"
+ },
+ {
+  "id": "person-930274",
+  "text": "ЖОРЖИ АМАДУ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jorge Amado",
+  "sourceTitleRu": "Амаду, Жоржи"
+ },
+ {
+  "id": "person-930275",
+  "text": "ЖУАН ЖИЛБЕРТУ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "João Gilberto",
+  "sourceTitleRu": "Жилберту, Жуан"
+ },
+ {
+  "id": "person-930276",
+  "text": "ЖЮЛЬЕТ БИНОШ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Juliette Binoche",
+  "sourceTitleRu": "Бинош, Жюльет"
+ },
+ {
+  "id": "person-930277",
+  "text": "ЗАХА ХАДИД",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Zaha Hadid",
+  "sourceTitleRu": "Хадид, Заха"
+ },
+ {
+  "id": "person-930278",
+  "text": "ЗИНЕДИН ЗИДАН",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Zinedine Zidane",
+  "sourceTitleRu": "Зидан, Зинедин"
+ },
+ {
+  "id": "person-930279",
+  "text": "ИГГИ ПОП",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Iggy Pop",
+  "sourceTitleRu": "Игги Поп"
+ },
+ {
+  "id": "person-930280",
+  "text": "ИГОРЬ СТРАВИНСКИЙ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Igor Stravinsky",
+  "sourceTitleRu": "Стравинский, Игорь Фёдорович"
+ },
+ {
+  "id": "person-930281",
+  "text": "ИЕРОНИМ БОСХ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hieronymus Bosch",
+  "sourceTitleRu": "Босх, Иероним"
+ },
+ {
+  "id": "person-930282",
+  "text": "ИЗАБЕЛЬ ЮППЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Isabelle Huppert",
+  "sourceTitleRu": "Юппер, Изабель"
+ },
+ {
+  "id": "person-930283",
+  "text": "ИНГМАР БЕРГМАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ingmar Bergman",
+  "sourceTitleRu": "Бергман, Ингмар"
+ },
+ {
+  "id": "person-930284",
+  "text": "ИНГРИД БЕРГМАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ingrid Bergman",
+  "sourceTitleRu": "Бергман, Ингрид"
+ },
+ {
+  "id": "person-930285",
+  "text": "ИНДИРА ГАНДИ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Indira Gandhi",
+  "sourceTitleRu": "Ганди, Индира"
+ },
+ {
+  "id": "person-930286",
+  "text": "ИОГАНН СЕБАСТЬЯН БАХ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Johann Sebastian Bach",
+  "sourceTitleRu": "Бах, Иоганн Себастьян"
+ },
+ {
+  "id": "person-930287",
+  "text": "ИОГАННЕС БРАМС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Johannes Brahms",
+  "sourceTitleRu": "Брамс, Иоганнес"
+ },
+ {
+  "id": "person-930288",
+  "text": "ИОСИФ БРОДСКИЙ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joseph Brodsky",
+  "sourceTitleRu": "Бродский, Иосиф Александрович"
+ },
+ {
+  "id": "person-930289",
+  "text": "ИОСИФ СТАЛИН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joseph Stalin",
+  "sourceTitleRu": "Сталин, Иосиф Виссарионович"
+ },
+ {
+  "id": "person-930290",
+  "text": "ИТАЛО КАЛЬВИНО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Italo Calvino",
+  "sourceTitleRu": "Кальвино, Итало"
+ },
+ {
+  "id": "person-930291",
+  "text": "ИЭН ГИЛЛАН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ian Gillan",
+  "sourceTitleRu": "Гиллан, Иэн"
+ },
+ {
+  "id": "person-930292",
+  "text": "ИЭН МАККЕЛЛЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ian McKellen",
+  "sourceTitleRu": "Маккеллен, Иэн"
+ },
+ {
+  "id": "person-930293",
+  "text": "ЙОАХИМ ЛЁВ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joachim Löw",
+  "sourceTitleRu": "Лёв, Йоахим"
+ },
+ {
+  "id": "person-930294",
+  "text": "ЙОЗЕФ ГАЙДН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joseph Haydn",
+  "sourceTitleRu": "Гайдн, Йозеф"
+ },
+ {
+  "id": "person-930295",
+  "text": "КАЙЛИ МИНОУГ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Kylie Minogue",
+  "sourceTitleRu": "Миноуг, Кайли"
+ },
+ {
+  "id": "person-930296",
+  "text": "КАМЕРОН ДИАС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Cameron Diaz",
+  "sourceTitleRu": "Диас, Камерон"
+ },
+ {
+  "id": "person-930297",
+  "text": "КАМИЛЛА КЛОДЕЛЬ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Camille Claudel",
+  "sourceTitleRu": "Клодель, Камилла"
+ },
+ {
+  "id": "person-930298",
+  "text": "КАМИЛЬ ПИССАРРО",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Camille Pissarro",
+  "sourceTitleRu": "Писсарро, Камиль"
+ },
+ {
+  "id": "person-930299",
+  "text": "КАРИМ БЕНЗЕМА",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Karim Benzema",
+  "sourceTitleRu": "Бензема, Карим"
+ },
+ {
+  "id": "person-930300",
+  "text": "КАРЛ БРЮЛЛОВ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Karl Bryullov",
+  "sourceTitleRu": "Брюллов, Карл Павлович"
+ },
+ {
+  "id": "person-930301",
+  "text": "КАРЛ МИКАЭЛЬ БЕЛЬМАН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Carl Michael Bellman",
+  "sourceTitleRu": "Бельман, Карл Микаэль"
+ },
+ {
+  "id": "person-930302",
+  "text": "КАРЛ ФРИДРИХ ГАУСС",
+  "category": "science",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Carl Friedrich Gauss",
+  "sourceTitleRu": "Гаусс, Карл Фридрих"
+ },
+ {
+  "id": "person-930303",
+  "text": "КАРЛО КОЛЛОДИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Carlo Collodi",
+  "sourceTitleRu": "Коллоди, Карло"
+ },
+ {
+  "id": "person-930304",
+  "text": "КАРЛОС САНТАНА",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Carlos Santana",
+  "sourceTitleRu": "Сантана, Карлос"
+ },
+ {
+  "id": "person-930305",
+  "text": "КАТРИН ДЕНЁВ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Catherine Deneuve",
+  "sourceTitleRu": "Денёв, Катрин"
+ },
+ {
+  "id": "person-930306",
+  "text": "КАУНТ БЭЙСИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Count Basie",
+  "sourceTitleRu": "Бэйси, Каунт"
+ },
+ {
+  "id": "person-930307",
+  "text": "КЕВИН БЭЙКОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kevin Bacon",
+  "sourceTitleRu": "Бэйкон, Кевин"
+ },
+ {
+  "id": "person-930308",
+  "text": "КЕВИН КОСТНЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kevin Costner",
+  "sourceTitleRu": "Костнер, Кевин"
+ },
+ {
+  "id": "person-930309",
+  "text": "КЕВИН МИТНИК",
+  "category": "technology",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kevin Mitnick",
+  "sourceTitleRu": "Митник, Кевин"
+ },
+ {
+  "id": "person-930310",
+  "text": "КЕЙТ БЛАНШЕТТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Cate Blanchett",
+  "sourceTitleRu": "Бланшетт, Кейт"
+ },
+ {
+  "id": "person-930311",
+  "text": "КЕЙТ БУШ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kate Bush",
+  "sourceTitleRu": "Буш, Кейт"
+ },
+ {
+  "id": "person-930312",
+  "text": "КЕЙТ УИНСЛЕТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Kate Winslet",
+  "sourceTitleRu": "Уинслет, Кейт"
+ },
+ {
+  "id": "person-930313",
+  "text": "КЕННИ РОДЖЕРС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kenny Rogers",
+  "sourceTitleRu": "Роджерс, Кенни"
+ },
+ {
+  "id": "person-930314",
+  "text": "КИЛЛИАН МЁРФИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Cillian Murphy",
+  "sourceTitleRu": "Мёрфи, Киллиан"
+ },
+ {
+  "id": "person-930315",
+  "text": "КИМ БЕЙСИНГЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kim Basinger",
+  "sourceTitleRu": "Бейсингер, Ким"
+ },
+ {
+  "id": "person-930316",
+  "text": "КИМ УАЙЛД",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kim Wilde",
+  "sourceTitleRu": "Уайлд, Ким"
+ },
+ {
+  "id": "person-930317",
+  "text": "КИРА НАЙТЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Keira Knightley",
+  "sourceTitleRu": "Найтли, Кира"
+ },
+ {
+  "id": "person-930318",
+  "text": "КИРК ДУГЛАС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Kirk Douglas",
+  "sourceTitleRu": "Кирк Дуглас"
+ },
+ {
+  "id": "person-930319",
+  "text": "КИТ РИЧАРДС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Keith Richards",
+  "sourceTitleRu": "Ричардс, Кит"
+ },
+ {
+  "id": "person-930320",
+  "text": "КИТАРО",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kitarō",
+  "sourceTitleRu": "Китаро"
+ },
+ {
+  "id": "person-930321",
+  "text": "КЛАЙВ СТЕЙПЛЗ ЛЬЮИС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "C. S. Lewis",
+  "sourceTitleRu": "Льюис, Клайв Стейплз"
+ },
+ {
+  "id": "person-930322",
+  "text": "КЛАРК ГЕЙБЛ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Clark Gable",
+  "sourceTitleRu": "Гейбл, Кларк"
+ },
+ {
+  "id": "person-930323",
+  "text": "КЛАУДИЯ КАРДИНАЛЕ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Claudia Cardinale",
+  "sourceTitleRu": "Кардинале, Клаудия"
+ },
+ {
+  "id": "person-930324",
+  "text": "КЛИНТ ИСТВУД",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Clint Eastwood",
+  "sourceTitleRu": "Иствуд, Клинт"
+ },
+ {
+  "id": "person-930325",
+  "text": "КЛОД ДЕБЮССИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Claude Debussy",
+  "sourceTitleRu": "Дебюсси, Клод"
+ },
+ {
+  "id": "person-930326",
+  "text": "КНУТ ГАМСУН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Knut Hamsun",
+  "sourceTitleRu": "Гамсун, Кнут"
+ },
+ {
+  "id": "person-930327",
+  "text": "КОЛИН ФАРРЕЛЛ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Colin Farrell",
+  "sourceTitleRu": "Фаррелл, Колин"
+ },
+ {
+  "id": "person-930328",
+  "text": "КОЛИН ФЕРТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Colin Firth",
+  "sourceTitleRu": "Ферт, Колин"
+ },
+ {
+  "id": "person-930329",
+  "text": "КОНРАД АДЕНАУЭР",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Konrad Adenauer",
+  "sourceTitleRu": "Аденауэр, Конрад"
+ },
+ {
+  "id": "person-930330",
+  "text": "КОНСТАНТИН БРАНКУЗИ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Constantin Brâncuși",
+  "sourceTitleRu": "Бранкузи, Константин"
+ },
+ {
+  "id": "person-930331",
+  "text": "КОФИ АННАН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kofi Annan",
+  "sourceTitleRu": "Аннан, Кофи"
+ },
+ {
+  "id": "person-930332",
+  "text": "КРИС МАРТИН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chris Martin",
+  "sourceTitleRu": "Мартин, Крис"
+ },
+ {
+  "id": "person-930333",
+  "text": "КРИС РИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Chris Rea",
+  "sourceTitleRu": "Ри, Крис"
+ },
+ {
+  "id": "person-930334",
+  "text": "КРИС РОК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chris Rock",
+  "sourceTitleRu": "Рок, Крис"
+ },
+ {
+  "id": "person-930335",
+  "text": "КРИС ТАКЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chris Tucker",
+  "sourceTitleRu": "Такер, Крис"
+ },
+ {
+  "id": "person-930336",
+  "text": "КРИС ХЕМСВОРТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chris Hemsworth",
+  "sourceTitleRu": "Хемсворт, Крис"
+ },
+ {
+  "id": "person-930337",
+  "text": "КРИС ДЕ БУРГ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Chris de Burgh",
+  "sourceTitleRu": "Крис де Бург"
+ },
+ {
+  "id": "person-930338",
+  "text": "КРИСТЕН СТЮАРТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kristen Stewart",
+  "sourceTitleRu": "Стюарт, Кристен"
+ },
+ {
+  "id": "person-930339",
+  "text": "КРИСТИАН БЕЙЛ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Christian Bale",
+  "sourceTitleRu": "Бейл, Кристиан"
+ },
+ {
+  "id": "person-930340",
+  "text": "КРИСТИНА АГИЛЕРА",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Christina Aguilera",
+  "sourceTitleRu": "Агилера, Кристина"
+ },
+ {
+  "id": "person-930341",
+  "text": "КРИСТОФ ВАЛЬЦ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Christoph Waltz",
+  "sourceTitleRu": "Вальц, Кристоф"
+ },
+ {
+  "id": "person-930342",
+  "text": "КРИСТОФЕР ЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Christopher Lee",
+  "sourceTitleRu": "Ли, Кристофер"
+ },
+ {
+  "id": "person-930343",
+  "text": "КРИСТОФЕР УОКЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Christopher Walken",
+  "sourceTitleRu": "Уокен, Кристофер"
+ },
+ {
+  "id": "person-930344",
+  "text": "КУИНСИ ДЖОНС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Quincy Jones",
+  "sourceTitleRu": "Джонс, Куинси"
+ },
+ {
+  "id": "person-930345",
+  "text": "КУРТ ВОННЕГУТ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kurt Vonnegut",
+  "sourceTitleRu": "Воннегут, Курт"
+ },
+ {
+  "id": "person-930346",
+  "text": "КУРТ КОБЕЙН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kurt Cobain",
+  "sourceTitleRu": "Кобейн, Курт"
+ },
+ {
+  "id": "person-930347",
+  "text": "КУРТ РАССЕЛ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kurt Russell",
+  "sourceTitleRu": "Рассел, Курт"
+ },
+ {
+  "id": "person-930348",
+  "text": "КЭНДЗАБУРО ОЭ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kenzaburō Ōe",
+  "sourceTitleRu": "Оэ, Кэндзабуро"
+ },
+ {
+  "id": "person-930349",
+  "text": "КЭРИ ГРАНТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Cary Grant",
+  "sourceTitleRu": "Кэри Грант"
+ },
+ {
+  "id": "person-930350",
+  "text": "КЭТИ БЭЙТС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Kathy Bates",
+  "sourceTitleRu": "Бэйтс, Кэти"
+ },
+ {
+  "id": "person-930351",
+  "text": "КЭТИ ПЕРРИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Katy Perry",
+  "sourceTitleRu": "Кэти Перри"
+ },
+ {
+  "id": "person-930352",
+  "text": "ЛАЙЗА МИННЕЛЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Liza Minnelli",
+  "sourceTitleRu": "Миннелли, Лайза"
+ },
+ {
+  "id": "person-930353",
+  "text": "ЛАЙОНЕЛ РИЧИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Lionel Richie",
+  "sourceTitleRu": "Ричи, Лайонел"
+ },
+ {
+  "id": "person-930354",
+  "text": "ЛАНА ДЕЛЬ РЕЙ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Lana Del Rey",
+  "sourceTitleRu": "Лана Дель Рей"
+ },
+ {
+  "id": "person-930355",
+  "text": "ЛАРРИ ПЕЙДЖ",
+  "category": "technology",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Larry Page",
+  "sourceTitleRu": "Пейдж, Ларри"
+ },
+ {
+  "id": "person-930356",
+  "text": "ЛАРС УЛЬРИХ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lars Ulrich",
+  "sourceTitleRu": "Ульрих, Ларс"
+ },
+ {
+  "id": "person-930357",
+  "text": "ЛАРС ФОН ТРИЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lars von Trier",
+  "sourceTitleRu": "Фон Триер, Ларс"
+ },
+ {
+  "id": "person-930358",
+  "text": "ЛЕ КОРБЮЗЬЕ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Le Corbusier",
+  "sourceTitleRu": "Ле Корбюзье"
+ },
+ {
+  "id": "person-930359",
+  "text": "ЛЕММИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lemmy",
+  "sourceTitleRu": "Лемми"
+ },
+ {
+  "id": "person-930360",
+  "text": "ЛЕННИ КРАВИЦ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lenny Kravitz",
+  "sourceTitleRu": "Кравиц, Ленни"
+ },
+ {
+  "id": "person-930361",
+  "text": "ЛЕОНАРД КОЭН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Leonard Cohen",
+  "sourceTitleRu": "Коэн, Леонард"
+ },
+ {
+  "id": "person-930362",
+  "text": "ЛЕОНАРД ЭЙЛЕР",
+  "category": "science",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Leonhard Euler",
+  "sourceTitleRu": "Эйлер, Леонард"
+ },
+ {
+  "id": "person-930363",
+  "text": "ЛЕХ ВАЛЕНСА",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lech Wałęsa",
+  "sourceTitleRu": "Валенса, Лех"
+ },
+ {
+  "id": "person-930364",
+  "text": "ЛЕХ КАЧИНЬСКИЙ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lech Kaczyński",
+  "sourceTitleRu": "Качиньский, Лех"
+ },
+ {
+  "id": "person-930365",
+  "text": "ЛИАМ ГАЛЛАХЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Liam Gallagher",
+  "sourceTitleRu": "Галлахер, Лиам"
+ },
+ {
+  "id": "person-930366",
+  "text": "ЛИАМ НИСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Liam Neeson",
+  "sourceTitleRu": "Нисон, Лиам"
+ },
+ {
+  "id": "person-930367",
+  "text": "ЛИТЛ РИЧАРД",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Little Richard",
+  "sourceTitleRu": "Литл Ричард"
+ },
+ {
+  "id": "person-930368",
+  "text": "ЛОПЕ ДЕ ВЕГА",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lope de Vega",
+  "sourceTitleRu": "Вега, Лопе де"
+ },
+ {
+  "id": "person-930369",
+  "text": "ЛОУРЕНС ФИШБОРН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Laurence Fishburne",
+  "sourceTitleRu": "Фишборн, Лоуренс"
+ },
+ {
+  "id": "person-930370",
+  "text": "ЛУИ АРМСТРОНГ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Louis Armstrong",
+  "sourceTitleRu": "Армстронг, Луи"
+ },
+ {
+  "id": "person-930371",
+  "text": "ЛУИ ДЕ ФЮНЕС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Louis de Funès",
+  "sourceTitleRu": "Фюнес, Луи де"
+ },
+ {
+  "id": "person-930372",
+  "text": "ЛУИЗА МЭЙ ОЛКОТТ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Louisa May Alcott",
+  "sourceTitleRu": "Олкотт, Луиза Мэй"
+ },
+ {
+  "id": "person-930373",
+  "text": "ЛУИС БУНЮЭЛЬ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Luis Buñuel",
+  "sourceTitleRu": "Бунюэль, Луис"
+ },
+ {
+  "id": "person-930374",
+  "text": "ЛУКИНО ВИСКОНТИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Luchino Visconti",
+  "sourceTitleRu": "Висконти, Лукино"
+ },
+ {
+  "id": "person-930375",
+  "text": "ЛУЧАНО ПАВАРОТТИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Luciano Pavarotti",
+  "sourceTitleRu": "Паваротти, Лучано"
+ },
+ {
+  "id": "person-930376",
+  "text": "ЛЬЮИС КЭРРОЛЛ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lewis Carroll",
+  "sourceTitleRu": "Льюис Кэрролл"
+ },
+ {
+  "id": "person-930377",
+  "text": "ЛЭНС АРМСТРОНГ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lance Armstrong",
+  "sourceTitleRu": "Армстронг, Лэнс"
+ },
+ {
+  "id": "person-930378",
+  "text": "ЛЮК БЕССОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Luc Besson",
+  "sourceTitleRu": "Бессон, Люк"
+ },
+ {
+  "id": "person-930379",
+  "text": "ЛЮСИ ЛЬЮ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Lucy Liu",
+  "sourceTitleRu": "Лью, Люси"
+ },
+ {
+  "id": "person-930380",
+  "text": "МАДС МИККЕЛЬСЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Mads Mikkelsen",
+  "sourceTitleRu": "Миккельсен, Мадс"
+ },
+ {
+  "id": "person-930381",
+  "text": "МАЙК МАЙЕРС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Mike Myers",
+  "sourceTitleRu": "Майерс, Майк"
+ },
+ {
+  "id": "person-930382",
+  "text": "МАЙК ОЛДФИЛД",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Mike Oldfield",
+  "sourceTitleRu": "Олдфилд, Майк"
+ },
+ {
+  "id": "person-930383",
+  "text": "МАЙКЛ БОЛТОН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Michael Bolton",
+  "sourceTitleRu": "Майкл Болтон"
+ },
+ {
+  "id": "person-930384",
+  "text": "МАЙКЛ ДУГЛАС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Michael Douglas",
+  "sourceTitleRu": "Дуглас, Майкл"
+ },
+ {
+  "id": "person-930385",
+  "text": "МАЙКЛ КЕЙН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Michael Caine",
+  "sourceTitleRu": "Майкл Кейн"
+ },
+ {
+  "id": "person-930386",
+  "text": "МАЙКЛ СТАЙП",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Michael Stipe",
+  "sourceTitleRu": "Стайп, Майкл"
+ },
+ {
+  "id": "person-930387",
+  "text": "МАЙЛИ САЙРУС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Miley Cyrus",
+  "sourceTitleRu": "Сайрус, Майли"
+ },
+ {
+  "id": "person-930388",
+  "text": "МАЙЛС ДЕЙВИС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Miles Davis",
+  "sourceTitleRu": "Дейвис, Майлс"
+ },
+ {
+  "id": "person-930389",
+  "text": "МАКС ФОН СЮДОВ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Max von Sydow",
+  "sourceTitleRu": "Сюдов, Макс фон"
+ },
+ {
+  "id": "person-930390",
+  "text": "МАРГАРЕТ МИТЧЕЛЛ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Margaret Mitchell",
+  "sourceTitleRu": "Митчелл, Маргарет"
+ },
+ {
+  "id": "person-930391",
+  "text": "МАРГАРЕТ ТЭТЧЕР",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Margaret Thatcher",
+  "sourceTitleRu": "Тэтчер, Маргарет"
+ },
+ {
+  "id": "person-930392",
+  "text": "МАРГО РОББИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Margot Robbie",
+  "sourceTitleRu": "Робби, Марго"
+ },
+ {
+  "id": "person-930393",
+  "text": "МАРИОН КОТИЙЯР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Marion Cotillard",
+  "sourceTitleRu": "Котийяр, Марион"
+ },
+ {
+  "id": "person-930394",
+  "text": "МАРИЯ КАЛЛАС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Maria Callas",
+  "sourceTitleRu": "Мария Каллас"
+ },
+ {
+  "id": "person-930395",
+  "text": "МАРК РУФФАЛО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Mark Ruffalo",
+  "sourceTitleRu": "Руффало, Марк"
+ },
+ {
+  "id": "person-930396",
+  "text": "МАРК ТВЕН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Mark Twain",
+  "sourceTitleRu": "Марк Твен"
+ },
+ {
+  "id": "person-930397",
+  "text": "МАРК УОЛБЕРГ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Mark Wahlberg",
+  "sourceTitleRu": "Уолберг, Марк"
+ },
+ {
+  "id": "person-930398",
+  "text": "МАРК ШАГАЛ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Marc Chagall",
+  "sourceTitleRu": "Шагал, Марк Захарович"
+ },
+ {
+  "id": "person-930399",
+  "text": "МАРЛЕН ДИТРИХ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Marlene Dietrich",
+  "sourceTitleRu": "Дитрих, Марлен"
+ },
+ {
+  "id": "person-930400",
+  "text": "МАРСЕЛЬ ДЮШАН",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Marcel Duchamp",
+  "sourceTitleRu": "Дюшан, Марсель"
+ },
+ {
+  "id": "person-930401",
+  "text": "МАРСЕЛЬ ПРУСТ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Marcel Proust",
+  "sourceTitleRu": "Пруст, Марсель"
+ },
+ {
+  "id": "person-930402",
+  "text": "МАРСЕЛЬ ХИРШЕР",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Marcel Hirscher",
+  "sourceTitleRu": "Хиршер, Марсель"
+ },
+ {
+  "id": "person-930403",
+  "text": "МАРТИН ЛЮТЕР КИНГ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Martin Luther King Jr.",
+  "sourceTitleRu": "Кинг, Мартин Лютер"
+ },
+ {
+  "id": "person-930404",
+  "text": "МАРЧЕЛЛО МАСТРОЯННИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Marcello Mastroianni",
+  "sourceTitleRu": "Мастроянни, Марчелло"
+ },
+ {
+  "id": "person-930405",
+  "text": "МАСАСИ КИСИМОТО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Masashi Kishimoto",
+  "sourceTitleRu": "Кисимото, Масаси"
+ },
+ {
+  "id": "person-930406",
+  "text": "МАУРИЦ КОРНЕЛИС ЭШЕР",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "M. C. Escher",
+  "sourceTitleRu": "Эшер, Мауриц Корнелис"
+ },
+ {
+  "id": "person-930407",
+  "text": "МЕЛ БРУКС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Mel Brooks",
+  "sourceTitleRu": "Брукс, Мел"
+ },
+ {
+  "id": "person-930408",
+  "text": "МЕЛ ГИБСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Mel Gibson",
+  "sourceTitleRu": "Гибсон, Мел"
+ },
+ {
+  "id": "person-930409",
+  "text": "МЕМФИС ДЕПАЙ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Memphis Depay",
+  "sourceTitleRu": "Депай, Мемфис"
+ },
+ {
+  "id": "person-930410",
+  "text": "МЕРИЛ СТРИП",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Meryl Streep",
+  "sourceTitleRu": "Стрип, Мерил"
+ },
+ {
+  "id": "person-930411",
+  "text": "МИГЕЛЬ ДЕ СЕРВАНТЕС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Miguel de Cervantes",
+  "sourceTitleRu": "Сервантес, Мигель де"
+ },
+ {
+  "id": "person-930412",
+  "text": "МИК ДЖАГГЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Mick Jagger",
+  "sourceTitleRu": "Джаггер, Мик"
+ },
+ {
+  "id": "person-930413",
+  "text": "МИКЕЛАНДЖЕЛО",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Michelangelo",
+  "sourceTitleRu": "Микеланджело"
+ },
+ {
+  "id": "person-930414",
+  "text": "МИКЕЛАНДЖЕЛО АНТОНИОНИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Michelangelo Antonioni",
+  "sourceTitleRu": "Антониони, Микеланджело"
+ },
+ {
+  "id": "person-930415",
+  "text": "МИККИ РУРК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Mickey Rourke",
+  "sourceTitleRu": "Рурк, Микки"
+ },
+ {
+  "id": "person-930416",
+  "text": "МИЛАН КУНДЕРА",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Milan Kundera",
+  "sourceTitleRu": "Кундера, Милан"
+ },
+ {
+  "id": "person-930417",
+  "text": "МИРЕЙ МАТЬЁ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Mireille Mathieu",
+  "sourceTitleRu": "Матьё, Мирей"
+ },
+ {
+  "id": "person-930418",
+  "text": "МИТХУН ЧАКРАБОРТИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Mithun Chakraborty",
+  "sourceTitleRu": "Чакраборти, Митхун"
+ },
+ {
+  "id": "person-930419",
+  "text": "МИШЕЛЬ ЙЕО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Michelle Yeoh",
+  "sourceTitleRu": "Йео, Мишель"
+ },
+ {
+  "id": "person-930420",
+  "text": "МИШЕЛЬ ПЛАТИНИ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Michel Platini",
+  "sourceTitleRu": "Платини, Мишель"
+ },
+ {
+  "id": "person-930421",
+  "text": "МИШЕЛЬ ПФАЙФФЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Michelle Pfeiffer",
+  "sourceTitleRu": "Пфайффер, Мишель"
+ },
+ {
+  "id": "person-930422",
+  "text": "МОБИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Moby",
+  "sourceTitleRu": "Моби"
+ },
+ {
+  "id": "person-930423",
+  "text": "МОНИКА БЕЛЛУЧЧИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Monica Bellucci",
+  "sourceTitleRu": "Беллуччи, Моника"
+ },
+ {
+  "id": "person-930424",
+  "text": "МОНСЕРРАТ КАБАЛЬЕ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Montserrat Caballé",
+  "sourceTitleRu": "Кабалье, Монсеррат"
+ },
+ {
+  "id": "person-930425",
+  "text": "МОРГАН ФРИМЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Morgan Freeman",
+  "sourceTitleRu": "Фримен, Морган"
+ },
+ {
+  "id": "person-930426",
+  "text": "МОРИС РАВЕЛЬ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Maurice Ravel",
+  "sourceTitleRu": "Равель, Морис"
+ },
+ {
+  "id": "person-930427",
+  "text": "МУСТАФА КЕМАЛЬ АТАТЮРК",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Mustafa Kemal Atatürk",
+  "sourceTitleRu": "Ататюрк, Мустафа Кемаль"
+ },
+ {
+  "id": "person-930428",
+  "text": "МЭГГИ СМИТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Maggie Smith",
+  "sourceTitleRu": "Смит, Мэгги"
+ },
+ {
+  "id": "person-930429",
+  "text": "МЭРАЙЯ КЭРИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Mariah Carey",
+  "sourceTitleRu": "Кэри, Мэрайя"
+ },
+ {
+  "id": "person-930430",
+  "text": "МЭРИ ШЕЛЛИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Mary Shelley",
+  "sourceTitleRu": "Шелли, Мэри"
+ },
+ {
+  "id": "person-930431",
+  "text": "МЭРИЛИН МОНРО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Marilyn Monroe",
+  "sourceTitleRu": "Мэрилин Монро"
+ },
+ {
+  "id": "person-930432",
+  "text": "МЭТТ ДЕЙМОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Matt Damon",
+  "sourceTitleRu": "Деймон, Мэтт"
+ },
+ {
+  "id": "person-930433",
+  "text": "НАРЕНДРА МОДИ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Narendra Modi",
+  "sourceTitleRu": "Моди, Нарендра"
+ },
+ {
+  "id": "person-930434",
+  "text": "НАТАЛИ ПОРТМАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Natalie Portman",
+  "sourceTitleRu": "Портман, Натали"
+ },
+ {
+  "id": "person-930435",
+  "text": "НЕЛЛИ ФУРТАДО",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Nelly Furtado",
+  "sourceTitleRu": "Фуртадо, Нелли"
+ },
+ {
+  "id": "person-930436",
+  "text": "НЕЛЬСОН МАНДЕЛА",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Nelson Mandela",
+  "sourceTitleRu": "Мандела, Нельсон"
+ },
+ {
+  "id": "person-930437",
+  "text": "НИККОЛО МАКИАВЕЛЛИ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Niccolò Machiavelli",
+  "sourceTitleRu": "Макиавелли, Никколо"
+ },
+ {
+  "id": "person-930438",
+  "text": "НИКОЛАС КЕЙДЖ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Nicolas Cage",
+  "sourceTitleRu": "Кейдж, Николас"
+ },
+ {
+  "id": "person-930439",
+  "text": "НИКОЛЬ КИДМАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Nicole Kidman",
+  "sourceTitleRu": "Кидман, Николь"
+ },
+ {
+  "id": "person-930440",
+  "text": "НИКОЛЯ АНЕЛЬКА",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Nicolas Anelka",
+  "sourceTitleRu": "Анелька, Николя"
+ },
+ {
+  "id": "person-930441",
+  "text": "НИКОЛЯ САРКОЗИ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Nicolas Sarkozy",
+  "sourceTitleRu": "Саркози, Николя"
+ },
+ {
+  "id": "person-930442",
+  "text": "НИЛ АРМСТРОНГ",
+  "category": "science",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Neil Armstrong",
+  "sourceTitleRu": "Армстронг, Нил"
+ },
+ {
+  "id": "person-930443",
+  "text": "НИЛ ГЕЙМАН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Neil Gaiman",
+  "sourceTitleRu": "Гейман, Нил"
+ },
+ {
+  "id": "person-930444",
+  "text": "НИЛ ЯНГ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Neil Young",
+  "sourceTitleRu": "Янг, Нил"
+ },
+ {
+  "id": "person-930445",
+  "text": "НИНА СИМОН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Nina Simone",
+  "sourceTitleRu": "Нина Симон"
+ },
+ {
+  "id": "person-930446",
+  "text": "НОВАК ДЖОКОВИЧ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Novak Djokovic",
+  "sourceTitleRu": "Джокович, Новак"
+ },
+ {
+  "id": "person-930447",
+  "text": "НОРА ДЖОНС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Norah Jones",
+  "sourceTitleRu": "Джонс, Нора"
+ },
+ {
+  "id": "person-930448",
+  "text": "НОРМАН РОКВЕЛЛ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Norman Rockwell",
+  "sourceTitleRu": "Роквелл, Норман"
+ },
+ {
+  "id": "person-930449",
+  "text": "НОЭЛ ГАЛЛАХЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Noel Gallagher",
+  "sourceTitleRu": "Галлахер, Ноэл"
+ },
+ {
+  "id": "person-930450",
+  "text": "ОГЮСТ РОДЕН",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Auguste Rodin",
+  "sourceTitleRu": "Роден, Огюст"
+ },
+ {
+  "id": "person-930451",
+  "text": "ОДРИ ТОТУ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Audrey Tautou",
+  "sourceTitleRu": "Тоту, Одри"
+ },
+ {
+  "id": "person-930452",
+  "text": "ОДРИ ХЕПБЁРН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Audrey Hepburn",
+  "sourceTitleRu": "Хепбёрн, Одри"
+ },
+ {
+  "id": "person-930453",
+  "text": "ОЗЗИ ОСБОРН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Ozzy Osbourne",
+  "sourceTitleRu": "Осборн, Оззи"
+ },
+ {
+  "id": "person-930454",
+  "text": "ОЛДОС ХАКСЛИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Aldous Huxley",
+  "sourceTitleRu": "Хаксли, Олдос"
+ },
+ {
+  "id": "person-930455",
+  "text": "ОЛИВЬЕ ЖИРУ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Olivier Giroud",
+  "sourceTitleRu": "Жиру, Оливье"
+ },
+ {
+  "id": "person-930456",
+  "text": "ОМАР СИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Omar Sy",
+  "sourceTitleRu": "Си, Омар"
+ },
+ {
+  "id": "person-930457",
+  "text": "ОНОРЕ ДЕ БАЛЬЗАК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Honoré de Balzac",
+  "sourceTitleRu": "Бальзак, Оноре де"
+ },
+ {
+  "id": "person-930458",
+  "text": "ОРЛАНДО БЛУМ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Orlando Bloom",
+  "sourceTitleRu": "Блум, Орландо"
+ },
+ {
+  "id": "person-930459",
+  "text": "ОРНЕЛЛА МУТИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Ornella Muti",
+  "sourceTitleRu": "Орнелла Мути"
+ },
+ {
+  "id": "person-930460",
+  "text": "ОРХАН ПАМУК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Orhan Pamuk",
+  "sourceTitleRu": "Памук, Орхан"
+ },
+ {
+  "id": "person-930461",
+  "text": "ОУЭН УИЛСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Owen Wilson",
+  "sourceTitleRu": "Уилсон, Оуэн"
+ },
+ {
+  "id": "person-930462",
+  "text": "ПАБЛО НЕРУДА",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Pablo Neruda",
+  "sourceTitleRu": "Пабло Неруда"
+ },
+ {
+  "id": "person-930463",
+  "text": "ПАБЛО ПИКАССО",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Pablo Picasso",
+  "sourceTitleRu": "Пикассо, Пабло"
+ },
+ {
+  "id": "person-930464",
+  "text": "ПАК ЧХАН УК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Park Chan-wook",
+  "sourceTitleRu": "Пак Чхан Ук"
+ },
+ {
+  "id": "person-930465",
+  "text": "ПАКО ДЕ ЛУСИЯ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Paco de Lucía",
+  "sourceTitleRu": "Пако де Лусия"
+ },
+ {
+  "id": "person-930466",
+  "text": "ПАТРИК ЗЮСКИНД",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Patrick Süskind",
+  "sourceTitleRu": "Зюскинд, Патрик"
+ },
+ {
+  "id": "person-930467",
+  "text": "ПАТРИК СТЮАРТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Patrick Stewart",
+  "sourceTitleRu": "Стюарт, Патрик"
+ },
+ {
+  "id": "person-930468",
+  "text": "ПАТРИК СУЭЙЗИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Patrick Swayze",
+  "sourceTitleRu": "Суэйзи, Патрик"
+ },
+ {
+  "id": "person-930469",
+  "text": "ПАТТИ СМИТ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Patti Smith",
+  "sourceTitleRu": "Смит, Патти"
+ },
+ {
+  "id": "person-930470",
+  "text": "ПАУЛО КОЭЛЬО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Paulo Coelho",
+  "sourceTitleRu": "Коэльо, Пауло"
+ },
+ {
+  "id": "person-930471",
+  "text": "ПАУЛЬ КЛЕЕ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Paul Klee",
+  "sourceTitleRu": "Клее, Пауль"
+ },
+ {
+  "id": "person-930472",
+  "text": "ПЕДРО АЛЬМОДОВАР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Pedro Almodóvar",
+  "sourceTitleRu": "Альмодовар, Педро"
+ },
+ {
+  "id": "person-930473",
+  "text": "ПЕЛАМ ГРЕНВИЛЛ ВУДХАУС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "P. G. Wodehouse",
+  "sourceTitleRu": "Вудхаус, Пелам Гренвилл"
+ },
+ {
+  "id": "person-930474",
+  "text": "ПЕНЕЛОПА КРУС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Penélope Cruz",
+  "sourceTitleRu": "Крус, Пенелопа"
+ },
+ {
+  "id": "person-930475",
+  "text": "ПЕРСИ БИШИ ШЕЛЛИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Percy Bysshe Shelley",
+  "sourceTitleRu": "Шелли, Перси Биши"
+ },
+ {
+  "id": "person-930476",
+  "text": "ПЕТУЛА КЛАРК",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Petula Clark",
+  "sourceTitleRu": "Кларк, Петула"
+ },
+ {
+  "id": "person-930477",
+  "text": "ПИНК",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Pink (singer)",
+  "sourceTitleRu": "Пинк (певица)"
+ },
+ {
+  "id": "person-930478",
+  "text": "ПИРС БРОСНАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Pierce Brosnan",
+  "sourceTitleRu": "Броснан, Пирс"
+ },
+ {
+  "id": "person-930479",
+  "text": "ПИТ МОНДРИАН",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Piet Mondrian",
+  "sourceTitleRu": "Мондриан, Пит"
+ },
+ {
+  "id": "person-930480",
+  "text": "ПИТЕР ГРИНУЭЙ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Peter Greenaway",
+  "sourceTitleRu": "Гринуэй, Питер"
+ },
+ {
+  "id": "person-930481",
+  "text": "ПИТЕР ДЖЕКСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Peter Jackson",
+  "sourceTitleRu": "Джексон, Питер"
+ },
+ {
+  "id": "person-930482",
+  "text": "ПИТЕР ПАУЛЬ РУБЕНС",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Peter Paul Rubens",
+  "sourceTitleRu": "Рубенс, Питер Пауль"
+ },
+ {
+  "id": "person-930483",
+  "text": "ПИТЕР УИР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Peter Weir",
+  "sourceTitleRu": "Уир, Питер"
+ },
+ {
+  "id": "person-930484",
+  "text": "ПЛАСИДО ДОМИНГО",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Plácido Domingo",
+  "sourceTitleRu": "Доминго, Пласидо"
+ },
+ {
+  "id": "person-930485",
+  "text": "ПОЛ ВЕРХОВЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Paul Verhoeven",
+  "sourceTitleRu": "Верховен, Пол"
+ },
+ {
+  "id": "person-930486",
+  "text": "ПОЛ МАККАРТНИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Paul McCartney",
+  "sourceTitleRu": "Маккартни, Пол"
+ },
+ {
+  "id": "person-930487",
+  "text": "ПОЛ САЙМОН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Paul Simon",
+  "sourceTitleRu": "Саймон, Пол"
+ },
+ {
+  "id": "person-930488",
+  "text": "ПОЛЬ ВЕРЛЕН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Paul Verlaine",
+  "sourceTitleRu": "Верлен, Поль"
+ },
+ {
+  "id": "person-930489",
+  "text": "ПОЛЬ СЕЗАНН",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Paul Cézanne",
+  "sourceTitleRu": "Сезанн, Поль"
+ },
+ {
+  "id": "person-930490",
+  "text": "ПОН ЧЖУН ХО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Bong Joon-ho",
+  "sourceTitleRu": "Пон Чжун Хо"
+ },
+ {
+  "id": "person-930491",
+  "text": "ПРИНС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Prince (musician)",
+  "sourceTitleRu": "Принс"
+ },
+ {
+  "id": "person-930492",
+  "text": "ПЬЕР БОННАР",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Pierre Bonnard",
+  "sourceTitleRu": "Боннар, Пьер"
+ },
+ {
+  "id": "person-930493",
+  "text": "ПЬЕР КОРНЕЛЬ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Pierre Corneille",
+  "sourceTitleRu": "Корнель, Пьер"
+ },
+ {
+  "id": "person-930494",
+  "text": "ПЬЕР РИШАР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Pierre Richard",
+  "sourceTitleRu": "Ришар, Пьер"
+ },
+ {
+  "id": "person-930495",
+  "text": "ПЁТР КРОПОТКИН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Peter Kropotkin",
+  "sourceTitleRu": "Кропоткин, Пётр Алексеевич"
+ },
+ {
+  "id": "person-930496",
+  "text": "РАБИНДРАНАТ ТАГОР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Rabindranath Tagore",
+  "sourceTitleRu": "Тагор, Рабиндранат"
+ },
+ {
+  "id": "person-930497",
+  "text": "РАВИ ШАНКАР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ravi Shankar",
+  "sourceTitleRu": "Шанкар, Рави"
+ },
+ {
+  "id": "person-930498",
+  "text": "РАДЖ КАПУР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Raj Kapoor",
+  "sourceTitleRu": "Капур, Радж"
+ },
+ {
+  "id": "person-930499",
+  "text": "РАДЖИВ ГАНДИ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Rajiv Gandhi",
+  "sourceTitleRu": "Ганди, Раджив"
+ },
+ {
+  "id": "person-930500",
+  "text": "РАЙАН ГОСЛИНГ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ryan Gosling",
+  "sourceTitleRu": "Гослинг, Райан"
+ },
+ {
+  "id": "person-930501",
+  "text": "РАЙАН РЕЙНОЛЬДС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ryan Reynolds",
+  "sourceTitleRu": "Рейнольдс, Райан"
+ },
+ {
+  "id": "person-930502",
+  "text": "РАФАЭЛЬ САНТИ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Raphael",
+  "sourceTitleRu": "Рафаэль Санти"
+ },
+ {
+  "id": "person-930503",
+  "text": "РЕДЬЯРД КИПЛИНГ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Rudyard Kipling",
+  "sourceTitleRu": "Киплинг, Редьярд"
+ },
+ {
+  "id": "person-930504",
+  "text": "РИДЛИ СКОТТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Ridley Scott",
+  "sourceTitleRu": "Скотт, Ридли"
+ },
+ {
+  "id": "person-930505",
+  "text": "РИЗ УИЗЕРСПУН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Reese Witherspoon",
+  "sourceTitleRu": "Уизерспун, Риз"
+ },
+ {
+  "id": "person-930506",
+  "text": "РИКИ МАРТИН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Ricky Martin",
+  "sourceTitleRu": "Мартин, Рики"
+ },
+ {
+  "id": "person-930507",
+  "text": "РИНГО СТАРР",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Ringo Starr",
+  "sourceTitleRu": "Ринго Старр"
+ },
+ {
+  "id": "person-930508",
+  "text": "РИХАРД ВАГНЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Richard Wagner",
+  "sourceTitleRu": "Вагнер, Рихард"
+ },
+ {
+  "id": "person-930509",
+  "text": "РИЧАРД ГИР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Richard Gere",
+  "sourceTitleRu": "Гир, Ричард"
+ },
+ {
+  "id": "person-930510",
+  "text": "РИЧАРД КЛАЙДЕРМАН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Richard Clayderman",
+  "sourceTitleRu": "Ричард Клайдерман"
+ },
+ {
+  "id": "person-930511",
+  "text": "РИЧИ БЛЭКМОР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ritchie Blackmore",
+  "sourceTitleRu": "Блэкмор, Ричи"
+ },
+ {
+  "id": "person-930512",
+  "text": "РОАЛЬД ДАЛЬ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Roald Dahl",
+  "sourceTitleRu": "Даль, Роальд"
+ },
+ {
+  "id": "person-930513",
+  "text": "РОББИ УИЛЬЯМС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Robbie Williams",
+  "sourceTitleRu": "Уильямс, Робби"
+ },
+ {
+  "id": "person-930514",
+  "text": "РОБЕРТ БЁРНС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Robert Burns",
+  "sourceTitleRu": "Бёрнс, Роберт"
+ },
+ {
+  "id": "person-930515",
+  "text": "РОБЕРТ ДЕ НИРО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Robert De Niro",
+  "sourceTitleRu": "Де Ниро, Роберт"
+ },
+ {
+  "id": "person-930516",
+  "text": "РОБЕРТ ЗЕМЕКИС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Robert Zemeckis",
+  "sourceTitleRu": "Земекис, Роберт"
+ },
+ {
+  "id": "person-930517",
+  "text": "РОБЕРТ ЛЬЮИС СТИВЕНСОН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Robert Louis Stevenson",
+  "sourceTitleRu": "Стивенсон, Роберт Льюис"
+ },
+ {
+  "id": "person-930518",
+  "text": "РОБЕРТ ПАТТИНСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Robert Pattinson",
+  "sourceTitleRu": "Паттинсон, Роберт"
+ },
+ {
+  "id": "person-930519",
+  "text": "РОБЕРТ ШУМАН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Robert Schumann",
+  "sourceTitleRu": "Шуман, Роберт"
+ },
+ {
+  "id": "person-930520",
+  "text": "РОБЕРТ ХАЙНЛАЙН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Robert A. Heinlein",
+  "sourceTitleRu": "Хайнлайн, Роберт Энсон"
+ },
+ {
+  "id": "person-930521",
+  "text": "РОБЕРТ ПЛАНТ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Robert Plant",
+  "sourceTitleRu": "Плант, Роберт Энтони"
+ },
+ {
+  "id": "person-930522",
+  "text": "РОБЕРТО БЕНИНЬИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Roberto Benigni",
+  "sourceTitleRu": "Бениньи, Роберто"
+ },
+ {
+  "id": "person-930523",
+  "text": "РОБИН УИЛЬЯМС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Robin Williams",
+  "sourceTitleRu": "Уильямс, Робин"
+ },
+ {
+  "id": "person-930524",
+  "text": "РОДЖЕР МУР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Roger Moore",
+  "sourceTitleRu": "Мур, Роджер"
+ },
+ {
+  "id": "person-930525",
+  "text": "РОДЖЕР УОТЕРС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Roger Waters",
+  "sourceTitleRu": "Уотерс, Роджер"
+ },
+ {
+  "id": "person-930526",
+  "text": "РОДЖЕР ФЕДЕРЕР",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Roger Federer",
+  "sourceTitleRu": "Федерер, Роджер"
+ },
+ {
+  "id": "person-930527",
+  "text": "РОЗА ЛЮКСЕМБУРГ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Rosa Luxemburg",
+  "sourceTitleRu": "Люксембург, Роза"
+ },
+ {
+  "id": "person-930528",
+  "text": "РОЗАМУНД ПАЙК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Rosamund Pike",
+  "sourceTitleRu": "Пайк, Розамунд"
+ },
+ {
+  "id": "person-930529",
+  "text": "РОЙ ЛИХТЕНШТЕЙН",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Roy Lichtenstein",
+  "sourceTitleRu": "Лихтенштейн, Рой"
+ },
+ {
+  "id": "person-930530",
+  "text": "РОЙ ОРБИСОН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Roy Orbison",
+  "sourceTitleRu": "Орбисон, Рой"
+ },
+ {
+  "id": "person-930531",
+  "text": "РОМАН ПОЛАНСКИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Roman Polanski",
+  "sourceTitleRu": "Полански, Роман"
+ },
+ {
+  "id": "person-930532",
+  "text": "РОМЕН РОЛЛАН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Romain Rolland",
+  "sourceTitleRu": "Роллан, Ромен"
+ },
+ {
+  "id": "person-930533",
+  "text": "РОННИ ДЖЕЙМС ДИО",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ronnie James Dio",
+  "sourceTitleRu": "Ронни Джеймс Дио"
+ },
+ {
+  "id": "person-930534",
+  "text": "РОУЭН АТКИНСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Rowan Atkinson",
+  "sourceTitleRu": "Аткинсон, Роуэн"
+ },
+ {
+  "id": "person-930535",
+  "text": "РУБЕН ДАРИО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Rubén Darío",
+  "sourceTitleRu": "Рубен Дарио"
+ },
+ {
+  "id": "person-930536",
+  "text": "РУТГЕР ХАУЭР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Rutger Hauer",
+  "sourceTitleRu": "Хауэр, Рутгер"
+ },
+ {
+  "id": "person-930537",
+  "text": "РЭЙ БРЭДБЕРИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ray Bradbury",
+  "sourceTitleRu": "Брэдбери, Рэй"
+ },
+ {
+  "id": "person-930538",
+  "text": "РЭЙ ЧАРЛЬЗ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Ray Charles",
+  "sourceTitleRu": "Рэй Чарльз"
+ },
+ {
+  "id": "person-930539",
+  "text": "РЭЙФ ФАЙНС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ralph Fiennes",
+  "sourceTitleRu": "Файнс, Рэйф"
+ },
+ {
+  "id": "person-930540",
+  "text": "РЮНОСКЭ АКУТАГАВА",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ryūnosuke Akutagawa",
+  "sourceTitleRu": "Акутагава, Рюноскэ"
+ },
+ {
+  "id": "person-930541",
+  "text": "САЛЬВАДОР АЛЬЕНДЕ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Salvador Allende",
+  "sourceTitleRu": "Альенде, Сальвадор"
+ },
+ {
+  "id": "person-930542",
+  "text": "САЛЬМА ХАЙЕК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Salma Hayek",
+  "sourceTitleRu": "Хайек, Сальма"
+ },
+ {
+  "id": "person-930543",
+  "text": "САНДРА БУЛЛОК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Sandra Bullock",
+  "sourceTitleRu": "Буллок, Сандра"
+ },
+ {
+  "id": "person-930544",
+  "text": "САНДРО БОТТИЧЕЛЛИ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sandro Botticelli",
+  "sourceTitleRu": "Сандро Боттичелли"
+ },
+ {
+  "id": "person-930545",
+  "text": "САРА БЕРНАР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sarah Bernhardt",
+  "sourceTitleRu": "Бернар, Сара"
+ },
+ {
+  "id": "person-930546",
+  "text": "САРА ВОН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sarah Vaughan",
+  "sourceTitleRu": "Вон, Сара"
+ },
+ {
+  "id": "person-930547",
+  "text": "САША БАРОН КОЭН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sacha Baron Cohen",
+  "sourceTitleRu": "Барон Коэн, Саша"
+ },
+ {
+  "id": "person-930548",
+  "text": "СЕБАСТЬЕН ЛЁБ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sébastien Loeb",
+  "sourceTitleRu": "Лёб, Себастьен"
+ },
+ {
+  "id": "person-930549",
+  "text": "СЕЗАРИЯ ЭВОРА",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Cesária Évora",
+  "sourceTitleRu": "Эвора, Сезария"
+ },
+ {
+  "id": "person-930550",
+  "text": "СЕЛИН ДИОН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Celine Dion",
+  "sourceTitleRu": "Дион, Селин"
+ },
+ {
+  "id": "person-930551",
+  "text": "СЕЛЬМА ЛАГЕРЛЁФ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Selma Lagerlöf",
+  "sourceTitleRu": "Лагерлёф, Сельма"
+ },
+ {
+  "id": "person-930552",
+  "text": "СЕРДЖО ЛЕОНЕ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sergio Leone",
+  "sourceTitleRu": "Леоне, Серджо"
+ },
+ {
+  "id": "person-930553",
+  "text": "СИГУРНИ УИВЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sigourney Weaver",
+  "sourceTitleRu": "Уивер, Сигурни"
+ },
+ {
+  "id": "person-930554",
+  "text": "СИМОН БОЛИВАР",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Simón Bolívar",
+  "sourceTitleRu": "Боливар, Симон"
+ },
+ {
+  "id": "person-930555",
+  "text": "СИМОНА ДЕ БОВУАР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Simone de Beauvoir",
+  "sourceTitleRu": "Бовуар, Симона де"
+ },
+ {
+  "id": "person-930556",
+  "text": "СИНДИ ЛОПЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Cyndi Lauper",
+  "sourceTitleRu": "Лопер, Синди"
+ },
+ {
+  "id": "person-930557",
+  "text": "СКАРЛЕТТ ЙОХАНССОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Scarlett Johansson",
+  "sourceTitleRu": "Йоханссон, Скарлетт"
+ },
+ {
+  "id": "person-930558",
+  "text": "СЛЭШ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Slash (musician)",
+  "sourceTitleRu": "Слэш (музыкант)"
+ },
+ {
+  "id": "person-930559",
+  "text": "СОФИ ЖЕРМЕН",
+  "category": "science",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sophie Germain",
+  "sourceTitleRu": "Жермен, Софи"
+ },
+ {
+  "id": "person-930560",
+  "text": "СОФИ ЛОРЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Sophia Loren",
+  "sourceTitleRu": "Софи Лорен"
+ },
+ {
+  "id": "person-930561",
+  "text": "СОФИ МАРСО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sophie Marceau",
+  "sourceTitleRu": "Марсо, Софи"
+ },
+ {
+  "id": "person-930562",
+  "text": "СТАНИСЛАВ ЛЕМ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Stanisław Lem",
+  "sourceTitleRu": "Лем, Станислав"
+ },
+ {
+  "id": "person-930563",
+  "text": "СТЕЛЛАН СКАРСГОРД",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Stellan Skarsgård",
+  "sourceTitleRu": "Скарсгорд, Стеллан"
+ },
+ {
+  "id": "person-930564",
+  "text": "СТЕНДАЛЬ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Stendhal",
+  "sourceTitleRu": "Стендаль"
+ },
+ {
+  "id": "person-930565",
+  "text": "СТЕФАН МАЛЛАРМЕ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Stéphane Mallarmé",
+  "sourceTitleRu": "Малларме, Стефан"
+ },
+ {
+  "id": "person-930566",
+  "text": "СТЕФАН ЦВЕЙГ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Stefan Zweig",
+  "sourceTitleRu": "Цвейг, Стефан"
+ },
+ {
+  "id": "person-930567",
+  "text": "СТИВ БУШЕМИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Steve Buscemi",
+  "sourceTitleRu": "Бушеми, Стив"
+ },
+ {
+  "id": "person-930568",
+  "text": "СТИВ МАРТИН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Steve Martin",
+  "sourceTitleRu": "Мартин, Стив"
+ },
+ {
+  "id": "person-930569",
+  "text": "СТИВЕН КИНГ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Stephen King",
+  "sourceTitleRu": "Кинг, Стивен"
+ },
+ {
+  "id": "person-930570",
+  "text": "СТИВЕН ФРАЙ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Stephen Fry",
+  "sourceTitleRu": "Фрай, Стивен"
+ },
+ {
+  "id": "person-930571",
+  "text": "СТИВИ УАНДЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Stevie Wonder",
+  "sourceTitleRu": "Уандер, Стиви"
+ },
+ {
+  "id": "person-930572",
+  "text": "СТИНГ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Sting (musician)",
+  "sourceTitleRu": "Стинг"
+ },
+ {
+  "id": "person-930573",
+  "text": "СТЭНЛИ КУБРИК",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Stanley Kubrick",
+  "sourceTitleRu": "Кубрик, Стэнли"
+ },
+ {
+  "id": "person-930574",
+  "text": "СЬЮЗАН САРАНДОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Susan Sarandon",
+  "sourceTitleRu": "Сарандон, Сьюзан"
+ },
+ {
+  "id": "person-930575",
+  "text": "СЭМЮЭЛ Л. ДЖЕКСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Samuel L. Jackson",
+  "sourceTitleRu": "Джексон, Сэмюэл Лерой"
+ },
+ {
+  "id": "person-930576",
+  "text": "СЁРЕН КЬЕРКЕГОР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Søren Kierkegaard",
+  "sourceTitleRu": "Кьеркегор, Сёрен"
+ },
+ {
+  "id": "person-930577",
+  "text": "ТАКЭСИ КИТАНО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Takeshi Kitano",
+  "sourceTitleRu": "Китано, Такэси"
+ },
+ {
+  "id": "person-930578",
+  "text": "ТЕРРИ ГИЛЛИАМ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Terry Gilliam",
+  "sourceTitleRu": "Гиллиам, Терри"
+ },
+ {
+  "id": "person-930579",
+  "text": "ТЕРРИ ПРАТЧЕТТ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Terry Pratchett",
+  "sourceTitleRu": "Пратчетт, Терри"
+ },
+ {
+  "id": "person-930580",
+  "text": "ТИЛЬ ШВАЙГЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Til Schweiger",
+  "sourceTitleRu": "Швайгер, Тиль"
+ },
+ {
+  "id": "person-930581",
+  "text": "ТИМ БЁРТОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Tim Burton",
+  "sourceTitleRu": "Бёртон, Тим"
+ },
+ {
+  "id": "person-930582",
+  "text": "ТИМОТИ ДАЛТОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Timothy Dalton",
+  "sourceTitleRu": "Далтон, Тимоти"
+ },
+ {
+  "id": "person-930583",
+  "text": "ТИНА ТЁРНЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Tina Turner",
+  "sourceTitleRu": "Тина Тёрнер"
+ },
+ {
+  "id": "person-930584",
+  "text": "ТИЦИАН",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Titian",
+  "sourceTitleRu": "Тициан"
+ },
+ {
+  "id": "person-930585",
+  "text": "ТОБИ МАГУАЙР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Tobey Maguire",
+  "sourceTitleRu": "Магуайр, Тоби"
+ },
+ {
+  "id": "person-930586",
+  "text": "ТОМ ДЖОНС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Tom Jones (singer)",
+  "sourceTitleRu": "Том Джонс (певец)"
+ },
+ {
+  "id": "person-930587",
+  "text": "ТОМ ЙОРК",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Thom Yorke",
+  "sourceTitleRu": "Йорк, Том"
+ },
+ {
+  "id": "person-930588",
+  "text": "ТОМ КРУЗ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Tom Cruise",
+  "sourceTitleRu": "Круз, Том"
+ },
+ {
+  "id": "person-930589",
+  "text": "ТОМ ХИДДЛСТОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Tom Hiddleston",
+  "sourceTitleRu": "Хиддлстон, Том"
+ },
+ {
+  "id": "person-930590",
+  "text": "ТОМ ХОЛЛАНД",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Tom Holland",
+  "sourceTitleRu": "Холланд, Том"
+ },
+ {
+  "id": "person-930591",
+  "text": "ТОМ ХЭНКС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Tom Hanks",
+  "sourceTitleRu": "Хэнкс, Том"
+ },
+ {
+  "id": "person-930592",
+  "text": "ТОМАС МАНН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Thomas Mann",
+  "sourceTitleRu": "Манн, Томас"
+ },
+ {
+  "id": "person-930593",
+  "text": "ТОМАС ХАРДИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Thomas Hardy",
+  "sourceTitleRu": "Харди, Томас"
+ },
+ {
+  "id": "person-930594",
+  "text": "ТОРИ ЭЙМОС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Tori Amos",
+  "sourceTitleRu": "Эймос, Тори"
+ },
+ {
+  "id": "person-930595",
+  "text": "ТОСИРО МИФУНЭ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Toshiro Mifune",
+  "sourceTitleRu": "Мифунэ, Тосиро"
+ },
+ {
+  "id": "person-930596",
+  "text": "ТРУМЕН КАПОТЕ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Truman Capote",
+  "sourceTitleRu": "Капоте, Трумен"
+ },
+ {
+  "id": "person-930597",
+  "text": "ТУПАК ШАКУР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Tupac Shakur",
+  "sourceTitleRu": "Шакур, Тупак"
+ },
+ {
+  "id": "person-930598",
+  "text": "УГО ЛЬОРИС",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hugo Lloris",
+  "sourceTitleRu": "Льорис, Уго"
+ },
+ {
+  "id": "person-930599",
+  "text": "УГО ЧАВЕС",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hugo Chávez",
+  "sourceTitleRu": "Чавес, Уго"
+ },
+ {
+  "id": "person-930600",
+  "text": "УИЛЛ СМИТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Will Smith",
+  "sourceTitleRu": "Смит, Уилл"
+ },
+ {
+  "id": "person-930601",
+  "text": "УИЛЛЕМ ДЕФО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Willem Dafoe",
+  "sourceTitleRu": "Дефо, Уиллем"
+ },
+ {
+  "id": "person-930602",
+  "text": "УИЛЬЯМ БЛЕЙК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "William Blake",
+  "sourceTitleRu": "Блейк, Уильям"
+ },
+ {
+  "id": "person-930603",
+  "text": "УИЛЬЯМ ГОЛДИНГ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "William Golding",
+  "sourceTitleRu": "Голдинг, Уильям"
+ },
+ {
+  "id": "person-930604",
+  "text": "УИЛЬЯМ СОМЕРСЕТ МОЭМ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "W. Somerset Maugham",
+  "sourceTitleRu": "Моэм, Уильям Сомерсет"
+ },
+ {
+  "id": "person-930605",
+  "text": "УИЛЬЯМ ФОЛКНЕР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "William Faulkner",
+  "sourceTitleRu": "Фолкнер, Уильям"
+ },
+ {
+  "id": "person-930606",
+  "text": "УИТНИ ХЬЮСТОН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Whitney Houston",
+  "sourceTitleRu": "Хьюстон, Уитни"
+ },
+ {
+  "id": "person-930607",
+  "text": "УМА ТУРМАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Uma Thurman",
+  "sourceTitleRu": "Турман, Ума"
+ },
+ {
+  "id": "person-930608",
+  "text": "УМБЕРТО ЭКО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Umberto Eco",
+  "sourceTitleRu": "Эко, Умберто"
+ },
+ {
+  "id": "person-930609",
+  "text": "УОЛТ ДИСНЕЙ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Walt Disney",
+  "sourceTitleRu": "Дисней, Уолт"
+ },
+ {
+  "id": "person-930610",
+  "text": "УОЛТ УИТМЕН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Walt Whitman",
+  "sourceTitleRu": "Уитмен, Уолт"
+ },
+ {
+  "id": "person-930611",
+  "text": "УРСУЛА ЛЕ ГУИН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ursula K. Le Guin",
+  "sourceTitleRu": "Ле Гуин, Урсула Крёбер"
+ },
+ {
+  "id": "person-930612",
+  "text": "УЭС АНДЕРСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Wes Anderson",
+  "sourceTitleRu": "Андерсон, Уэс"
+ },
+ {
+  "id": "person-930613",
+  "text": "ФАННИ АРДАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Fanny Ardant",
+  "sourceTitleRu": "Ардан, Фанни"
+ },
+ {
+  "id": "person-930614",
+  "text": "ФАРРЕЛЛ УИЛЬЯМС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Pharrell Williams",
+  "sourceTitleRu": "Уильямс, Фаррелл"
+ },
+ {
+  "id": "person-930615",
+  "text": "ФЕДЕРИКО ГАРСИА ЛОРКА",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Federico García Lorca",
+  "sourceTitleRu": "Гарсиа Лорка, Федерико"
+ },
+ {
+  "id": "person-930616",
+  "text": "ФЕДЕРИКО ФЕЛЛИНИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Federico Fellini",
+  "sourceTitleRu": "Феллини, Федерико"
+ },
+ {
+  "id": "person-930617",
+  "text": "ФЕЛИКС БАУМГАРТНЕР",
+  "category": "technology",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Felix Baumgartner",
+  "sourceTitleRu": "Баумгартнер, Феликс"
+ },
+ {
+  "id": "person-930618",
+  "text": "ФЕРНАНДО БОТЕРО",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Fernando Botero",
+  "sourceTitleRu": "Ботеро, Фернандо"
+ },
+ {
+  "id": "person-930619",
+  "text": "ФИЛ КОЛЛИНЗ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Phil Collins",
+  "sourceTitleRu": "Коллинз, Фил"
+ },
+ {
+  "id": "person-930620",
+  "text": "ФИЛИП ДЖОНСОН",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Philip Johnson",
+  "sourceTitleRu": "Джонсон, Филип"
+ },
+ {
+  "id": "person-930621",
+  "text": "ФИЛИП ДИК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Philip K. Dick",
+  "sourceTitleRu": "Дик, Филип Киндред"
+ },
+ {
+  "id": "person-930622",
+  "text": "ФРАНК РИБЕРИ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Franck Ribéry",
+  "sourceTitleRu": "Рибери, Франк"
+ },
+ {
+  "id": "person-930623",
+  "text": "ФРАНКЛИН РУЗВЕЛЬТ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Franklin D. Roosevelt",
+  "sourceTitleRu": "Рузвельт, Франклин"
+ },
+ {
+  "id": "person-930624",
+  "text": "ФРАНС ХАЛС",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Frans Hals",
+  "sourceTitleRu": "Халс, Франс"
+ },
+ {
+  "id": "person-930625",
+  "text": "ФРАНСИСКО ГОЙЯ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Francisco Goya",
+  "sourceTitleRu": "Гойя, Франсиско"
+ },
+ {
+  "id": "person-930626",
+  "text": "ФРАНСУА ВИЙОН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "François Villon",
+  "sourceTitleRu": "Вийон, Франсуа"
+ },
+ {
+  "id": "person-930627",
+  "text": "ФРАНСУА МИТТЕРАН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "François Mitterrand",
+  "sourceTitleRu": "Миттеран, Франсуа"
+ },
+ {
+  "id": "person-930628",
+  "text": "ФРАНСУА ОЛЛАНД",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "François Hollande",
+  "sourceTitleRu": "Олланд, Франсуа"
+ },
+ {
+  "id": "person-930629",
+  "text": "ФРАНСУА ТРЮФФО",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "François Truffaut",
+  "sourceTitleRu": "Трюффо, Франсуа"
+ },
+ {
+  "id": "person-930630",
+  "text": "ФРАНСУАЗА САГАН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Françoise Sagan",
+  "sourceTitleRu": "Саган, Франсуаза"
+ },
+ {
+  "id": "person-930631",
+  "text": "ФРАНЦ БЕККЕНБАУЭР",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Franz Beckenbauer",
+  "sourceTitleRu": "Беккенбауэр, Франц"
+ },
+ {
+  "id": "person-930632",
+  "text": "ФРАНЦ ШУБЕРТ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Franz Schubert",
+  "sourceTitleRu": "Шуберт, Франц"
+ },
+ {
+  "id": "person-930633",
+  "text": "ФРЕД АСТЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Fred Astaire",
+  "sourceTitleRu": "Фред Астер"
+ },
+ {
+  "id": "person-930634",
+  "text": "ФРЕДЕРИК ШОПЕН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Frédéric Chopin",
+  "sourceTitleRu": "Шопен, Фредерик"
+ },
+ {
+  "id": "person-930635",
+  "text": "ФРИДРИХ ШИЛЛЕР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Friedrich Schiller",
+  "sourceTitleRu": "Шиллер, Фридрих"
+ },
+ {
+  "id": "person-930636",
+  "text": "ФРЭНК ГЕРБЕРТ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Frank Herbert",
+  "sourceTitleRu": "Герберт, Фрэнк"
+ },
+ {
+  "id": "person-930637",
+  "text": "ФРЭНК ГЕРИ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Frank Gehry",
+  "sourceTitleRu": "Фрэнк Гери"
+ },
+ {
+  "id": "person-930638",
+  "text": "ФРЭНК ЛЛОЙД РАЙТ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Frank Lloyd Wright",
+  "sourceTitleRu": "Райт, Фрэнк Ллойд"
+ },
+ {
+  "id": "person-930639",
+  "text": "ФРЭНК СИНАТРА",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Frank Sinatra",
+  "sourceTitleRu": "Синатра, Фрэнк"
+ },
+ {
+  "id": "person-930640",
+  "text": "ФРЭНСИС СКОТТ ФИЦДЖЕРАЛЬД",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "F. Scott Fitzgerald",
+  "sourceTitleRu": "Фицджеральд, Фрэнсис Скотт"
+ },
+ {
+  "id": "person-930641",
+  "text": "ФРЭНСИС ФОРД КОППОЛА",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Francis Ford Coppola",
+  "sourceTitleRu": "Коппола, Фрэнсис Форд"
+ },
+ {
+  "id": "person-930642",
+  "text": "ХАВЬЕР БАРДЕМ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Javier Bardem",
+  "sourceTitleRu": "Бардем, Хавьер"
+ },
+ {
+  "id": "person-930643",
+  "text": "ХАМФРИ БОГАРТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Humphrey Bogart",
+  "sourceTitleRu": "Богарт, Хамфри"
+ },
+ {
+  "id": "person-930645",
+  "text": "ХАНС ЦИММЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Hans Zimmer",
+  "sourceTitleRu": "Циммер, Ханс"
+ },
+ {
+  "id": "person-930646",
+  "text": "ХАРВИ КЕЙТЕЛЬ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Harvey Keitel",
+  "sourceTitleRu": "Кейтель, Харви"
+ },
+ {
+  "id": "person-930647",
+  "text": "ХАРПЕР ЛИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Harper Lee",
+  "sourceTitleRu": "Ли, Харпер"
+ },
+ {
+  "id": "person-930648",
+  "text": "ХАРРИСОН ФОРД",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Harrison Ford",
+  "sourceTitleRu": "Форд, Харрисон"
+ },
+ {
+  "id": "person-930649",
+  "text": "ХАРУКИ МУРАКАМИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Haruki Murakami",
+  "sourceTitleRu": "Мураками, Харуки"
+ },
+ {
+  "id": "person-930650",
+  "text": "ХЕЛЕН МИРРЕН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Helen Mirren",
+  "sourceTitleRu": "Миррен, Хелен"
+ },
+ {
+  "id": "person-930651",
+  "text": "ХЕЛЕНА БОНЭМ КАРТЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Helena Bonham Carter",
+  "sourceTitleRu": "Бонэм Картер, Хелена"
+ },
+ {
+  "id": "person-930652",
+  "text": "ХЕРБИ ХЭНКОК",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Herbie Hancock",
+  "sourceTitleRu": "Хэнкок, Херби"
+ },
+ {
+  "id": "person-930653",
+  "text": "ХИЛЛАРИ КЛИНТОН",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hillary Rodham Clinton",
+  "sourceTitleRu": "Клинтон, Хиллари"
+ },
+ {
+  "id": "person-930654",
+  "text": "ХОАКИН ФЕНИКС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Joaquin Phoenix",
+  "sourceTitleRu": "Феникс, Хоакин"
+ },
+ {
+  "id": "person-930655",
+  "text": "ХОРХЕ ЛУИС БОРХЕС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jorge Luis Borges",
+  "sourceTitleRu": "Борхес, Хорхе Луис"
+ },
+ {
+  "id": "person-930656",
+  "text": "ХОСЕ КАРРЕРАС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "José Carreras",
+  "sourceTitleRu": "Каррерас, Хосе"
+ },
+ {
+  "id": "person-930657",
+  "text": "ХУАН МАНУЭЛЬ ФАНХИО",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Juan Manuel Fangio",
+  "sourceTitleRu": "Фанхио, Хуан Мануэль"
+ },
+ {
+  "id": "person-930658",
+  "text": "ХУЛИО ИГЛЕСИАС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Julio Iglesias",
+  "sourceTitleRu": "Иглесиас, Хулио"
+ },
+ {
+  "id": "person-930659",
+  "text": "ХУЛИО КОРТАСАР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Julio Cortázar",
+  "sourceTitleRu": "Кортасар, Хулио"
+ },
+ {
+  "id": "person-930660",
+  "text": "ХЬЮ ГРАНТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hugh Grant",
+  "sourceTitleRu": "Грант, Хью"
+ },
+ {
+  "id": "person-930661",
+  "text": "ХЬЮ ДЖЕКМАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hugh Jackman",
+  "sourceTitleRu": "Джекман, Хью"
+ },
+ {
+  "id": "person-930662",
+  "text": "ХЬЮ ЛОРИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hugh Laurie",
+  "sourceTitleRu": "Лори, Хью"
+ },
+ {
+  "id": "person-930663",
+  "text": "ЧАК БЕРРИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chuck Berry",
+  "sourceTitleRu": "Берри, Чак"
+ },
+ {
+  "id": "person-930664",
+  "text": "ЧАК НОРРИС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chuck Norris",
+  "sourceTitleRu": "Норрис, Чак"
+ },
+ {
+  "id": "person-930665",
+  "text": "ЧАК ПАЛАНИК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chuck Palahniuk",
+  "sourceTitleRu": "Паланик, Чак"
+ },
+ {
+  "id": "person-930666",
+  "text": "ЧАРЛЬЗ БУКОВСКИ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Charles Bukowski",
+  "sourceTitleRu": "Буковски, Чарльз"
+ },
+ {
+  "id": "person-930667",
+  "text": "ЧАРЛЬЗ ДИККЕНС",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Charles Dickens",
+  "sourceTitleRu": "Диккенс, Чарльз"
+ },
+ {
+  "id": "person-930668",
+  "text": "ЧАРЛЬЗ ЛИНДБЕРГ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Charles Lindbergh",
+  "sourceTitleRu": "Линдберг, Чарльз"
+ },
+ {
+  "id": "person-930669",
+  "text": "ЧЕВИ ЧЕЙЗ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chevy Chase",
+  "sourceTitleRu": "Чейз, Чеви"
+ },
+ {
+  "id": "person-930670",
+  "text": "ЧЕТ БЕЙКЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chet Baker",
+  "sourceTitleRu": "Бейкер, Чет"
+ },
+ {
+  "id": "person-930671",
+  "text": "ЧЖАН ЦЗЫИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Zhang Ziyi",
+  "sourceTitleRu": "Чжан Цзыи"
+ },
+ {
+  "id": "person-930672",
+  "text": "ЧОУ ЮНЬФАТ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Chow Yun-fat",
+  "sourceTitleRu": "Чоу Юньфат"
+ },
+ {
+  "id": "person-930673",
+  "text": "ШАДЕ АДУ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sade Adu",
+  "sourceTitleRu": "Аду, Шаде"
+ },
+ {
+  "id": "person-930674",
+  "text": "ШАКИРА",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Shakira",
+  "sourceTitleRu": "Шакира"
+ },
+ {
+  "id": "person-930675",
+  "text": "ШАНАЙЯ ТВЕЙН",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Shania Twain",
+  "sourceTitleRu": "Шанайя Твейн"
+ },
+ {
+  "id": "person-930676",
+  "text": "ШАРЛИЗ ТЕРОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Charlize Theron",
+  "sourceTitleRu": "Терон, Шарлиз"
+ },
+ {
+  "id": "person-930677",
+  "text": "ШАРЛОТТА БРОНТЕ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Charlotte Brontë",
+  "sourceTitleRu": "Бронте, Шарлотта"
+ },
+ {
+  "id": "person-930678",
+  "text": "ШАРЛЬ АЗНАВУР",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Charles Aznavour",
+  "sourceTitleRu": "Шарль Азнавур"
+ },
+ {
+  "id": "person-930679",
+  "text": "ШАРЛЬ БОДЛЕР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Charles Baudelaire",
+  "sourceTitleRu": "Бодлер, Шарль"
+ },
+ {
+  "id": "person-930680",
+  "text": "ШАХРУХ ХАН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Shah Rukh Khan",
+  "sourceTitleRu": "Хан, Шахрух"
+ },
+ {
+  "id": "person-930681",
+  "text": "ШЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Cher",
+  "sourceTitleRu": "Шер"
+ },
+ {
+  "id": "person-930682",
+  "text": "ШИРЛИ ТЕМПЛ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Shirley Temple",
+  "sourceTitleRu": "Темпл, Ширли"
+ },
+ {
+  "id": "person-930683",
+  "text": "ШОН КОННЕРИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sean Connery",
+  "sourceTitleRu": "Коннери, Шон"
+ },
+ {
+  "id": "person-930684",
+  "text": "ШОН ПЕНН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sean Penn",
+  "sourceTitleRu": "Пенн, Шон"
+ },
+ {
+  "id": "person-930685",
+  "text": "ШЭРОН СТОУН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Sharon Stone",
+  "sourceTitleRu": "Стоун, Шэрон"
+ },
+ {
+  "id": "person-930686",
+  "text": "ЭВАРИСТ ГАЛУА",
+  "category": "science",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Évariste Galois",
+  "sourceTitleRu": "Галуа, Эварист"
+ },
+ {
+  "id": "person-930687",
+  "text": "ЭГОН ШИЛЕ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Egon Schiele",
+  "sourceTitleRu": "Шиле, Эгон"
+ },
+ {
+  "id": "person-930688",
+  "text": "ЭДВАРД МУНК",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Edvard Munch",
+  "sourceTitleRu": "Мунк, Эдвард"
+ },
+ {
+  "id": "person-930689",
+  "text": "ЭДВАРД НОРТОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Edward Norton",
+  "sourceTitleRu": "Нортон, Эдвард"
+ },
+ {
+  "id": "person-930690",
+  "text": "ЭДВАРД ХОППЕР",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Edward Hopper",
+  "sourceTitleRu": "Хоппер, Эдвард"
+ },
+ {
+  "id": "person-930691",
+  "text": "ЭДГАР АЛЛАН ПО",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Edgar Allan Poe",
+  "sourceTitleRu": "По, Эдгар Аллан"
+ },
+ {
+  "id": "person-930692",
+  "text": "ЭДГАР ДЕГА",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Edgar Degas",
+  "sourceTitleRu": "Дега, Эдгар"
+ },
+ {
+  "id": "person-930693",
+  "text": "ЭДДИ МЕРФИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Eddie Murphy",
+  "sourceTitleRu": "Мерфи, Эдди"
+ },
+ {
+  "id": "person-930694",
+  "text": "ЭДИТ ПИАФ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Édith Piaf",
+  "sourceTitleRu": "Пиаф, Эдит"
+ },
+ {
+  "id": "person-930695",
+  "text": "ЭДУАРД МАНЕ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Édouard Manet",
+  "sourceTitleRu": "Мане, Эдуард"
+ },
+ {
+  "id": "person-930696",
+  "text": "ЭЙИТИРО ОДА",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Eiichiro Oda",
+  "sourceTitleRu": "Ода, Эйитиро"
+ },
+ {
+  "id": "person-930697",
+  "text": "ЭКСЛ РОУЗ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Axl Rose",
+  "sourceTitleRu": "Эксл Роуз"
+ },
+ {
+  "id": "person-930698",
+  "text": "ЭЛВИС ПРЕСЛИ",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Elvis Presley",
+  "sourceTitleRu": "Пресли, Элвис"
+ },
+ {
+  "id": "person-930699",
+  "text": "ЭЛИЗАБЕТ ТЕЙЛОР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Elizabeth Taylor",
+  "sourceTitleRu": "Тейлор, Элизабет"
+ },
+ {
+  "id": "person-930700",
+  "text": "ЭЛИС КУПЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Alice Cooper",
+  "sourceTitleRu": "Элис Купер"
+ },
+ {
+  "id": "person-930701",
+  "text": "ЭЛЛА ФИЦДЖЕРАЛЬД",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Ella Fitzgerald",
+  "sourceTitleRu": "Фицджеральд, Элла"
+ },
+ {
+  "id": "person-930702",
+  "text": "ЭЛЛЕН БЁРСТИН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ellen Burstyn",
+  "sourceTitleRu": "Эллен Бёрстин"
+ },
+ {
+  "id": "person-930703",
+  "text": "ЭЛТОН ДЖОН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Elton John",
+  "sourceTitleRu": "Элтон Джон"
+ },
+ {
+  "id": "person-930704",
+  "text": "ЭЛЬ ГРЕКО",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "El Greco",
+  "sourceTitleRu": "Эль Греко"
+ },
+ {
+  "id": "person-930705",
+  "text": "ЭМИ УАЙНХАУС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Amy Winehouse",
+  "sourceTitleRu": "Уайнхаус, Эми"
+ },
+ {
+  "id": "person-930706",
+  "text": "ЭМИЛИ БРОНТЕ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Emily Brontë",
+  "sourceTitleRu": "Бронте, Эмили"
+ },
+ {
+  "id": "person-930707",
+  "text": "ЭМИЛИ ДИКИНСОН",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Emily Dickinson",
+  "sourceTitleRu": "Дикинсон, Эмили"
+ },
+ {
+  "id": "person-930708",
+  "text": "ЭМИЛЬ ЗОЛЯ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Émile Zola",
+  "sourceTitleRu": "Золя, Эмиль"
+ },
+ {
+  "id": "person-930709",
+  "text": "ЭМИНЕМ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Eminem",
+  "sourceTitleRu": "Эминем"
+ },
+ {
+  "id": "person-930710",
+  "text": "ЭМИР КУСТУРИЦА",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Emir Kusturica",
+  "sourceTitleRu": "Кустурица, Эмир"
+ },
+ {
+  "id": "person-930711",
+  "text": "ЭММА СТОУН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Emma Stone",
+  "sourceTitleRu": "Стоун, Эмма"
+ },
+ {
+  "id": "person-930712",
+  "text": "ЭММА УОТСОН",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Emma Watson",
+  "sourceTitleRu": "Уотсон, Эмма"
+ },
+ {
+  "id": "person-930713",
+  "text": "ЭММИ НЁТЕР",
+  "category": "science",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Emmy Noether",
+  "sourceTitleRu": "Нётер, Эмми"
+ },
+ {
+  "id": "person-930714",
+  "text": "ЭНГ ЛИ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ang Lee",
+  "sourceTitleRu": "Ли, Энг"
+ },
+ {
+  "id": "person-930715",
+  "text": "ЭНДРЮ ГАРФИЛД",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Andrew Garfield",
+  "sourceTitleRu": "Гарфилд, Эндрю"
+ },
+ {
+  "id": "person-930716",
+  "text": "ЭНДРЮ ЛЛОЙД УЭББЕР",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Andrew Lloyd Webber",
+  "sourceTitleRu": "Ллойд Уэббер, Эндрю"
+ },
+ {
+  "id": "person-930717",
+  "text": "ЭНН БРОНТЕ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Anne Brontë",
+  "sourceTitleRu": "Бронте, Энн"
+ },
+ {
+  "id": "person-930718",
+  "text": "ЭНН ХЭТЭУЭЙ",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Anne Hathaway",
+  "sourceTitleRu": "Хэтэуэй, Энн"
+ },
+ {
+  "id": "person-930719",
+  "text": "ЭННИ ЛЕЙБОВИЦ",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Annie Leibovitz",
+  "sourceTitleRu": "Лейбовиц, Энни"
+ },
+ {
+  "id": "person-930720",
+  "text": "ЭННИ ЛЕННОКС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Annie Lennox",
+  "sourceTitleRu": "Леннокс, Энни"
+ },
+ {
+  "id": "person-930721",
+  "text": "ЭННИО МОРРИКОНЕ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Ennio Morricone",
+  "sourceTitleRu": "Морриконе, Эннио"
+ },
+ {
+  "id": "person-930722",
+  "text": "ЭНРИКЕ ИГЛЕСИАС",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Enrique Iglesias",
+  "sourceTitleRu": "Иглесиас, Энрике"
+ },
+ {
+  "id": "person-930723",
+  "text": "ЭНРИКО КАРУЗО",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Enrico Caruso",
+  "sourceTitleRu": "Карузо, Энрико"
+ },
+ {
+  "id": "person-930724",
+  "text": "ЭНРИКО ФЕРМИ",
+  "category": "science",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Enrico Fermi",
+  "sourceTitleRu": "Ферми, Энрико"
+ },
+ {
+  "id": "person-930725",
+  "text": "ЭНСЕЛ АДАМС",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ansel Adams",
+  "sourceTitleRu": "Адамс, Энсел"
+ },
+ {
+  "id": "person-930726",
+  "text": "ЭНТОНИ ХОПКИНС",
+  "category": "cinema",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Anthony Hopkins",
+  "sourceTitleRu": "Хопкинс, Энтони"
+ },
+ {
+  "id": "person-930727",
+  "text": "ЭРИК АБИДАЛЬ",
+  "category": "sport",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Éric Abidal",
+  "sourceTitleRu": "Абидаль, Эрик"
+ },
+ {
+  "id": "person-930728",
+  "text": "ЭРИК БАНА",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Eric Bana",
+  "sourceTitleRu": "Бана, Эрик"
+ },
+ {
+  "id": "person-930729",
+  "text": "ЭРИК КЛЭПТОН",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Eric Clapton",
+  "sourceTitleRu": "Клэптон, Эрик"
+ },
+ {
+  "id": "person-930730",
+  "text": "ЭРИХ КЕСТНЕР",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Erich Kästner",
+  "sourceTitleRu": "Кестнер, Эрих"
+ },
+ {
+  "id": "person-930731",
+  "text": "ЭРИХ МАРИЯ РЕМАРК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Erich Maria Remarque",
+  "sourceTitleRu": "Ремарк, Эрих Мария"
+ },
+ {
+  "id": "person-930732",
+  "text": "ЭРИХ ХОНЕККЕР",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Erich Honecker",
+  "sourceTitleRu": "Хонеккер, Эрих"
+ },
+ {
+  "id": "person-930733",
+  "text": "ЭРНАН КОРТЕС",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Hernán Cortés",
+  "sourceTitleRu": "Кортес, Эрнан"
+ },
+ {
+  "id": "person-930734",
+  "text": "ЭРНЕСТ ХЕМИНГУЭЙ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Ernest Hemingway",
+  "sourceTitleRu": "Хемингуэй, Эрнест"
+ },
+ {
+  "id": "person-930735",
+  "text": "ЭРОС РАМАЗОТТИ",
+  "category": "music",
+  "prospectiveYesnoTier": 1,
+  "sourceTitleEn": "Eros Ramazzotti",
+  "sourceTitleRu": "Рамазотти, Эрос"
+ },
+ {
+  "id": "person-930736",
+  "text": "ЭЭРО СААРИНЕН",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Eero Saarinen",
+  "sourceTitleRu": "Сааринен, Ээро"
+ },
+ {
+  "id": "person-930737",
+  "text": "ЮЗЕФ ПИЛСУДСКИЙ",
+  "category": "history",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Józef Piłsudski",
+  "sourceTitleRu": "Пилсудский, Юзеф"
+ },
+ {
+  "id": "person-930738",
+  "text": "ЮКИО МИСИМА",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Yukio Mishima",
+  "sourceTitleRu": "Юкио Мисима"
+ },
+ {
+  "id": "person-930739",
+  "text": "ЮЛ БРИННЕР",
+  "category": "cinema",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Yul Brynner",
+  "sourceTitleRu": "Бриннер, Юл"
+ },
+ {
+  "id": "person-930740",
+  "text": "ЮЛИАН ТУВИМ",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Julian Tuwim",
+  "sourceTitleRu": "Тувим, Юлиан"
+ },
+ {
+  "id": "person-930741",
+  "text": "ЯН ВЕРМЕЕР",
+  "category": "arts",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Johannes Vermeer",
+  "sourceTitleRu": "Вермеер, Ян"
+ },
+ {
+  "id": "person-930742",
+  "text": "ЯННИ ХРИСОМАЛЛИС",
+  "category": "music",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Yanni",
+  "sourceTitleRu": "Хрисомаллис, Янни"
+ },
+ {
+  "id": "person-930743",
+  "text": "ЯРОСЛАВ ГАШЕК",
+  "category": "literature",
+  "prospectiveYesnoTier": 2,
+  "sourceTitleEn": "Jaroslav Hašek",
+  "sourceTitleRu": "Гашек, Ярослав"
+ }
+]

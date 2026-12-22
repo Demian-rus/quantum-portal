@@ -13,7 +13,7 @@ jobs:
         with: {node-version: '22'}
       - run: node --test party-game/tests/task042b.test.cjs server/quip-dictionary/tests/*.test.cjs
   mobile:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix: {engine: [chromium, webkit]}

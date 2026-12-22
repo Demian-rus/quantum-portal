@@ -105,6 +105,9 @@ module.exports=async function rulesGuide(browser,url){
    assert.equal(await page.locator('.site-shell').evaluate(el=>el.inert),false);
    assert.deepEqual(await snap(page),before);
    await page.locator('#preferences-rules').click();assert.equal(await page.locator('#rules-card').getAttribute('data-page'),'general');
+   // CSS touch arbitration is bounded by the scroller: the parent card alone is not enough.
+   const copyGestures=await page.locator('.rules-copy').evaluate(el=>getComputedStyle(el).touchAction.split(/\s+/).sort());
+   assert.deepEqual(copyGestures,['pan-y','pinch-zoom'],'Keep native vertical scroll/zoom without claiming horizontal page drags');
    const cdp=await context.newCDPSession(page),box=await page.locator('.rules-copy').boundingBox();
    const y=box.y+Math.min(65,box.height/2),right=box.x+box.width-20,left=box.x+20;
    await gesture(cdp,{x:right,y},{x:left,y:y+4});assert.equal(await page.locator('#rules-card').getAttribute('data-page'),'talk');

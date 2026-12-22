@@ -12,6 +12,10 @@ function updateReportFlag(){
  button.hidden=!available;button.disabled=!available;button.tabIndex=available?0:-1;
  button.setAttribute('aria-hidden',String(!available));
 }
+const hiddenReportTarget='Задание скрыто. Замечание относится к выбранной карточке.';
+function coverCurrentReportText(){
+ if(reportView.currentRound&&!$('report-backdrop').hidden)$('report-target').textContent=hiddenReportTarget;
+}
 function openReportPanel(){
  reportView.focus=document.activeElement;$('report-backdrop').hidden=false;
  document.querySelector('.site-shell').inert=true;$('report-close').focus({preventScroll:true});
@@ -21,7 +25,7 @@ function closeReportPanel(){
  let released=false;
  try{released=releaseFeedbackTimer();}catch(error){setReportError(error);return false;}
  $('report-backdrop').hidden=true;document.querySelector('.site-shell').inert=false;
- reportView.item=null;reportView.focus=null;
+ reportView.item=null;reportView.focus=null;reportView.currentRound=false;$('report-target').textContent='';
  if(released)render();
  let target=feedback?document.querySelector('[data-feedback="'+feedback+'"]'):focus;
  if(!target?.isConnected||target===document.body||!target.getClientRects().length)target=document.querySelector('[data-feedback="report"]')||(!$('report-card').hidden?$('report-card'):$('exit-game'));
@@ -29,11 +33,11 @@ function closeReportPanel(){
  return true;
 }
 function setReportError(error){$('report-error').textContent=error?.message||String(error||'');}
-function openCardReport(item,{hidden=false}={}){
+function openCardReport(item,{hidden=false,currentRound=false}={}){
  if(!item)return;
- reportView.item=JSON.parse(JSON.stringify(item));reportView.existing=null;reportView.editing=false;
+ reportView.currentRound=currentRound;reportView.item=JSON.parse(JSON.stringify(item));reportView.existing=null;reportView.editing=false;
  $('report-title').textContent='ПОЧЕМУ НЕ НРАВИТСЯ ЗАДАНИЕ?';$('report-list').hidden=true;$('report-editor').hidden=false;
- $('report-target').textContent=hidden?'Задание скрыто. Замечание относится к выбранной карточке.':item.text;
+ $('report-target').textContent=hidden?hiddenReportTarget:item.text;
  const level={easy:'Лёгкое',medium:'Среднее',hard:'Сложное'};
  $('report-context').textContent=[item.context==='tiebreak'?'Решающий вопрос':getMode(item.modeId)?.title||'Задание',item.methodId?getMode(item.methodId)?.title:null,level[item.difficulty],item.cardId===null?'Задание из ранее начатой партии':null].filter(Boolean).join(' · ');
  $('report-timer-notice').hidden=!game?.current?.feedbackHold;
@@ -54,7 +58,8 @@ function openCurrentCardReport(){
   if(!currentReportItem(game))return;
   const trigger=document.activeElement;
   const held=holdFeedbackTimer();
-  openCardReport(currentReportItem(game),{hidden:!!game?.current&&game.current.question==null&&!game.current.visible&&game.phase!=='judge'});
+  const privateTask=!!game?.current&&game.current.question==null&&game.phase!=='tiebreak';
+  openCardReport(currentReportItem(game),{currentRound:privateTask,hidden:privateTask&&(taskIsCovered()||document.hidden||!game.current.visible&&game.phase!=='judge')});
   reportView.focus=trigger;
   if(held)render();
  }

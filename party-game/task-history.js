@@ -9,6 +9,29 @@ function taskRecordKeys(record){
  if(record.meta?.equivalenceKey)keys.push(domain+':equiv:'+normalizeTaskText(record.meta.equivalenceKey));
  return keys;
 }
+// Only immutable plain data may use this selector cache. Unusual inputs keep the
+// original lazy field-access order (e.g. a question does not read fallback text).
+// Public taskRecordKeys still returns a fresh array; no cache is persisted.
+const selectionKeyCache=new WeakMap();
+function hasSelectionData(obj,fields){
+ if(obj===null||typeof obj!=='object'||!Object.isFrozen(obj))return false;
+ const proto=Object.getPrototypeOf(obj);if(proto!==null&&proto!==Object.prototype)return false;
+ return fields.every(name=>{
+  const d=Object.getOwnPropertyDescriptor(obj,name);
+  return d?Object.hasOwn(d,'value'):!(name in obj);
+ });
+}
+function immutableSelectionParts(record){
+ const hit=selectionKeyCache.get(record);if(hit)return hit;
+ if(!hasSelectionData(record,['id','text','question','type','meta']))return null;
+ const {id,text,question,type,meta}=record;
+ if(meta!=null&&!hasSelectionData(meta,['equivalenceKey']))return null;
+ if(typeof id!=='string'||[text,question,type,meta?.equivalenceKey].some(v=>v!=null&&typeof v!=='string'))return null;
+ const keys=Object.freeze(taskRecordKeys(record)),key=keys[1];
+ const parts=Object.freeze({keys,normalizedText:key.slice(key.indexOf(':text:')+6)});
+ selectionKeyCache.set(record,parts);return parts;
+}
+function selectionRecordKeys(record){return immutableSelectionParts(record)?.keys??taskRecordKeys(record);}
 function freshTaskMemory(){return {version:1,nextPartyId:1,parties:[],seen:[]};}
 function validateHistoryKeys(keys,policy=QUIP_TASK_HISTORY_POLICIES[1]){
  if(!Array.isArray(keys)||keys.length>policy.maxKeys||new Set(keys).size!==keys.length||keys.some(k=>typeof k!=='string'||!k||k.length>policy.maxKeyLength))throw Error('Invalid task-history keys');
@@ -45,7 +68,7 @@ function rememberTaskKeys(history,keys){
  const selected=new Set(keys),seen=history.seen.filter(key=>!selected.has(key));seen.push(...selected);validateHistoryKeys(seen);
  return {...history,seen};
 }
-function selectHistoryRecord(pool,history,memory,{random=Math.random,excludedKeys=[],onExhaustion='oldest',keysFor=taskRecordKeys}={}){
+function selectHistoryRecord(pool,history,memory,{random=Math.random,excludedKeys=[],onExhaustion='oldest',keysFor=selectionRecordKeys}={}){
  validateHistoryKeys(history.seen);validateTaskMemory(memory);
  const excluded=new Set(excludedKeys),rank=new Map(history.seen.map((key,index)=>[key,index]));
  const candidates=pool.map(record=>({record,keys:keysFor(record)})).filter(candidate=>!candidate.keys.some(key=>excluded.has(key)));

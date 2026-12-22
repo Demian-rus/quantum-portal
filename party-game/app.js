@@ -107,13 +107,15 @@ function toast(message) {
 // Presentation only. Never write a different deadline, prompt or visible bit to a save.
 let coveredTask=null;
 function taskIsCovered(){
-  return !!game?.current && coveredTask===game.current;
+  // Timer holds replace current; team transactions may even replace game.
+  return !!game?.current && coveredTask?.match===(game.matchId||game) && coveredTask.round===game.roundIndex;
 }
 function coverCurrentTask(){
   if(!game?.current||game.current.modeId==='approx'||!['task','play','countdown','judge'].includes(game.phase))return;
-  coveredTask=game.current;
+  coveredTask={match:game.matchId||game,round:game.roundIndex};
+  coverCurrentReportText();
   const card=$('play-content').querySelector?.('.challenge-card');
-  if(card)card.outerHTML=taskMarkup(true);
+  if(card?.getAttribute('aria-pressed')==='true')card.outerHTML=taskMarkup(true);
   const answer=$('play-content').querySelector?.('.judge-copy .score-note b');
   if(answer)answer.textContent='Задание скрыто';
 }
@@ -355,12 +357,15 @@ function setupEvents() {
   $('rules-backdrop').addEventListener('click',event=>{if(event.target.id==='rules-backdrop')closeRules();});
   setupRulesGuide();
   document.addEventListener('keydown',rulesKeydown);
-  // Disallow native Android selection handles and context menus on every scene,
-  // including settings buttons. Keyboard editing of team names still works.
-  document.addEventListener('selectstart',event=>{if(event.target.id!=='report-comment'&&!event.target.matches?.('.team-title'))event.preventDefault();});
-  document.addEventListener('contextmenu',event=>{if(event.target.id!=='report-comment')event.preventDefault();});
+  // Keep the game surface free of selection handles, but preserve native
+  // select/copy/paste and correction menus in the actual editing fields.
+  const textEditor='textarea,input:not([type]),input:is([type=text],[type=search],[type=url],[type=email],[type=tel],[type=number])';
+  for(const type of ['selectstart','contextmenu'])document.addEventListener(type,event=>{
+    if(!event.target.matches?.(textEditor))event.preventDefault();
+  });
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&game?.phase==='play')tick();
+    // In menus, Continue owns reconciliation; a visibility event must not navigate.
+    if(!document.hidden&&activeScene==='game'&&game?.phase==='play')tick();
   });
 }
 function boot() {

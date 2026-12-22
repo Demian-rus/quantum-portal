@@ -50,7 +50,11 @@ function archiveCurrentTaskHistory(){
 function chooseRememberedTask(pool,excluded=[]){
  const excludedText=new Set(excluded.map(normalizeTaskText));
  const excludedKeys=[...excludedText].map(key=>'prompt:text:'+key);
- for(const row of pool)if(excludedText.has(normalizeTaskText(row.question??row.text)))excludedKeys.push(...taskRecordKeys(row));
+ // For non-catalog inputs even an empty exclusion set keeps the original accessor reads.
+ for(const row of pool){
+  const cached=immutableSelectionParts(row);
+  if(excludedText.has(cached?cached.normalizedText:normalizeTaskText(row.question??row.text)))excludedKeys.push(...(cached?cached.keys:taskRecordKeys(row)));
+ }
  const selected=selectHistoryRecord(pool,game.taskHistory,taskMemory,{excludedKeys});
  game.taskHistory=selected.history;return selected.record;
 }

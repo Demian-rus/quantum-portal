@@ -13,7 +13,7 @@ const {normalizeSilentSave,hunks}=require('./_contracts/silent-save/source-contr
 const read=f=>fs.readFileSync('party-game/'+f,'utf8').replaceAll('\r\n','\n');
 test('Silent save release restores the exact reviewed v122 sources and rejects unrelated edits',()=>{
  for(const file of new Set(hunks.map(h=>h.file))){
-  const src=read(file),base=normalizeSilentSave(src);assert.equal(checksum(base),baselineHashes[file],file);
+  const src=require('./_contracts/ge01-infra/source-contract.cjs').normalizeInfra(read(file)),base=normalizeSilentSave(src);assert.equal(checksum(base),baselineHashes[file],file);
   assert.equal(normalizeSilentSave(src),base,file);
   assert.equal(normalizeSilentSave(base),base,file);
   for(const h of hunks.filter(h=>h.file===file)){

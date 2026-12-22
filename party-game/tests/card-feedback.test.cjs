@@ -6,7 +6,7 @@ const {createSimulation}=require('../scripts/game-simulation.cjs');
 const item={cardId:'word-feedback-1',pack:{id:'general',version:13},context:'round',modeId:'talk',methodId:null,difficulty:'easy',text:'Мачта'};
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('feedback: ordinary timer controller is byte-exact after removing only five hold guards',()=>{
- const current=fs.readFileSync(path.join(__dirname,'../timer-controller.js'),'utf8');
+ const current=require('./_contracts/ge01-engine/source-contract.cjs').normalizeEngine(fs.readFileSync(path.join(__dirname,'../timer-controller.js'),'utf8'));
  assert.equal((current.match(/\|\|game\.current\??\.feedbackHold/g)||[]).length,5);
  const original=current.replaceAll('||game.current.feedbackHold','').replaceAll('||game.current?.feedbackHold','');
  assert.equal(original,execFileSync('git',['show','959017bf33c5bb8a8fd08ba047ad99c82682e32d:party-game/timer-controller.js'],{encoding:'utf8'}));

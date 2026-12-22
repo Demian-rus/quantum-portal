@@ -1,3 +1,6 @@
+/* Touch arbitration stops at this inner scroller, not the surrounding rules card. */
+.rules-copy{touch-action:pan-y pinch-zoom}
+
 /* TASK034 B: local flow/scroll corrections. No app scaling or game state. */
 /* Keep the approved menu's top, width, buttons and artwork. Its lower bound
    reserves the separate Other Games control, even after a saved team appears. */
@@ -75,3 +78,8 @@
 /* TASK035: the existing ring is also a keyboard control; outline does not change layout. */
 .timer-ring[role="button"]{cursor:pointer}
 .timer-ring[role="button"]:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+
+/* Text fields are the exception to the application's no-selection surface. */
+textarea,input:not([type]),input:is([type=text],[type=search],[type=url],[type=email],[type=tel],[type=number]){
+  -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;
+}

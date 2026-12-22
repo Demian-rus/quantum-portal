@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "edition": "QUIP editorial v4, original append-only special delta",
+  "runtimeInputs": [
+    "songs.json",
+    "numbers.json"
+  ],
+  "editorialOnly": [
+    "songs-evidence.json",
+    "numbers-evidence.json"
+  ],
+  "music": {
+    "originalPrompts": "Single-word themes and short established phrases. Examples are two distinct songs by distinct credited artists, not excerpts quoted from lyrics.",
+    "data": {
+      "source": "Wikidata",
+      "license": "CC0 1.0",
+      "documentation": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "properties": "P31 song or single, P175 performer, P407 language; P407 album language for tracklist-only references."
+    },
+    "tracklists": {
+      "source": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "attribution": "Each referenced language edition and fixed page revision is supplied as examples[].source. The revision links to the original page and author history. Only short track titles and performer names are recorded as factual references; no article prose, album artwork, audio or lyrics."
+    },
+    "scope": "A Wikidata work reference records the language of that song or single. For a fixed Wikipedia track-list reference, languageSource records the parent release's single declared language; it is supporting evidence, not a linguistic annotation of every line of that recording. Ambiguous materials, instrumentals marked in context and non-song/bonus lists were filtered.",
+    "directChecks": "For CHECK, individual artist/label catalogue entries and language references are linked directly; no lyrics, audio or media are copied. The references for this specific theme do not rely on missing Wikidata P407 values."
+  },
+  "numbers": {
+    "authorCalculation": "Original, self-contained question; evidence contains a check expression. All other rows give the specific fact or primary publication in numbers-evidence.json, with units/rounding in the question where needed.",
+    "worldBank": {
+      "source": "World Bank, World Development Indicators. Indicator, country and fixed year are given per row; primary agencies credited by World Bank (including ITU).",
+      "license": "CC BY 4.0 as designated for WDI; see indicator metadata and stated third-party terms.",
+      "catalog": "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "elementFacts": {
+      "source": "NIH NCBI PubChem individual element records, via IUPAC Chemistry Data Cookbook open factual tables.",
+      "documentation": "https://iupac.github.io/WFChemCookbook/datasources/pubchem_ptable.html",
+      "scope": "Only individual reference values, original wording and computations; no third-party text or full table."
+    },
+    "otherSources": "Small selections of numerical facts from the organisations responsible for the measurements, events or exhibits; source links are attached per ID. No blanket licence is asserted for those sites. Their illustrations, photographs, scores, recordings and prose have not been imported."
+  }
+}

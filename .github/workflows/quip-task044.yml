@@ -13,7 +13,7 @@ jobs:
         with: {node-version: '22'}
       - run: node --test party-game/tests/task044.test.cjs
   text-layout:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix: {engine: [chromium, webkit]}
@@ -36,7 +36,7 @@ jobs:
           path: artifacts/quip-task044/rounds
           if-no-files-found: error
   start:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

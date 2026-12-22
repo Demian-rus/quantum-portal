@@ -1,0 +1,72 @@
+[
+  {
+    "file": "app.js",
+    "before": "  return !!game?.current && coveredTask===game.current;\n",
+    "after": "  // Timer holds replace current; team transactions may even replace game.\n  return !!game?.current && coveredTask?.match===(game.matchId||game) && coveredTask.round===game.roundIndex;\n"
+  },
+  {
+    "file": "app.js",
+    "before": "  coveredTask=game.current;\n",
+    "after": "  coveredTask={match:game.matchId||game,round:game.roundIndex};\n  coverCurrentReportText();\n"
+  },
+  {
+    "file": "app.js",
+    "before": "  if(card)card.outerHTML=taskMarkup(true);\n",
+    "after": "  if(card?.getAttribute('aria-pressed')==='true')card.outerHTML=taskMarkup(true);\n"
+  },
+  {
+    "file": "app.js",
+    "before": "  // Disallow native Android selection handles and context menus on every scene,\n  // including settings buttons. Keyboard editing of team names still works.\n  document.addEventListener('selectstart',event=>{if(event.target.id!=='report-comment'&&!event.target.matches?.('.team-title'))event.preventDefault();});\n  document.addEventListener('contextmenu',event=>{if(event.target.id!=='report-comment')event.preventDefault();});\n",
+    "after": "  // Keep the game surface free of selection handles, but preserve native\n  // select/copy/paste and correction menus in the actual editing fields.\n  const textEditor='textarea,input:not([type]),input:is([type=text],[type=search],[type=url],[type=email],[type=tel],[type=number])';\n  for(const type of ['selectstart','contextmenu'])document.addEventListener(type,event=>{\n    if(!event.target.matches?.(textEditor))event.preventDefault();\n  });\n"
+  },
+  {
+    "file": "card-reports-view.js",
+    "before": "",
+    "after": "const hiddenReportTarget='Задание скрыто. Замечание относится к выбранной карточке.';\nfunction coverCurrentReportText(){\n if(reportView.currentRound&&!$('report-backdrop').hidden)$('report-target').textContent=hiddenReportTarget;\n}\n"
+  },
+  {
+    "file": "card-reports-view.js",
+    "before": " reportView.item=null;reportView.focus=null;\n",
+    "after": " reportView.item=null;reportView.focus=null;reportView.currentRound=false;$('report-target').textContent='';\n"
+  },
+  {
+    "file": "card-reports-view.js",
+    "before": "function openCardReport(item,{hidden=false}={}){\n",
+    "after": "function openCardReport(item,{hidden=false,currentRound=false}={}){\n"
+  },
+  {
+    "file": "card-reports-view.js",
+    "before": " reportView.item=JSON.parse(JSON.stringify(item));reportView.existing=null;reportView.editing=false;\n",
+    "after": " reportView.currentRound=currentRound;reportView.item=JSON.parse(JSON.stringify(item));reportView.existing=null;reportView.editing=false;\n"
+  },
+  {
+    "file": "card-reports-view.js",
+    "before": " $('report-target').textContent=hidden?'Задание скрыто. Замечание относится к выбранной карточке.':item.text;\n",
+    "after": " $('report-target').textContent=hidden?hiddenReportTarget:item.text;\n"
+  },
+  {
+    "file": "card-reports-view.js",
+    "before": "  openCardReport(currentReportItem(game),{hidden:!!game?.current&&game.current.question==null&&!game.current.visible&&game.phase!=='judge'});\n",
+    "after": "  const privateTask=!!game?.current&&game.current.question==null&&game.phase!=='tiebreak';\n  openCardReport(currentReportItem(game),{currentRound:privateTask,hidden:privateTask&&(taskIsCovered()||document.hidden||!game.current.visible&&game.phase!=='judge')});\n"
+  },
+  {
+    "file": "index.html",
+    "before": "        <div class=\"play-card-head\"><span class=\"section-kicker\" id=\"play-step\">ПЕРЕДАЙТЕ ТЕЛЕФОН</span><button id=\"report-card\" class=\"report-card\" type=\"button\" aria-label=\"Сообщить о проблеме с заданием\" aria-haspopup=\"dialog\" aria-hidden=\"true\" tabindex=\"-1\" disabled hidden><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M5 21V3m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0\"/></svg></button><button id=\"exit-game\" type=\"button\" class=\"text-link\">В МЕНЮ</button></div>\n        <div class=\"play-inner\" id=\"play-content\" aria-live=\"polite\"></div>\n",
+    "after": "        <div class=\"play-card-head\"><span class=\"section-kicker\" id=\"play-step\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">ПЕРЕДАЙТЕ ТЕЛЕФОН</span><button id=\"report-card\" class=\"report-card\" type=\"button\" aria-label=\"Сообщить о проблеме с заданием\" aria-haspopup=\"dialog\" aria-hidden=\"true\" tabindex=\"-1\" disabled hidden><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M5 21V3m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0\"/></svg></button><button id=\"exit-game\" type=\"button\" class=\"text-link\">В МЕНЮ</button></div>\n        <div class=\"play-inner\" id=\"play-content\"></div>\n"
+  },
+  {
+    "file": "responsive-layout.css",
+    "before": "",
+    "after": "\n/* Text fields are the exception to the application's no-selection surface. */\ntextarea,input:not([type]),input:is([type=text],[type=search],[type=url],[type=email],[type=tel],[type=number]){\n  -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;\n}\n"
+  },
+  {
+    "file": "timer-view.js",
+    "before": "  timer.innerHTML=timerMarkup(remaining);\n",
+    "after": "  // Keep the text node: the dial advances at 10 Hz, but the digits (and\n  // assistive technology) need only the new second. No child-list churn or\n  // sizing-observer pass for a clock tick.\n  const label=timerMarkup(remaining),digits=timer.firstChild;\n  if(digits?.nodeType===3){if(digits.data!==label)digits.data=label;}\n  else if(timer.innerHTML!==label)timer.innerHTML=label;\n"
+  },
+  {
+    "file": "responsive-layout.css",
+    "before": "",
+    "after": "/* Touch arbitration stops at this inner scroller, not the surrounding rules card. */\n.rules-copy{touch-action:pan-y pinch-zoom}\n\n"
+  }
+]

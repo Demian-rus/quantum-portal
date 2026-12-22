@@ -1,0 +1,10 @@
+{
+  "./app.js?v=71": "./app.js?v=72",
+  "./card-reports-view.js?v=4": "./card-reports-view.js?v=5",
+  "./responsive-layout.css?v=2": "./responsive-layout.css?v=3",
+  "./timer-view.js?v=9": "./timer-view.js?v=10",
+  "./timer-controller.js?v=2": "./timer-controller.js?v=3",
+  "./session-restoration.js?v=15": "./session-restoration.js?v=16",
+  "task-history.js?v=1": "task-history.js?v=2",
+  "round-selection.js?v=9": "round-selection.js?v=10"
+}

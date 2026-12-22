@@ -19,10 +19,10 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
   const file='party-game/'+name;assert.equal((name==='round-selection.js'?withoutRiskDispatch(fs.readFileSync(path.join(root,file),'utf8')):normalizeTask032(fs.readFileSync(path.join(root,file),'utf8'))),git(['show',base+':'+file]));
  }
 });
-test('64 scripts match service-worker precache and inherited content URLs',()=>{
+test('66 scripts match service-worker precache and inherited content URLs',()=>{
  const html=fs.readFileSync(path.join(root,'party-game/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'party-game/sw.js'),'utf8');
  const scripts=[...html.matchAll(/<script src="\.\/([^?"/]+\.js)\?v=(\d+)"/g)].map(x=>'./'+x[1]+'?v='+x[2]);
- assert.equal(scripts.length,64);for(const s of scripts)assert.ok(sw.includes("'"+s+"'"),s);
- assert.match(sw,/const CACHE=\x27kvip-pwa-v123-20261222-silent\x27;/);
+ assert.equal(scripts.length,66);for(const s of scripts)assert.ok(sw.includes("'"+s+"'"),s);
+ assert.match(sw,/const CACHE=\x27kvip-pwa-v124-20261222-evolution\x27;/);
  for(const x of ['cards.js?v=12','content-packs.js?v=23']){assert.ok(html.includes(x));assert.ok(sw.includes(x));}
 });

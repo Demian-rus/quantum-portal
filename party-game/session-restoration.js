@@ -62,6 +62,20 @@ function restoreSession() {
     validateResultReview(candidate);
     validateGameRiskPlan(candidate);
   }catch{storageBlocked=true;return;}
+  // Validate the active state before advancing clocks or handing it to a view.
+  // Keep the historical rolling-without-a-chosen-card fallback below.
+  const c=candidate.current,phase=candidate.phase;
+  if(!['home','ready','rolling','task','countdown','play','judge','between','review','tiebreak','results'].includes(phase)){
+    blockSavedData('incompatible');return;
+  }
+  if(candidate.roundIndex<0||candidate.scores.length!==2||
+     !candidate.scores.every(n=>Number.isSafeInteger(n)&&n>=0)||
+     (['task','countdown','play','judge'].includes(phase)&&(!c||typeof c!=='object'||Array.isArray(c)))||
+     (['countdown','play'].includes(phase)&&(!Number.isFinite(c.seconds)||c.seconds<=0))||
+     (phase==='countdown'&&!c.feedbackHold&&!Number.isFinite(c.autoStartAt))||
+     (phase==='play'&&(c.paused?(c.deadline!=null||!Number.isFinite(c.remainingMs)||c.remainingMs<0):!Number.isFinite(c.deadline)))){
+    blockSavedData('corrupt');return;
+  }
   if(candidate.phase==='between'){
     const last=Array.isArray(candidate.history)?candidate.history[candidate.history.length-1]:null;
     if(!last||typeof last.correct!=='boolean'||!Number.isFinite(last.awarded)){

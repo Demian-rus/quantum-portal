@@ -42,6 +42,8 @@ function tick() {
 
 function finishTimer(reason) {
   if(!game||!roundUsesTimer()||game.phase!=='play'||game.current.feedbackHold)return;
+  // A tap may be delivered after deadline but before the next 100 ms tick.
+  if(reason==='early'&&!game.current.paused&&Date.now()>=game.current.deadline)reason='timeout';
   stopTicking();
   game.phase='judge';
   game.current.finishedReason=reason;
@@ -50,7 +52,7 @@ function finishTimer(reason) {
   persist();
   if(reason==='timeout') {
     sfx('time');
-    if(navigator.vibrate)navigator.vibrate([120,60,180]);
+    try{navigator.vibrate?.([120,60,180]);}catch{/* Optional device feedback must not prevent the verdict screen. */}
   }
   render();
 }
@@ -67,7 +69,9 @@ function startTimer() {
 
 function pauseTimer() {
   if(!game||!roundUsesTimer()||game.phase!=='play'||game.current.paused||game.current.feedbackHold||!allowPause())return;
-  game.current.remainingMs=Math.max(0,game.current.deadline-Date.now());
+  const remaining=game.current.deadline-Date.now();
+  if(remaining<=0){finishTimer('timeout');return;}
+  game.current.remainingMs=remaining;
   game.current.paused=true;
   game.current.deadline=null;
   persist();render();

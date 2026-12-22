@@ -12,7 +12,7 @@ jobs:
     # Historical paired wizard/legacy diagnosis is scoped to its TASK029 branch.
     # TASK030 has no legacy route; strict Android CPU4 performance guards run in quip-game.
     if: startsWith(github.head_ref || github.ref_name, 'feat/quip-task029-')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +27,7 @@ jobs:
         with: {name: android-wizard-profile, path: artifacts/task029, if-no-files-found: error}
   measurements:
     if: github.event_name == 'push'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false

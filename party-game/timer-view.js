@@ -113,7 +113,12 @@ function updateTimerVisual(remaining) {
   if(!c)return;
   const timer=$('active-timer'),progress=$('timer-progress');
   if(!timer||!progress)return;
-  timer.innerHTML=timerMarkup(remaining);
+  // Keep the text node: the dial advances at 10 Hz, but the digits (and
+  // assistive technology) need only the new second. No child-list churn or
+  // sizing-observer pass for a clock tick.
+  const label=timerMarkup(remaining),digits=timer.firstChild;
+  if(digits?.nodeType===3){if(digits.data!==label)digits.data=label;}
+  else if(timer.innerHTML!==label)timer.innerHTML=label;
   const warning=remaining<=10000;
   timer.classList.toggle('warning',warning);
   const fraction=Math.max(0,Math.min(1,remaining/(c.seconds*1000)));

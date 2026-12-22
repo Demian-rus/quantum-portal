@@ -8,7 +8,7 @@ on:
 permissions: {contents: read}
 jobs:
   categories:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
@@ -35,7 +35,7 @@ jobs:
           path: artifacts/quip-task038
           if-no-files-found: error
   performance:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
@@ -72,7 +72,7 @@ jobs:
           path: artifacts/quip-task038
           if-no-files-found: error
   upgrade:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false

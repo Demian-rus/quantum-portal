@@ -1,0 +1,42 @@
+[
+  {
+    "file": "timer-controller.js",
+    "before": "  stopTicking();\n  game.phase='judge';",
+    "after": "  // A tap may be delivered after deadline but before the next 100 ms tick.\n  if(reason==='early'&&!game.current.paused&&Date.now()>=game.current.deadline)reason='timeout';\n  stopTicking();\n  game.phase='judge';"
+  },
+  {
+    "file": "timer-controller.js",
+    "before": "    if(navigator.vibrate)navigator.vibrate([120,60,180]);",
+    "after": "    try{navigator.vibrate?.([120,60,180]);}catch{/* Optional device feedback must not prevent the verdict screen. */}"
+  },
+  {
+    "file": "timer-controller.js",
+    "before": "  game.current.remainingMs=Math.max(0,game.current.deadline-Date.now());",
+    "after": "  const remaining=game.current.deadline-Date.now();\n  if(remaining<=0){finishTimer('timeout');return;}\n  game.current.remainingMs=remaining;"
+  },
+  {
+    "file": "app.js",
+    "before": "    if(!document.hidden&&game?.phase==='play')tick();",
+    "after": "    // In menus, Continue owns reconciliation; a visibility event must not navigate.\n    if(!document.hidden&&activeScene==='game'&&game?.phase==='play')tick();"
+  },
+  {
+    "file": "session-restoration.js",
+    "before": "  if(candidate.phase==='between'){",
+    "after": "  // Validate the active state before advancing clocks or handing it to a view.\n  // Keep the historical rolling-without-a-chosen-card fallback below.\n  const c=candidate.current,phase=candidate.phase;\n  if(!['home','ready','rolling','task','countdown','play','judge','between','review','tiebreak','results'].includes(phase)){\n    blockSavedData('incompatible');return;\n  }\n  if(candidate.roundIndex<0||candidate.scores.length!==2||\n     !candidate.scores.every(n=>Number.isSafeInteger(n)&&n>=0)||\n     (['task','countdown','play','judge'].includes(phase)&&(!c||typeof c!=='object'||Array.isArray(c)))||\n     (['countdown','play'].includes(phase)&&(!Number.isFinite(c.seconds)||c.seconds<=0))||\n     (phase==='countdown'&&!c.feedbackHold&&!Number.isFinite(c.autoStartAt))||\n     (phase==='play'&&(c.paused?(c.deadline!=null||!Number.isFinite(c.remainingMs)||c.remainingMs<0):!Number.isFinite(c.deadline)))){\n    blockSavedData('corrupt');return;\n  }\n  if(candidate.phase==='between'){"
+  },
+  {
+    "file": "task-history.js",
+    "before": "function freshTaskMemory(){return {version:1,nextPartyId:1,parties:[],seen:[]};}",
+    "after": "// Only immutable plain data may use this selector cache. Unusual inputs keep the\n// original lazy field-access order (e.g. a question does not read fallback text).\n// Public taskRecordKeys still returns a fresh array; no cache is persisted.\nconst selectionKeyCache=new WeakMap();\nfunction hasSelectionData(obj,fields){\n if(obj===null||typeof obj!=='object'||!Object.isFrozen(obj))return false;\n const proto=Object.getPrototypeOf(obj);if(proto!==null&&proto!==Object.prototype)return false;\n return fields.every(name=>{\n  const d=Object.getOwnPropertyDescriptor(obj,name);\n  return d?Object.hasOwn(d,'value'):!(name in obj);\n });\n}\nfunction immutableSelectionParts(record){\n const hit=selectionKeyCache.get(record);if(hit)return hit;\n if(!hasSelectionData(record,['id','text','question','type','meta']))return null;\n const {id,text,question,type,meta}=record;\n if(meta!=null&&!hasSelectionData(meta,['equivalenceKey']))return null;\n if(typeof id!=='string'||[text,question,type,meta?.equivalenceKey].some(v=>v!=null&&typeof v!=='string'))return null;\n const keys=Object.freeze(taskRecordKeys(record)),key=keys[1];\n const parts=Object.freeze({keys,normalizedText:key.slice(key.indexOf(':text:')+6)});\n selectionKeyCache.set(record,parts);return parts;\n}\nfunction selectionRecordKeys(record){return immutableSelectionParts(record)?.keys??taskRecordKeys(record);}\nfunction freshTaskMemory(){return {version:1,nextPartyId:1,parties:[],seen:[]};}"
+  },
+  {
+    "file": "task-history.js",
+    "before": "onExhaustion='oldest',keysFor=taskRecordKeys",
+    "after": "onExhaustion='oldest',keysFor=selectionRecordKeys"
+  },
+  {
+    "file": "round-selection.js",
+    "before": " for(const row of pool)if(excludedText.has(normalizeTaskText(row.question??row.text)))excludedKeys.push(...taskRecordKeys(row));",
+    "after": " // For non-catalog inputs even an empty exclusion set keeps the original accessor reads.\n for(const row of pool){\n  const cached=immutableSelectionParts(row);\n  if(excludedText.has(cached?cached.normalizedText:normalizeTaskText(row.question??row.text)))excludedKeys.push(...(cached?cached.keys:taskRecordKeys(row)));\n }"
+  }
+]

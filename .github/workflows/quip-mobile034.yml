@@ -8,7 +8,7 @@ on:
 permissions: {contents: read}
 jobs:
   mobile:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
@@ -43,7 +43,7 @@ jobs:
           path: artifacts/quip-task034
           if-no-files-found: error
   installed-pwa:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4

@@ -43,7 +43,7 @@ test('Catalog v3 exact release, IDs, answers, two independent title examples per
 });
 test('Catalog v3 every selector position, category, language and theme agree, including Secret and unmodified yesno',()=>{
  const h=createSimulation(45);
- h.eval("options.modes=['talk'];newGame();");
+ h.eval("options.modes=['talk'];newGame();game.contentPack.edition={id:'quip',version:3,digest:QUIP_CATALOG_DELTA.digest};");
  const rows=read(h,'QUIP_CATALOG_DELTA.rows'),themes=read(h,'QUIP_EDITORIAL_EDITION_V2.themes'),modes=read(h,'QuipEditorialSelection.STORED_MODES');
  for(const theme of ['general',...themes])for(const [i,mode] of modes.entries())for(const [j,tier] of ['easy','medium','hard'].entries()){
   const request={theme,mode,tiers:[tier],method:null,promptTypes:['word','phrase','idiom'],excludedCategories:[],languages:['ru','en']};
