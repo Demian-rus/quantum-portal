@@ -7,6 +7,7 @@ on:
       - 'codex/quip-global-evolution-01'
     paths:
       - 'party-game/**'
+      - 'diagnostics/task034/**'
       - '.github/workflows/quip-game.yml'
   pull_request:
     paths:

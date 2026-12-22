@@ -1,7 +1,7 @@
 name: КВИП TASK034 mobile baseline and acceptance
 on:
   push:
-    branches: ['feat/quip-task034-mobile-*', main]
+    branches: ['feat/quip-task034-mobile-*', main, 'codex/quip-global-evolution-01']
     paths: ['diagnostics/task034/**', 'party-game/**', '.github/workflows/quip-mobile034.yml']
   pull_request:
     paths: ['diagnostics/task034/**', 'party-game/**', '.github/workflows/quip-mobile034.yml']
