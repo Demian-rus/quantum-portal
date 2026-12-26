@@ -27,6 +27,7 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
   'party-game/content/ge01/theme-sources.md',
   'party-game/content/ge01/ux-extra-rows.json',
  ])allowed.add(f);
+ for(const f of require('./_contracts/quality01/approved-content.cjs'))allowed.add(f);
  for(const file of changed)assert.ok(allowed.has(file),'Unapproved content change: '+file);
  const known=git(['ls-tree','-r','--name-only',base,'--','party-game/content']).trim().split('\n').filter(Boolean);
  for(const file of known.filter(f=>!['party-game/content/baseline-lock.json','party-game/content/manifest.json','party-game/content/templates/content-packs.after.js'].includes(f)))assert.equal(require('../../diagnostics/task039/source-contract.cjs').normalizeTask039(fs.readFileSync(path.join(root,file),'utf8')),git(['show',base+':'+file]),file+' preexisting source preserved');

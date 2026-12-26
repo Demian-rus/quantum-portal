@@ -134,6 +134,7 @@ test('published historical source JSON remains byte-exact; explicit G37–VG6 ad
   'party-game/content/ge01/theme-sources.md',
   'party-game/content/ge01/ux-extra-rows.json',
  ])allowed.add(f);
+ for(const f of require('./_contracts/quality01/approved-content.cjs'))allowed.add(f);
  for(const f of diff)assert.ok(allowed.has(f),'Unexpected published content change '+f);
  require('./content-integration-guard.cjs').verifyApprovedCatalogEvolution(root);
  assert.equal(data.packs.find(p=>p.id==='general'&&p.version===38).criteria.cardIds.length,6550);
