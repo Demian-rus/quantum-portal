@@ -1,0 +1,3257 @@
+{
+  "predecessorCommit": "f1ae34d0a3bfe62cdb7cc24c6e88148db1d04557",
+  "before": {
+    "edition": {
+      "id": "quip",
+      "version": 5,
+      "digest": "ca317866d4b7b774ee50094260d9f9e74009bac5cf508af00238a0b3924437ff"
+    },
+    "policy": "Built-ins only, all basic forms, no category exclusions, both song languages, round-linked tiers, Secret by compatible method; cells within an axis overlap. defaultBlitz uses actual shipped preferences. No cross-party history for probes.",
+    "catalogs": {
+      "general": {
+        "edition": 5,
+        "runtimePackCounter": 20334,
+        "selectorUniqueAcrossRawPools": 20295,
+        "types": {
+          "word": 10079,
+          "phrase": 5757,
+          "idiom": 932,
+          "song": 1402,
+          "person": 1212,
+          "number": 913
+        },
+        "categoryCounts": {
+          "transport": 814,
+          "arts": 722,
+          "language": 1317,
+          "marine": 260,
+          "general": 3171,
+          "geography": 1261,
+          "science": 1900,
+          "biology": 649,
+          "animals": 937,
+          "history": 812,
+          "culture": 765,
+          "nature": 1039,
+          "cinema": 708,
+          "music": 1932,
+          "literature": 619,
+          "sport": 657,
+          "technology": 1599,
+          "space": 285,
+          "mythology": 125,
+          "food": 1197,
+          "videogames": 549,
+          "professions": 688,
+          "everyday": 4088,
+          "memes": 41
+        },
+        "ordinaryByRequestedForm": {
+          "word": {
+            "talk": [
+              3169,
+              4924,
+              1976
+            ],
+            "mime": [
+              1278,
+              3602,
+              898
+            ],
+            "draw": [
+              1132,
+              2263,
+              2281
+            ]
+          },
+          "phrase": {
+            "talk": [
+              2238,
+              2778,
+              692
+            ],
+            "mime": [
+              1269,
+              2279,
+              497
+            ],
+            "draw": [
+              462,
+              2779,
+              1138
+            ]
+          },
+          "idiom": {
+            "talk": [
+              170,
+              726,
+              84
+            ],
+            "mime": [
+              20,
+              349,
+              190
+            ],
+            "draw": [
+              1,
+              233,
+              274
+            ]
+          }
+        },
+        "tiers": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "cells": {
+          "talk": [
+            {
+              "rows": 5577,
+              "labels": 5577,
+              "sha256": "68aafd9f63574c0a3369af0abf5733fb7ac7204b79b6b5813b66549649d4e128",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 8428,
+              "labels": 8428,
+              "sha256": "49578e541d56a7ba1614580e09f2ba089633de6afcf92e3c9d60c5c759102c29",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 2752,
+              "labels": 2752,
+              "sha256": "f5a1c6731347534b6a7bb9a4814bbee2f4861e4a594a55d00f0f5964b12e198b",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "mime": [
+            {
+              "rows": 2567,
+              "labels": 2567,
+              "sha256": "1a5aaa80a61a8242666137b158a9184f56786a3d316da40d3dc0bfbaba1ae315",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 6230,
+              "labels": 6230,
+              "sha256": "fc0bbf39340cba8221ddcbd10b0af5cbea604671a6e092157c7dd7f624826a8d",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 1585,
+              "labels": 1585,
+              "sha256": "585191ae19816bbc840a896ff0dbf36d30c0d21a349b624ca5936cf9727099e6",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "draw": [
+            {
+              "rows": 1595,
+              "labels": 1595,
+              "sha256": "29504228297671afafa5792920c8492c848ba542c3d2b61166b506303943de36",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 5275,
+              "labels": 5275,
+              "sha256": "ef326c9bae97310999810ea6935ead9c77fc4b5554c2f47a98f192437e46ac75",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 3693,
+              "labels": 3693,
+              "sha256": "7364ee536b95ffc5c67fcd687d6b38b78aa866603d4e09a23b577c1a2b15010f",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "sing": [
+            {
+              "rows": 250,
+              "labels": 250,
+              "sha256": "d9656f258d5212010a82638ce787645dc34bd165ddbf7587c94a44051d6a0991",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 512,
+              "labels": 512,
+              "sha256": "2e89d1bf39461557c95ca7bb6fc8c47888eb314afc6f0f908b94444cf4b1e309",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 640,
+              "labels": 640,
+              "sha256": "ba32ca2612baa5af69649c17c7fc58f12067b872d138218ca3578391f8fe394b",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "yesno": [
+            {
+              "rows": 393,
+              "labels": 393,
+              "sha256": "d4efbd4ed8d5b41917eba65b230c1760604e555a5abf188ffc7e373d5b8177d4",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 474,
+              "labels": 474,
+              "sha256": "97f86a0d01ba2bcd2362e26cd4782fd3e1b2bbe11f238fe889021c95c9202fdb",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 356,
+              "labels": 356,
+              "sha256": "90bfcceab49361e925aea6ce58c2842e4af52830aa522fb3d475ee71f9d6771b",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "secret": [
+            {
+              "rows": 6812,
+              "labels": 6812,
+              "sha256": "1bc0aba487b4517285f940c01ba14d94876c8dd3b90def5394d3e5702bec84d1",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 13830,
+              "labels": 13830,
+              "sha256": "44ffc1a928c680f4ce09d3d8f32897754792b271cff4e75cebf603a9bf155e0e",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 7013,
+              "labels": 7013,
+              "sha256": "88fd573c7f81f64d744c425a94f1d0dcabbef7e9200ad66c1b03fc48ee013506",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "blitz": [
+            {
+              "rows": 2286,
+              "labels": 2286,
+              "sha256": "a10a9a4a12e451fe2eb46f91bf95ef60207e9029f10b0022e4c825b46fc7f729",
+              "available": true,
+              "minimum": 3
+            },
+            {
+              "rows": 3922,
+              "labels": 3922,
+              "sha256": "43fd69f54809053e94fe6ae030c4a48dbaf9da758513b492b7abc3a1f1b3222c",
+              "available": true,
+              "minimum": 3
+            },
+            {
+              "rows": 1882,
+              "labels": 1882,
+              "sha256": "25f529d76e30d5e88df37ace495eae0b99981a7b5674e05013c6a888afca57bb",
+              "available": true,
+              "minimum": 3
+            }
+          ],
+          "approx": [
+            {
+              "rows": 69,
+              "labels": 69,
+              "sha256": "c84bd82cb85bb3a2cb235a5a1360ad27b53526cf17378f0e65aa8511007d9f73",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 549,
+              "labels": 549,
+              "sha256": "f10c1c63d0df45b534dd47e404ae24a2ced5b3a14f030cd484789d99d43c44df",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 295,
+              "labels": 295,
+              "sha256": "5aa4d550c028554be3aa47e1ff0925891452de3697eef17cec049d7b9dface99",
+              "available": true,
+              "minimum": 1
+            }
+          ]
+        },
+        "unions": {
+          "talk": {
+            "rows": 16757,
+            "labels": 16757,
+            "sha256": "8573e194b1022e5b2993b2095a9a51c8bbaecb8737e4533b46ff10cc62663476"
+          },
+          "mime": {
+            "rows": 10382,
+            "labels": 10382,
+            "sha256": "8eff8cc366e660c16e59702d2e2263a1aa4539ce13a792d03575e3ab0e7fcecb"
+          },
+          "draw": {
+            "rows": 10563,
+            "labels": 10563,
+            "sha256": "7f8eb680944e7e48c0d7f60b6eb983ca4fdd7f56b0276ef5a3b19a3ad25cbda9"
+          },
+          "sing": {
+            "rows": 1402,
+            "labels": 1402,
+            "sha256": "57ba576925c109776a3a7d9719e180ba0ddbdfe94bb24228732f25a8159aae15"
+          },
+          "yesno": {
+            "rows": 1223,
+            "labels": 1223,
+            "sha256": "0f2cbd5be90ecab35baa36a817bad3b324ad04e3cda8e9574d0a9280920604c7"
+          },
+          "secret": {
+            "rows": 19382,
+            "labels": 19382,
+            "sha256": "e34ecd80ac6daf581a5a57cd56904f1136fd6f71386f8e239a25c210b75511cb"
+          },
+          "blitz": {
+            "rows": 8090,
+            "labels": 8090,
+            "sha256": "615f95de5775f3b935ffaeda292ba3bb22b7ee36b5227ddd313f586b0ab9737b"
+          },
+          "approx": {
+            "rows": 913,
+            "labels": 913,
+            "sha256": "0554e138106d3a03a6e1a1ba1f4cdcd560245e6facd1e650534f55c239f856aa"
+          }
+        },
+        "secretMethods": {
+          "easy": [
+            "talk",
+            "mime",
+            "draw",
+            "sing",
+            "yesno"
+          ],
+          "medium": [
+            "talk",
+            "mime",
+            "draw",
+            "sing",
+            "yesno"
+          ],
+          "hard": [
+            "talk",
+            "mime",
+            "draw",
+            "sing",
+            "yesno"
+          ]
+        },
+        "secretMethodCounts": {
+          "talk": [
+            5577,
+            8428,
+            2752
+          ],
+          "mime": [
+            2567,
+            6230,
+            1585
+          ],
+          "draw": [
+            1595,
+            5275,
+            3693
+          ],
+          "sing": [
+            250,
+            512,
+            640
+          ],
+          "yesno": [
+            393,
+            474,
+            356
+          ]
+        },
+        "defaultBlitz": 5804,
+        "exhaustionProbe": {
+          "mode": "approx",
+          "tier": "easy",
+          "ids": 69,
+          "firstRepeatedSelection": 70,
+          "stillUnusedEligible": false
+        }
+      },
+      "animals": {
+        "edition": 5,
+        "runtimePackCounter": 898,
+        "selectorUniqueAcrossRawPools": 1100,
+        "types": {
+          "word": 602,
+          "phrase": 321,
+          "song": 2,
+          "person": 66,
+          "number": 109
+        },
+        "categoryCounts": null,
+        "ordinaryByRequestedForm": {
+          "word": {
+            "talk": [
+              239,
+              203,
+              158
+            ],
+            "mime": [
+              78,
+              251,
+              107
+            ],
+            "draw": [
+              141,
+              164,
+              261
+            ]
+          },
+          "phrase": {
+            "talk": [
+              133,
+              167,
+              21
+            ],
+            "mime": [
+              54,
+              183,
+              48
+            ],
+            "draw": [
+              65,
+              120,
+              103
+            ]
+          },
+          "idiom": {
+            "talk": [
+              0,
+              0,
+              0
+            ],
+            "mime": [
+              0,
+              0,
+              0
+            ],
+            "draw": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tiers": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "cells": {
+          "talk": [
+            {
+              "rows": 372,
+              "labels": 372,
+              "sha256": "1785839e7dd3dcadd34acc8ae8e44aaba09d2534127462ff86414633bbf0f4b9",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 370,
+              "labels": 370,
+              "sha256": "a83e17e1cd455d0250d8d0a13a102b8447612af7859e900754ba88ae72ff3436",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 179,
+              "labels": 179,
+              "sha256": "b68d8058f67e211088400e53aed84ea273a780087220f84845b51931dddafed6",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "mime": [
+            {
+              "rows": 132,
+              "labels": 132,
+              "sha256": "7eafe081b534c118752f35d828c5ed7fcdd5a9bec242720e6364116bb54ff7cb",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 434,
+              "labels": 434,
+              "sha256": "ae1bc5bee29bfcc71b8689783eee78f054871b0709e8f3f3f70e6c0d86e01b04",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 155,
+              "labels": 155,
+              "sha256": "d8987d35b1a9c46b72d1a29b70c43a1d34c5b4d927facd3db51060bf455c56c0",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "draw": [
+            {
+              "rows": 206,
+              "labels": 206,
+              "sha256": "7d9467f6234bef753854a6327f448a0af4dc286dc7ff3cad491d7e1ee167c846",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 284,
+              "labels": 284,
+              "sha256": "18a363a4a95beb2d90bc2eb5d68723d0c04352972f5296644a2cd2d86dbf3261",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 364,
+              "labels": 364,
+              "sha256": "30951eee74df13fb1f4d17d04350a69e1f5e8673c19d28204837f32924ba2bc5",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "sing": [
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 2,
+              "labels": 2,
+              "sha256": "d8644f0609eedf0e3a6f417780757d0e4244665ef563f173fcf133b94a775b77",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            }
+          ],
+          "yesno": [
+            {
+              "rows": 40,
+              "labels": 40,
+              "sha256": "8275cbac73eebdd29d832ec014f58001ee64760f066149f9b2fb308948728cbc",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 25,
+              "labels": 25,
+              "sha256": "9019c913558374039d4ca25b7cd023962def9b52c39cd7f6ea66d6aafb90c40b",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 3,
+              "labels": 3,
+              "sha256": "97b0e51cadc0a6863c9ab3503f0877ff283e2b99a04bcd555bfaa76e614000ef",
+              "available": false,
+              "minimum": 5
+            }
+          ],
+          "secret": [
+            {
+              "rows": 435,
+              "labels": 435,
+              "sha256": "277ffdea16332d05e20e7c1747211f64fca0dd02fa9cbf519b11cd6b0486498c",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 667,
+              "labels": 667,
+              "sha256": "96bc122b07f2e41bef15b00cb840e2f6fce5f2db791a1fa47e637339e6157d0c",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 431,
+              "labels": 431,
+              "sha256": "5ae1cfab01673a71d7023dfe730d98ccd2fa2fdfd0284f196b1887d420e53d8b",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "blitz": [
+            {
+              "rows": 180,
+              "labels": 180,
+              "sha256": "dd36bc1417e01ee656f2289fa6f89375324897d7315018e565e8e5d1d21cdb26",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 247,
+              "labels": 247,
+              "sha256": "21963cc5e050d2fa670b55b59860911990c12c4f43be9c0e6cff1ee5a9d28a71",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 149,
+              "labels": 149,
+              "sha256": "db63c8c060de90a6e95425b564edf0bd947665f3dc5bfd6d016c923a5fa80a1f",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "approx": [
+            {
+              "rows": 5,
+              "labels": 5,
+              "sha256": "6dac23699245a53160edc45a886ecd6d562977d9ea9bd62dd16dd2e32e29be12",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 84,
+              "labels": 84,
+              "sha256": "3684c4351a3c9b98ba208b2aecfc5fa1bdc133d0d96d980fbd176813772d7dc6",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 20,
+              "labels": 20,
+              "sha256": "7b066ea3e95df933114712bd67270c36faa0b1db62c82d76a82730839bd3b75f",
+              "available": true,
+              "minimum": 5
+            }
+          ]
+        },
+        "unions": {
+          "talk": {
+            "rows": 921,
+            "labels": 921,
+            "sha256": "637778111efccb2742fdfcece2192e3efe8124ba65dfceae47a8602b7865d101"
+          },
+          "mime": {
+            "rows": 721,
+            "labels": 721,
+            "sha256": "bd77464cb6964c1ec122e5a5589e98fb9be34836fe6ab5bd57dc16278faa95cc"
+          },
+          "draw": {
+            "rows": 854,
+            "labels": 854,
+            "sha256": "3b4c9f930d0651f0494514dacb9e603c5547395d91dc64257f1d7bd98b3e5078"
+          },
+          "sing": {
+            "rows": 2,
+            "labels": 2,
+            "sha256": "d8644f0609eedf0e3a6f417780757d0e4244665ef563f173fcf133b94a775b77"
+          },
+          "yesno": {
+            "rows": 68,
+            "labels": 68,
+            "sha256": "03e644eaeee3256a458622b8af3d8579e0d1bd480e21972fc8dc548c57166da4"
+          },
+          "secret": {
+            "rows": 986,
+            "labels": 986,
+            "sha256": "b39eea3d434603f4c6eae6d16655c0e757017653d24162806fa7c382950d5682"
+          },
+          "blitz": {
+            "rows": 576,
+            "labels": 576,
+            "sha256": "347ffe41d7e8634a21fcd31b486228489f1ea1fc662a0a5201b1cd257ae58d0e"
+          },
+          "approx": {
+            "rows": 109,
+            "labels": 109,
+            "sha256": "9d8578f0b9c7b9c0db6d80e33f66761f79858edca446ec2095ff247c759528ba"
+          }
+        },
+        "secretMethods": {
+          "easy": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "medium": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "hard": [
+            "talk",
+            "mime",
+            "draw"
+          ]
+        },
+        "secretMethodCounts": {
+          "talk": [
+            372,
+            370,
+            179
+          ],
+          "mime": [
+            132,
+            434,
+            155
+          ],
+          "draw": [
+            206,
+            284,
+            364
+          ],
+          "sing": [
+            0,
+            0,
+            0
+          ],
+          "yesno": [
+            40,
+            25,
+            0
+          ]
+        },
+        "defaultBlitz": 396,
+        "exhaustionProbe": {
+          "mode": "approx",
+          "tier": "easy",
+          "ids": 5,
+          "firstRepeatedSelection": 6,
+          "stillUnusedEligible": false
+        }
+      },
+      "geography": {
+        "edition": 5,
+        "runtimePackCounter": 1062,
+        "selectorUniqueAcrossRawPools": 1182,
+        "types": {
+          "word": 825,
+          "phrase": 223,
+          "song": 5,
+          "person": 30,
+          "number": 99
+        },
+        "categoryCounts": null,
+        "ordinaryByRequestedForm": {
+          "word": {
+            "talk": [
+              83,
+              402,
+              340
+            ],
+            "mime": [
+              28,
+              70,
+              77
+            ],
+            "draw": [
+              20,
+              79,
+              217
+            ]
+          },
+          "phrase": {
+            "talk": [
+              33,
+              91,
+              99
+            ],
+            "mime": [
+              3,
+              27,
+              12
+            ],
+            "draw": [
+              3,
+              42,
+              81
+            ]
+          },
+          "idiom": {
+            "talk": [
+              0,
+              0,
+              0
+            ],
+            "mime": [
+              0,
+              0,
+              0
+            ],
+            "draw": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tiers": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "cells": {
+          "talk": [
+            {
+              "rows": 116,
+              "labels": 116,
+              "sha256": "285f65af67a044301ade5aa8da94e798dddb786f48e8e57a80574ce8c7ab4b63",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 493,
+              "labels": 493,
+              "sha256": "7153077f18d6fce8a288ec15531bc5da8adf88f7244b3b16cfadc0052a1928be",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 439,
+              "labels": 439,
+              "sha256": "7da8d466d72103f3f827361996cf468c9c264311ab65a7a5f1c849d6fcc87170",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "mime": [
+            {
+              "rows": 31,
+              "labels": 31,
+              "sha256": "88b9a2c9510ce0ea397776c3e685b653957b2938f2849b402a0fae9f9983f6db",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 97,
+              "labels": 97,
+              "sha256": "8e46c15a22ee274f25817701a97884d260325d735db38b734c28e7e798572188",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 89,
+              "labels": 89,
+              "sha256": "7a10903277d49680876c65891c12dc417b93cbcc52e248928ed63d3b91a1d0d7",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "draw": [
+            {
+              "rows": 23,
+              "labels": 23,
+              "sha256": "e79fa4dd991caf08c1a51075692bf32f443385b701049a6cdb988589e59e64e2",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 121,
+              "labels": 121,
+              "sha256": "140ecb43741851deeff02fd6ed3072d308d15d8541f24af34c741046ad953f0e",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 298,
+              "labels": 298,
+              "sha256": "ef34b0d87201ac194643c67e63c590b4d2c0a7f46a4c49fbcaf1d424a77dc334",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "sing": [
+            {
+              "rows": 2,
+              "labels": 2,
+              "sha256": "090600023c2f8473b4f33455772ad636ad8ee763e575ca5742589dafc9a9e618",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 3,
+              "labels": 3,
+              "sha256": "7f6017032f7f6579f7807b89362daeb77e4ff44a825a28d4b1606430e2bfcec2",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            }
+          ],
+          "yesno": [
+            {
+              "rows": 2,
+              "labels": 2,
+              "sha256": "f1238ab50beb97b2bbc91ef5101795364827031461f3507165baba4703fec7a9",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 15,
+              "labels": 15,
+              "sha256": "017eb8ee7d8986042c61e4b36362185bb341d44a0ee0936defa9eeec2541b9f9",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 13,
+              "labels": 13,
+              "sha256": "b4c8e3bba5a4d91d2c5118862dcb7a6b8d96be655f62438ce8469d0fd427be2e",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "secret": [
+            {
+              "rows": 119,
+              "labels": 119,
+              "sha256": "a566f876caa0542bd673885e4c91a8113b37eb4c0974ef5ccd7328fc5cbf2162",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 598,
+              "labels": 598,
+              "sha256": "f1362f9410e31df6059fc96269d6bd25fd6329b1dc362ab52773d4d0153e8af7",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 657,
+              "labels": 657,
+              "sha256": "39f326c921cc4796c9e613155be33f7ec44f5efc039b0325f586b05390fdf909",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "blitz": [
+            {
+              "rows": 64,
+              "labels": 64,
+              "sha256": "eed4aadc68b981988cec449b83b6bd09021f6f5223998d60b386f764e9c5cecd",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 372,
+              "labels": 372,
+              "sha256": "32d91a4c8c4610ee5f1b0ffd0d05ad72ac9bd291decb1a330dedff551cfe141f",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 309,
+              "labels": 309,
+              "sha256": "e6ec4c4efe23752a2532b2b17d0f9cbbe3eda154306d2e9d95636484e8c9f605",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "approx": [
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 50,
+              "labels": 50,
+              "sha256": "219bb50954f04de6cb689d0d6ca63423a44eb59b7b5fe23877d0ccb7c66336e1",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 49,
+              "labels": 49,
+              "sha256": "e5c3bea5c1e7e1d2e19da900175ad1fbd4c946f54a40899b504b9af318c436c0",
+              "available": true,
+              "minimum": 5
+            }
+          ]
+        },
+        "unions": {
+          "talk": {
+            "rows": 1048,
+            "labels": 1048,
+            "sha256": "7fe850c8e8209866247c1d21de079ad4bdd894d15bbe4a42cc8e013c1db8a242"
+          },
+          "mime": {
+            "rows": 217,
+            "labels": 217,
+            "sha256": "3b6be842fe6421bdb0df5ca79ed27577a48927a44253416be7d23b9a006e4c56"
+          },
+          "draw": {
+            "rows": 442,
+            "labels": 442,
+            "sha256": "d7af7b9e147acbe93bf8e8c94834bd6d58c80519a36030ef6eceae135d86f002"
+          },
+          "sing": {
+            "rows": 5,
+            "labels": 5,
+            "sha256": "3fd5b58056cd0f813f8377ac4a65275640a91e344fbb71c0e8e15f824ade29d1"
+          },
+          "yesno": {
+            "rows": 30,
+            "labels": 30,
+            "sha256": "784168a6d94728b97184d14f58007dcd128f42622d89e1c708bd19fd27ac9244"
+          },
+          "secret": {
+            "rows": 1076,
+            "labels": 1076,
+            "sha256": "694de0242ba4ab7dfc3eff164ee04c403c834e7d07d53f60f14f3cafad4ac16f"
+          },
+          "blitz": {
+            "rows": 745,
+            "labels": 745,
+            "sha256": "388df68582a7640d6bc4f4f61e8b1359e9af1e67b3a0ef4791e9b652c7e70948"
+          },
+          "approx": {
+            "rows": 99,
+            "labels": 99,
+            "sha256": "cde91d45ccec8181a70accce44490cc55e104e8c9e7b948b79a0c6ed8f1ba8cf"
+          }
+        },
+        "secretMethods": {
+          "easy": [
+            "talk",
+            "mime",
+            "draw"
+          ],
+          "medium": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "hard": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ]
+        },
+        "secretMethodCounts": {
+          "talk": [
+            116,
+            493,
+            439
+          ],
+          "mime": [
+            31,
+            97,
+            89
+          ],
+          "draw": [
+            23,
+            121,
+            298
+          ],
+          "sing": [
+            0,
+            0,
+            0
+          ],
+          "yesno": [
+            0,
+            15,
+            13
+          ]
+        },
+        "defaultBlitz": 681,
+        "exhaustionProbe": {
+          "mode": "yesno",
+          "tier": "hard",
+          "ids": 13,
+          "firstRepeatedSelection": 14,
+          "stillUnusedEligible": false
+        }
+      },
+      "science": {
+        "edition": 5,
+        "runtimePackCounter": 1212,
+        "selectorUniqueAcrossRawPools": 1702,
+        "types": {
+          "word": 874,
+          "phrase": 515,
+          "person": 45,
+          "number": 268
+        },
+        "categoryCounts": null,
+        "ordinaryByRequestedForm": {
+          "word": {
+            "talk": [
+              152,
+              433,
+              289
+            ],
+            "mime": [
+              41,
+              227,
+              71
+            ],
+            "draw": [
+              42,
+              168,
+              313
+            ]
+          },
+          "phrase": {
+            "talk": [
+              77,
+              202,
+              236
+            ],
+            "mime": [
+              11,
+              135,
+              20
+            ],
+            "draw": [
+              5,
+              101,
+              180
+            ]
+          },
+          "idiom": {
+            "talk": [
+              0,
+              0,
+              0
+            ],
+            "mime": [
+              0,
+              0,
+              0
+            ],
+            "draw": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tiers": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "cells": {
+          "talk": [
+            {
+              "rows": 229,
+              "labels": 229,
+              "sha256": "e6f64043f67e876638d7596cf280636ef056cf2bdc63d95e2fb5a5c02f281ee8",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 635,
+              "labels": 635,
+              "sha256": "8074f62add2a97c61bb7ba0558a29c1bd759f39ca4fea6b54bf77bae03a7f4be",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 525,
+              "labels": 525,
+              "sha256": "4345909675252a950f224d605f672309e655a9ca78a29ce9695a48782ce037d4",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "mime": [
+            {
+              "rows": 52,
+              "labels": 52,
+              "sha256": "ffc26b59774f6cce8baf3f929f2e3d6af23c2784eea8004ad357e91dcc4cf067",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 362,
+              "labels": 362,
+              "sha256": "d61ccc97b406946b25e07c283d115b03d7a1afb3ec0b539dd15a6264f663bd3f",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 91,
+              "labels": 91,
+              "sha256": "43cafc22a2cecc2422e5d38e3c0cc3dc9d32c4e14d43d91e59da3f1183c7bcf6",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "draw": [
+            {
+              "rows": 47,
+              "labels": 47,
+              "sha256": "7ed674bdd90294e08d84b3f077cc32fd57b2027d7681799c9861e32a7f9a3a57",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 269,
+              "labels": 269,
+              "sha256": "5babdbe4dd1bac0e456d00254a3902c02304a4065ac56d0045320bcec1e779b7",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 493,
+              "labels": 493,
+              "sha256": "735d42c0772a2db16c6675b96f4ecdbff2df6a4a6e391f1d1aa0355397576abd",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "sing": [
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            }
+          ],
+          "yesno": [
+            {
+              "rows": 6,
+              "labels": 6,
+              "sha256": "2a34539b01774f77d80b279c1423654b504895f26e73c0790cdd8021effc2a1b",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 25,
+              "labels": 25,
+              "sha256": "1c64cd3824d91b9b43fadc7e64d0c6c296cc41b45b1a467de96518d6ab478aef",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 14,
+              "labels": 14,
+              "sha256": "36d79f62f20c4f8870cdb58e55587d39d45109b55b896b2b16ae7cf5961fc62a",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "secret": [
+            {
+              "rows": 243,
+              "labels": 243,
+              "sha256": "401c31081e11593a9667f25bb70e267c454cdb3937b8186141cd179a54d67018",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 859,
+              "labels": 859,
+              "sha256": "f320da5715672fef9788ddf9a1f091f531ce1d44ac0c5749cacef4999877d8ca",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 887,
+              "labels": 887,
+              "sha256": "56969f88f65864360d7a25c36e1d45c6725c5a5f112b753a1d16e22c0880a344",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "blitz": [
+            {
+              "rows": 113,
+              "labels": 113,
+              "sha256": "317eaa2548e4a32d9355f1b460aa4e84d55ec4e81d717ca3f50551c5b8da4fdb",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 455,
+              "labels": 455,
+              "sha256": "712a626d02c6ec88bff94aee7fcd2e578f2c39370eeef98d816304d97dd077be",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 287,
+              "labels": 287,
+              "sha256": "a11a2df757ce8e0aa45c595ff7d40b2544a95f121f02916dce7c9500757faec8",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "approx": [
+            {
+              "rows": 11,
+              "labels": 11,
+              "sha256": "a4b3e9461dfd0dfa32743b308761fb20df51f9c28f46cc9e6bbf600c88aeb925",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 163,
+              "labels": 163,
+              "sha256": "3d3b895371cb417e055ea558276de3c675a59d67701d336f94e440b77982e752",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 94,
+              "labels": 94,
+              "sha256": "ddbe085776f3a6759198f78394c3ee5db8cee0b723e3403ac31955a0cdd279b3",
+              "available": true,
+              "minimum": 5
+            }
+          ]
+        },
+        "unions": {
+          "talk": {
+            "rows": 1389,
+            "labels": 1389,
+            "sha256": "60b4bc5440e8b5a425742748494b1521424bd99755c1a28c93aee13787f03dce"
+          },
+          "mime": {
+            "rows": 505,
+            "labels": 505,
+            "sha256": "6df22894b426c8f7e83461f16a276b8b94ccfdff0c44363d5aab422cc7825e09"
+          },
+          "draw": {
+            "rows": 809,
+            "labels": 809,
+            "sha256": "fe161c518238ca4f8a514bccb87c9d8225c8200b4f9dcdc32cc768a58b8bcd21"
+          },
+          "sing": {
+            "rows": 0,
+            "labels": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "yesno": {
+            "rows": 45,
+            "labels": 45,
+            "sha256": "13d484f63683733b56b15ffbca1b84982c37ee58dae1cc0f8c40c642cf290a64"
+          },
+          "secret": {
+            "rows": 1434,
+            "labels": 1434,
+            "sha256": "bd18fe6eb264944717a4d595ffaffe03d41a447fc4a428813534e92ec3b2afe0"
+          },
+          "blitz": {
+            "rows": 855,
+            "labels": 855,
+            "sha256": "4acc94de9a210d0e149a1d0e54d7936fa9a60aa140ff4bf1e421552080929814"
+          },
+          "approx": {
+            "rows": 268,
+            "labels": 268,
+            "sha256": "d0f651149821d957bba63907861c37fac595fe539574510c3d813f1a1459d260"
+          }
+        },
+        "secretMethods": {
+          "easy": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "medium": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "hard": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ]
+        },
+        "secretMethodCounts": {
+          "talk": [
+            229,
+            635,
+            525
+          ],
+          "mime": [
+            52,
+            362,
+            91
+          ],
+          "draw": [
+            47,
+            269,
+            493
+          ],
+          "sing": [
+            0,
+            0,
+            0
+          ],
+          "yesno": [
+            6,
+            25,
+            14
+          ]
+        },
+        "defaultBlitz": 742,
+        "exhaustionProbe": {
+          "mode": "yesno",
+          "tier": "easy",
+          "ids": 6,
+          "firstRepeatedSelection": 7,
+          "stillUnusedEligible": false
+        }
+      }
+    },
+    "seededGames": [
+      {
+        "format": "1x1",
+        "edition": 5,
+        "turns": 100,
+        "draws": 122,
+        "replacementDraws": 0,
+        "ordinaryDrawsChecked": 0,
+        "uniqueIDs": 122,
+        "repeatIds": 0,
+        "repeatTexts": 0,
+        "modes": {
+          "yesno": 11,
+          "talk": 13,
+          "blitz": 11,
+          "draw": 17,
+          "approx": 15,
+          "sing": 11,
+          "secret": 13,
+          "mime": 9
+        },
+        "round47Restored": true
+      },
+      {
+        "format": "2x2",
+        "edition": 5,
+        "turns": 100,
+        "draws": 120,
+        "replacementDraws": 0,
+        "ordinaryDrawsChecked": 0,
+        "uniqueIDs": 120,
+        "repeatIds": 0,
+        "repeatTexts": 0,
+        "modes": {
+          "yesno": 16,
+          "blitz": 10,
+          "sing": 13,
+          "mime": 16,
+          "draw": 10,
+          "talk": 12,
+          "approx": 13,
+          "secret": 10
+        },
+        "round47Restored": true
+      }
+    ]
+  },
+  "after": {
+    "edition": {
+      "id": "quip",
+      "version": 6,
+      "digest": "2986667ceacff829db8bec1f5d5e6c8971d8ef1eca96fbb183698ab7d589c468"
+    },
+    "policy": "Built-ins only, all basic forms, no category exclusions, both song languages, round-linked tiers, Secret by compatible method; cells within an axis overlap. defaultBlitz uses actual shipped preferences. No cross-party history for probes.",
+    "catalogs": {
+      "general": {
+        "edition": 6,
+        "runtimePackCounter": 20289,
+        "selectorUniqueAcrossRawPools": 20257,
+        "types": {
+          "word": 10336,
+          "phrase": 5841,
+          "idiom": 553,
+          "song": 1402,
+          "person": 1212,
+          "number": 913
+        },
+        "categoryCounts": {
+          "transport": 813,
+          "arts": 720,
+          "language": 1303,
+          "marine": 260,
+          "general": 3168,
+          "geography": 1253,
+          "science": 1888,
+          "biology": 646,
+          "animals": 937,
+          "history": 812,
+          "culture": 763,
+          "nature": 1035,
+          "cinema": 708,
+          "music": 1932,
+          "literature": 619,
+          "sport": 656,
+          "technology": 1599,
+          "space": 284,
+          "mythology": 125,
+          "food": 1194,
+          "videogames": 549,
+          "professions": 688,
+          "everyday": 4080,
+          "memes": 41
+        },
+        "ordinaryByRequestedForm": {
+          "word": {
+            "talk": [
+              3238,
+              5090,
+              1998
+            ],
+            "mime": [
+              1304,
+              3690,
+              906
+            ],
+            "draw": [
+              1139,
+              2340,
+              2290
+            ]
+          },
+          "phrase": {
+            "talk": [
+              2246,
+              2865,
+              688
+            ],
+            "mime": [
+              1249,
+              2281,
+              507
+            ],
+            "draw": [
+              455,
+              2772,
+              1150
+            ]
+          },
+          "idiom": {
+            "talk": [
+              84,
+              456,
+              54
+            ],
+            "mime": [
+              13,
+              243,
+              167
+            ],
+            "draw": [
+              1,
+              149,
+              240
+            ]
+          }
+        },
+        "tiers": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "cells": {
+          "talk": [
+            {
+              "rows": 5568,
+              "labels": 5568,
+              "sha256": "c786729a93624ed39084e88f7ffb033582e282a14fd3f040e4288d419d13b2fb",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 8411,
+              "labels": 8411,
+              "sha256": "6e068231f9feecd78ac28459ee72146d8ea745f119c58692d620fd8f6564326b",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 2740,
+              "labels": 2740,
+              "sha256": "32d0d6d06f37768b60897f93c390f68b1641e38578a2febc2a3e1652069f1c74",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "mime": [
+            {
+              "rows": 2566,
+              "labels": 2566,
+              "sha256": "0e9d144ea80515216a30fe4efddac8418ebad1d8d5322293afbc62c246cac034",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 6214,
+              "labels": 6214,
+              "sha256": "e0f38db8f20d9e51c1504d3c4d021615318297a3f9ebae1cb01154912aa6b443",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 1580,
+              "labels": 1580,
+              "sha256": "66935753f1a1dcf8220e9a71e615745575ed3a6f0947bc65785ff9da6c9b4fde",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "draw": [
+            {
+              "rows": 1595,
+              "labels": 1595,
+              "sha256": "933cae0114487a25d9a3f70f298c5e08abf20c2de85c5d5aa26dbea42daeacea",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 5261,
+              "labels": 5261,
+              "sha256": "76b802c482031edd5d6136cc01c43ec0fdff5ec64abf01943e2e05e5d23d564e",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 3680,
+              "labels": 3680,
+              "sha256": "a4608d3efa82c804438b71f1ec8d4d66bdb8ad6515ac708b7fd62a4aac3ade04",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "sing": [
+            {
+              "rows": 250,
+              "labels": 250,
+              "sha256": "d9656f258d5212010a82638ce787645dc34bd165ddbf7587c94a44051d6a0991",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 512,
+              "labels": 512,
+              "sha256": "2e89d1bf39461557c95ca7bb6fc8c47888eb314afc6f0f908b94444cf4b1e309",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 640,
+              "labels": 640,
+              "sha256": "ba32ca2612baa5af69649c17c7fc58f12067b872d138218ca3578391f8fe394b",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "yesno": [
+            {
+              "rows": 393,
+              "labels": 393,
+              "sha256": "d4efbd4ed8d5b41917eba65b230c1760604e555a5abf188ffc7e373d5b8177d4",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 474,
+              "labels": 474,
+              "sha256": "97f86a0d01ba2bcd2362e26cd4782fd3e1b2bbe11f238fe889021c95c9202fdb",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 356,
+              "labels": 356,
+              "sha256": "90bfcceab49361e925aea6ce58c2842e4af52830aa522fb3d475ee71f9d6771b",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "secret": [
+            {
+              "rows": 6803,
+              "labels": 6803,
+              "sha256": "19d6b8253a6f1ac15556a47ffc67f6334a8b437957a4f2bbb6794f10e4b99b0c",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 13803,
+              "labels": 13803,
+              "sha256": "ded5a4e483d89ffb7978005db8056259312a65b6b295b19aed3c787bf02894c5",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 6992,
+              "labels": 6992,
+              "sha256": "23060e8e5e1a28bdc92defbce652f50594342ce7ba0e507082254799036fd11c",
+              "available": true,
+              "minimum": 1
+            }
+          ],
+          "blitz": [
+            {
+              "rows": 2287,
+              "labels": 2287,
+              "sha256": "d180ee358f8bb1446caa55b5f8c5b10efbfb166d4996c8624038b8c7bf0c1b08",
+              "available": true,
+              "minimum": 3
+            },
+            {
+              "rows": 3921,
+              "labels": 3921,
+              "sha256": "4e1aadc4a16f0a92d624aee4b4b268848dfe61797998769108e7a1fe59b37c38",
+              "available": true,
+              "minimum": 3
+            },
+            {
+              "rows": 1879,
+              "labels": 1879,
+              "sha256": "30e3b2be21fa34c783d34a0ada4d25a2994b2d67fea036e7f140a5b0b7df4394",
+              "available": true,
+              "minimum": 3
+            }
+          ],
+          "approx": [
+            {
+              "rows": 69,
+              "labels": 69,
+              "sha256": "c84bd82cb85bb3a2cb235a5a1360ad27b53526cf17378f0e65aa8511007d9f73",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 549,
+              "labels": 549,
+              "sha256": "f10c1c63d0df45b534dd47e404ae24a2ced5b3a14f030cd484789d99d43c44df",
+              "available": true,
+              "minimum": 1
+            },
+            {
+              "rows": 295,
+              "labels": 295,
+              "sha256": "5aa4d550c028554be3aa47e1ff0925891452de3697eef17cec049d7b9dface99",
+              "available": true,
+              "minimum": 1
+            }
+          ]
+        },
+        "unions": {
+          "talk": {
+            "rows": 16719,
+            "labels": 16719,
+            "sha256": "96be5512c5ca9e01ef658cce7c9f1e052f0e9d1c65f9ab47bf1ee17ce0a1deba"
+          },
+          "mime": {
+            "rows": 10360,
+            "labels": 10360,
+            "sha256": "01b0284b32e393ed6f17a04898bb989c10963c79cd199478e6d7b1d28d8ca5be"
+          },
+          "draw": {
+            "rows": 10536,
+            "labels": 10536,
+            "sha256": "b93d2e42c16be4ff78d5f6dc3954600975c2468763fdd0f4ea78d542b64d21b1"
+          },
+          "sing": {
+            "rows": 1402,
+            "labels": 1402,
+            "sha256": "57ba576925c109776a3a7d9719e180ba0ddbdfe94bb24228732f25a8159aae15"
+          },
+          "yesno": {
+            "rows": 1223,
+            "labels": 1223,
+            "sha256": "0f2cbd5be90ecab35baa36a817bad3b324ad04e3cda8e9574d0a9280920604c7"
+          },
+          "secret": {
+            "rows": 19344,
+            "labels": 19344,
+            "sha256": "e5d552d17a31329674363f15cb51e8be1261e722533a3af3e825fa08b6363ebb"
+          },
+          "blitz": {
+            "rows": 8087,
+            "labels": 8087,
+            "sha256": "f9fdc71dcc26710889ae3675e6e0df15e3ffd8a03ecd40ab08629582e06bbb7b"
+          },
+          "approx": {
+            "rows": 913,
+            "labels": 913,
+            "sha256": "0554e138106d3a03a6e1a1ba1f4cdcd560245e6facd1e650534f55c239f856aa"
+          }
+        },
+        "secretMethods": {
+          "easy": [
+            "talk",
+            "mime",
+            "draw",
+            "sing",
+            "yesno"
+          ],
+          "medium": [
+            "talk",
+            "mime",
+            "draw",
+            "sing",
+            "yesno"
+          ],
+          "hard": [
+            "talk",
+            "mime",
+            "draw",
+            "sing",
+            "yesno"
+          ]
+        },
+        "secretMethodCounts": {
+          "talk": [
+            5568,
+            8411,
+            2740
+          ],
+          "mime": [
+            2566,
+            6214,
+            1580
+          ],
+          "draw": [
+            1595,
+            5261,
+            3680
+          ],
+          "sing": [
+            250,
+            512,
+            640
+          ],
+          "yesno": [
+            393,
+            474,
+            356
+          ]
+        },
+        "defaultBlitz": 5800,
+        "exhaustionProbe": {
+          "mode": "approx",
+          "tier": "easy",
+          "ids": 69,
+          "firstRepeatedSelection": 70,
+          "stillUnusedEligible": false
+        }
+      },
+      "animals": {
+        "edition": 6,
+        "runtimePackCounter": 1100,
+        "selectorUniqueAcrossRawPools": 1100,
+        "types": {
+          "word": 609,
+          "phrase": 314,
+          "song": 2,
+          "person": 66,
+          "number": 109
+        },
+        "categoryCounts": null,
+        "ordinaryByRequestedForm": {
+          "word": {
+            "talk": [
+              241,
+              208,
+              158
+            ],
+            "mime": [
+              79,
+              257,
+              107
+            ],
+            "draw": [
+              141,
+              167,
+              265
+            ]
+          },
+          "phrase": {
+            "talk": [
+              131,
+              162,
+              21
+            ],
+            "mime": [
+              53,
+              177,
+              48
+            ],
+            "draw": [
+              65,
+              117,
+              99
+            ]
+          },
+          "idiom": {
+            "talk": [
+              0,
+              0,
+              0
+            ],
+            "mime": [
+              0,
+              0,
+              0
+            ],
+            "draw": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tiers": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "cells": {
+          "talk": [
+            {
+              "rows": 372,
+              "labels": 372,
+              "sha256": "78e418135b3e8f417265e588a29e784abf9605e86324688b219a3383fc5b643e",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 370,
+              "labels": 370,
+              "sha256": "dba79106c12c17b34218b7e6e17e5e0cc00a1da07be9b7f154e5a8eeeaec30f4",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 179,
+              "labels": 179,
+              "sha256": "fafcae96cbc2a76ec7c6646ee98230bb970429830218ec687c6a246c70e431ab",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "mime": [
+            {
+              "rows": 132,
+              "labels": 132,
+              "sha256": "4315cf5013f7cdb35d1680f4bde649354d9d62ead356ed8806721bac4e86f596",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 434,
+              "labels": 434,
+              "sha256": "816fbe7250b8101594d6c3c0f237478b2fb7a7db850c55c80cda170460092be2",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 155,
+              "labels": 155,
+              "sha256": "88f428638c932ca5edf0bb939b40089fb37a1645d43878533963bb11bc92f62d",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "draw": [
+            {
+              "rows": 206,
+              "labels": 206,
+              "sha256": "bce3d869056838e385b66f4d01f9fb34d062a5b8dee0db60db485c9b7b7289c1",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 284,
+              "labels": 284,
+              "sha256": "5865e2b3b3a8213db94d0eefe9f453352943407d2e34594a3ef8e7624e2da486",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 364,
+              "labels": 364,
+              "sha256": "5343c46c6e1b11272a344ce7f9f31afc5a4d90a75d29e41f3363d79337db0489",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "sing": [
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 2,
+              "labels": 2,
+              "sha256": "d8644f0609eedf0e3a6f417780757d0e4244665ef563f173fcf133b94a775b77",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            }
+          ],
+          "yesno": [
+            {
+              "rows": 40,
+              "labels": 40,
+              "sha256": "8275cbac73eebdd29d832ec014f58001ee64760f066149f9b2fb308948728cbc",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 25,
+              "labels": 25,
+              "sha256": "9019c913558374039d4ca25b7cd023962def9b52c39cd7f6ea66d6aafb90c40b",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 3,
+              "labels": 3,
+              "sha256": "97b0e51cadc0a6863c9ab3503f0877ff283e2b99a04bcd555bfaa76e614000ef",
+              "available": false,
+              "minimum": 5
+            }
+          ],
+          "secret": [
+            {
+              "rows": 435,
+              "labels": 435,
+              "sha256": "0c6c175e41618631bd876c3d9aab00346eb43703c021d12c4f06583d67d6a578",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 667,
+              "labels": 667,
+              "sha256": "bd188a4bea50d6cf239b09c74a4d1c9249d2dc90be0ef7c914f71a81e6a5f7cd",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 431,
+              "labels": 431,
+              "sha256": "a58e8bb9cd304ff5dc6e8470d2acd7fa8d02527ea877dc1a60aee9a3e5c8b4a9",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "blitz": [
+            {
+              "rows": 180,
+              "labels": 180,
+              "sha256": "dd36bc1417e01ee656f2289fa6f89375324897d7315018e565e8e5d1d21cdb26",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 247,
+              "labels": 247,
+              "sha256": "3aba855716aadcd3b856f07471e4d7b4f86b645bf85a344c97cc94df7f724819",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 149,
+              "labels": 149,
+              "sha256": "db63c8c060de90a6e95425b564edf0bd947665f3dc5bfd6d016c923a5fa80a1f",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "approx": [
+            {
+              "rows": 5,
+              "labels": 5,
+              "sha256": "6dac23699245a53160edc45a886ecd6d562977d9ea9bd62dd16dd2e32e29be12",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 84,
+              "labels": 84,
+              "sha256": "3684c4351a3c9b98ba208b2aecfc5fa1bdc133d0d96d980fbd176813772d7dc6",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 20,
+              "labels": 20,
+              "sha256": "7b066ea3e95df933114712bd67270c36faa0b1db62c82d76a82730839bd3b75f",
+              "available": true,
+              "minimum": 5
+            }
+          ]
+        },
+        "unions": {
+          "talk": {
+            "rows": 921,
+            "labels": 921,
+            "sha256": "3f9c128fea40493f944d9f82cc9c396da17cc53b31043644d1b2500665ba3f4f"
+          },
+          "mime": {
+            "rows": 721,
+            "labels": 721,
+            "sha256": "298a135bfb5cd4418d827ffedc9483541844e651068f4e0dd581ba66867786b3"
+          },
+          "draw": {
+            "rows": 854,
+            "labels": 854,
+            "sha256": "90d927d7cd4fc520c8db878845139c1afdef5d129fa5858f473bd71a4ce0252f"
+          },
+          "sing": {
+            "rows": 2,
+            "labels": 2,
+            "sha256": "d8644f0609eedf0e3a6f417780757d0e4244665ef563f173fcf133b94a775b77"
+          },
+          "yesno": {
+            "rows": 68,
+            "labels": 68,
+            "sha256": "03e644eaeee3256a458622b8af3d8579e0d1bd480e21972fc8dc548c57166da4"
+          },
+          "secret": {
+            "rows": 986,
+            "labels": 986,
+            "sha256": "0c5d1282c37704e17746ed7f2706c0ed7165a8f588d1a2b8136e445569e3e66d"
+          },
+          "blitz": {
+            "rows": 576,
+            "labels": 576,
+            "sha256": "d1b229db476e93255114cd700782764e9c002f00dd4492cd53fa85e762757d5c"
+          },
+          "approx": {
+            "rows": 109,
+            "labels": 109,
+            "sha256": "9d8578f0b9c7b9c0db6d80e33f66761f79858edca446ec2095ff247c759528ba"
+          }
+        },
+        "secretMethods": {
+          "easy": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "medium": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "hard": [
+            "talk",
+            "mime",
+            "draw"
+          ]
+        },
+        "secretMethodCounts": {
+          "talk": [
+            372,
+            370,
+            179
+          ],
+          "mime": [
+            132,
+            434,
+            155
+          ],
+          "draw": [
+            206,
+            284,
+            364
+          ],
+          "sing": [
+            0,
+            0,
+            0
+          ],
+          "yesno": [
+            40,
+            25,
+            0
+          ]
+        },
+        "defaultBlitz": 396,
+        "exhaustionProbe": {
+          "mode": "approx",
+          "tier": "easy",
+          "ids": 5,
+          "firstRepeatedSelection": 6,
+          "stillUnusedEligible": false
+        }
+      },
+      "geography": {
+        "edition": 6,
+        "runtimePackCounter": 1176,
+        "selectorUniqueAcrossRawPools": 1176,
+        "types": {
+          "word": 826,
+          "phrase": 216,
+          "song": 5,
+          "person": 30,
+          "number": 99
+        },
+        "categoryCounts": null,
+        "ordinaryByRequestedForm": {
+          "word": {
+            "talk": [
+              83,
+              401,
+              342
+            ],
+            "mime": [
+              28,
+              70,
+              76
+            ],
+            "draw": [
+              20,
+              79,
+              216
+            ]
+          },
+          "phrase": {
+            "talk": [
+              33,
+              90,
+              93
+            ],
+            "mime": [
+              3,
+              27,
+              12
+            ],
+            "draw": [
+              3,
+              42,
+              79
+            ]
+          },
+          "idiom": {
+            "talk": [
+              0,
+              0,
+              0
+            ],
+            "mime": [
+              0,
+              0,
+              0
+            ],
+            "draw": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tiers": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "cells": {
+          "talk": [
+            {
+              "rows": 116,
+              "labels": 116,
+              "sha256": "4e3a13e80212dd0021b3faa732059338e49a6af79e95a9306addcedaa16a387f",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 491,
+              "labels": 491,
+              "sha256": "fb34ac286c199c56fdf350a03c09fc8bce08283a774c8cd231455196fae37e9f",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 435,
+              "labels": 435,
+              "sha256": "4c36eb34d565dc883ede26cbbd25824f0f723c728508fc7ddb217e25336153d4",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "mime": [
+            {
+              "rows": 31,
+              "labels": 31,
+              "sha256": "88b9a2c9510ce0ea397776c3e685b653957b2938f2849b402a0fae9f9983f6db",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 97,
+              "labels": 97,
+              "sha256": "b667b3b0a2613eff73c1c9719583bb0212d6e38666e31f8cde231c6ce433b1cd",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 88,
+              "labels": 88,
+              "sha256": "27676010cc9e0452dcce1435e7d5fe45acfe3f626a1fcb9a394f9c40b81538af",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "draw": [
+            {
+              "rows": 23,
+              "labels": 23,
+              "sha256": "e79fa4dd991caf08c1a51075692bf32f443385b701049a6cdb988589e59e64e2",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 121,
+              "labels": 121,
+              "sha256": "8a955442c22dc1f9250406b1148ed71033a250609832ff1e835c38ade4ea6461",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 295,
+              "labels": 295,
+              "sha256": "a29b36236fa400dd9a4cf64f095c041e25f86d5ca7341a6db2453ba85a9a2219",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "sing": [
+            {
+              "rows": 2,
+              "labels": 2,
+              "sha256": "090600023c2f8473b4f33455772ad636ad8ee763e575ca5742589dafc9a9e618",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 3,
+              "labels": 3,
+              "sha256": "7f6017032f7f6579f7807b89362daeb77e4ff44a825a28d4b1606430e2bfcec2",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            }
+          ],
+          "yesno": [
+            {
+              "rows": 2,
+              "labels": 2,
+              "sha256": "f1238ab50beb97b2bbc91ef5101795364827031461f3507165baba4703fec7a9",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 15,
+              "labels": 15,
+              "sha256": "017eb8ee7d8986042c61e4b36362185bb341d44a0ee0936defa9eeec2541b9f9",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 13,
+              "labels": 13,
+              "sha256": "b4c8e3bba5a4d91d2c5118862dcb7a6b8d96be655f62438ce8469d0fd427be2e",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "secret": [
+            {
+              "rows": 119,
+              "labels": 119,
+              "sha256": "a1a30d5c23c86e1f2ddaec27010eaf46879ccf498f8bec1e0971141a68246e71",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 596,
+              "labels": 596,
+              "sha256": "6ac58e6f255c76cf888cf9e1b873365fb8e4eda039065c98116d11d4d1180882",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 652,
+              "labels": 652,
+              "sha256": "cf66df1d14c8cfc4f6934fee80a538dea2342ca1538f8a3f6b0e3c069f215a51",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "blitz": [
+            {
+              "rows": 64,
+              "labels": 64,
+              "sha256": "eed4aadc68b981988cec449b83b6bd09021f6f5223998d60b386f764e9c5cecd",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 371,
+              "labels": 371,
+              "sha256": "acb05574011c404a3637aadb7ff711fa2998a5f39d8c0f3f495ee339c2e4c3fc",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 309,
+              "labels": 309,
+              "sha256": "e6ec4c4efe23752a2532b2b17d0f9cbbe3eda154306d2e9d95636484e8c9f605",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "approx": [
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 50,
+              "labels": 50,
+              "sha256": "219bb50954f04de6cb689d0d6ca63423a44eb59b7b5fe23877d0ccb7c66336e1",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 49,
+              "labels": 49,
+              "sha256": "e5c3bea5c1e7e1d2e19da900175ad1fbd4c946f54a40899b504b9af318c436c0",
+              "available": true,
+              "minimum": 5
+            }
+          ]
+        },
+        "unions": {
+          "talk": {
+            "rows": 1042,
+            "labels": 1042,
+            "sha256": "e637f4ed39d442c7d1ed047c8278d989745555362eac8fb41f82518c859e12d2"
+          },
+          "mime": {
+            "rows": 216,
+            "labels": 216,
+            "sha256": "73c377c983f1669f6183d454fb9715e5380c9fe1f1cfe03f7532d86923f0fa6d"
+          },
+          "draw": {
+            "rows": 439,
+            "labels": 439,
+            "sha256": "b47418fe9e33aefd7b460b421cf006d49b0b4daf7fb69c91209ff1583b8883c0"
+          },
+          "sing": {
+            "rows": 5,
+            "labels": 5,
+            "sha256": "3fd5b58056cd0f813f8377ac4a65275640a91e344fbb71c0e8e15f824ade29d1"
+          },
+          "yesno": {
+            "rows": 30,
+            "labels": 30,
+            "sha256": "784168a6d94728b97184d14f58007dcd128f42622d89e1c708bd19fd27ac9244"
+          },
+          "secret": {
+            "rows": 1070,
+            "labels": 1070,
+            "sha256": "1d29acb74c43ed3ba940c60986ea89d88d6998ba7a559b530549e24999c79834"
+          },
+          "blitz": {
+            "rows": 744,
+            "labels": 744,
+            "sha256": "337f1b54734aaab606fc434cc3ea40b81b1da023e7f6f4a341c49be0b1ad4b25"
+          },
+          "approx": {
+            "rows": 99,
+            "labels": 99,
+            "sha256": "cde91d45ccec8181a70accce44490cc55e104e8c9e7b948b79a0c6ed8f1ba8cf"
+          }
+        },
+        "secretMethods": {
+          "easy": [
+            "talk",
+            "mime",
+            "draw"
+          ],
+          "medium": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "hard": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ]
+        },
+        "secretMethodCounts": {
+          "talk": [
+            116,
+            491,
+            435
+          ],
+          "mime": [
+            31,
+            97,
+            88
+          ],
+          "draw": [
+            23,
+            121,
+            295
+          ],
+          "sing": [
+            0,
+            0,
+            0
+          ],
+          "yesno": [
+            0,
+            15,
+            13
+          ]
+        },
+        "defaultBlitz": 680,
+        "exhaustionProbe": {
+          "mode": "yesno",
+          "tier": "hard",
+          "ids": 13,
+          "firstRepeatedSelection": 14,
+          "stillUnusedEligible": false
+        }
+      },
+      "science": {
+        "edition": 6,
+        "runtimePackCounter": 1700,
+        "selectorUniqueAcrossRawPools": 1692,
+        "types": {
+          "word": 878,
+          "phrase": 501,
+          "person": 45,
+          "number": 268
+        },
+        "categoryCounts": null,
+        "ordinaryByRequestedForm": {
+          "word": {
+            "talk": [
+              152,
+              436,
+              290
+            ],
+            "mime": [
+              41,
+              230,
+              71
+            ],
+            "draw": [
+              42,
+              171,
+              314
+            ]
+          },
+          "phrase": {
+            "talk": [
+              76,
+              193,
+              232
+            ],
+            "mime": [
+              11,
+              128,
+              20
+            ],
+            "draw": [
+              5,
+              96,
+              175
+            ]
+          },
+          "idiom": {
+            "talk": [
+              0,
+              0,
+              0
+            ],
+            "mime": [
+              0,
+              0,
+              0
+            ],
+            "draw": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tiers": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "cells": {
+          "talk": [
+            {
+              "rows": 228,
+              "labels": 228,
+              "sha256": "690373a8247088615cb114c8e8fec26b18bebac1a5f67aa82d05e5a7b6f88141",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 629,
+              "labels": 629,
+              "sha256": "257d5f610c54d430cedb360ff7ed7b54a9cde8e9243862137c7db194e004a751",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 522,
+              "labels": 522,
+              "sha256": "5af0af2387c166800c345087020ae81761ab4acf2e29425acd2c40c853a14a64",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "mime": [
+            {
+              "rows": 52,
+              "labels": 52,
+              "sha256": "aeb1aa75bb0222c1da8a9e04fd1e8309a7a13bf9f9c892bcf42ecabed8ac7176",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 358,
+              "labels": 358,
+              "sha256": "c87868027ba8fa846a7da700eb53783a79311899069525bcad615d99f3271d90",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 91,
+              "labels": 91,
+              "sha256": "cb5a0390d84af6d387495efa9afc3f56105c63ec7bcbc4cfdc9d7bc0a2e75895",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "draw": [
+            {
+              "rows": 47,
+              "labels": 47,
+              "sha256": "d069c73f55fe9e8a349837100ea4eef99764acb63c24ec1d637a0769fe1c1aec",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 267,
+              "labels": 267,
+              "sha256": "d0c0cde9bb3632e7801fc58db9636167dc113156812b9d9eda340e1e5d56e531",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 489,
+              "labels": 489,
+              "sha256": "ae4bc90ebacfe85b384d0f3980f55b97932243ae07fd6d8bc0b1f80ab2021c1e",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "sing": [
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            },
+            {
+              "rows": 0,
+              "labels": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "available": false,
+              "minimum": 5
+            }
+          ],
+          "yesno": [
+            {
+              "rows": 6,
+              "labels": 6,
+              "sha256": "2a34539b01774f77d80b279c1423654b504895f26e73c0790cdd8021effc2a1b",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 25,
+              "labels": 25,
+              "sha256": "1c64cd3824d91b9b43fadc7e64d0c6c296cc41b45b1a467de96518d6ab478aef",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 14,
+              "labels": 14,
+              "sha256": "36d79f62f20c4f8870cdb58e55587d39d45109b55b896b2b16ae7cf5961fc62a",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "secret": [
+            {
+              "rows": 242,
+              "labels": 242,
+              "sha256": "58b49ecf92ec85a562464f231cca3fe5132abf9f9b1d7811e11994d71eba072a",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 852,
+              "labels": 852,
+              "sha256": "e0d12734fada282d01de0f14417465b9b232141ce559003521d04706210f87ac",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 881,
+              "labels": 881,
+              "sha256": "bffdf9d333b8add84999d8e2b8ab587167f92bd71945274d345a3d6b0a826ff7",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "blitz": [
+            {
+              "rows": 113,
+              "labels": 113,
+              "sha256": "317eaa2548e4a32d9355f1b460aa4e84d55ec4e81d717ca3f50551c5b8da4fdb",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 455,
+              "labels": 455,
+              "sha256": "712a626d02c6ec88bff94aee7fcd2e578f2c39370eeef98d816304d97dd077be",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 287,
+              "labels": 287,
+              "sha256": "a11a2df757ce8e0aa45c595ff7d40b2544a95f121f02916dce7c9500757faec8",
+              "available": true,
+              "minimum": 5
+            }
+          ],
+          "approx": [
+            {
+              "rows": 11,
+              "labels": 11,
+              "sha256": "a4b3e9461dfd0dfa32743b308761fb20df51f9c28f46cc9e6bbf600c88aeb925",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 163,
+              "labels": 163,
+              "sha256": "3d3b895371cb417e055ea558276de3c675a59d67701d336f94e440b77982e752",
+              "available": true,
+              "minimum": 5
+            },
+            {
+              "rows": 94,
+              "labels": 94,
+              "sha256": "ddbe085776f3a6759198f78394c3ee5db8cee0b723e3403ac31955a0cdd279b3",
+              "available": true,
+              "minimum": 5
+            }
+          ]
+        },
+        "unions": {
+          "talk": {
+            "rows": 1379,
+            "labels": 1379,
+            "sha256": "6a7ead1e6cce5107b2562da2f2d6f16444759d1a70b6e750e76f56fd6d12ba2a"
+          },
+          "mime": {
+            "rows": 501,
+            "labels": 501,
+            "sha256": "d3f7014208cfd82044bbd0f0bcf9b35db50f31d0bc973fbd049d3831efe2f042"
+          },
+          "draw": {
+            "rows": 803,
+            "labels": 803,
+            "sha256": "039e32530e80a9b426f76bb2ace6b993304be6cf010b24d1ebafc7eb8ae059b4"
+          },
+          "sing": {
+            "rows": 0,
+            "labels": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "yesno": {
+            "rows": 45,
+            "labels": 45,
+            "sha256": "13d484f63683733b56b15ffbca1b84982c37ee58dae1cc0f8c40c642cf290a64"
+          },
+          "secret": {
+            "rows": 1424,
+            "labels": 1424,
+            "sha256": "165267ac3cae733e2d7e8001d262e93d6b32c0b460688ed1c8fac31b01c012be"
+          },
+          "blitz": {
+            "rows": 855,
+            "labels": 855,
+            "sha256": "4acc94de9a210d0e149a1d0e54d7936fa9a60aa140ff4bf1e421552080929814"
+          },
+          "approx": {
+            "rows": 268,
+            "labels": 268,
+            "sha256": "d0f651149821d957bba63907861c37fac595fe539574510c3d813f1a1459d260"
+          }
+        },
+        "secretMethods": {
+          "easy": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "medium": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ],
+          "hard": [
+            "talk",
+            "mime",
+            "draw",
+            "yesno"
+          ]
+        },
+        "secretMethodCounts": {
+          "talk": [
+            228,
+            629,
+            522
+          ],
+          "mime": [
+            52,
+            358,
+            91
+          ],
+          "draw": [
+            47,
+            267,
+            489
+          ],
+          "sing": [
+            0,
+            0,
+            0
+          ],
+          "yesno": [
+            6,
+            25,
+            14
+          ]
+        },
+        "defaultBlitz": 742,
+        "exhaustionProbe": {
+          "mode": "yesno",
+          "tier": "easy",
+          "ids": 6,
+          "firstRepeatedSelection": 7,
+          "stillUnusedEligible": false
+        }
+      }
+    },
+    "seededGames": [
+      {
+        "format": "1x1",
+        "edition": 6,
+        "turns": 100,
+        "draws": 122,
+        "replacementDraws": 12,
+        "ordinaryDrawsChecked": 81,
+        "uniqueIDs": 122,
+        "repeatIds": 0,
+        "repeatTexts": 0,
+        "modes": {
+          "yesno": 11,
+          "talk": 13,
+          "blitz": 11,
+          "draw": 17,
+          "approx": 15,
+          "sing": 11,
+          "secret": 13,
+          "mime": 9
+        },
+        "round47Restored": true
+      },
+      {
+        "format": "2x2",
+        "edition": 6,
+        "turns": 100,
+        "draws": 120,
+        "replacementDraws": 10,
+        "ordinaryDrawsChecked": 77,
+        "uniqueIDs": 120,
+        "repeatIds": 0,
+        "repeatTexts": 0,
+        "modes": {
+          "yesno": 16,
+          "blitz": 10,
+          "sing": 13,
+          "mime": 16,
+          "draw": 10,
+          "talk": 12,
+          "approx": 13,
+          "secret": 10
+        },
+        "round47Restored": true
+      }
+    ]
+  },
+  "delta": {
+    "flagAtPercent": -20,
+    "poolsDroppingAtLeast20Percent": [],
+    "formerlyViableNowUnavailable": [],
+    "formPoolsDroppingAtLeast20Percent": [
+      {
+        "catalog": "general",
+        "form": "idiom",
+        "mode": "talk",
+        "tier": "easy",
+        "before": 170,
+        "after": 84,
+        "percent": -50.6
+      },
+      {
+        "catalog": "general",
+        "form": "idiom",
+        "mode": "talk",
+        "tier": "medium",
+        "before": 726,
+        "after": 456,
+        "percent": -37.2
+      },
+      {
+        "catalog": "general",
+        "form": "idiom",
+        "mode": "talk",
+        "tier": "hard",
+        "before": 84,
+        "after": 54,
+        "percent": -35.7
+      },
+      {
+        "catalog": "general",
+        "form": "idiom",
+        "mode": "mime",
+        "tier": "easy",
+        "before": 20,
+        "after": 13,
+        "percent": -35
+      },
+      {
+        "catalog": "general",
+        "form": "idiom",
+        "mode": "mime",
+        "tier": "medium",
+        "before": 349,
+        "after": 243,
+        "percent": -30.4
+      },
+      {
+        "catalog": "general",
+        "form": "idiom",
+        "mode": "draw",
+        "tier": "medium",
+        "before": 233,
+        "after": 149,
+        "percent": -36.1
+      }
+    ]
+  },
+  "lineage": {
+    "general": {
+      "previousMembership": 20334,
+      "archived": 3322,
+      "replacedByFreshID": 3277,
+      "notReplaced": 45,
+      "reportedCandidateMembership": 20289
+    },
+    "animals": {
+      "previousMembership": 1100,
+      "archived": 144,
+      "replacedByFreshID": 144,
+      "notReplaced": 0,
+      "reportedCandidateMembership": 1100
+    },
+    "geography": {
+      "previousMembership": 1182,
+      "archived": 24,
+      "replacedByFreshID": 18,
+      "notReplaced": 6,
+      "reportedCandidateMembership": 1176
+    },
+    "science": {
+      "previousMembership": 1710,
+      "archived": 80,
+      "replacedByFreshID": 70,
+      "notReplaced": 10,
+      "reportedCandidateMembership": 1700
+    }
+  },
+  "knownLimits": [
+    "The raw pool inventory includes cells below theme-specific minimum; use the available field for eligible START. Raw pool rows are not all reachable using every configured mode.",
+    "Old v5 theme runtime counters understated actual memberships: animals 898 vs 1100, geography 1062 vs 1182, science 1212 vs 1710. Candidate counters are membership-based. Historical counts not rewritten.",
+    "Formerly viable all-forms and form-only mode/tier cells: zero become unavailable. In general easy Draw, idiom-only 1 → 1. Six other idiom-only cells lose at least 20%; full numbers in delta. Geography phrase-only easy Mime/Draw stays 3 (<theme minimum 5), pre-existing.",
+    "The selected-card history prevents repeats only until eligible keys exhaust; previous games may release oldest party restrictions. No claim that every possible mode-only narrow game can play 100 turns without duplicates.",
+    "Smallest playable source pool per catalog remains unchanged. Theme-specific 100-turn number-only/person-only games can repeat after exhaustion.",
+    "The 2×100 CPU simulation loads production HTML and actual engine; team storage is an in-memory sink plus record validation, not browser Web Locks.",
+    "One unbroken UI test progress used the evolving local HTTP checkout. The real browser assertions passed, but the test does not log the in-page edition digest. Therefore the intermediate data-edition identifiers describe checkout at each match start, not a fully pinned browser verification of the final digest. The owner-directed no-repeat policy prevented replaying the long UI tests after final editorial changes. The final production Node runs are pinned to the final digest."
+  ],
+  "verification": {
+    "regressionTest": {
+      "testedEditionDigest": "2986667ceacff829db8bec1f5d5e6c8971d8ef1eca96fbb183698ab7d589c468",
+      "result": "2 passed, 0 failed",
+      "test": "party-game/tests/content-quality01-balance.test.cjs",
+      "output": [
+        "✔ all 96 mode/catalog/tier cells compared with shipped v5; protected pools retain ordered IDs and historical theme constraints (3134.037305ms)",
+        "✔ two 100-turn mixed-difficulty matches select only nonarchived IDs, cover all eight modes, survive a round-47 restoration and do not repeat texts or IDs (5153.774026ms)",
+        "ℹ tests 2",
+        "ℹ suites 0",
+        "ℹ pass 2",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 8451.229507"
+      ]
+    },
+    "finalDigestComparison": {
+      "testedEditionDigest": "2986667ceacff829db8bec1f5d5e6c8971d8ef1eca96fbb183698ab7d589c468",
+      "command": "node party-game/scripts/content-quality-balance.cjs --comparison --games",
+      "result": "success, 200 turns, 242 unique IDs, 158 ordinary draws checked, 22 replacements selected, 0 archived IDs or normalized text repeats"
+    },
+    "idiomOnlyEasyDraw": {
+      "testedEditionDigest": "2986667ceacff829db8bec1f5d5e6c8971d8ef1eca96fbb183698ab7d589c468",
+      "original": [
+        "idiom-008012",
+        "ПОПАСТЬ В ЯБЛОЧКО"
+      ],
+      "newRoll": [
+        "cq01-idiom-008012",
+        "ЗОЛОТОЕ СЕРДЦЕ"
+      ],
+      "poolSize": 1,
+      "cardType": "idiom",
+      "result": "actual rollOutcome after newGame() with draw/easy/idiom only"
+    },
+    "runtimeFingerprints": {
+      "index.html": "edd17bfd715d45687cacc8b2e6cbf89c951985c35411039b301e7ad72b1ac65a",
+      "catalog-quality-v6.js": "259b4ea48ab3554d7b650bf946b4bfb5769a1bfc826ec5b73f0e09a641c98a99",
+      "precache-v125.json": "5364b424f6940799cfe4f4d073ecdec11dfdbfaa2edf4a52675965fd1162abca",
+      "sw.js": "5aff50e63c48660e703e186990170692b4999a0ce9430bb5bfc462c42c463fed"
+    },
+    "browser": {
+      "browser": "Chromium 141.0.7390.0",
+      "playwright": "1.55.0",
+      "engine": {
+        "status": "PASS",
+        "checkoutDigestAtStart": "71300ccecb295d9a7584144088f0e1d01c452c6f0ce33559bb8cf34412ae6ef4",
+        "output": [
+          "PASS talk pause",
+          "PASS blitz finish-early",
+          "PASS talk background",
+          "PASS talk haptics",
+          "PASS damaged snapshot, exact RAW retained and shell available"
+        ]
+      },
+      "privacy": {
+        "status": "PASS",
+        "checkoutDigestAtStart": "71300ccecb295d9a7584144088f0e1d01c452c6f0ce33559bb8cf34412ae6ef4",
+        "output": [
+          "Timer DOM {\"same\":0,\"next\":1,\"delta\":true,\"label\":\"0:19\",\"timerLive\":null,\"panelLive\":null,\"phaseLive\":\"polite\",\"phaseText\":\"ОТГАДЫВАЕТ Молнии\"}",
+          "Editing {\"edit\":{\"style\":\"text\",\"selectstart\":false,\"contextmenu\":false},\"button\":{\"style\":\"none\",\"selectstart\":true,\"contextmenu\":true}}",
+          "Exercised 320 568 1×1",
+          "Timer DOM {\"same\":0,\"next\":1,\"delta\":true,\"label\":\"0:19\",\"timerLive\":null,\"panelLive\":null,\"phaseLive\":\"polite\",\"phaseText\":\"Команда 1 · ДС → ПА\"}",
+          "Exercised 390 844 2×2",
+          "Timer DOM {\"same\":0,\"next\":1,\"delta\":true,\"label\":\"0:19\",\"timerLive\":null,\"panelLive\":null,\"phaseLive\":\"polite\",\"phaseText\":\"ОТГАДЫВАЕТ Молнии\"}",
+          "Exercised 844 390 1×1"
+        ]
+      },
+      "long": {
+        "status": "PASS",
+        "test": "party-game/tests/ge01-long-browser.cjs",
+        "input": "pointer",
+        "checkoutDigestAtStartByFormat": {
+          "1x1": "71300ccecb295d9a7584144088f0e1d01c452c6f0ce33559bb8cf34412ae6ef4",
+          "2x2": "a6504a1f68710497ef3dc057c1a75040d534bafe6c5621d421134c2f64b65178"
+        },
+        "limitation": "same evolving HTTP checkout, digest not directly logged from in-page contentPack; do not treat as final digest UI proof",
+        "results": [
+          {
+            "format": "1x1",
+            "turns": 100,
+            "phase": "results",
+            "counts": {
+              "talk": 17,
+              "sing": 16,
+              "blitz": 10,
+              "secret": 12,
+              "yesno": 15,
+              "approx": 11,
+              "mime": 10,
+              "draw": 9
+            },
+            "scorers": [
+              50,
+              50
+            ],
+            "scores": [
+              79,
+              73
+            ],
+            "risks": 14,
+            "validated": true
+          },
+          {
+            "format": "2x2",
+            "turns": 100,
+            "phase": "results",
+            "counts": {
+              "talk": 17,
+              "sing": 16,
+              "blitz": 10,
+              "secret": 12,
+              "yesno": 15,
+              "approx": 11,
+              "mime": 10,
+              "draw": 9
+            },
+            "scorers": [
+              50,
+              50
+            ],
+            "scores": [
+              79,
+              73
+            ],
+            "risks": 14,
+            "validated": true
+          }
+        ],
+        "output": [
+          "1x1 start turn 1",
+          "1x1 start turn 11",
+          "1x1 start turn 21",
+          "1x1 start turn 31",
+          "1x1 start turn 41",
+          "1x1 start turn 51",
+          "1x1 start turn 61",
+          "1x1 start turn 71",
+          "1x1 start turn 81",
+          "1x1 start turn 91",
+          "{\"format\":\"1x1\",\"turns\":100,\"phase\":\"results\",\"counts\":{\"talk\":17,\"sing\":16,\"blitz\":10,\"secret\":12,\"yesno\":15,\"approx\":11,\"mime\":10,\"draw\":9},\"scorers\":[50,50],\"scores\":[79,73],\"risks\":14,\"validated\":true}",
+          "2x2 start turn 1",
+          "2x2 start turn 11",
+          "2x2 start turn 21",
+          "2x2 start turn 31",
+          "2x2 start turn 41",
+          "2x2 start turn 51",
+          "2x2 start turn 61",
+          "2x2 start turn 71",
+          "2x2 start turn 81",
+          "2x2 start turn 91",
+          "{\"format\":\"2x2\",\"turns\":100,\"phase\":\"results\",\"counts\":{\"talk\":17,\"sing\":16,\"blitz\":10,\"secret\":12,\"yesno\":15,\"approx\":11,\"mime\":10,\"draw\":9},\"scorers\":[50,50],\"scores\":[79,73],\"risks\":14,\"validated\":true}"
+        ]
+      }
+    }
+  }
+}

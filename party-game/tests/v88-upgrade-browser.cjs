@@ -20,7 +20,7 @@ async function probeSelection(page){
  const files=historicalRuntimeFiles(git,base,['index.html','style.css','sw.js']);assert.equal(files.length,51);
  const current=new Map([...files,'responsive-layout.css'].map(n=>[n,fs.readFileSync(path.join(root,'party-game',n))])),previous=new Map(files.map(n=>[n,git(['show',base+':party-game/'+n])]));
  const write=m=>{for(const[n,bytes]of m)fs.writeFileSync(path.join(root,'party-game',n),bytes)};
- const cache=m=>m.get('sw.js').toString().match(/const CACHE='([^']+)'/)[1],oldCache=cache(previous),newCache=cache(current);assert.match(oldCache,/v88/);assert.equal(newCache,'kvip-pwa-v124-20261222-evolution');
+ const cache=m=>m.get('sw.js').toString().match(/const CACHE='([^']+)'/)[1],oldCache=cache(previous),newCache=cache(current);assert.match(oldCache,/v88/);assert.equal(newCache,'kvip-pwa-v125-20261226-content-quality-01');
  const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
  try{for(const scenario of ['editor','pending']){
   const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -62,7 +62,7 @@ async function probeSelection(page){
     await p.locator('[data-action="confirm-results"]').click();assert.equal(await p.evaluate(()=>profileStore.recent.length),1);const profiles=(await snapshot(p)).profiles;await p.reload();assert.equal((await snapshot(p)).profiles,profiles);
    }
    await p.evaluate(()=>{backToMenu();newGame()});assert.equal(await p.evaluate(()=>baseContentPackSelection(game.contentPack).version),69);
-   assert.equal(await p.evaluate(()=>getContentPack(game.contentPack).criteria.cardIds.length),7708);assert.equal(await p.evaluate(()=>game.contentPack.edition.version),5);
+   assert.equal(await p.evaluate(()=>getContentPack(game.contentPack).criteria.cardIds.length),7708);assert.equal(await p.evaluate(()=>game.contentPack.edition.version),6);
    assert.deepEqual(errors,[]);console.log('v88 → v89',scenario,'real SW upgrade / cold offline / exact RAW + risk + profiles / 49 JS / disclosure / timer or exactly-once result PASS');
   }finally{write(current);await ctx.close();}
  }}finally{write(current);await b.close();}

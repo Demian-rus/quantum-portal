@@ -5,6 +5,7 @@ on:
       - main
       - 'feat/quip-*'
       - 'codex/quip-global-evolution-01'
+      - 'codex/quip-content-quality-01'
     paths:
       - 'party-game/**'
       - 'diagnostics/task034/**'
@@ -80,6 +81,8 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/quip-http.log 2>&1 &
       - if: ${{ !cancelled() && matrix.suite == 'pwa' }}
         run: node party-game/tests/ge01-pwa-browser.cjs
+      - if: ${{ !cancelled() && matrix.suite == 'pwa' }}
+        run: node party-game/tests/content-quality01-pwa-browser.cjs
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
         run: node party-game/tests/ge01-engine-browser.cjs
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}

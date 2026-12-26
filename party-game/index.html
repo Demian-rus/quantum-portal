@@ -7,15 +7,15 @@
   <meta name="theme-color" content="#100d22">
   <meta name="description" content="КВИП — дуэльная игра на одном телефоне. Загадывай, отгадывай, рискуй и набирай очки в семи режимах.">
   <title>КВИП — игра для компании</title>
-  <!-- GE01: a network HTML response under the installed v123 worker is not a release. -->
+  <!-- GE01: a network HTML response under an older installed worker is not a release. -->
   <style>html[data-quip-hold] body{visibility:hidden!important}</style>
   <script>
   (()=>{
-    // Only the active v124 worker stamps a navigation served from its complete
+    // Only the active v125 worker stamps a navigation served from its complete
     // immutable generation. A fresh, uncontrolled visit retains normal loading.
     const owner=navigator.serviceWorker?.controller;
     if(!owner||new URL(owner.scriptURL).pathname!==new URL('./sw.js',location.href).pathname||
-       document.documentElement.dataset.quipBundle==='124')return;
+       document.documentElement.dataset.quipBundle==='125')return;
     document.documentElement.dataset.quipHold='1';
     // Parser-inert: no candidate CSS or app scripts may run on this path.
     document.write('<template id="quip-release-pending">');
@@ -40,28 +40,40 @@
       await ready;
       const registration=await navigator.serviceWorker.getRegistration();
       registration?.update().catch(()=>{});
-      const name='kvip-pwa-v123-20261222-silent';
-      if(!await caches.has(name))throw Error('Missing prior release');
-      const cache=await caches.open(name),response=await cache.match(origin.href);
-      if(!response)throw Error('Missing installed start page');
-      const html=await response.arrayBuffer();
-      if(await sha(html)!=='a88caa946de19c68f4f9bc6a57c6ceba611386d65a71ff08cd17674adb06dc69')throw Error('Unknown prior shell');
-      const doc=new DOMParser().parseFromString(new TextDecoder().decode(html),'text/html');
-      const deps=[...doc.querySelectorAll('link[rel="stylesheet"],script[src]')];
-      const assets=await Promise.all(deps.map(async node=>{
-        const isJS=node.tagName==='SCRIPT',attr=isJS?'src':'href',ref=node.getAttribute(attr);
-        const item=await cache.match(new URL(ref,origin).href);if(!item)throw Error('Incomplete prior release');
-        const bytes=await item.arrayBuffer();return {node,isJS,attr,ref,bytes,hash:await sha(bytes)};
-      }));
-      const signature=assets.map(a=>a.ref+':'+a.hash).join('\n');
-      if(await sha(new TextEncoder().encode(signature))!=='56a88c715c4310307ee70fcdc6ff380dcb5df8a0318d30e52ad6511af7655be2')throw Error('Unknown prior resources');
+      // Exact published generations, newest first. Never trust a mixed cache or
+      // fall back to an arbitrary or unknown set of scripts.
+      const priorReleases=[
+        {name:'kvip-pwa-v124-20261222-evolution',version:'124',shell:'1bd34d837c6caee9b724db775736fe1e10f0f1abe04625e1b31ac8b821593746',assets:'1e9b097f202a3b041d36ef30a5aeded3456d78844c81eb135c70d8f25ff6a2e2'},
+        {name:'kvip-pwa-v123-20261222-silent',version:'123',shell:'a88caa946de19c68f4f9bc6a57c6ceba611386d65a71ff08cd17674adb06dc69',assets:'56a88c715c4310307ee70fcdc6ff380dcb5df8a0318d30e52ad6511af7655be2'}
+      ];
+      let verified;
+      for(const release of priorReleases){
+        try{
+          if(!await caches.has(release.name))continue;
+          const cache=await caches.open(release.name),response=await cache.match(origin.href);
+          if(!response)continue;
+          const html=await response.arrayBuffer();if(await sha(html)!==release.shell)continue;
+          const doc=new DOMParser().parseFromString(new TextDecoder().decode(html),'text/html');
+          const deps=[...doc.querySelectorAll('link[rel="stylesheet"],script[src]')];
+          const assets=await Promise.all(deps.map(async node=>{
+            const isJS=node.tagName==='SCRIPT',attr=isJS?'src':'href',ref=node.getAttribute(attr);
+            const item=await cache.match(new URL(ref,origin).href);if(!item)throw Error('Incomplete prior release');
+            const bytes=await item.arrayBuffer();return {node,isJS,attr,ref,bytes,hash:await sha(bytes)};
+          }));
+          const signature=assets.map(a=>a.ref+':'+a.hash).join('\n');
+          if(await sha(new TextEncoder().encode(signature))!==release.assets)continue;
+          verified={doc,assets,version:release.version};break;
+        }catch{}
+      }
+      if(!verified)throw Error('Missing verified prior release');
+      const {doc,assets,version}=verified;
       for(const {node,isJS,attr,ref,bytes} of assets){
         // Blob URLs preserve the original defer order while binding to exactly the
         // verified code, even if a different worker claims the page during recovery.
         const content=isJS?bytes:new TextDecoder().decode(bytes).replace(/url\(('|")(\.\/[^'"]+)\1\)/g,(_,q,s)=>'url('+q+new URL(s,new URL(ref,origin)).href+q+')');
         node.setAttribute(attr,blob(content,isJS?'text/javascript':'text/css'));
       }
-      doc.documentElement.dataset.quipFallback='123';
+      doc.documentElement.dataset.quipFallback=version;
       notice(doc,'Обновление пока не завершено. Открыта установленная версия; сохранения доступны.');
       const stable='<!doctype html>'+doc.documentElement.outerHTML;
       document.open();document.write(stable);document.close();
@@ -140,6 +152,9 @@
   <script src="./editorial-release-v4.js?v=1" defer></script>
   <script src="./catalog-persons-v5.js?v=1" defer></script>
   <script src="./editorial-release-v5.js?v=1" defer></script>
+  <script src="./quality01-words.js?v=1" defer></script>
+  <script src="./catalog-quality-v6.js?v=1" defer></script>
+  <script src="./editorial-release-v6.js?v=1" defer></script>
   <script src="./app.js?v=72" defer></script>
   <script src="./setup-wizard.js?v=16" defer></script>
   <script src="./team-format.js?v=3" defer></script>

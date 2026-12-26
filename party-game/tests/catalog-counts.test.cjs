@@ -4,8 +4,13 @@ const {createSimulation}=require('../scripts/game-simulation.cjs'),{readDataset}
 test('installed counts follow the latest editorial general pack and each available theme',()=>{
  const data=readDataset(),latest=new Map();for(const pack of data.packs)if(!latest.has(pack.id)||pack.version>latest.get(pack.id).version)latest.set(pack.id,pack);
  const h=createSimulation(1),delta=JSON.parse(h.eval('JSON.stringify([...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows,...QUIP_PERSONS_V5.rows])')),counts=JSON.parse(h.eval('JSON.stringify(gameTypeCountSnapshot())'));
- assert.equal(counts.general,new Set(latest.get('general').criteria.cardIds).size+delta.length);
- let sum=0;for(const entry of counts.themes){const expected=latest.get(entry.pack.id);assert.equal(entry.pack.version,expected.version);assert.equal(new Set(entry.pack.criteria.cardIds).size,new Set(expected.criteria.cardIds).size);if((entry.available||h.eval('configurableEditorialTheme(getContentPack('+JSON.stringify({id:entry.pack.id,version:entry.pack.version})+'))'))&&entry.pack.enabled)sum+=new Set(expected.criteria.cardIds).size+delta.filter(r=>r[2]===entry.pack.id).length;}
+ const {source}=require('../scripts/quality01-source.cjs'),{loadInputs}=require('../scripts/quality01-build.cjs'),words=require('../quality01-words.js'),{ordinary}=require('../scripts/quality01-source.cjs');
+ const base=source(),inputs=loadInputs(),removals=new Set(inputs.decisions.filter(d=>['exclude','dispute'].includes(d.action)).map(d=>d.id)),replacements=new Set(inputs.replacements.map(x=>x.id));
+ assert.equal(base.rows.filter(r=>r.catalogs.includes('general')).length,new Set(latest.get('general').criteria.cardIds).size+delta.length);
+ const surviving=base.rows.filter(r=>!(ordinary.has(r.type)&&words.count(r.text)>2)&&!removals.has(r.id)||replacements.has(r.id));
+ const volume=key=>surviving.filter(r=>r.catalogs.includes(key)).length;
+ assert.equal(counts.general,volume('general'));
+ let sum=0;for(const entry of counts.themes){const expected=latest.get(entry.pack.id);assert.equal(entry.pack.version,expected.version);assert.equal(new Set(entry.pack.criteria.cardIds).size,new Set(expected.criteria.cardIds).size);if((entry.available||h.eval('configurableEditorialTheme(getContentPack('+JSON.stringify({id:entry.pack.id,version:entry.pack.version})+'))'))&&entry.pack.enabled)sum+=volume(entry.pack.id);}
  assert.equal(counts.thematic,sum);h.eval('renderGameTypeCounts();renderThemes()');
  assert.equal(h.elements.get('standard-content-count').textContent,counts.general.toLocaleString('ru-RU')+' заданий');
  for(const entry of counts.themes)assert.ok(h.elements.get('theme-list').innerHTML.includes('data-theme="'+entry.pack.id+'"'));

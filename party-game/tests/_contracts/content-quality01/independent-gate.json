@@ -1,0 +1,264 @@
+{
+  "candidate": {
+    "edition": 6,
+    "contentDigest": "2986667ceacff829db8bec1f5d5e6c8971d8ef1eca96fbb183698ab7d589c468",
+    "assetSha256": "259b4ea48ab3554d7b650bf946b4bfb5769a1bfc826ec5b73f0e09a641c98a99"
+  },
+  "independentSource": "runtime data and git show from f1ae34d0a3bfe62cdb7cc24c6e88148db1d04557; content-compiler decisions are not used to reconstruct original membership",
+  "historicalEditionComparisons": {
+    "comparison": "f1ae34d vs candidate: pinned catalog editions 1 to 5; ordered IDs and full labels including number question",
+    "versions": {
+      "1": {
+        "orderedIdsAndTextDigest": "ceead8a31c89fe7eacc47f5bcbbacf34fca550108de13e578070179401317784",
+        "queries": 144
+      },
+      "2": {
+        "orderedIdsAndTextDigest": "1823d232024913dc658314bdc676371cb521693463e7c5112bfdcaf604429b16",
+        "queries": 144
+      },
+      "3": {
+        "orderedIdsAndTextDigest": "793bb8c36033f851f9189eff0b3cfb4f8fab78be81d8b838ee461e532a06eeb6",
+        "queries": 144
+      },
+      "4": {
+        "orderedIdsAndTextDigest": "f0d45f9676506368ff38c51997937bbf72283149c289eb41ffb8e34c6886cfbc",
+        "queries": 144
+      },
+      "5": {
+        "orderedIdsAndTextDigest": "235aa7c6aca55299472d02676da651bb434f897794c3a1432a19f2748b4b4c55",
+        "queries": 144
+      }
+    },
+    "totalQueries": 720,
+    "testedContentDigest": "a6504a1f68710497ef3dc057c1a75040d534bafe6c5621d421134c2f64b65178"
+  },
+  "coreMatrix": {
+    "base": "f1ae34d0a3bfe62cdb7cc24c6e88148db1d04557",
+    "baseEdition": 5,
+    "baselineProtectedPayloadHash": "88bd77ec3f7ef6500b3baab27172457f0c09d9622800686056da4eb4242c6274",
+    "baselineMatrixHash": "b62457532fe31e8265e580c55244284f288589cf3416281c10d166b4c362bda9",
+    "queries": 144,
+    "newEdition": 6,
+    "legacyPoolsEqual": true,
+    "protectedQueries": 60,
+    "protectedPayloads": 3572,
+    "protectedPayloadsEqual": true,
+    "activeOrdinaryLong": 0,
+    "newNormalizedDuplicates": 0,
+    "unchangedEligibilityMisses": 0,
+    "prevReachable": 20532,
+    "activeReachable": 20494,
+    "removedReachable": 3316,
+    "replacementsReachable": 3278,
+    "uniqueNewLabels": 3278,
+    "sourceLongCovered": 3277,
+    "sourceShortReviewedSeparately": 1,
+    "missingLong": 7,
+    "zeroTierWithNew": 0,
+    "activeReplacements": 3278,
+    "modeTierCatalogChangesAmongReplacements": 0,
+    "removedReachableByDecision": {
+      "word-limit": 3192,
+      "editorial-exclusion": 38,
+      "pending-entity-review": 86
+    }
+  },
+  "uniqueLabels": {
+    "newCount": 3278,
+    "oldLongCount": 3284,
+    "oldLongCovered": 3277,
+    "shortManualInstead": [
+      "phrase-071005"
+    ],
+    "duplicateOrigin": [],
+    "exactProblems": []
+  },
+  "archiveOnlyLong": {
+    "count": 7,
+    "ids": [
+      "idiom-000001",
+      "idiom-000005",
+      "idiom-000012",
+      "idiom-000052",
+      "idiom-000107",
+      "idiom-000115",
+      "phrase-000487"
+    ],
+    "explanation": "Already assigned zero play modes/tiers before this release; their original wording is preserved and they were not replaced by active tasks."
+  },
+  "russianEditorialReview": {
+    "normalization": "NFKC; letter case; ё/е; punctuation and spacing. Inflection, verb aspect and frequent near-synonyms separately screened using pymorphy3 + editorial review, not assumed proof of unique meanings.",
+    "scope": "All new labels mechanically checked; manual targeted review of suspect scenes, links to earlier wording, cases of word agreement and unsupported spellings. Generic new words like ОПАЛА and unrelated retained ОПАЛ were not discarded as collisions. No guarantee that every pair of all dictionary entries is semantically unrelated."
+  },
+  "realBrowser": {
+    "browser": "Chromium 141.0.7390.0",
+    "viewport": [
+      390,
+      844
+    ],
+    "host": "isolated cloud Linux localhost",
+    "fixture": "Real v5 UI produced long card before update; same saved bytes after browser reload, game resumed with same v5 card",
+    "restoredStage": {
+      "word": "КОЧЕРЫЖКА ОТ КАПУСТЫ",
+      "id": "phrase-930430",
+      "phase": "task",
+      "edition": {
+        "id": "quip",
+        "version": 5,
+        "digest": "ca317866d4b7b774ee50094260d9f9e74009bac5cf508af00238a0b3924437ff"
+      }
+    },
+    "pageErrors": [],
+    "comparisons": [
+      {
+        "sha256": "b2937aa1de8f029df402c7e18cefd43280e7ff8502a21febb0b364d9e50a48c3",
+        "dimensions": [
+          390,
+          844
+        ],
+        "differentPixels": 0,
+        "pixelsOutsideCountText": null,
+        "bounds": null,
+        "strict": true,
+        "state": "home",
+        "baselineSha256": "b2937aa1de8f029df402c7e18cefd43280e7ff8502a21febb0b364d9e50a48c3"
+      },
+      {
+        "sha256": "50d7971f4403072ff84b70e498fdb3501511c65717149c9ccb1b59b1f6ec8496",
+        "dimensions": [
+          390,
+          844
+        ],
+        "differentPixels": 1734,
+        "pixelsOutsideCountText": 0,
+        "bounds": [
+          53,
+          273,
+          162,
+          561
+        ],
+        "strict": false,
+        "state": "type",
+        "baselineSha256": "971b7930bf641f010562505edf109fc22e103ddcdfac1c1a036e4e7e2a54ba0f"
+      },
+      {
+        "sha256": "627b2d0a5f702a9fa9ecc3fc3eda915e6e9f389ae6e7a760a548c8750752e65c",
+        "dimensions": [
+          390,
+          844
+        ],
+        "differentPixels": 0,
+        "pixelsOutsideCountText": null,
+        "bounds": null,
+        "strict": true,
+        "state": "setup",
+        "baselineSha256": "627b2d0a5f702a9fa9ecc3fc3eda915e6e9f389ae6e7a760a548c8750752e65c"
+      },
+      {
+        "sha256": "0dad1504d8410d6b6a8f1bf5abf34582535da99619df5c08866349f6340e8997",
+        "dimensions": [
+          390,
+          844
+        ],
+        "differentPixels": 0,
+        "pixelsOutsideCountText": null,
+        "bounds": null,
+        "strict": true,
+        "state": "saved-reveal",
+        "baselineSha256": "0dad1504d8410d6b6a8f1bf5abf34582535da99619df5c08866349f6340e8997"
+      },
+      {
+        "sha256": "da9388160dd4f75b05c87c5b83436f7f86ab2b2f4fe91b8ec54485c8b3eb5b4c",
+        "dimensions": [
+          390,
+          844
+        ],
+        "differentPixels": 0,
+        "pixelsOutsideCountText": null,
+        "bounds": null,
+        "strict": true,
+        "state": "saved-long-open",
+        "baselineSha256": "da9388160dd4f75b05c87c5b83436f7f86ab2b2f4fe91b8ec54485c8b3eb5b4c"
+      }
+    ],
+    "serviceWorker": "Disabled only for this A/B pixel pass; PWA acceptance is tested separately.",
+    "testedContentDigest": "a6504a1f68710497ef3dc057c1a75040d534bafe6c5621d421134c2f64b65178"
+  },
+  "teamSave": {
+    "fixture": "2×2; 100 turns; easy Слова, phrase/idiom only. Every turn validated; each new ID was rechecked in a separate simulation.",
+    "freshEdition": 6,
+    "turns": 100,
+    "unique": 100,
+    "newRowsEncountered": 44,
+    "newRowTeamSnapshotsVerifiedInSeparateSimulation": 44,
+    "examples": [
+      [
+        "cq01-phrase-970431",
+        "БРЫЗГИ ФОНТАНА"
+      ],
+      [
+        "cq01-phrase-910148",
+        "ПЕРЕВОРАЧИВАТЬ СТРАНИЦУ"
+      ],
+      [
+        "cq01-phrase-910158",
+        "ПОДБРАСЫВАТЬ МЯЧ"
+      ],
+      [
+        "cq01-phrase-970415",
+        "ОБЩИЕ ЗНАКОМЫЕ"
+      ],
+      [
+        "cq01-phrase-930577",
+        "ВЫДУВАТЬ ПУЗЫРЬ"
+      ]
+    ],
+    "result": "pass",
+    "testedContentDigest": "a6504a1f68710497ef3dc057c1a75040d534bafe6c5621d421134c2f64b65178"
+  },
+  "personalJoinedCollisionRegression": {
+    "origin": "Targeted review found an actual duplicated playable scene for built-in «СТОЯТЬ НАСМЕРТЬ» and a seeded personal «СТОЯТЬНАСМЕРТЬ».",
+    "verification": "Retested after correction using production selection: v6 offered the official card once and retained the personal original in storage.",
+    "testedContentDigest": "a6504a1f68710497ef3dc057c1a75040d534bafe6c5621d421134c2f64b65178"
+  },
+  "doesNotClaim": "No physical-phone or live subscription-service check, deployment or external multiplayer. Source inspection and sample play do not prove subjective enjoyment.",
+  "finalIndependentDelta": {
+    "from": {
+      "edition": 6,
+      "contentDigest": "a6504a1f68710497ef3dc057c1a75040d534bafe6c5621d421134c2f64b65178",
+      "assetSha256": "4bcea072b608fc2df3b23e849e741347497ddcd41e7dbb6b93a40898e4d96daa"
+    },
+    "to": {
+      "edition": 6,
+      "contentDigest": "2986667ceacff829db8bec1f5d5e6c8971d8ef1eca96fbb183698ab7d589c468",
+      "assetSha256": "259b4ea48ab3554d7b650bf946b4bfb5769a1bfc826ec5b73f0e09a641c98a99"
+    },
+    "id": "cq01-idiom-008012",
+    "before": "ТОЧНЫЙ БРОСОК (phrase)",
+    "after": "ЗОЛОТОЕ СЕРДЦЕ (idiom)",
+    "reason": "Preserve the only active general/easy/draw/idiom-only cell. The old phrase conformed to length but did not satisfy the idiom-only form filter.",
+    "v5DrawIdiomEasy": {
+      "id": "idiom-008012",
+      "text": "ПОПАСТЬ В ЯБЛОЧКО",
+      "available": true,
+      "count": 1,
+      "minimum": 1
+    },
+    "v6DrawIdiomEasy": {
+      "id": "cq01-idiom-008012",
+      "text": "ЗОЛОТОЕ СЕРДЦЕ",
+      "available": true,
+      "count": 1,
+      "minimum": 1,
+      "verifiedForm": "idiom"
+    },
+    "editorialFinding": "Natural two-word idiom, separate label, zero new normalized collisions. Russian morphology screen unchanged.",
+    "repeatedChecks": [
+      "Byte-exact compiler --check",
+      "Full 144-query live matrix and protected entities, answers, and ordering (including 60 protected queries); full pinned-v5 identity comparison",
+      "All 3278 replacements: source linkage / normalized collision / level, mode, catalog retention",
+      "Targeted actual selection of sole easy drawable idiom with minimum met"
+    ],
+    "fullVisualAnd100TurnRuns": "Previously performed for content digest a6504a1f68710497ef3dc057c1a75040d534bafe6c5621d421134c2f64b65178; preserved as separate evidence, not claimed for this last text/form delta."
+  }
+}

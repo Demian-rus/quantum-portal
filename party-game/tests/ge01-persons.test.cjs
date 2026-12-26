@@ -1,12 +1,14 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),cp=require('node:child_process');
-const root=path.resolve(__dirname,'..'),{createSimulation,seededRandom}=require('../scripts/game-simulation.cjs'),get=(h,e)=>JSON.parse(h.eval('JSON.stringify('+e+')'));
+const {v5root}=require('./_contracts/quality01-historical.cjs');
+const root=path.resolve(__dirname,'..'),{createSimulation:simulate,seededRandom}=require('../scripts/game-simulation.cjs'),get=(h,e)=>JSON.parse(h.eval('JSON.stringify('+e+')'));
+const createSimulation=(seed,store,sourceRoot=v5root())=>simulate(seed,store,sourceRoot);
 const read=f=>fs.readFileSync(path.join(root,f),'utf8'),sum=b=>crypto.createHash('sha256').update(b).digest('hex');
 const setup="Object.assign(options,{modes:['yesno','secret'],difficulty:'medium',rounds:16,finishType:'rounds',awardTo:'guesser',dice:false,complications:true,modifierChance:40,riskRounds:false});";
 function v4root(t){
  // Same immutable application chain up through edition 4, without either v5 script.
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'quip-before-persons-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
- const html=read('index.html').replace(/^  <script src="\.\/(?:editorial-release-v5|catalog-persons-v5)\.js\?v=1" defer><\/script>\n/gm,'');
+ const html=fs.readFileSync(path.join(v5root(),'index.html'),'utf8').replace(/^  <script src="\.\/(?:editorial-release-v5|catalog-persons-v5)\.js\?v=1" defer><\/script>\n/gm,'');
  assert(!html.includes('src="./editorial-release-v5'));fs.writeFileSync(path.join(dir,'index.html'),html);
  for(const [,name]of html.matchAll(/<script src="\.\/([^?"/]+\.js)(?:\?[^" ]*)?" defer><\/script>/g))fs.symlinkSync(path.join(root,name),path.join(dir,name));
  return dir;

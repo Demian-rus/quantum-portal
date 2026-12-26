@@ -1,0 +1,347 @@
+{
+  "base": "f1ae34d0a3bfe62cdb7cc24c6e88148db1d04557",
+  "algorithm": "SHA-256 of UTF-8 compact JSON; runtime route rows in selector order = [complete runtime row, editorial tuple, effective form]. /content mixed-source entries preserve original order; frozen source-file hashes use original bytes.",
+  "versions": {
+    "1": {
+      "editionDigest": "6c404be61c4041daab3c94daa248c31deeb3716deea6bc60721a84d59ecc3c5a",
+      "routedPools": "046953b715ab2ba5c7412e8916db86b47993207f6b9b0101d4c4b2d3ff9c1d12",
+      "unique": {
+        "person": 465,
+        "song": 224,
+        "number": 552
+      }
+    },
+    "2": {
+      "editionDigest": "db81bbc6a821334c217e86b88d3090cbb443bc139c26b47d9f37b5a6364101fb",
+      "routedPools": "25824ef92d32982854c0bc789c640ba9d68840fb1c7193f60ab3905cf6c38e1a",
+      "unique": {
+        "person": 515,
+        "song": 224,
+        "number": 552
+      }
+    },
+    "3": {
+      "editionDigest": "dca7f5797461ef5ca525ae67fae600d33ea8ee8207c8436510550fe81875e1f3",
+      "routedPools": "e5b64144f4b1dabd3f41bdcc09af7d353f97e0532de50355f2fb4676ee9e270e",
+      "unique": {
+        "person": 515,
+        "song": 612,
+        "number": 618
+      }
+    },
+    "4": {
+      "editionDigest": "f23a8b80cef8190b4663d88ab9e6c3109677862fd95df98318aa04118ff78f4f",
+      "routedPools": "5733a154d530de17e3ea245ee648d455efefca30e46934259555a620eebf8800",
+      "unique": {
+        "person": 515,
+        "song": 1402,
+        "number": 913
+      }
+    },
+    "5": {
+      "editionDigest": "ca317866d4b7b774ee50094260d9f9e74009bac5cf508af00238a0b3924437ff",
+      "routedPools": "746a709ddb51616e074f3dff88b69c28661c6c260210716ba0d40b068123612e",
+      "unique": {
+        "person": 1257,
+        "song": 1402,
+        "number": 913
+      }
+    }
+  },
+  "v5FormStats": {
+    "person": {
+      "unique": 1257,
+      "general": 1223,
+      "one": 162,
+      "two": 982,
+      "threePlus": 113,
+      "hash": "4698fb92343565255807d3ed146b8e4e1e5c291da68c6284e175616c1e93ea4d",
+      "reclassifiedRaw": 11,
+      "duplicateGroups": 0
+    },
+    "song": {
+      "unique": 1402,
+      "general": 1402,
+      "one": 1327,
+      "two": 75,
+      "threePlus": 0,
+      "hash": "3cbfeadf8359948ec6b8e65eb2fbc429fe0601ddb9cc9082dfa17bf666f92e10",
+      "reclassifiedRaw": 0,
+      "duplicateGroups": 0
+    },
+    "number": {
+      "unique": 913,
+      "general": 913,
+      "one": 0,
+      "two": 0,
+      "threePlus": 913,
+      "hash": "a2a9e8cca45df59e26e44cfc488070d35df19e1db52b4828cce55d45143f5a89",
+      "reclassifiedRaw": 0,
+      "duplicateGroups": 0
+    }
+  },
+  "v5TierCounts": {
+    "general": {
+      "yesno": [
+        393,
+        474,
+        356
+      ],
+      "sing": [
+        250,
+        512,
+        640
+      ],
+      "approx": [
+        69,
+        549,
+        295
+      ],
+      "secret:yesno": [
+        393,
+        474,
+        356
+      ],
+      "secret:sing": [
+        250,
+        512,
+        640
+      ]
+    },
+    "animals": {
+      "yesno": [
+        40,
+        25,
+        3
+      ],
+      "sing": [
+        0,
+        2,
+        0
+      ],
+      "approx": [
+        5,
+        84,
+        20
+      ],
+      "secret:yesno": [
+        40,
+        25,
+        3
+      ],
+      "secret:sing": [
+        0,
+        2,
+        0
+      ]
+    },
+    "geography": {
+      "yesno": [
+        2,
+        15,
+        13
+      ],
+      "sing": [
+        2,
+        3,
+        0
+      ],
+      "approx": [
+        0,
+        50,
+        49
+      ],
+      "secret:yesno": [
+        2,
+        15,
+        13
+      ],
+      "secret:sing": [
+        2,
+        3,
+        0
+      ]
+    },
+    "science": {
+      "yesno": [
+        6,
+        25,
+        14
+      ],
+      "sing": [
+        0,
+        0,
+        0
+      ],
+      "approx": [
+        11,
+        163,
+        94
+      ],
+      "secret:yesno": [
+        6,
+        25,
+        14
+      ],
+      "secret:sing": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "sources": {
+    "cards/legacy-song.json": {
+      "count": 215,
+      "sha256": "f0de177588cbe7848987e961a38d389fdc17c7829b8a27f9ce6f85244fe58ed9"
+    },
+    "cards/legacy-person.json": {
+      "count": 317,
+      "sha256": "f50d07c0b826aa5136eb09cb57f64be47a5e52ed632a0376f8e204cfa372b8a7"
+    },
+    "cards/general-2026.json": {
+      "count": 50,
+      "sha256": "d494d848516ec66b9a1a31bb7e9144ce3add85612997b18548029839c574f60c"
+    },
+    "cards/geography-v2.json": {
+      "count": 25,
+      "sha256": "68387d8c6e2da65b69a85bebcafc01ceb7a14cdf605752339476a3b6c06adbbe"
+    },
+    "cards/science-v2.json": {
+      "count": 25,
+      "sha256": "8cb316423a012eb66f42c8d17e19b71d1e15e650d0e1cd796b55c5f1946f5076"
+    },
+    "cards/music-themes-v2.json": {
+      "count": 197,
+      "sha256": "690f5ff9db13917aabed515a0a4e873f63ba133cc561de426c41df01598735ab"
+    },
+    "cards/animals-v1.json": {
+      "count": 34,
+      "sha256": "58bfc1987e614c9a8f1f5ff0b65c3ed04e887f8783083659949db2332f825c54"
+    },
+    "cards/geography-expansion-v1.json": {
+      "count": 5,
+      "sha256": "73e270ac0da9b655cb631e68cc2209d438feda9bcec3d75c8d0011d6bfbcf4a0"
+    },
+    "cards/science-expansion-v4.json": {
+      "count": 13,
+      "sha256": "99589b4caadc81f2864cdb8bfa11710b5d865b32797647ba83943fcca2f474c4"
+    },
+    "cards/general-expansion-v2.json": {
+      "count": 11,
+      "sha256": "72f0a5a48061d4c07f50651378c9dec8b8f0312987028ab37fed73b5fb4f1d3f"
+    },
+    "cards/general-memes-v1.json": {
+      "count": 4,
+      "sha256": "0b194b94c0bfb746d181610e1a24da52ba454b498cb780720ccbf92589e869ce"
+    },
+    "cards/general-games-v1.json": {
+      "count": 2,
+      "sha256": "0e4c598e19069872cc1c19583a21cd5036da561c3e25a9a2b9ecf192a6a8a1f9"
+    },
+    "cards/general-games-v2.json": {
+      "count": 3,
+      "sha256": "eba09d5a36bf1e9c0594588188e351f3ed4ac690919fbe6d47a5ef01f34df28a"
+    },
+    "cards/general-games-v4.json": {
+      "count": 3,
+      "sha256": "8779b352efa3dfa361ffe10183690aee2b0a9d7e4acd24a10174e1a0a6db713d"
+    },
+    "cards/general-games-v5.json": {
+      "count": 1,
+      "sha256": "974ab8096d87c06ac3cbad3ab7ed809ae5ad1e06e277a10ea063efedf2e09830"
+    },
+    "cards/task043-quality-v1.json": {
+      "count": 50,
+      "sha256": "3489cfcafc8263c5a3aebbd6c169c769cdd945b840d7572b93be8dc2c8cdafd4"
+    },
+    "questions/legacy-v1.json": {
+      "count": 60,
+      "sha256": "e8a835f803b54f1694ba08f43faca16b3ec4e82a3cd5727e0408f067275fdb5e"
+    },
+    "questions/general-2026.json": {
+      "count": 30,
+      "sha256": "9877be0fcf458197a55ba4a153d87286c44199aa7207479331c5b90855976b0d"
+    },
+    "questions/geography-v2.json": {
+      "count": 30,
+      "sha256": "3aae198736d469950c6e4b53ba1b6c226378221fe36b7a0a9c27f9256aeea052"
+    },
+    "questions/science-v2.json": {
+      "count": 30,
+      "sha256": "44813b51f653917f4cddcb38df01c0046384490b081219fbcebe02b4b85f5d4a"
+    },
+    "questions/estimation-v2.json": {
+      "count": 150,
+      "sha256": "e2020deac712adc736124c4ac2c3f0b3afcac5e6ee495a3efe786d4ca8fabbad"
+    },
+    "questions/estimation-revisions-v3.json": {
+      "count": 48,
+      "sha256": "ba65863f8540f79c479100645ee3d67c806dbcf652a43760c1591a89ae9d4013"
+    },
+    "questions/estimation-v3-batch-1.json": {
+      "count": 100,
+      "sha256": "568bd5d17335c27d977c75bdad272de5e92b3d691f2b75f5ec3a23ee59041fe7"
+    },
+    "questions/estimation-v3-batch-2.json": {
+      "count": 100,
+      "sha256": "3d22637d7261c72b124f704781b03d2172f661e575f8ac6666435d5a0d36564a"
+    },
+    "questions/estimation-v3-batch-3.json": {
+      "count": 100,
+      "sha256": "60669fc3a67b4f514ec501b9efd903cebf311a96ff6de31260342744695c4c4e"
+    },
+    "questions/approx-games-v1.json": {
+      "count": 16,
+      "sha256": "ee1a22efb037f8e17169765a13f92ac43be661f83bded56c08f080196d8db4bc"
+    },
+    "questions/approx-games-v2.json": {
+      "count": 15,
+      "sha256": "70ae0c25c29e59374c378da9519546af2c5592e37d5003e0ce97b15b097cba88"
+    },
+    "questions/approx-games-v3.json": {
+      "count": 15,
+      "sha256": "36b57fa2a28481b0da0f683bb7a09a8a3b2087a667f113b0182a19fe68fb0fe3"
+    },
+    "questions/approx-games-v4.json": {
+      "count": 15,
+      "sha256": "f9b6f1b20c127739adb1c1f62d9b4e0bdb41b142e225c4b70b4e8ae050e056a4"
+    },
+    "questions/approx-games-v5.json": {
+      "count": 15,
+      "sha256": "b200e5ca58d5eeb04d7f328e9c7d58cc3b3dedbe58e25f345652bb4a47d661ef"
+    },
+    "questions/approx-games-v6.json": {
+      "count": 15,
+      "sha256": "c7ed857eaeda8af8a3a82d4939727ad7fa301f87a96096012a1025a8cd8e970b"
+    }
+  },
+  "rawAsPerson": [
+    "phrase-075004",
+    "phrase-078001",
+    "word-073001",
+    "word-073002",
+    "word-073005",
+    "word-073006",
+    "word-074014",
+    "word-074015",
+    "word-075006",
+    "word-075012",
+    "word-077001",
+    "word-077002",
+    "word-077010"
+  ],
+  "sourceBytes": {
+    "content/ge01/core-person-reserve.json": "34bdd411e3e6368db25ebb995adc6dc96c2d61f41b80596816e8f2fb4ed02375",
+    "content/ge01/person-v5-decisions.json": "8d597fcb6a72debf591a81064e124e8dd0f3733a6e8e910397254ed6f0dfe08c",
+    "content/ge01/special/numbers.json": "39ecca1f69a9e684e7e68efc049fe01a8befe9f8fb4763440dfb7347ffae47a4",
+    "content/ge01/special/numbers-evidence.json": "6b1ed847ce78c4d937c9e05af0b91e382118f03790aafe4137b282ae6f81831f",
+    "content/ge01/special/songs.json": "d54a811b5415862883df5f805177333752fae1932a1e2e3897e1bf76809b4d33",
+    "content/ge01/special/songs-evidence.json": "f56db10ab0430bd4f3e5c8f8db774cefa4ced9339a7d474d468ac984eb57c44e",
+    "curated-people.js": "434ce7b9c0a6eeb900d93e1c23e47469e851642c79c7cf0407dc517443f6313a",
+    "curated-songs.js": "4e7f49eecce4cd28e0e363c283338ece0cc4afa19766d7619ce256ad4d5c25c0",
+    "catalog-delta.js": "c1f99f31f944fa2ddfd9ddeeb6bb24454a6ce85a19218746d4d9c44e3572b16c",
+    "catalog-delta-v4.js": "fd39133a1e200d0ef4a5a6a311dca9254cba5d4136d46a93c1a7d41e3fa9fb36",
+    "catalog-persons-v5.js": "69bd0e8034577f78ac26161bf71871331a0a2071b3ca016903cacd40de776097"
+  }
+}

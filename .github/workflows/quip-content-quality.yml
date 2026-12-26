@@ -1,0 +1,28 @@
+name: КВИП · редакционный контроль карточек
+on:
+  push:
+    paths:
+      - 'party-game/**'
+      - 'editorial/quip/**'
+      - '.github/workflows/quip-content-quality.yml'
+  pull_request:
+    paths:
+      - 'party-game/**'
+      - 'editorial/quip/**'
+      - '.github/workflows/quip-content-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node party-game/scripts/quality01-build.cjs --check
+      - run: node party-game/scripts/quality01-validate.cjs
+      - run: node --test party-game/tests/quality01-architecture.test.cjs party-game/tests/content-quality01-protected.test.cjs party-game/tests/content-quality01-balance.test.cjs party-game/tests/content-quality01-release.test.cjs

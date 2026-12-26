@@ -1,0 +1,52 @@
+[
+  {
+    "file": "party-game/index.html",
+    "before": "  <!-- GE01: a network HTML response under the installed v123 worker is not a release. -->\n",
+    "after": "  <!-- GE01: a network HTML response under an older installed worker is not a release. -->\n"
+  },
+  {
+    "file": "party-game/index.html",
+    "before": "    // Only the active v124 worker stamps a navigation served from its complete\n",
+    "after": "    // Only the active v125 worker stamps a navigation served from its complete\n"
+  },
+  {
+    "file": "party-game/index.html",
+    "before": "       document.documentElement.dataset.quipBundle==='124')return;\n",
+    "after": "       document.documentElement.dataset.quipBundle==='125')return;\n"
+  },
+  {
+    "file": "party-game/index.html",
+    "before": "      const name='kvip-pwa-v123-20261222-silent';\n      if(!await caches.has(name))throw Error('Missing prior release');\n      const cache=await caches.open(name),response=await cache.match(origin.href);\n      if(!response)throw Error('Missing installed start page');\n      const html=await response.arrayBuffer();\n      if(await sha(html)!=='a88caa946de19c68f4f9bc6a57c6ceba611386d65a71ff08cd17674adb06dc69')throw Error('Unknown prior shell');\n      const doc=new DOMParser().parseFromString(new TextDecoder().decode(html),'text/html');\n      const deps=[...doc.querySelectorAll('link[rel=\"stylesheet\"],script[src]')];\n      const assets=await Promise.all(deps.map(async node=>{\n        const isJS=node.tagName==='SCRIPT',attr=isJS?'src':'href',ref=node.getAttribute(attr);\n        const item=await cache.match(new URL(ref,origin).href);if(!item)throw Error('Incomplete prior release');\n        const bytes=await item.arrayBuffer();return {node,isJS,attr,ref,bytes,hash:await sha(bytes)};\n      }));\n      const signature=assets.map(a=>a.ref+':'+a.hash).join('\\n');\n      if(await sha(new TextEncoder().encode(signature))!=='56a88c715c4310307ee70fcdc6ff380dcb5df8a0318d30e52ad6511af7655be2')throw Error('Unknown prior resources');\n",
+    "after": "      // Exact published generations, newest first. Never trust a mixed cache or\n      // fall back to an arbitrary or unknown set of scripts.\n      const priorReleases=[\n        {name:'kvip-pwa-v124-20261222-evolution',version:'124',shell:'1bd34d837c6caee9b724db775736fe1e10f0f1abe04625e1b31ac8b821593746',assets:'1e9b097f202a3b041d36ef30a5aeded3456d78844c81eb135c70d8f25ff6a2e2'},\n        {name:'kvip-pwa-v123-20261222-silent',version:'123',shell:'a88caa946de19c68f4f9bc6a57c6ceba611386d65a71ff08cd17674adb06dc69',assets:'56a88c715c4310307ee70fcdc6ff380dcb5df8a0318d30e52ad6511af7655be2'}\n      ];\n      let verified;\n      for(const release of priorReleases){\n        try{\n          if(!await caches.has(release.name))continue;\n          const cache=await caches.open(release.name),response=await cache.match(origin.href);\n          if(!response)continue;\n          const html=await response.arrayBuffer();if(await sha(html)!==release.shell)continue;\n          const doc=new DOMParser().parseFromString(new TextDecoder().decode(html),'text/html');\n          const deps=[...doc.querySelectorAll('link[rel=\"stylesheet\"],script[src]')];\n          const assets=await Promise.all(deps.map(async node=>{\n            const isJS=node.tagName==='SCRIPT',attr=isJS?'src':'href',ref=node.getAttribute(attr);\n            const item=await cache.match(new URL(ref,origin).href);if(!item)throw Error('Incomplete prior release');\n            const bytes=await item.arrayBuffer();return {node,isJS,attr,ref,bytes,hash:await sha(bytes)};\n          }));\n          const signature=assets.map(a=>a.ref+':'+a.hash).join('\\n');\n          if(await sha(new TextEncoder().encode(signature))!==release.assets)continue;\n          verified={doc,assets,version:release.version};break;\n        }catch{}\n      }\n      if(!verified)throw Error('Missing verified prior release');\n      const {doc,assets,version}=verified;\n"
+  },
+  {
+    "file": "party-game/index.html",
+    "before": "      doc.documentElement.dataset.quipFallback='123';\n",
+    "after": "      doc.documentElement.dataset.quipFallback=version;\n"
+  },
+  {
+    "file": "party-game/index.html",
+    "before": "",
+    "after": "  <script src=\"./quality01-words.js?v=1\" defer></script>\n  <script src=\"./catalog-quality-v6.js?v=1\" defer></script>\n  <script src=\"./editorial-release-v6.js?v=1\" defer></script>\n"
+  },
+  {
+    "file": "party-game/sw.js",
+    "before": "const CACHE='kvip-pwa-v124-20261222-evolution';\nconst CORE=['./','./index.html','./style.css?v=46','./setup-wizard.css?v=11','./setup-wizard.js?v=16','./team-game.css?v=5','./responsive-layout.css?v=3','./task042-round.css?v=9','./device-dictionary.css?v=1','./team-format.js?v=3','./team-storage.js?v=10','./team-engine.js?v=18','./team-controller.js?v=21','./cards.js?v=12','./approx-questions.js?v=7','./mode-config.js?v=4','./mode-compatibility.js?v=1','./rules.js?v=6','./penalties.js?v=3','./risk-planner.js?v=1','./modifiers.js?v=3','./round-planner.js?v=3','./task-history.js?v=2','./modifiers-v2.js?v=3','./content-packs.js?v=23','./editorial-edition.js?v=1','./editorial-edition-v2.js?v=1','./catalog-delta.js?v=1','./editorial-release-v2.js?v=3','./catalog-delta-v4.js?v=1','./editorial-release-v4.js?v=1','./catalog-persons-v5.js?v=1','./editorial-release-v5.js?v=1','./editorial-runtime.js?v=4','./prompt-revisions.js?v=1','./device-dictionary.js?v=2','./device-dictionary-runtime.js?v=2','./device-dictionary-sync.js?v=1','./device-dictionary-view.js?v=1','./presets.js?v=4','./immersive-viewport.js?v=1','./rules-guide.js?v=1','./menu-navigation.js?v=14','./setup-view.js?v=9','./setup-controls.js?v=5','./audio.js?v=1','./round-views.js?v=4','./match-views.js?v=7','./timer-view.js?v=10','./round-selection.js?v=10','./tiebreak.js?v=6','./round-settlement.js?v=7','./timer-controller.js?v=3','./round-presentation.js?v=12','./round-actions.js?v=3','./storage-controller.js?v=6','./session-restoration.js?v=16','./team-statistics.js?v=2',\n",
+    "after": "const CACHE='kvip-pwa-v125-20261226-content-quality-01';\nconst CORE=['./','./index.html','./style.css?v=46','./setup-wizard.css?v=11','./setup-wizard.js?v=16','./team-game.css?v=5','./responsive-layout.css?v=3','./task042-round.css?v=9','./device-dictionary.css?v=1','./team-format.js?v=3','./team-storage.js?v=10','./team-engine.js?v=18','./team-controller.js?v=21','./cards.js?v=12','./approx-questions.js?v=7','./mode-config.js?v=4','./mode-compatibility.js?v=1','./rules.js?v=6','./penalties.js?v=3','./risk-planner.js?v=1','./modifiers.js?v=3','./round-planner.js?v=3','./task-history.js?v=2','./modifiers-v2.js?v=3','./content-packs.js?v=23','./editorial-edition.js?v=1','./editorial-edition-v2.js?v=1','./catalog-delta.js?v=1','./editorial-release-v2.js?v=3','./catalog-delta-v4.js?v=1','./editorial-release-v4.js?v=1','./catalog-persons-v5.js?v=1','./editorial-release-v5.js?v=1','./quality01-words.js?v=1','./catalog-quality-v6.js?v=1','./editorial-release-v6.js?v=1','./editorial-runtime.js?v=4','./prompt-revisions.js?v=1','./device-dictionary.js?v=2','./device-dictionary-runtime.js?v=2','./device-dictionary-sync.js?v=1','./device-dictionary-view.js?v=1','./presets.js?v=4','./immersive-viewport.js?v=1','./rules-guide.js?v=1','./menu-navigation.js?v=14','./setup-view.js?v=9','./setup-controls.js?v=5','./audio.js?v=1','./round-views.js?v=4','./match-views.js?v=7','./timer-view.js?v=10','./round-selection.js?v=10','./tiebreak.js?v=6','./round-settlement.js?v=7','./timer-controller.js?v=3','./round-presentation.js?v=12','./round-actions.js?v=3','./storage-controller.js?v=6','./session-restoration.js?v=16','./team-statistics.js?v=2',\n"
+  },
+  {
+    "file": "party-game/sw.js",
+    "before": "const INVENTORY_HASH='e263dd0623c6df0d91dda66dac41d079afde1d7f85e5bcfa44b5555fa0321acb';\n",
+    "after": "const INVENTORY_HASH='5364b424f6940799cfe4f4d073ecdec11dfdbfaa2edf4a52675965fd1162abca';\n"
+  },
+  {
+    "file": "party-game/sw.js",
+    "before": "const inventoryURL=new URL('./precache-v124.json',self.location.href).href;\n",
+    "after": "const inventoryURL=new URL('./precache-v125.json',self.location.href).href;\n"
+  },
+  {
+    "file": "party-game/sw.js",
+    "before": "      const page=(await shell.text()).replace('<html lang=\"ru\">','<html lang=\"ru\" data-quip-bundle=\"124\">');\n",
+    "after": "      const page=(await shell.text()).replace('<html lang=\"ru\">','<html lang=\"ru\" data-quip-bundle=\"125\">');\n"
+  }
+]
