@@ -42,6 +42,6 @@ test('TASK024 CSS prefix guard rejects unrelated changes after exact tap-highlig
 });
 test('TASK024 views remain intact with v89 content resource versions and no sync',()=>{
  const html=fs.readFileSync(path.join(root,'party-game/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'party-game/sw.js'),'utf8');
- const scripts=[...html.matchAll(/<script src="\.\/([^"?]+\.js\?v=\d+)"/g)].map(m=>m[1]);assert.equal(scripts.length,74);for(const name of scripts)assert.ok(sw.includes("'./"+name+"'"),name);
- assert.match(sw,/kvip-pwa-v126-20261227-content-expansion-02/);assert.ok(!html.includes('feedback-sync'));assert.ok(html.includes('cards.js?v=12')&&html.includes('content-packs.js?v=23'));
+ const scripts=[...html.matchAll(/<script src="\.\/([^"?]+\.js\?v=\d+)"/g)].map(m=>m[1]);assert.equal(scripts.length,77);for(const name of scripts)assert.ok(sw.includes("'./"+name+"'"),name);
+ assert.match(sw,/kvip-pwa-v127-20261227-content-expansion-02-1/);assert.ok(!html.includes('feedback-sync'));assert.ok(html.includes('cards.js?v=12')&&html.includes('content-packs.js?v=23'));
 });

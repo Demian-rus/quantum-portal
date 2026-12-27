@@ -8,8 +8,8 @@ test('installed counts follow the latest editorial general pack and each availab
  const base=source(),inputs=loadInputs(),removals=new Set(inputs.decisions.filter(d=>['exclude','dispute'].includes(d.action)).map(d=>d.id)),replacements=new Set(inputs.replacements.map(x=>x.id));
  assert.equal(base.rows.filter(r=>r.catalogs.includes('general')).length,new Set(latest.get('general').criteria.cardIds).size+delta.length);
  const surviving=base.rows.filter(r=>!(ordinary.has(r.type)&&words.count(r.text)>2)&&!removals.has(r.id)||replacements.has(r.id));
- const additions=JSON.parse(h.eval('JSON.stringify(QUIP_EXPANSION_V7.rows)'));
- const volume=key=>surviving.filter(r=>r.catalogs.includes(key)).length+additions.filter(r=>key==='general'||r[2]===key).length;
+ const additions=JSON.parse(h.eval('JSON.stringify([...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows])'));
+ const volume=key=>surviving.filter(r=>r.catalogs.includes(key)&&r.levels!=='0000000').length+additions.filter(r=>key==='general'||r[2]===key).length;
  assert.equal(counts.general,volume('general'));
  let sum=0;for(const entry of counts.themes){const expected=latest.get(entry.pack.id);assert.equal(entry.pack.version,expected.version);assert.equal(new Set(entry.pack.criteria.cardIds).size,new Set(expected.criteria.cardIds).size);if((entry.available||h.eval('configurableEditorialTheme(getContentPack('+JSON.stringify({id:entry.pack.id,version:entry.pack.version})+'))'))&&entry.pack.enabled)sum+=volume(entry.pack.id);}
  assert.equal(counts.thematic,sum);h.eval('renderGameTypeCounts();renderThemes()');

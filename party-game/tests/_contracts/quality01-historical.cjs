@@ -16,4 +16,5 @@ function frozenRoot(ref){
  roots.set(ref,dir);return dir;
 }
 const v5root=()=>frozenRoot(ref),v6root=()=>frozenRoot('7eb089f66ef2e234868d7bd0cd96fe7f89cfe868');
-module.exports={ref,v5root,v6root};
+const v7root=()=>frozenRoot('8d583808dc5601b326a13478006db14ef52ab4a8');
+module.exports={ref,v5root,v6root,v7root};

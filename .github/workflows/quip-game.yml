@@ -7,6 +7,7 @@ on:
       - 'codex/quip-global-evolution-01'
       - 'codex/quip-content-quality-01'
       - 'codex/quip-content-expansion-02'
+      - 'codex/quip-content-expansion-02-1'
     paths:
       - 'party-game/**'
       - 'diagnostics/task034/**'
@@ -36,6 +37,8 @@ jobs:
       - run: node party-game/scripts/final-persons-build.cjs --check
       - run: node party-game/scripts/ge01-precache-integrity.cjs
       - run: node party-game/scripts/expansion02-build.cjs --check
+      - run: node party-game/scripts/expansion021-build.cjs --check
+      - run: node --test party-game/tests/expansion021.test.cjs party-game/tests/expansion021-data.test.cjs
       - run: node --test party-game/tests/expansion02.test.cjs party-game/tests/content-expansion02-data.test.cjs
       - run: node --test party-game/tests/ge01-infra.test.cjs party-game/tests/ge01-engine.test.cjs party-game/tests/ge01-integration.test.cjs party-game/tests/ge01-core.test.cjs party-game/tests/ge01-history-cache.test.cjs party-game/tests/ge01-special.test.cjs party-game/tests/ge01-persons.test.cjs
       - run: node party-game/tests/ge01-engine-soak.cjs
@@ -87,11 +90,18 @@ jobs:
       - if: ${{ !cancelled() && matrix.suite == 'pwa' }}
         run: node party-game/tests/content-quality01-pwa-browser.cjs
       - if: ${{ !cancelled() && matrix.suite == 'pwa' }}
-        run: node party-game/tests/expansion02-pwa-browser.cjs
+        run: |
+          node party-game/tests/expansion02-pwa-browser.cjs
+          node party-game/tests/expansion021-pwa-browser.cjs
+          node party-game/tests/expansion021-pwa-browser.cjs --from-public
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
         run: |
-          node party-game/tests/expansion02-browser.cjs
+          git archive 8d583808dc5601b326a13478006db14ef52ab4a8 party-game | tar -x -C /tmp
+          python3 -m http.server 8766 --directory /tmp --bind 127.0.0.1 >/tmp/quip-v126-http.log 2>&1 &
+          QUIP_TEST_URL=http://127.0.0.1:8766/party-game/ node party-game/tests/expansion02-browser.cjs
           node party-game/tests/expansion02-perf.cjs
+          node party-game/tests/expansion021-browser.cjs
+          node party-game/tests/expansion021-perf.cjs
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
         run: node party-game/tests/ge01-engine-browser.cjs
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}

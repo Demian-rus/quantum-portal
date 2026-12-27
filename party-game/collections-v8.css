@@ -1,0 +1,17 @@
+/* Mix controls live only inside the setup wizard. Compact at short heights. */
+.mix-toolbar{position:sticky;top:0;z-index:2;background:#211c30;border-bottom:1px solid #625477;padding:3px 4px 5px}
+.mix-toolbar .collection-search{margin:0 0 3px;gap:0}.mix-toolbar .collection-search span{font-size:11px}
+.mix-selected{display:flex;align-items:center;justify-content:space-between;gap:5px;font:650 13px/1.2 var(--font-body)}
+.mix-selected button,.mix-toolbar details summary,.mix-toolbar [data-preset],#mix-chips button{border:0;border-radius:6px;color:#c6e5df;background:#302a41;padding:6px;font:600 12px/1.22 var(--font-body);cursor:pointer}
+#mix-chips,#mix-presets{display:flex;gap:5px;max-width:100%;overflow-x:auto}#mix-chips button,#mix-presets button{white-space:nowrap;flex:0 0 auto;min-height:32px}
+#mix-chips:empty{display:none}.mix-toolbar [disabled],.mix-footer [disabled]{opacity:.5}
+.collection-library .theme-choice[aria-pressed=true]{background:#263b3b;border-color:#80cfb8}
+.collection-library .theme-choice .mix-check{display:grid;place-items:center;min-width:28px;min-height:28px;background:#282432;border-radius:7px}
+.collection-library .theme-choice[aria-pressed=true] .mix-check{background:#9be0ca;color:#172721}
+.mix-footer{display:grid;gap:8px;padding:12px 0;color:#d9d4e4;font:500 13px/1.4 var(--font-body)}.mix-footer p{margin:0}.mix-footer label{display:grid;gap:4px}.mix-footer label[hidden]{display:none}
+.mix-footer select{max-width:100%;min-height:44px;background:#282236;border:1px solid #776688;color:white;font:inherit;border-radius:8px;padding:6px}
+@media(max-height:500px){.mix-toolbar{position:static}.mix-toolbar .collection-search span{display:none}}
+
+.collection-library .theme-choice{scroll-margin-block:130px 12px}.collection-size{color:#a6dccd;font-weight:650}
+
+.mix-toolbar #mix-priority-box{display:flex;align-items:center;gap:6px;color:#ded6ed;font:600 12px/1.2 var(--font-body);padding-top:3px}.mix-toolbar #mix-priority-box[hidden]{display:none}.mix-toolbar #mix-priority{min-width:0;max-width:100%;flex:1;background:#302a41;color:#fff;border:1px solid #736082;border-radius:6px;min-height:32px;font:inherit}.mix-toolbar:has(#mix-priority-box:not([hidden]))~.collection-library .theme-choice{scroll-margin-block-start:180px}

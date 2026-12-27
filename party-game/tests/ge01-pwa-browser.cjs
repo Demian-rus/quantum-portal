@@ -101,7 +101,7 @@ async function run(){
   const state=await p.evaluate(()=>({game:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)}));
   assert.deepEqual(state,old,'update/reopen preserves paused duel and profiles byte for byte');
   assert.deepEqual(await localSnapshot(),allBefore,'cold upgrade preserves every existing storage key verbatim');
-  assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'126');
+  assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'127');
   assert.equal(await p.evaluate(()=>Array.isArray(QUIP_PERSONS_V5.rows)&&QUIP_PERSONS_V5.rows.length>0),true);
   await teams.click(p,'#continue-teams');
   assert.deepEqual(await p.evaluate(()=>[game.current.paused,game.current.modeId,game.contentPack.edition.version]),[true,'blitz',3]);
@@ -117,11 +117,11 @@ async function run(){
   for(const [url,digest]of items){const rel=new URL(url).pathname.slice(prefix.length)||'index.html';assert.equal(digest,sha(bytes('new',rel)),rel);}
   const loaded=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet],link[rel=manifest]')].map(e=>e.src||e.href));
   for(const url of loaded)assert(items.some(([u])=>u===url),url);
-  for(const rel of ['catalog-persons-v5.js?v=1','editorial-release-v5.js?v=1','quality01-words.js?v=1','catalog-quality-v6.js?v=1','editorial-release-v6.js?v=1','catalog-expansion-v7.js?v=1','editorial-release-v7.js?v=1','collections-ui.js?v=1','collections.css?v=1'])assert(loaded.includes(new URL(rel,entry).href),rel);
+  for(const rel of ['catalog-persons-v5.js?v=1','editorial-release-v5.js?v=1','quality01-words.js?v=1','catalog-quality-v6.js?v=1','editorial-release-v6.js?v=1','catalog-expansion-v7.js?v=1','editorial-release-v7.js?v=1','collections-v8-ui.js?v=1','collections.css?v=1','collections-v8.css?v=1','legacy-word-members-v8.js?v=1','catalog-expansion-v8.js?v=1','editorial-release-v8.js?v=1'])assert(loaded.includes(new URL(rel,entry).href),rel);
   await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
   assert.equal(await p.evaluate(()=>game.contentPack.edition.version),3,'historical party does not advance edition on resume');
   await p.locator('#exit-game').click();await p.locator('#new-game-menu').click();await p.locator('#standard-game').click();
-  const pin=await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version);assert.equal(pin,7);
+  const pin=await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version);assert.equal(pin,8);
   // Ordinary navigation while an already active v124 has lost a named entry.
   // The host ignores ?v (as Pages does), so a successful but different 200 must
   // be rejected before stamping HTML or executing any part of either app.
@@ -139,7 +139,7 @@ async function run(){
     assert.deepEqual(await p.evaluate(()=>({game:typeof game,probe:typeof window.otherQuipEditionLoaded,raw:localStorage.getItem('iskra-party:v1'),scripts:document.scripts.length})),{game:'undefined',probe:'undefined',raw:old.game,scripts:0});
     await ctx.setOffline(true);assert.equal((await p.goto(entry+'?retry-still-offline=1')).status(),503);await ctx.setOffline(false);
     otherRelease='';const [retry]=await Promise.all([p.waitForNavigation({waitUntil:'load'}),p.getByRole('link',{name:'Повторить'}).click()]);assert.equal(retry.status(),200,await p.locator('body').innerText());await p.waitForFunction(()=>typeof QuipTeams==='object');await p.evaluate(()=>QuipTeams.whenReady());
-    assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'126');assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);
+    assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'127');assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);
     const repaired=await p.evaluate(async ({currentCache,assetURL})=>{const r=await(await caches.open(currentCache)).match(assetURL);return [r.headers.get('X-Quip-Verified-SHA256'),await r.text()];},{currentCache,assetURL});
     assert.equal(repaired[0],sha(bytes('new','audio.js')));assert.equal(sha(repaired[1]),repaired[0]);
   }
@@ -147,7 +147,7 @@ async function run(){
   generation='old';await ctx.setOffline(false);assert.equal(await update(),'activated');await ctx.setOffline(true);
   await p.goto(entry);await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
   assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({success:true,base,release:sel('new'),exactCachedResponses:items.length,dependencies:loaded.length,oldEdition:3,newEdition:7,onlineAndOfflineMixedLaunches:8,teamSavePreserved:true,launcherIdentityPreserved:true,damagedPriorCache:"fail-closed",mixed200Install:"rejected",damagedActiveCache:"2 rejected then precisely repaired",incompleteUpdate:'old app resumed offline',rollback:true}));
+  console.log(JSON.stringify({success:true,base,release:sel('new'),exactCachedResponses:items.length,dependencies:loaded.length,oldEdition:3,newEdition:8,onlineAndOfflineMixedLaunches:8,teamSavePreserved:true,launcherIdentityPreserved:true,damagedPriorCache:"fail-closed",mixed200Install:"rejected",damagedActiveCache:"2 rejected then precisely repaired",incompleteUpdate:'old app resumed offline',rollback:true}));
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

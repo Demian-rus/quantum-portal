@@ -31,7 +31,7 @@ async function geometry(p){
     await p.reload();await sole(p);assert.deepEqual(await snap(p),before,'Reload preserves data');
    }
    await p.locator('#settings-menu').tap();assert.equal(await p.locator('#setup-interface-toggle').count(),0);const sound=await p.locator('#sound-toggle').isChecked();await p.locator('#sound-toggle').setChecked(!sound);await p.locator('#preferences-back').tap();
-   await p.locator('#new-game-menu').tap();await p.locator('#thematic-game').tap();await p.locator('[data-theme="geography"]:enabled').tap();await step(p,3);assert.equal(await p.locator('#mode-toggles input[value="sing"]').isDisabled(),true);await step(p,2);await p.locator('#wizard-back').tap();await p.locator('#standard-game').tap();await step(p,3);
+   await p.locator('#new-game-menu').tap();await p.locator('#thematic-game').tap();await p.locator('[data-theme="geography"]:enabled').tap();await p.locator('#wizard-next').tap();await step(p,3);assert.equal(await p.locator('#mode-toggles input[value="sing"]').isDisabled(),true);await step(p,2);await p.locator('#wizard-back').tap();await p.locator('#standard-game').tap();await step(p,3);
    await p.locator('#wizard-mode-settings').tap();assert.equal(await p.locator('[data-wizard-rule]').count(),8);await p.locator('[data-song-language="en"]').tap();assert.deepEqual(await p.evaluate(()=>options.modeSettings.sing.songLanguages),['ru','en']);await p.goBack();await p.locator('#wizard-mode-settings:visible').waitFor();assert.equal(await p.evaluate(()=>document.activeElement.id),'wizard-mode-settings');await step(p,2);
    await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
    for(const offline of [false,true]){

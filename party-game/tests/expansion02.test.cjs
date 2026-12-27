@@ -1,11 +1,13 @@
 'use strict';
 // Exercise the shipped HTML loaders, actual collection selectors and match paths.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
-const {createSimulation}=require('../scripts/game-simulation.cjs');
+const {v7root}=require('./_contracts/quality01-historical.cjs');
+const {createSimulation:simulate}=require('../scripts/game-simulation.cjs');
+const createSimulation=(seed,store,source=v7root())=>simulate(seed,store,source);
 const {normalizeExpansion,hunks}=require('./_contracts/expansion02/shell.cjs'),{games}=require('../scripts/content-quality-balance.cjs');
 const root=path.resolve(__dirname,'..'),base='7eb089f66ef2e234868d7bd0cd96fe7f89cfe868';
 test('exact v125 shell deltas only; every extra byte stays visible to historic guards',()=>{
- for(const file of ['index.html','sw.js']){const now=fs.readFileSync(path.join(root,file),'utf8'),was=cp.execFileSync('git',['show',base+':party-game/'+file],{cwd:root,encoding:'utf8'});assert.equal(normalizeExpansion(now),was,file);
+ for(const file of ['index.html','sw.js']){const now=require('./_contracts/expansion021/shell.cjs').undo(fs.readFileSync(path.join(root,file),'utf8')),was=cp.execFileSync('git',['show',base+':party-game/'+file],{cwd:root,encoding:'utf8'});assert.equal(normalizeExpansion(now),was,file);
  for(const h of hunks.filter(h=>h.file===file)){if(h.after.includes('#VERIFIED'))continue;assert(now.includes(h.after));assert.notEqual(normalizeExpansion(now.replace(h.after,()=>h.after+'/* unapproved */')),was);}}
 });
 test('every word-only pack reaches exactly its declared IDs, not even Secret/Blitz or exhausted pools import from outside',()=>{
@@ -42,7 +44,7 @@ test('new edition rejects incorrect versions and nested selectors, historical sn
  const restored=createSimulation(778,store);assert.equal(restored.eval('JSON.stringify(game)'),snap);assert.equal(store.get('iskra-party:v1'),prior);
 });
 test('v7 standard: two full 100-turn matches, protected special modes and restoration in round 47',()=>{
- const out=games();for(const g of out){assert.equal(g.edition,7);assert.equal(g.turns,100);assert.equal(g.repeatTexts,0);assert.equal(g.uniqueIDs,g.draws);assert.equal(g.round47Restored,true);assert.equal(Object.keys(g.modes).length,8);}
+ const out=games({sourceRoot:v7root()});for(const g of out){assert.equal(g.edition,7);assert.equal(g.turns,100);assert.equal(g.repeatTexts,0);assert.equal(g.uniqueIDs,g.draws);assert.equal(g.round47Restored,true);assert.equal(Object.keys(g.modes).length,8);}
 });
 test('New Year 2x2 and duel: 100 turns, all five modes, Blitz, task memory, risk and restore; no silent change of source',()=>{
  for(const team of [false,true]){

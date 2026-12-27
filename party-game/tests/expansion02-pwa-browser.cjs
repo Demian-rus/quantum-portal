@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),path=requir
 const root=path.resolve(__dirname,'../..'),base='7eb089f66ef2e234868d7bd0cd96fe7f89cfe868',prefix='/quantum-portal/party-game/';
 const oldCache='kvip-pwa-v125-20261226-content-quality-01',newCache='kvip-pwa-v126-20261227-content-expansion-02',oldFiles=new Map(),types={'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json'};
 let generation='old',unavailable='';
-function bytes(gen,rel){if(gen==='new')return fs.readFileSync(path.join(root,'party-game',rel));if(!oldFiles.has(rel))oldFiles.set(rel,cp.execFileSync('git',['show',base+':party-game/'+rel],{cwd:root,maxBuffer:40e6}));return oldFiles.get(rel);}
+function bytes(gen,rel){const k=gen+'/'+rel;if(!oldFiles.has(k))oldFiles.set(k,cp.execFileSync('git',['show',(gen==='new'?'8d583808dc5601b326a13478006db14ef52ab4a8':base)+':party-game/'+rel],{cwd:root,maxBuffer:40e6}));return oldFiles.get(k);}
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 (async()=>{
  const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),rel=u.pathname.slice(prefix.length)||'index.html';if(!u.pathname.startsWith(prefix)||!/^([\w-]+\/)*[\w.-]+$/.test(rel)||rel.includes('..'))return res.writeHead(404).end();if(rel===unavailable)return res.writeHead(503).end('maintenance');try{const body=bytes(generation,rel);res.writeHead(200,{'Content-Type':types[path.extname(rel)]||'application/octet-stream','Cache-Control':'no-cache'}).end(body);}catch{res.writeHead(404).end();}});
