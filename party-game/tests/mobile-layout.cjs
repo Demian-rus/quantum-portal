@@ -108,7 +108,23 @@ function fitsViewport(g,device,stage) {
       await page.locator('#thematic-game').click();
       assert.equal(await page.locator('#wizard-themes').isVisible(),true);
       await assertThemePicker(page);
-      assert.equal(await page.locator('#themes-caption').textContent(),'Отметьте темы для одной партии. Повторный тап убирает тему.');
+      // NEON describes a shared deck rather than naming the tap gesture.
+      // Assert that the hint is visible and exercise the actual multi-select
+      // and repeat-tap behavior promised by the earlier catalog.
+      assert(await page.locator('#themes-caption').isVisible());
+      assert.equal(await page.locator('#themes-caption').innerText(),'Одна или несколько тем для общей колоды.');
+      const ny=page.locator('#theme-list [data-theme="cx-new-year"]'),kitchen=page.locator('#theme-list [data-theme="cx-kitchen"]'),next=page.locator('#wizard-next');
+      assert.equal(await next.isDisabled(),true,'Empty draft cannot advance');
+      await ny.click();assert.equal(await ny.getAttribute('aria-pressed'),'true');
+      await kitchen.click();assert.equal(await kitchen.getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('#theme-list [aria-pressed="true"]').count(),2,'One shared deck supports several selected themes');
+      const union=await page.evaluate(()=>QuipExpansion08.selectionInfo(QuipExpansion08.compose(['cx-new-year','cx-kitchen'])).union.size);
+      assert((await page.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(union)),'Visible total is a unique union');
+      assert.equal(await next.isEnabled(),true,'A nonempty draft can advance');
+      await ny.click();assert.equal(await ny.getAttribute('aria-pressed'),'false','Repeat tap removes only the tapped theme');
+      assert.equal(await kitchen.getAttribute('aria-pressed'),'true');
+      await kitchen.click();assert.equal(await kitchen.getAttribute('aria-pressed'),'false');assert.equal(await page.locator('#theme-list [aria-pressed="true"]').count(),0);
+      assert.equal(await next.isDisabled(),true,'Removing the last theme disables advance');
       const themeLayout=await page.evaluate(()=>({w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,
         cards:[...document.querySelectorAll('.theme-choice')].map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right}})}));
       assert.ok(themeLayout.w<=device.width+2&&themeLayout.h<=device.height+2,JSON.stringify(themeLayout));

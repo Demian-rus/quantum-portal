@@ -48,7 +48,7 @@
 .qux-empty p{margin:0;text-align:center;color:var(--qux-dim);font-size:14px;line-height:1.45}
 .qux-reset{margin-top:12px;padding:0 16px;background:transparent;color:#cdc6ff;border:1px solid #5b557a}
 @media(max-width:350px){.qux-scroll{padding-left:12px;padding-right:12px}.qux-chosen{column-gap:2px;grid-template-columns:30px minmax(0,1fr) 44px 44px}.qux-chosen .qux-emblem,.qux-chosen .qux-emblem svg,.qux-chosen .qux-emblem img{width:28px;height:28px}.qux-header,.qux-foot{padding-left:16px;padding-right:16px}}
-@media(max-height:460px){.qux-sheet,.qux-s-presets{max-height:calc(100% - 8px)}.qux-handle{margin:4px auto 0}.qux-header{padding-top:6px;padding-bottom:7px}.qux-header .qux-label{display:none}.qux-foot{padding-top:6px;padding-bottom:6px}.qux-header h2{font-size:20px}.qux-s-presets .qux-header .qux-desc{display:block}}
+#scene-wizard[data-qn-short-sheet] .qux-sheet,#scene-wizard[data-qn-short-sheet] .qux-s-presets{max-height:calc(100% - 8px)}#scene-wizard[data-qn-short-sheet] .qux-handle{margin:4px auto 0}#scene-wizard[data-qn-short-sheet] .qux-header{padding-top:6px;padding-bottom:7px}#scene-wizard[data-qn-short-sheet] .qux-header .qux-label{display:none}#scene-wizard[data-qn-short-sheet] .qux-foot{padding-top:6px;padding-bottom:6px}#scene-wizard[data-qn-short-sheet] .qux-header h2{font-size:20px}#scene-wizard[data-qn-short-sheet] .qux-s-presets .qux-header .qux-desc{display:block}
 /* The sheet owns its bounded scroll, not the wizard page or its current scroll anchor. */
 #scene-wizard .qux-layer{position:absolute;inset:0;z-index:30}
 #scene-wizard .qux-header{min-height:0;flex:none;display:block}

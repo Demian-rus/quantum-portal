@@ -63,7 +63,17 @@
   adv.querySelector('dl').innerHTML=more.map(([key,val])=>'<div><dt>'+q(key)+'</dt><dd>'+q(val)+'</dd></div>').join('');
   for(const key of [...extras,'Формат']){const n=k.get(key);if(n)n.hidden=true;}
  }
- function keyboard(){const v=window.visualViewport,el=document.activeElement,active=visible(scene)&&scene.contains(el)&&el?.matches('input[type="search"],input[type="text"],input:not([type])')&&v&&Math.abs(v.scale-1)<.05;if(active){scene.style.setProperty('--qn-visible-h',v.height+'px');scene.style.setProperty('--qn-vv-top',v.offsetTop+'px');}else{scene.style.removeProperty('--qn-visible-h');scene.style.removeProperty('--qn-vv-top');}}
+ function keyboard(){
+  const v=window.visualViewport,el=document.activeElement,active=visible(scene)&&scene.contains(el)&&el?.matches('input[type="search"],input[type="text"],input:not([type])')&&v&&Math.abs(v.scale-1)<.05;
+  if(active){scene.style.setProperty('--qn-visible-h',v.height+'px');scene.style.setProperty('--qn-vv-top',v.offsetTop+'px');}else{scene.style.removeProperty('--qn-visible-h');scene.style.removeProperty('--qn-vv-top');}
+  // Match the height chosen by neon-layout.css. Native PWA bar reveals can
+  // cross CSS media breakpoints without changing the locked canvas; they must
+  // not suddenly compact the wizard header, source rows or selection sheet.
+  const locked=parseFloat(document.documentElement.style.getPropertyValue('--kvip-locked-height'));
+  const h=active?v.height:(Number.isFinite(locked)?locked:window.innerHeight),w=window.innerWidth;
+  scene.dataset.qnLayout=w>=600&&w>h&&h<=500?'landscape':w<600&&h<=650?'compact':h>=700?'roomy':'normal';
+  scene.toggleAttribute('data-qn-short-sheet',h<=460);
+ }
  function paint(){if(!visible(scene))return;
   changed.disconnect();try{
    const active=scene.querySelector('[data-wizard-step][aria-current=step]')?.dataset.wizardStep||'1';
@@ -76,6 +86,6 @@
   }finally{watch();}
  }
  function watch(){changed.observe(summary,{childList:true,subtree:true,characterData:true});changed.observe(scene,{attributes:true,attributeFilter:['hidden']});changed.observe($id('wizard-title'),{childList:true,characterData:true,subtree:true});}
- scene.addEventListener('quip:setup-rendered',queue);document.addEventListener('quip:setup-values',queue);scene.addEventListener('focusin',keyboard);scene.addEventListener('focusout',()=>queueMicrotask(keyboard));window.visualViewport?.addEventListener('resize',keyboard);window.visualViewport?.addEventListener('scroll',keyboard);
- watch();queue();
+ scene.addEventListener('quip:setup-rendered',queue);document.addEventListener('quip:setup-values',queue);scene.addEventListener('focusin',keyboard);scene.addEventListener('focusout',()=>queueMicrotask(keyboard));window.visualViewport?.addEventListener('resize',keyboard);window.visualViewport?.addEventListener('scroll',keyboard);window.addEventListener('resize',keyboard);
+ keyboard();watch();queue();
 })();

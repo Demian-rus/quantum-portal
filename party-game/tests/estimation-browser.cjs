@@ -1,6 +1,7 @@
 'use strict';
 const {setupStep,setupRules,setupPlayers,startFromSetup,setupBack,setupFold,modeCenter,closeModeCenter}=require('./wizard-ui.cjs');
 const {provisionProfiles,historicalRuntimeFiles}=require('./profile-fixtures.cjs');
+const {chooseSingleTheme}=require('./expansion02-picker-fixture.cjs');
 const assert=require('node:assert/strict');
 module.exports=async function estimationBrowser(browser,url){
  const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();
@@ -17,7 +18,7 @@ module.exports=async function estimationBrowser(browser,url){
   await page.locator('[data-action="reveal-approx"]').click();assert.match(await page.locator('.approx-answer').textContent(),/2800/);assert.equal(await page.locator('.approx-actions button').count(),4);
   await page.evaluate(()=>{game.dice=true;persist()});const snapshot=await page.evaluate(()=>JSON.stringify(game));await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);await page.reload({waitUntil:'load'});await page.locator('#continue-game').click();assert.equal(await page.evaluate(()=>JSON.stringify(game)),snapshot);assert.match(await page.locator('.approx-answer').textContent(),/2800/);assert.equal(await page.locator('.approx-actions button').count(),4);
-  for(const id of ['geography','science']){const expectedVersion=await page.evaluate(id=>latestContentPackSelection(id).version,id);await page.evaluate(()=>backToMenu());await page.locator('#new-game-menu').click();await page.locator('#thematic-game').click();const tile=page.locator('[data-theme="'+id+'"]');assert.equal(await tile.getAttribute('data-version'),String(expectedVersion));if(await page.locator('#mix-clear').isEnabled())await page.locator('#mix-clear').click();await tile.click();await page.locator('#wizard-next').click();await page.evaluate(()=>{options.modes=['approx'];options.dice=false;options.difficulty='medium'});await startFromSetup(page);await page.locator('[data-action="roll"]').click();assert.equal(await page.evaluate(()=>baseContentPackSelection(game.contentPack).version),expectedVersion);assert.equal(await page.locator('.approx-question').count(),1)}
+  for(const id of ['geography','science']){const expectedVersion=await page.evaluate(id=>latestContentPackSelection(id).version,id);await page.evaluate(()=>backToMenu());await page.locator('#new-game-menu').click();await page.locator('#thematic-game').click();const tile=page.locator('[data-theme="'+id+'"]');assert.equal(await tile.getAttribute('data-version'),String(expectedVersion));await chooseSingleTheme(page,id);await page.evaluate(()=>{options.modes=['approx'];options.dice=false;options.difficulty='medium'});await startFromSetup(page);await page.locator('[data-action="roll"]').click();assert.equal(await page.evaluate(()=>baseContentPackSelection(game.contentPack).version),expectedVersion);assert.equal(await page.locator('.approx-question').count(),1)}
   console.log('TASK009 E/F estimation: latest general and themes / unchanged F answer / pinned E answer / four awards / byte-exact offline restores PASS');
  }finally{await context.close()}
 };

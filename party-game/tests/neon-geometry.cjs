@@ -33,4 +33,21 @@ function compareGroup(rows,name){for(const k of ['titleOffset','iconOffset','art
    await dev.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:0,left:0,bottom:0,right:0}});await dev.detach(); }
   if(process.env.QUIP_GEOMETRY_SHOTS==='1')await p.screenshot({path:path.join(out,'pass-'+width+'x'+height+'.png')});
  }catch(e){result.error=e.message;errors.push(size+': '+e.message);try{await p.screenshot({path:path.join(out,'fail-'+width+'x'+height+'.png')})}catch{}}finally{await c.close()}}
-}finally{await b.close();fs.writeFileSync(path.join(out,'metrics.json'),JSON.stringify(metrics,null,2));}if(errors.length){for(const x of errors)console.error(x);throw Error(`${errors.length} viewport(s) failed`)}console.log(`NEON geometry passed: ${sizes.length} viewports; 3 equal visible source cards, same catalog rails, ≥44px controls, zero selection drift within 1px, reachable last row, keyboard-sized viewport and rotation.`);})().catch(err=>{console.error(err.message);process.exitCode=1});
+  // Installed fullscreen can temporarily lose visible viewport height when
+  // Android exposes system bars. Test both a normal reveal and reveals crossing
+  // the wizard's compact/landscape (including modal-sheet) breakpoints. Actual
+  // rotation and a focused text keyboard must still reflow the wizard normally.
+  for(const [width,height,barsHeight]of [[390,844,770],[390,720,646],[844,512,438]]){
+   const size=`fullscreen ${width}×${height}→${barsHeight}`,c=await b.newContext({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'}),p=await c.newPage(),result={size};metrics.push(result);
+   try{
+    await p.addInitScript(()=>{const original=window.matchMedia.bind(window);window.matchMedia=query=>query==='(display-mode: fullscreen)'?{matches:true}:original(query)});
+    await p.goto(URL);await p.evaluate(()=>QuipTeams.whenReady());await p.locator('#new-game-menu').click();await p.locator('#thematic-game').click();await p.locator('#collection-search').waitFor();await settle(p);
+    const withSheet=width===844;if(withSheet){await p.locator('#mix-quick').click();await p.locator('#mix-preset-sheet').waitFor();await settle(p);}
+    const snapshot=async()=>({...(await measure(p)),sheet:withSheet?await p.locator('#mix-preset-sheet').boundingBox():null});
+    const full=result.full=await snapshot();await p.setViewportSize({width,height:barsHeight});await settle(p);const bars=result.bars=await snapshot();
+    for(const key of ['wizard','scroll','footer'])for(const dim of ['x','y','width','height','bottom'])assert(Math.abs(full[key][dim]-bars[key][dim])<=1,`${size}: bars moved ${key}.${dim}`);
+    if(withSheet)for(const dim of ['x','y','width','height'])assert(Math.abs(full.sheet[dim]-bars.sheet[dim])<=1,`${size}: bars moved sheet.${dim}`);
+    if(height===844){const inp=p.locator('#collection-search');await inp.focus();await inp.fill('Кухня');await p.setViewportSize({width,height:490});await settle(p);shell(await measure(p),size+' keyboard');assert.equal(await inp.inputValue(),'Кухня');await inp.blur();await p.setViewportSize({width,height});await settle(p);assert(Math.abs((await measure(p)).wizard.height-height)<=1,size+' failed to restore locked canvas');await p.setViewportSize({width:844,height:390});await settle(p);shell(await measure(p),size+' rotation');}
+   }catch(e){result.error=e.message;errors.push(size+': '+e.message)}finally{await c.close()}
+  }
+}finally{await b.close();fs.writeFileSync(path.join(out,'metrics.json'),JSON.stringify(metrics,null,2));}if(errors.length){for(const x of errors)console.error(x);throw Error(`${errors.length} viewport(s) failed`)}console.log(`NEON geometry passed: ${sizes.length} viewports; 3 equal visible source cards, same catalog rails, ≥44px controls, zero selection drift within 1px, reachable last row, keyboard-sized viewport, rotation, 3 fullscreen bar reveals.`);})().catch(err=>{console.error(err.message);process.exitCode=1});
