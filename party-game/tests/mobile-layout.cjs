@@ -108,7 +108,7 @@ function fitsViewport(g,device,stage) {
       await page.locator('#thematic-game').click();
       assert.equal(await page.locator('#wizard-themes').isVisible(),true);
       await assertThemePicker(page);
-      assert.equal(await page.locator('#themes-caption').textContent(),'Вся партия пройдёт на выбранную тему.');
+      assert.equal(await page.locator('#themes-caption').textContent(),'Отметьте темы для одной партии. Повторный тап убирает тему.');
       const themeLayout=await page.evaluate(()=>({w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,
         cards:[...document.querySelectorAll('.theme-choice')].map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right}})}));
       assert.ok(themeLayout.w<=device.width+2&&themeLayout.h<=device.height+2,JSON.stringify(themeLayout));

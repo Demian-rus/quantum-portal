@@ -2,14 +2,14 @@
 const {setupStep,setupRules,setupPlayers,startFromSetup,setupBack,setupFold,modeCenter,closeModeCenter}=require('./wizard-ui.cjs');
 const {provisionProfiles,historicalRuntimeFiles}=require('./profile-fixtures.cjs');
 const {capture}=require('./screenshots.cjs');
-const {assertThemePicker}=require('./expansion02-picker-fixture.cjs');
+const {assertThemePicker,chooseSingleTheme}=require('./expansion02-picker-fixture.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const topics=[{id:'geography',version:4,source:'geography-v2',name:'География',prefix:'task008b'},{id:'science',version:4,source:'science-v2',name:'Наука',prefix:'task008c'}];
 const devices=[{name:'narrow',width:320,height:568},{name:'phone',width:390,height:844},{name:'desktop',width:1440,height:900}];
 async function settleAnimations(page){await page.locator('.scene:not([hidden])').evaluate(el=>Promise.all(el.getAnimations({subtree:false}).map(a=>a.finished.catch(()=>{}))))}
 async function screenshot(page,topic,name){await settleAnimations(page);await capture(page,{path:'artifacts/quip-mobile-layout/'+topic.prefix+'-'+name+'.png'})}
 async function align(page,selector){await page.locator(selector).evaluate(el=>{const scroll=document.getElementById('wizard-scroll');scroll.scrollTop+=el.getBoundingClientRect().top-scroll.getBoundingClientRect().top-8})}
-async function chooseTopic(page,topic){await page.locator('#new-game-menu').click();await page.locator('#thematic-game').click();await page.locator('[data-theme="'+topic.id+'"]').click()}
+async function chooseTopic(page,topic){await page.locator('#new-game-menu').click();await page.locator('#thematic-game').click();await chooseSingleTheme(page,topic.id)}
 async function assertRoundSource(page,source){assert.equal(await page.evaluate(source=>{
  const c=game.current,theme=source.replace(/-v2$/,'');
  if(editorialSelection(game.contentPack)){
@@ -30,7 +30,7 @@ module.exports=async function thematicUI(browser,url){
    assert.equal(await page.locator('[data-theme="'+topic.id+'"]').isEnabled(),true);
    await assertThemePicker(page);
    if(device.name==='phone')await screenshot(page,topic,'phone-picker');
-   await page.locator('[data-theme="'+topic.id+'"]').click();assert.equal(await page.locator('#setup-pack-caption').textContent(),topic.name);
+   await chooseSingleTheme(page,topic.id);assert.equal(await page.locator('#setup-pack-caption').textContent(),topic.name);
    if(device.name==='phone')await screenshot(page,topic,'phone-setup');
    await page.locator('[data-setting="awardTo"] button[data-value="guesser"]').click();await setupRules(page);await page.locator('.choices[data-setting="difficulty"] [data-value="medium"]').click();await setupFold(page,'mode-settings');
    assert.equal(await page.locator('#mode-toggles input[value="sing"]').isDisabled(),true);

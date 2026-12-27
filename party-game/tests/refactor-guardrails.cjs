@@ -1,5 +1,6 @@
 'use strict';
 const {setupStep,setupRules,setupPlayers,startFromSetup,setupBack,setupFold,modeCenter,closeModeCenter}=require('./wizard-ui.cjs');
+const {chooseSingleTheme}=require('./expansion02-picker-fixture.cjs');
 const {provisionProfiles,chooseNamedProfile}=require('./profile-fixtures.cjs');
 // Browser contracts across subsystem boundaries. Drive the shipped HTML and UI;
 // evaluate only reads snapshots or installs a transparent observation probe.
@@ -98,7 +99,7 @@ async function menuDetour(page){
  assert.notDeepEqual((await snapshot(page)).options,before.options,'The detour must really edit future settings');
  // Thematic Back has a different return target; protect a live match there too.
  await page.locator('#new-game-menu').click();await page.locator('#thematic-game').click();
- await scene(page,'themes');await page.locator('[data-theme="geography"]:enabled').click();await scene(page,'setup');
+ await scene(page,'themes');await chooseSingleTheme(page,'geography');await scene(page,'setup');
  await unchangedMatch(page,before,'Selecting a future theme');
  await page.goBack();await scene(page,'game-type');
  await setupBack(page,'game-type-back');await scene(page,'home');

@@ -120,6 +120,7 @@ test('published historical source JSON remains byte-exact; explicit G37–VG6 ad
  // manifest, locked sources and bytes above remain unchanged.
  for(const f of [
   'party-game/content/expansion02/reviewed-source.json',
+  'party-game/content/expansion021/reviewed-source.json',
   'party-game/content/expansion02/editorial-wip-01.zip',
   'party-game/content/ge01/core-SOURCES.md',
   'party-game/content/ge01/core-origins.json',
@@ -138,6 +139,12 @@ test('published historical source JSON remains byte-exact; explicit G37–VG6 ad
  ])allowed.add(f);
  for(const f of require('./_contracts/quality01/approved-content.cjs'))allowed.add(f);
  for(const f of diff)assert.ok(allowed.has(f),'Unexpected published content change '+f);
+ // Lock the newly reviewed, append-only edition to the accepted data, not a
+ // directory wildcard. A different v8 source requires a separately reviewed release.
+ assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'party-game/content/expansion021/reviewed-source.json'))).digest('hex'),
+  '9a14ad914c2db1dc5d5b71702dfc6516a7ffb6552d5841a326ae356db9e1e076','Exact reviewed CE02.1 source bytes');
+ assert.equal(read('content/expansion02/reviewed-source.json'),old('8d583808dc5601b326a13478006db14ef52ab4a8','content/expansion02/reviewed-source.json'),'Prior v7 source bytes');
+
  require('./content-integration-guard.cjs').verifyApprovedCatalogEvolution(root);
  assert.equal(data.packs.find(p=>p.id==='general'&&p.version===38).criteria.cardIds.length,6550);
  assert.equal(data.packs.find(p=>p.id==='general'&&p.version===39).criteria.cardIds.length,6600);

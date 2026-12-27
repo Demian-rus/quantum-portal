@@ -37,9 +37,11 @@ module.exports=async function profileUpgrade(browser,url){
   await page.locator('[data-action="resume"]').click();assert.equal(await page.evaluate(()=>game.current.paused),false);
   const coverage=await page.evaluate(async cacheName=>{
    const cache=await caches.open(cacheName),scripts=Array.from(document.querySelectorAll('script[src]'),el=>el.src);
-   return Promise.all(scripts.map(async url=>!!await cache.match(url)));
+   return Promise.all(scripts.map(async url=>({name:new URL(url).pathname.split('/').pop(),cached:!!await cache.match(url)})));
   },newCache);
-  assert.equal(coverage.length,74);assert.ok(coverage.every(Boolean));
+  assert.equal(coverage.length,77,'Current v127 runtime includes three additional v8 scripts');
+  for(const name of ['legacy-word-members-v8.js','catalog-expansion-v8.js','editorial-release-v8.js','collections-v8-ui.js'])assert.ok(coverage.some(entry=>entry.name===name&&entry.cached),'Missing v8 runtime script '+name);
+  assert.ok(coverage.every(entry=>entry.cached),JSON.stringify(coverage.filter(entry=>!entry.cached)));
   assert.deepEqual(errors,[]);console.log('v72 → current candidate offline upgrade PASS: exact legacy RAW, paused Mixed / Secret song V1, no automatic profiles; precache '+coverage.length+'/'+coverage.length);
  }finally{write(current);await context.close()}
 };
