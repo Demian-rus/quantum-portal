@@ -2,6 +2,7 @@
 const {setupStep,setupRules,setupPlayers,startFromSetup,setupBack,setupFold,modeCenter,closeModeCenter}=require('./wizard-ui.cjs');
 const {provisionProfiles,chooseNamedProfile}=require('./profile-fixtures.cjs');
 const {capture}=require('./screenshots.cjs');
+const {assertThemePicker}=require('./expansion02-picker-fixture.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {chromium}=require('playwright-core');
@@ -98,7 +99,7 @@ function fitsViewport(g,device,stage) {
       await page.locator('#scene-home').waitFor({state:'visible'});
       await page.locator('#new-game-menu').click();
       assert.equal(await page.locator('#wizard-catalog').isVisible(),true);
-      for(const id of ['standard-game','thematic-game']){
+      for(const id of ['standard-game','new-year-game','thematic-game']){
         const box=await page.locator('#'+id).boundingBox();
         assert.ok(box&&box.width>=44&&box.height>=44,'Game-type touch target too small');
       }
@@ -106,11 +107,8 @@ function fitsViewport(g,device,stage) {
       await capture(page,{path:'artifacts/quip-mobile-layout/'+device.name+'-game-type.png'});
       await page.locator('#thematic-game').click();
       assert.equal(await page.locator('#wizard-themes').isVisible(),true);
-      assert.equal(await page.locator('#theme-list button:disabled').count(),3);
-      assert.equal(await page.locator('#theme-list button:not(:disabled)').count(),3);
-      assert.equal(await page.locator('[data-theme="geography"]:enabled').count(),1);
-      assert.equal(await page.locator('[data-theme="animals"]:enabled').count(),1);
-      assert.ok((await page.locator('#themes-caption').textContent()).includes('Выберите тему'));
+      await assertThemePicker(page);
+      assert.equal(await page.locator('#themes-caption').textContent(),'Вся партия пройдёт на выбранную тему.');
       const themeLayout=await page.evaluate(()=>({w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,
         cards:[...document.querySelectorAll('.theme-choice')].map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right}})}));
       assert.ok(themeLayout.w<=device.width+2&&themeLayout.h<=device.height+2,JSON.stringify(themeLayout));

@@ -2,6 +2,7 @@
 const {setupStep,setupRules,setupPlayers,startFromSetup,setupBack,setupFold,modeCenter,closeModeCenter}=require('./wizard-ui.cjs');
 const {provisionProfiles,historicalRuntimeFiles}=require('./profile-fixtures.cjs');
 const {capture}=require('./screenshots.cjs');
+const {assertThemePicker}=require('./expansion02-picker-fixture.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const topics=[{id:'geography',version:4,source:'geography-v2',name:'География',prefix:'task008b'},{id:'science',version:4,source:'science-v2',name:'Наука',prefix:'task008c'}];
 const devices=[{name:'narrow',width:320,height:568},{name:'phone',width:390,height:844},{name:'desktop',width:1440,height:900}];
@@ -27,7 +28,7 @@ module.exports=async function thematicUI(browser,url){
    await page.goto(url,{waitUntil:'load'});await provisionProfiles(page);const standard=await page.evaluate(()=>JSON.stringify({modes:options.modes,promptTypes:options.promptTypes}));
    await page.locator('#new-game-menu').click();await page.locator('#thematic-game').click();
    assert.equal(await page.locator('[data-theme="'+topic.id+'"]').isEnabled(),true);
-   for(const id of ['biology','history','culture'])assert.equal(await page.locator('[data-theme="'+id+'"]').isDisabled(),true);
+   await assertThemePicker(page);
    if(device.name==='phone')await screenshot(page,topic,'phone-picker');
    await page.locator('[data-theme="'+topic.id+'"]').click();assert.equal(await page.locator('#setup-pack-caption').textContent(),topic.name);
    if(device.name==='phone')await screenshot(page,topic,'phone-setup');
