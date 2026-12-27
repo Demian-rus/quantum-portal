@@ -11,11 +11,11 @@
   <style>html[data-quip-hold] body{visibility:hidden!important}</style>
   <script>
   (()=>{
-    // Only the active v125 worker stamps a navigation served from its complete
+    // Only the active v126 worker stamps a navigation served from its complete
     // immutable generation. A fresh, uncontrolled visit retains normal loading.
     const owner=navigator.serviceWorker?.controller;
     if(!owner||new URL(owner.scriptURL).pathname!==new URL('./sw.js',location.href).pathname||
-       document.documentElement.dataset.quipBundle==='125')return;
+       document.documentElement.dataset.quipBundle==='126')return;
     document.documentElement.dataset.quipHold='1';
     // Parser-inert: no candidate CSS or app scripts may run on this path.
     document.write('<template id="quip-release-pending">');
@@ -43,6 +43,7 @@
       // Exact published generations, newest first. Never trust a mixed cache or
       // fall back to an arbitrary or unknown set of scripts.
       const priorReleases=[
+        {name:'kvip-pwa-v125-20261226-content-quality-01',version:'125',shell:'edd17bfd715d45687cacc8b2e6cbf89c951985c35411039b301e7ad72b1ac65a',assets:'56e0ae62d6c4117c5879342ca14972c0ebc1ec85b1e4d7f77f99ff30454e1487'},
         {name:'kvip-pwa-v124-20261222-evolution',version:'124',shell:'1bd34d837c6caee9b724db775736fe1e10f0f1abe04625e1b31ac8b821593746',assets:'1e9b097f202a3b041d36ef30a5aeded3456d78844c81eb135c70d8f25ff6a2e2'},
         {name:'kvip-pwa-v123-20261222-silent',version:'123',shell:'a88caa946de19c68f4f9bc6a57c6ceba611386d65a71ff08cd17674adb06dc69',assets:'56a88c715c4310307ee70fcdc6ff380dcb5df8a0318d30e52ad6511af7655be2'}
       ];
@@ -74,6 +75,7 @@
         node.setAttribute(attr,blob(content,isJS?'text/javascript':'text/css'));
       }
       doc.documentElement.dataset.quipFallback=version;
+      doc.documentElement.dataset.quipBundle=version;
       notice(doc,'Обновление пока не завершено. Открыта установленная версия; сохранения доступны.');
       const stable='<!doctype html>'+doc.documentElement.outerHTML;
       document.open();document.write(stable);document.close();
@@ -92,6 +94,7 @@
   <link rel="stylesheet" href="./responsive-layout.css?v=3">
   <link rel="stylesheet" href="./task042-round.css?v=9">
   <link rel="stylesheet" href="./device-dictionary.css?v=1">
+  <link rel="stylesheet" href="./collections.css?v=1">
   <script src="./words.js?v=2" defer></script>
   <script src="./extra-words.js?v=1" defer></script>
   <script src="./curated-words.js?v=1" defer></script>
@@ -155,6 +158,8 @@
   <script src="./quality01-words.js?v=1" defer></script>
   <script src="./catalog-quality-v6.js?v=1" defer></script>
   <script src="./editorial-release-v6.js?v=1" defer></script>
+  <script src="./catalog-expansion-v7.js?v=1" defer></script>
+  <script src="./editorial-release-v7.js?v=1" defer></script>
   <script src="./app.js?v=72" defer></script>
   <script src="./setup-wizard.js?v=16" defer></script>
   <script src="./team-format.js?v=3" defer></script>
@@ -163,6 +168,7 @@
   <script src="./team-controller.js?v=21" defer></script>
   <script src="./device-dictionary-sync.js?v=1" defer></script>
   <script src="./device-dictionary-view.js?v=1" defer></script>
+  <script src="./collections-ui.js?v=1" defer></script>
   <!-- End parser quarantine; ignored outside the legacy transition. -->
   </template>
 </head>

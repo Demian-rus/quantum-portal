@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),repo=path.dirname(root),base='f1ae34d0a3
 const old=p=>cp.execFileSync('git',['show',base+':party-game/'+p],{cwd:repo,maxBuffer:40e6});
 test('CQ01 release shell and worker reverse only the exact reviewed edits',()=>{
  for(const n of ['index.html','sw.js']){
-  const now=fs.readFileSync(path.join(root,n),'utf8'),before=old(n).toString('utf8');
+  const now=require('./_contracts/expansion02/shell.cjs').normalizeExpansion(fs.readFileSync(path.join(root,n),'utf8')),before=old(n).toString('utf8');
   assert.equal(normalizeQuality(now),before,n);
   assert.notEqual(normalizeQuality(now+'/* unreviewed */'),before,n);
   for(const h of hunks.filter(h=>h.file===n)){

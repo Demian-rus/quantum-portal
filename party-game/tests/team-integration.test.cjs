@@ -119,6 +119,8 @@ test('published historical source JSON remains byte-exact; explicit G37–VG6 ad
  // Permit only these explicit new edition-4 source/evidence paths; the previous
  // manifest, locked sources and bytes above remain unchanged.
  for(const f of [
+  'party-game/content/expansion02/reviewed-source.json',
+  'party-game/content/expansion02/editorial-wip-01.zip',
   'party-game/content/ge01/core-SOURCES.md',
   'party-game/content/ge01/core-origins.json',
   'party-game/content/ge01/core-person-reserve.json',

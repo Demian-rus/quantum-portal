@@ -1,0 +1,33 @@
+/* CE02 • source choice only; leave play screens and save presentation untouched. */
+.wizard-page .game-type-choice.collection-holiday{background:linear-gradient(112deg,#183638,#20223b 78%);border:1px solid #61cab05f;border-radius:14px;padding:13px 15px;min-height:98px;margin:6px 0;grid-template-columns:42px minmax(0,1fr) 18px;gap:2px 12px}
+.wizard-page .collection-holiday .choice-number{align-self:center;display:grid;place-items:center;color:#97f0d4}
+.holiday-art{max-width:100%;height:auto;filter:drop-shadow(0 1px 5px #46c5b22b)}
+.wizard-page .collection-holiday .choice-count{color:#a6f1dc}.wizard-page .collection-holiday .choice-next{color:#a6f1dc}
+.collection-search{display:grid;gap:5px;margin:8px 0 12px;color:#cfc6e5;font:600 12px/1.4 var(--font-body)}
+.collection-search input{font:500 16px/1.4 var(--font-body);color:#fff;background:#1a172b;border:1px solid #a68ed75c;border-radius:9px;min-height:44px;width:100%;padding:8px 12px}
+.collection-search input:focus-visible,.collection-library button:focus-visible,.collection-holiday:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wizard-page .collection-library{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.wizard-page .collection-library>.theme-choice{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;align-items:center;text-align:left;gap:2px 10px;min-height:68px;padding:10px 0;white-space:normal}
+.wizard-page .collection-library .collection-icon{grid-column:1;grid-row:1/3;display:grid;place-items:center;font:500 22px/1.2 sans-serif;color:var(--cyan);background:#29243b;width:36px;height:36px;border-radius:10px}
+.wizard-page .collection-library .theme-choice strong{grid-column:2;grid-row:1;font:650 clamp(14px,3.8vw,18px)/1.25 var(--font-body);overflow-wrap:anywhere}
+.wizard-page .collection-library .theme-choice>span{grid-column:3;grid-row:1;color:#a6dccd;font:600 12px/1.3 var(--font-body)}
+.wizard-page .collection-library .theme-choice small{grid-column:2/-1;grid-row:2;color:#b5aec8;font:500 12px/1.35 var(--font-body)}
+.wizard-page .collection-library .theme-choice[hidden],.collection-empty[hidden],.collection-mode-note[hidden]{display:none}
+.collection-empty,.collection-mode-note{color:#c7c0d8;font:500 13px/1.45 var(--font-body);margin:8px 0}
+@media(max-width:360px){.wizard-page .collection-library>.theme-choice{grid-template-columns:30px minmax(0,1fr) auto;column-gap:7px}.wizard-page .collection-library .collection-icon{width:28px;height:30px;font-size:17px}.wizard-page .game-type-choice{padding-block:15px;min-height:84px}}
+@media(prefers-reduced-motion:reduce){.collection-library button,.collection-holiday{transition:none!important}}
+@media(max-height:630px) and (max-width:599px){
+ .setup-wizard .wizard-page .game-type-choices{gap:2px}
+ .setup-wizard .wizard-page .game-type-choice{grid-template-columns:27px minmax(0,1fr) 16px;grid-template-rows:auto auto auto;gap:0 6px;padding:7px 4px;min-height:62px;margin-block:0}
+ .setup-wizard .wizard-page .game-type-choice strong{font:650 16px/1.18 var(--font-body)}
+ .setup-wizard .wizard-page .game-type-choice .choice-count{font:650 12px/1.25 var(--font-body)}
+ .setup-wizard .wizard-page .game-type-choice>span:not(.choice-count):not(.choice-number):not(.choice-next){font:500 11px/1.2 var(--font-body)}
+}
+@media(min-width:600px) and (max-height:480px){
+ .setup-wizard .wizard-page .game-type-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .setup-wizard .wizard-page .game-type-choice{min-height:80px;padding:7px 6px;margin:0;grid-template-columns:minmax(0,1fr) 14px;gap:2px 3px}
+ .setup-wizard .wizard-page .game-type-choice .choice-number{display:none}
+ .setup-wizard .wizard-page .game-type-choice strong,.setup-wizard .wizard-page .game-type-choice .choice-count,.setup-wizard .wizard-page .game-type-choice>span:not(.choice-count):not(.choice-number):not(.choice-next){grid-column:1}
+ .setup-wizard .wizard-page .game-type-choice strong{font:650 16px/1.18 var(--font-body)}
+ .setup-wizard .wizard-page .game-type-choice .choice-next{grid-column:2}
+}

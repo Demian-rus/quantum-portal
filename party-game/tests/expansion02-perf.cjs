@@ -1,0 +1,21 @@
+'use strict';
+// Paired same-process samples, not handset benchmarks. JS heap is sampled at
+// controlled states after GC; native compositor/GPU allocations are not measured.
+const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),cp=require('node:child_process'),zlib=require('node:zlib'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),before='7eb089f66ef2e234868d7bd0cd96fe7f89cfe868',version='7';
+const table=new Map(),types={'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json'};
+function bytes(g,key){const cacheId=g+'/'+key;if(!table.has(cacheId))table.set(cacheId,g==='v125'?cp.execFileSync('git',['show',before+':party-game/'+key],{cwd:root,maxBuffer:40e6,stdio:['ignore','pipe','ignore']}):fs.readFileSync(path.join(root,key)));return table.get(cacheId);}
+const {provisionProfiles}=require('./profile-fixtures.cjs');
+(async()=>{const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost'),[,group,...rest]=u.pathname.split('/'),rel=rest.join('/')||'index.html';if(!['v125','v126'].includes(group)||rel.includes('..'))return res.writeHead(404).end();try{const b=bytes(group,rel);res.writeHead(200,{'Content-Type':types[path.extname(rel)]||'application/octet-stream','Cache-Control':'no-cache'}).end(b);}catch{res.writeHead(404).end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const samples=[];let browser;
+ try{browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox'],headless:true});
+ const loads={};for(const g of ['v125','v126']){const inventory=JSON.parse(bytes(g,'precache-'+g+'.json')),files=[...new Set(Object.keys(inventory).map(k=>(k.split('?')[0].replace(/^\.\//,'')||'index.html'))),'precache-'+g+'.json','sw.js'];loads[g]=files.reduce((o,k)=>{const b=bytes(g,k);o.files++;o.uncompressed+=b.length;o.gzipIndependent+=zlib.gzipSync(b,{level:6}).length;return o;},{files:0,uncompressed:0,gzipIndependent:0});}
+ for(const [g,source]of [['v125','standard'],['v126','standard'],['v126','holiday'],['v126','holiday'],['v126','standard'],['v125','standard']]){
+  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'}),p=await ctx.newPage(),cdp=await ctx.newCDPSession(p);
+  try{const heap=async()=>{await cdp.send('HeapProfiler.collectGarbage');return (await cdp.send('Runtime.getHeapUsage')).usedSize;};
+   await p.goto('http://127.0.0.1:'+server.address().port+'/'+g+'/');await p.evaluate(()=>QuipTeams.whenReady());await provisionProfiles(p);
+   const idleHeapBytes=await heap();const timeClick=async selector=>{await p.evaluate(selector=>{window.captureNext=new Promise(resolve=>{const el=document.querySelector(selector);el.addEventListener('click',()=>{const t=performance.now();requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(performance.now()-t)));},{capture:true,once:true});});},selector);await p.locator(selector).click();return await p.evaluate(()=>captureNext);};
+   const sourceMs=await timeClick('#new-game-menu'),settingsMs=await timeClick(source==='standard'?'#standard-game':'#new-year-game');await p.locator('[data-wizard-step="4"]').click();const startMs=await timeClick('#start-game');assert.equal(await p.evaluate(()=>activeScene),'game');const activeHeapBytes=await heap();
+   samples.push({g,source,sourceMs,settingsMs,startMs,idleHeapBytes,activeHeapBytes});
+  }finally{await ctx.close();}
+ }const out={method:'Chromium Linux headless, same browser, clean 390×844 contexts, 2 samples per route in mirrored order; input-to-second-rAF ms; retained JS heap after GC; per-file gzip at level 6 (estimate, not wire bytes).',browser:browser.version(),loads,samples};console.log(JSON.stringify(out,null,2));if(process.env.QUIP_EVIDENCE_DIR){fs.mkdirSync(process.env.QUIP_EVIDENCE_DIR,{recursive:true});fs.writeFileSync(path.join(process.env.QUIP_EVIDENCE_DIR,'performance.json'),JSON.stringify(out,null,2));}
+ }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,8 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict'),test=require('node:test');
 const words=require('../quality01-words.js'),{source,root}=require('../scripts/quality01-source.cjs'),{compile,output,loadInputs,validateText}=require('../scripts/quality01-build.cjs');
-const {v5root}=require('./_contracts/quality01-historical.cjs'),{createSimulation,seededRandom}=require('../scripts/game-simulation.cjs');
-const sim=(seed,store=new Map())=>createSimulation(seed,store,root),read=(s,code)=>JSON.parse(s.eval('JSON.stringify('+code+')'));
+const {v5root,v6root}=require('./_contracts/quality01-historical.cjs'),{createSimulation,seededRandom}=require('../scripts/game-simulation.cjs');
+const sim=(seed,store=new Map())=>createSimulation(seed,store,v6root()),read=(s,code)=>JSON.parse(s.eval('JSON.stringify('+code+')'));
 test('one Unicode tokenizer: function words count; typographic hyphens, marks, punctuation, invisible and numeric boundaries',()=>{
  for(const [text,expected]of [
   ['Велосипед',1],['   «Морской   конёк»…',2],['диван-кровать',1],['человек‐паук',1],['северо‑запад',1],

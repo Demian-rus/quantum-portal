@@ -3,11 +3,11 @@
 // pool, new game rule, shared device, elapsed-time assumption or external URL.
 const test=require('node:test'),assert=require('node:assert/strict');
 const {matrix,games}=require('../scripts/content-quality-balance.cjs');
-const {v5root}=require('./_contracts/quality01-historical.cjs');
+const {v5root,v6root}=require('./_contracts/quality01-historical.cjs');
 const archive=require('../content/quality01/archive.json');
 let baseline,current;
 test('all 96 mode/catalog/tier cells compared with shipped v5; protected pools retain ordered IDs and historical theme constraints',()=>{
- baseline=matrix(5,v5root());current=matrix();assert.equal(baseline.edition.version,5);assert.equal(current.edition.version,6);
+ baseline=matrix(5,v5root());current=matrix(6,v6root());assert.equal(baseline.edition.version,5);assert.equal(current.edition.version,6);
  assert.deepEqual(Object.keys(current.catalogs),['general','animals','geography','science']);
  for(const [name,after] of Object.entries(current.catalogs)){
   const before=baseline.catalogs[name];assert.equal(Object.keys(after.cells).length,8);
@@ -29,6 +29,6 @@ test('all 96 mode/catalog/tier cells compared with shipped v5; protected pools r
  function beforeComparisonCount(){return Object.values(baseline.catalogs).flatMap(x=>Object.values(x.cells)).flat().length;}
 });
 test('two 100-turn mixed-difficulty matches select only nonarchived IDs, cover all eight modes, survive a round-47 restoration and do not repeat texts or IDs',()=>{
- const s=games({rejectedIds:archive.map(r=>r.id)});assert.deepEqual(s.map(g=>g.format),['1x1','2x2']);
+ const s=games({sourceRoot:v6root(),rejectedIds:archive.map(r=>r.id)});assert.deepEqual(s.map(g=>g.format),['1x1','2x2']);
  for(const game of s){assert.equal(game.edition,6);assert.equal(game.turns,100);assert(Object.keys(game.modes).length===8&&game.modes.blitz>0);assert(game.draws>100);assert.equal(game.uniqueIDs,game.draws);assert.equal(game.repeatTexts,0);assert.equal(game.round47Restored,true);}
 });

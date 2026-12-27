@@ -12,6 +12,8 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
  const allowed=new Set(['party-game/content/cards/task043-quality-v1.json','party-game/content/packs/task043-catalogs-v1.json','party-game/content/baseline-lock.json','party-game/content/packs/general-category-review-v1.json','party-game/content/templates/content-packs.before.js','party-game/cards.js','party-game/content-packs.js','party-game/approx-questions.js','party-game/content/questions/approx-games-v1.json','party-game/content/packs/approx-games-v1.json','party-game/content/questions/approx-games-v2.json','party-game/content/packs/approx-games-v2.json','party-game/content/questions/approx-games-v3.json','party-game/content/packs/approx-games-v3.json','party-game/content/questions/approx-games-v4.json','party-game/content/packs/approx-games-v4.json','party-game/content/questions/approx-games-v5.json','party-game/content/packs/approx-games-v5.json','party-game/content/questions/approx-games-v6.json','party-game/content/packs/approx-games-v6.json','party-game/content/manifest.json','party-game/content/templates/content-packs.after.js',...manifest.cards.filter(e=>valid(e.path)).map(e=>'party-game/content/'+e.path),...manifest.packs.filter(e=>valid(e.path)).map(e=>'party-game/content/'+e.path),...editorial.map(e=>'party-game/content/editorial/'+e)]);
  // Edition 4 uses only these individually approved append-only source files.
  for(const f of [
+  'party-game/content/expansion02/reviewed-source.json',
+  'party-game/content/expansion02/editorial-wip-01.zip',
   'party-game/content/ge01/core-SOURCES.md',
   'party-game/content/ge01/core-origins.json',
   'party-game/content/ge01/core-person-reserve.json',
@@ -37,10 +39,10 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
   const file='party-game/'+name;assert.equal((name==='round-selection.js'?withoutRiskDispatch(fs.readFileSync(path.join(root,file),'utf8')):normalizeTask032(fs.readFileSync(path.join(root,file),'utf8'))),git(['show',base+':'+file]));
  }
 });
-test('71 scripts match service-worker precache and inherited content URLs',()=>{
+test('74 scripts match service-worker precache and inherited content URLs',()=>{
  const html=fs.readFileSync(path.join(root,'party-game/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'party-game/sw.js'),'utf8');
  const scripts=[...html.matchAll(/<script src="\.\/([^?"/]+\.js)\?v=(\d+)"/g)].map(x=>'./'+x[1]+'?v='+x[2]);
- assert.equal(scripts.length,71);for(const s of scripts)assert.ok(sw.includes("'"+s+"'"),s);
- assert.match(sw,/const CACHE=\x27kvip-pwa-v125-20261226-content-quality-01\x27;/);
+ assert.equal(scripts.length,74);for(const s of scripts)assert.ok(sw.includes("'"+s+"'"),s);
+ assert.match(sw,/const CACHE=\x27kvip-pwa-v126-20261227-content-expansion-02\x27;/);
  for(const x of ['cards.js?v=12','content-packs.js?v=23']){assert.ok(html.includes(x));assert.ok(sw.includes(x));}
 });
