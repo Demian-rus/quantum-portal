@@ -10,7 +10,7 @@ function expected(collections,holidayInMix){const available=[...Object.keys(edit
 const unavailable=Object.entries(placeholders).filter(([,n])=>!collections.some(c=>c.name===n)).map(([id])=>id).sort();
 return {available,unavailable};}
 async function assertThemePicker(page){
-  const mix=await page.locator('#mix-apply').count()>0,{available,unavailable}=expected(mix?v8:v7,mix);
+  const mix=await page.locator('#mix-manage').count()>0,{available,unavailable}=expected(mix?v8:v7,mix);
   const actual=await page.locator('#theme-list button').evaluateAll(nodes=>nodes.map(b=>({id:b.dataset.theme,name:b.querySelector('strong')?.textContent?.trim().toLocaleLowerCase('ru'),disabled:b.disabled,visible:b.getClientRects().length>0})));
   assert(actual.every(row=>row.visible),'all catalog entries visible in the unfiltered picker');
   assert.deepEqual(actual.filter(row=>!row.disabled).map(row=>row.id).sort(),available,'complete playable collections, including New Year only where mix supports it');
@@ -20,9 +20,9 @@ async function assertThemePicker(page){
 // The old single-theme picker advanced immediately. v8 is intentionally a
 // sticky draft, so a test choosing exactly one theme must explicitly commit it.
 async function chooseSingleTheme(page,id){
-  const confirm=page.locator('#mix-apply'),tile=page.locator('[data-theme="'+id+'"]:enabled');
+  const confirm=page.locator('#mix-manage'),tile=page.locator('[data-theme="'+id+'"]:enabled');
   if(await confirm.isVisible()){
-    const clear=page.locator('#mix-clear');if(await clear.isEnabled())await clear.click();
+    if(await confirm.isEnabled()){await confirm.click();await page.locator('#mix-clear').click();await page.locator('#mix-manager .qux-done').click();}
     await tile.click();assert.equal(await tile.getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('#theme-list [aria-pressed="true"]').count(),1);
     await page.locator('#wizard-next').click();

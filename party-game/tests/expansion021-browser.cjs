@@ -22,9 +22,19 @@ const sizes=[[320,568],[360,800],[390,844],[412,915],[430,932],[844,390]];
    await search.fill('неттакогослованавсейземле');assert(await p.locator('#collection-empty').isVisible());await shoot('02a-empty-search');
    await search.fill('Новый год');await p.locator('[data-theme="cx-new-year"]').click();await search.fill('Кухня');await p.locator('[data-theme="cx-kitchen"]').click();
    await shoot('02b-selected-search');await search.fill('');const expected=await p.evaluate(()=>QuipExpansion08.selectionInfo(QuipExpansion08.compose(['cx-new-year','cx-kitchen'])).union.size);assert((await p.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(expected)));
-   await p.locator('#mix-quick summary').click();await p.locator('[data-preset="0"]').click();await shoot('02c-preset');await p.locator('#mix-clear').click();assert.equal(await p.locator('#mix-apply').isDisabled(),true);await shoot('02d-cleared');
+   // Only the visible UI is driven. Android/browser Back dismisses the top layer,
+   // not the picker. Hiding every row with a filter must never lose membership.
+   if(width===390){
+    await p.locator('#mix-manage').click();const sheet=p.locator('#mix-manager');assert(await sheet.isVisible());
+    await p.locator('[data-priority="cx-kitchen"]').click();assert.equal(await p.locator('[data-priority="cx-kitchen"]').getAttribute('aria-pressed'),'true');
+    await p.locator('[data-priority="cx-kitchen"]').click();assert.equal(await p.locator('[data-priority="cx-kitchen"]').getAttribute('aria-pressed'),'false');
+    await p.goBack();assert(!await sheet.isVisible());assert(await search.isVisible());assert.equal(await p.locator('#mix-manage').evaluate(n=>n===document.activeElement),true);
+    await search.fill('никакогорезультата');assert(await p.locator('#collection-empty').isVisible());assert(!await p.locator('#wizard-next').isDisabled());
+    await p.locator('#collection-empty button').click();assert.equal(await search.inputValue(),'');assert.equal(await p.locator('#theme-list [aria-pressed="true"]').count(),2);
+   }
+   await p.locator('#mix-quick').click();assert.equal(await p.locator('#mix-preset-sheet [data-preset]').count(),7);await p.locator('[data-preset="0"]').click();await shoot('02c-preset');await p.locator('#mix-manage').click();await p.locator('#mix-clear').click();await p.locator('#mix-manager .qux-done').click();assert.equal(await p.locator('#wizard-next').isDisabled(),true);await shoot('02d-cleared');
    await search.fill('Новый год');await p.locator('[data-theme="cx-new-year"]').click();await search.fill('Кухня');await p.locator('[data-theme="cx-kitchen"]').click();await search.fill('');
-   await p.locator('#mix-priority').selectOption('cx-new-year');await p.locator('#mix-priority').scrollIntoViewIfNeeded();assert.match(await p.locator('#mix-chips').innerText(),/★ Новый год/);await shoot('02e-priority');await p.locator('#mix-apply').click();assert((await p.evaluate(()=>options.contentPack.id)).endsWith('~cx-new-year'));
+   await p.locator('#mix-manage').click();const star=p.locator('[data-priority="cx-new-year"]');await star.click();assert.equal(await star.getAttribute('aria-pressed'),'true');assert.match(await star.locator('..').innerText(),/Новый год[\s\S]*Основная/);await shoot('02e-priority');await p.locator('#mix-manager .qux-done').click();await p.locator('#wizard-next').click();assert((await p.evaluate(()=>options.contentPack.id)).endsWith('~cx-new-year'));
    await p.locator('[data-wizard-step="4"]').click();assert((await p.locator('#wizard-summary').innerText()).includes('Кухня'));assert.match(await p.locator('#mix-summary-priority').innerText(),/Основная тема[\s\S]*Новый год/);await shoot('03-mixed-summary');
    await p.locator('[data-wizard-step="1"]').click();await p.locator('#new-year-game').click();assert.equal(await p.evaluate(()=>options.contentPack.id),'cx-new-year');
    await p.locator('[data-wizard-step="3"]').click();await p.locator('#collection-mode-note').waitFor({state:'attached'});assert((await p.locator('#collection-mode-note').innerText()).includes('Данетки'));await shoot('03b-rules');

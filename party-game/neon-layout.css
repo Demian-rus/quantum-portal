@@ -1,0 +1,114 @@
+/* QUIP NEON / composition. Only the setup wizard is in scope. Real play, the
+   stable-card viewport, the home menu and the existing stores retain their CSS. */
+#scene-wizard {
+  --qn-gutter:20px;
+  --qn-left:max(var(--qn-gutter),env(safe-area-inset-left,0px));
+  --qn-right:max(var(--qn-gutter),env(safe-area-inset-right,0px));
+  --qn-art:64px;
+  inset-block-start:var(--qn-vv-top,0px);inset-block-end:auto;
+  height:var(--qn-visible-h,100vh);height:var(--qn-visible-h,100dvh);
+  max-width:760px;min-width:0;margin-block:0;margin-inline:auto;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;
+  padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;
+}
+#scene-wizard>.wizard-header,#scene-wizard>.wizard-steps,#scene-wizard .wizard-page,#scene-wizard>.wizard-footer {padding-inline:var(--qn-left) var(--qn-right)}
+#scene-wizard>.wizard-header {min-height:54px;padding-block:4px;box-sizing:border-box;gap:12px}
+#scene-wizard>.wizard-header button {min-width:44px;min-height:44px}
+#scene-wizard>.wizard-steps {min-width:0;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:0 6px}
+#scene-wizard>.wizard-steps button {min-width:0;min-height:44px}
+#scene-wizard>#wizard-scroll {width:100%;min-height:0;min-width:0;padding:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-block:12px}
+#scene-wizard .wizard-page {max-width:none;box-sizing:border-box;margin-inline:auto;min-width:0;padding-bottom:24px}
+#scene-wizard>.wizard-footer {position:relative;min-width:0;min-height:76px;box-sizing:border-box;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:12px}
+#scene-wizard .wizard-footer .button {min-height:52px;box-sizing:border-box}
+#scene-wizard .wizard-footer :is(#wizard-next,#wizard-start) {flex-shrink:0}
+#scene-wizard #wizard-catalog .game-type-choices {display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:12px}
+#scene-wizard #wizard-catalog .game-type-choice {
+  width:100%;min-width:0;height:100%;min-height:116px;margin:0;box-sizing:border-box;
+  display:grid;grid-template-columns:var(--qn-art) minmax(0,1fr) 20px;align-items:center;
+  justify-items:stretch;column-gap:12px;row-gap:0;padding:16px 14px;text-align:start;
+}
+/* The source controller owns the existing text nodes; the copy wrapper makes
+   title/description/count a single, consistent measure at all three sources. */
+#scene-wizard #wizard-catalog .game-type-choice:has(.qn-copy){grid-template-rows:auto;align-content:stretch}
+#scene-wizard #wizard-catalog .game-type-choice .choice-number {grid-column:1;align-self:center;justify-self:center;display:grid;place-items:center;position:relative;margin:0;width:var(--qn-art);height:var(--qn-art)}
+#scene-wizard #wizard-catalog .game-type-choice:has(.qn-copy) :is(.choice-number,.choice-next) {grid-row:1}
+#scene-wizard #wizard-catalog .game-type-choice .choice-number :is(img,svg) {display:block;width:100%;height:100%;max-width:100%;object-fit:contain}
+#scene-wizard #wizard-catalog .game-type-choice .qn-copy {grid-column:2;grid-row:1;min-width:0;align-self:start;display:flex;flex-direction:column;align-items:flex-start}
+#scene-wizard #wizard-catalog .game-type-choice .qn-copy>* {max-width:100%;overflow-wrap:break-word}
+#scene-wizard #wizard-catalog .game-type-choice .choice-next {grid-column:3;justify-self:center;align-self:center;position:static;width:20px;min-width:0;margin:0}
+#scene-wizard #wizard-catalog .game-type-choice .choice-next svg {display:block;width:20px;height:20px}
+#scene-wizard .qn-search{min-width:0;box-sizing:border-box;min-height:52px}
+#scene-wizard .qn-search input,#scene-wizard #collection-search {min-width:0;min-height:44px}
+#scene-wizard .qn-search :is(input[type=search],input#collection-search){flex:1 1 0%;width:100%;max-width:100%}
+#scene-wizard .qn-search button,#scene-wizard .clearsearch,#scene-wizard :is(.qux-close,.qux-action,.qux-star,.qux-remove) {min-height:44px;min-width:44px;flex-shrink:0;box-sizing:border-box}
+#scene-wizard .collection-library {grid-template-columns:minmax(0,1fr);min-width:0}
+#scene-wizard .collection-library>.collection-tile {width:100%;min-width:0;min-height:76px;margin:0;box-sizing:border-box;scroll-margin-block:12px}
+#scene-wizard .collection-tile .qn-topic-copy {min-width:0;overflow-wrap:break-word}
+#scene-wizard .collection-tile .collection-icon {box-sizing:border-box;display:grid;place-items:center;width:40px;height:40px;min-width:40px}
+#scene-wizard .collection-tile .collection-icon :is(svg,img){width:100%;height:100%;object-fit:contain}
+#scene-wizard :is(.collection-tile,.game-type-choice,.wizard-formats button) {touch-action:manipulation}
+#scene-wizard .wizard-page :is(fieldset,details,section,dd,dl) {min-width:0}
+@media (max-width:359px){#scene-wizard{--qn-gutter:16px;--qn-art:48px}#scene-wizard>.wizard-steps{gap:4px}}
+@media (min-width:600px){
+ #scene-wizard{--qn-gutter:24px}
+ #scene-wizard .collection-library {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+}
+@media (max-width:599px) and (max-height:650px){
+ #scene-wizard{--qn-art:48px}
+ #scene-wizard>.wizard-header{min-height:44px;padding-block:0}#scene-wizard>.wizard-steps{padding-block:0}
+ #scene-wizard>.wizard-footer{min-height:68px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+ #scene-wizard:has([data-wizard-page="1"]:not([hidden]) #wizard-catalog:not([hidden])) .wizard-page {padding-top:8px}
+ #scene-wizard:has([data-wizard-page="1"]:not([hidden]) #wizard-catalog:not([hidden])) #wizard-title{font-size:24px;line-height:1.16;margin-block:0 8px}
+ #scene-wizard #wizard-catalog .game-type-choices {gap:8px}
+ #scene-wizard #wizard-catalog .game-type-choice{min-height:100px;padding:8px 12px;grid-template-columns:48px minmax(0,1fr) 16px;column-gap:8px}
+ #scene-wizard #wizard-catalog .game-type-choice strong {font-size:17px;line-height:20px}
+ #scene-wizard #wizard-catalog .game-type-choice .qn-copy>span:not(.choice-count){font-size:13px;line-height:17px}
+ #scene-wizard #wizard-catalog .game-type-choice .choice-count{font-size:12px;line-height:16px}
+ #scene-wizard #wizard-catalog .game-type-choice .choice-next,#scene-wizard #wizard-catalog .game-type-choice .choice-next svg{width:16px}
+}
+@media (min-width:600px) and (max-height:500px) and (orientation:landscape){
+ #scene-wizard {--qn-art:48px;max-width:860px;grid-template:'head steps' auto 'main main' minmax(0,1fr) 'foot foot' auto/212px minmax(0,1fr)}
+ #scene-wizard>.wizard-header {grid-area:head;min-height:52px;padding-block:0;padding-right:16px;gap:12px}
+ #scene-wizard>.wizard-steps {grid-area:steps;padding:4px var(--qn-right) 4px 8px}
+ #scene-wizard>#wizard-scroll {grid-area:main}#scene-wizard>.wizard-footer {grid-area:foot;min-height:64px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+ #scene-wizard .wizard-page{padding-top:12px}
+ #scene-wizard #wizard-catalog .game-type-choices {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ #scene-wizard #wizard-catalog .game-type-choice {grid-template-columns:48px minmax(0,1fr) 16px;column-gap:8px;min-height:116px;padding:12px}
+ #scene-wizard #wizard-catalog .game-type-choice .choice-next,#scene-wizard #wizard-catalog .game-type-choice .choice-next svg{width:16px}
+}
+@media (max-width:599px) and (max-height:650px){
+ /* On short portrait source screens only, the helper repeats the heading;
+    preserve every choice's actual title, count, description and illustration. */
+ #scene-wizard #wizard-catalog #qn-intro-source {display:none}
+}
+/* The legacy source rule caps all direct spans at 80%, including the new
+   content rail. Reset the wrapper instead of reducing type or clipping copy. */
+#scene-wizard #wizard-catalog .game-type-choice>.qn-copy {width:100%;max-width:none}
+#scene-wizard>.wizard-steps button {display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap}
+@media (max-width:599px) and (max-height:650px){
+ #scene-wizard #wizard-catalog .game-type-choice .qn-copy .qn-description{margin:4px 0}
+}
+/* At the editorial phone width the approved source art has a little more
+   breathing room than the fallback-font minimum. Keep the 3-row rhythm when
+   the locally shipped Cyrillic font wraps one line less than the mock font. */
+@media (min-width:360px) and (max-width:399px) and (min-height:700px){
+ #scene-wizard #wizard-catalog .game-type-choice{min-height:136px}
+}
+@media (min-width:400px) and (min-height:700px){
+ #scene-wizard #wizard-catalog .game-type-choice{min-height:122px}
+}
+#scene-wizard .qn-actor>span{min-width:0}
+@media (min-width:600px) and (max-height:500px) and (orientation:landscape){
+ /* Landscape has width to spare, not height: keep search and preset launch
+    simultaneously visible in one band; don't reduce targets or hide labels. */
+ #scene-wizard #wizard-themes .qn-toolbar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:16px;margin-block:0 12px}
+ #scene-wizard #wizard-themes .qn-catalog-line{min-width:0;margin:0;gap:8px}
+ #scene-wizard[data-qn-view=catalog] #wizard-title{margin-bottom:8px}
+ #scene-wizard #themes-caption{margin-top:0;margin-bottom:12px}
+}
+@media (max-width:359px){
+ /* Four Russian difficulty labels do not all fit on one narrow line. Two
+    equal pairs preserve the words rather than orphaning the last «й». */
+ #scene-wizard .choices[data-setting="difficulty"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #scene-wizard .choices[data-setting="difficulty"] button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:normal}
+}
