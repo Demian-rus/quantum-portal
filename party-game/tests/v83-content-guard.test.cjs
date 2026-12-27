@@ -13,6 +13,7 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
  // Edition 4 uses only these individually approved append-only source files.
  for(const f of [
   'party-game/content/expansion02/reviewed-source.json',
+  'party-game/content/expansion021/reviewed-source.json',
   'party-game/content/expansion02/editorial-wip-01.zip',
   'party-game/content/ge01/core-SOURCES.md',
   'party-game/content/ge01/core-origins.json',
@@ -31,6 +32,9 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
  ])allowed.add(f);
  for(const f of require('./_contracts/quality01/approved-content.cjs'))allowed.add(f);
  for(const file of changed)assert.ok(allowed.has(file),'Unapproved content change: '+file);
+ // Authorize only the reviewed new v8 source bytes, not arbitrary future edits.
+ assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'party-game/content/expansion021/reviewed-source.json'))).digest('hex'),'9a14ad914c2db1dc5d5b71702dfc6516a7ffb6552d5841a326ae356db9e1e076','Exact reviewed CE02.1 source bytes');
+ assert.equal(fs.readFileSync(path.join(root,'party-game/content/expansion02/reviewed-source.json'),'utf8'),git(['show','8d583808dc5601b326a13478006db14ef52ab4a8:party-game/content/expansion02/reviewed-source.json']),'Prior v7 source bytes');
  const known=git(['ls-tree','-r','--name-only',base,'--','party-game/content']).trim().split('\n').filter(Boolean);
  for(const file of known.filter(f=>!['party-game/content/baseline-lock.json','party-game/content/manifest.json','party-game/content/templates/content-packs.after.js'].includes(f)))assert.equal(require('../../diagnostics/task039/source-contract.cjs').normalizeTask039(fs.readFileSync(path.join(root,file),'utf8')),git(['show',base+':'+file]),file+' preexisting source preserved');
  const api=require('../scripts/content.cjs'),data=require('./content-integration-guard.cjs').verifyApprovedCatalogEvolution(root),built=api.render(data);
