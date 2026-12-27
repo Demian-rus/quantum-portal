@@ -8,6 +8,7 @@ on:
       - 'codex/quip-content-quality-01'
       - 'codex/quip-content-expansion-02'
       - 'codex/quip-content-expansion-02-1'
+      - 'codex/quip-design-01-neon'
     paths:
       - 'party-game/**'
       - 'diagnostics/task034/**'
