@@ -9,7 +9,8 @@ async function visibleText(p,selector,parent){
  const g=await p.locator(selector).evaluate((node,parent)=>{
   const r=n=>{const a=n.getBoundingClientRect();return {x:a.x,y:a.y,right:a.right,bottom:a.bottom,width:a.width,height:a.height};},box=r(node),card=r(node.closest(parent)),scroll=r(document.getElementById('wizard-scroll')),style=getComputedStyle(node),range=document.createRange();range.selectNodeContents(node);
   const text=[...range.getClientRects()].map(a=>({x:a.x,y:a.y,right:a.right,bottom:a.bottom,width:a.width,height:a.height}));
-  const clear=text.every(a=>[[a.x+1,a.y+a.height/2],[a.right-1,a.y+a.height/2],[(a.x+a.right)/2,a.y+a.height/2]].every(([x,y])=>{const top=document.elementFromPoint(x,y);return top&&(node===top||node.contains(top));}));
+  // A 1-CSS-pixel inset can snap to the adjacent text run at fractional mobile DPR.
+  const clear=text.every(a=>[[a.x+3,a.y+a.height/2],[a.right-3,a.y+a.height/2],[(a.x+a.right)/2,a.y+a.height/2]].every(([x,y])=>{const top=document.elementFromPoint(x,y);return top&&(node===top||node.contains(top));}));
   return {box,card,scroll,text,clear,font:parseFloat(style.fontSize),opacity:style.opacity,color:style.color,textContent:node.textContent,ariaHidden:!!node.closest('[aria-hidden="true"]'),width:innerWidth,height:innerHeight};
  },parent);
  assert(g.text.length>0&&g.font>=12&&+g.opacity>0&&!g.ariaHidden,'readable accessible text '+JSON.stringify(g));assert(g.clear,'counter is not covered '+JSON.stringify(g));
