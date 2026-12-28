@@ -40,9 +40,14 @@
     "after": "2c3390267ee8977747fb9ee9da1cf88e28477e3d83fa27c0939e64673455a323"
   },
   {
+    "path": "party-game/tests/logic.test.cjs",
+    "before": "9de9f2e5b1165510865c92b38d76b8553e479f52fbe70441d1ba09bbd0d3e18b",
+    "after": "458f232a9246d23f3a739ef89f5926a740b5c979b4cae053a0c96dd61059ef67"
+  },
+  {
     "path": "party-game/tests/modifier-cards-browser.cjs",
     "before": null,
-    "after": "51fbef603833e160f2c8191fd8f53141f4c6c55872399a590f6ad8ba8db4fe9c"
+    "after": "848d0a7afd534d84f6b9c541fd14fe1f48d97dc582f8387aa5ea926011c369f4"
   },
   {
     "path": "party-game/tests/neon-contract.test.cjs",
@@ -60,6 +65,11 @@
     "after": "c3e44125e72b71f462842b9244e7b9a8574bc03d8b9b7397203726d40cfce8b9"
   },
   {
+    "path": "party-game/tests/silent-save.test.cjs",
+    "before": "729de9c2e8dcef4f2eee538c727d5fab42a37a564a068a31d5d9ab0f53a9efda",
+    "after": "1b8fbee944da3d896fc05f3ebac61491c9486d5291c95c05c2bdeca53b705254"
+  },
+  {
     "path": "party-game/tests/task021.test.cjs",
     "before": "00b3c98fdf803e59dcd5f1ef6306eeb038ec5c79e39da2e5e6a279f91e47f446",
     "after": "efca694b76c855928b3f8e25766a42c6d1500478da57ec679f3e3b8b1eba93d9"
@@ -72,7 +82,7 @@
   {
     "path": "party-game/tests/task024-raster.cjs",
     "before": "216671275602a4a1cbff7992aad3f95258d968028ddba0425fd580a13b30b4c5",
-    "after": "a0cb01642eb483375bc8ec67140789b803e1e8ee4416fe8cc9d48dca39c3366d"
+    "after": "a2dd2150d53c119620b64d2f7b11d9a95c442ffd924ccad42d32ca638b554f2a"
   },
   {
     "path": "party-game/tests/task024.test.cjs",

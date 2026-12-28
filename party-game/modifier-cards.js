@@ -102,6 +102,7 @@ const QuipModifierCards=(()=>{
   let card=dynamic(r,c),entry=QUIP_MODIFIER_CARD_DATA[r.id];
   if(!card&&entry)card=[entry[0],entry[1],staticExample(entry,c)];
   if(!card)return null;
+  if(r.id==='gp-mime-loop'&&c.conditions?.some(x=>x.id==='v2-neutral-face'))card[2]+=' Сохраняй нейтральное выражение лица.';
   if(r.id==='v2-nouns-only'&&c.conditions?.some(x=>x.id==='v2-no-r'))card[2]=lesson(sample([['Осень','Лес, листья, дождь'],['Зима','Снег, лёд, санки']],c));
   if(r.id==='v2-hands-still'&&c.conditions?.some(x=>x.id==='g01-initial-one'))card[2]=dynamic(c.conditions.find(x=>x.id==='g01-initial-one'),c)[2];
   if(['v2-straight','v2-other-hand'].includes(r.id)&&c.conditions?.some(x=>x.id!==r.id&&['v2-straight','v2-other-hand'].includes(x.id)))card[2]=safe('Неведущей рукой нарисуй ромб из прямых отрезков.',c)?'Неведущей рукой нарисуй ромб из прямых отрезков.':'Неведущей рукой начерти треугольник прямыми линиями.';
@@ -120,6 +121,6 @@ const QuipModifierCards=(()=>{
   const rs=roundRules(c);
   return rs.length?rs.map(r=>describe(r,c)?.title||'').filter(Boolean).join(' · '):c?.complication||'';
  }
- function historical(text){const row=QUIP_MODIFIERS_V2.find(r=>r.text===text);return row?describe({...row,params:row.id==='v2-no-r'?{letters:['Р']}:{}})?.title||text:text;}
+ function historical(text){const row=QUIP_MODIFIERS_V2.find(r=>r.text===text||CONDITION_PRESENTATION[r.id]?.sources.includes(text));return row?describe({...row,params:row.id==='v2-no-r'?{letters:['Р']}:{}})?.title||text:text;}
  return Object.freeze({describe,roundRules,short,historical,excluded,normalize});
 })();

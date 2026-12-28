@@ -20,6 +20,11 @@ test('all static cards have reviewed secondary examples; forced answer collision
  const h=createSimulation(7),missing=h.eval(`(()=>{const miss=[];const normal=QuipModifierCards.normalize;const all=new Set(PARTY_CARDS.map(x=>normal(x.text)));for(const [id,e] of Object.entries(QUIP_MODIFIER_CARD_DATA)){if(e[2].length<2)miss.push([id,'no alternate']);for(const w of new Set(normal(e[2][0]).split(' '))){if(!all.has(w))continue;const v=QuipModifierCards.describe({id},{word:w});if(!v.example||(' '+normal(v.example)+' ').includes(' '+w+' '))miss.push([id,w]);}}return miss})()`);
  assert.deepEqual(JSON.parse(JSON.stringify(missing)),[]);
 });
+test('all five permitted pairs expose two independent cards and examples without altering snapshots',()=>{
+ const h=createSimulation(10);
+ const pairs=h.eval(`(()=>QuipGameplayModifiers.pairs.map(ids=>{const rows=QuipGameplayModifiers.rows();const conditions=ids.map(id=>({...rows.find(r=>r.id===id),params:id==='g01-initial-one'?{letters:['К']}:id==='v2-no-r'?{letters:['Р']}:{}}));const c={modifierVersion:3,conditions,word:'СНЕГ',complication:conditions.map(r=>r.text).join(' · ')};const raw=JSON.stringify(c),cards=conditions.map(r=>QuipModifierCards.describe(r,c));return {ids,cards,unchanged:raw===JSON.stringify(c)};}))()`);
+ assert.equal(pairs.length,5);for(const p of pairs){assert(p.unchanged);assert.equal(p.cards.length,2);assert(p.cards.every(c=>c.title&&c.rule&&c.example));assert.notEqual(p.cards[0].title,p.cards[1].title);}
+});
 test('exact v130 runtime manifest; original v129 engine, content, and saved data formats unchanged',()=>{
  const c=require('./_contracts/modifier-cards/source-contract.cjs'),{root,base,reviewed,reviewedTests,sha,undo}=c,git=(...a)=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8',maxBuffer:30e6});
  const paths=[...new Set([...git('diff','--name-only',base,'--','party-game').trim().split('\n'),...git('ls-files','--others','--exclude-standard','party-game').trim().split('\n')])].filter(s=>s.startsWith('party-game/')&&!/^party-game\/(?:tests|docs|scripts)\//.test(s)&&/\.(?:js|css|html|json|webmanifest|svg|woff2?|png|webp)$/.test(s)).sort();

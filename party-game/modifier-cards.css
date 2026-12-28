@@ -29,3 +29,5 @@ body[data-screen="game"]::after{background:none}
 @media(max-height:650px){#scene-game .gp-card-slot{padding-top:2px}#scene-game .gp-card-rules .mc-live-row{min-height:48px;padding:5px 3px}#scene-game{--decision-bottom:12px}.mc-live-layer{padding-top:60px}.mc-live-dialog{max-height:calc(100% - 12px)}}
 @media(max-height:500px){.mc-live-layer{padding:10px 20px}.mc-live-dialog{max-height:100%}}
 #scene-game .gp-brief .gp-card-rules{width:100%;margin-block:4px}
+.mc-live-head .mc-live-clock{font:800 1rem/1 "Quip Manrope",sans-serif;letter-spacing:0;color:#d9f0b5;margin-left:auto}
+.mc-live-head .mc-live-clock[hidden]{display:none}

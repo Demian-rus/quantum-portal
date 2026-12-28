@@ -82,6 +82,7 @@ function harness(existing=new Map(),randomizeStarter=false,fixturePack=null) {
    vm.runInContext(read('tiebreak.js'),context);
    vm.runInContext(read('round-settlement.js'),context);
    vm.runInContext(read('timer-controller.js'),context);
+   for(const name of ['modifier-cards-data.js','modifier-cards.js','modifier-cards-dialog.js'])vm.runInContext(read(name),context);
    vm.runInContext(read('round-presentation.js'),context);
    vm.runInContext(read('round-actions.js'),context);
    vm.runInContext(read('storage-controller.js'),context);

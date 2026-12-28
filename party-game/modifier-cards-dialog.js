@@ -13,10 +13,20 @@ function modifierCardHideTask(){
  const answer=$('play-content').querySelector?.('.judge-copy .score-note b');
  if(answer)answer.textContent='Задание скрыто';
 }
+function fitModifierCard(){
+ const s=modifierCardSession;if(!s)return;const dialog=s.layer.querySelector('.mc-live-dialog'),timer=$('play-content').querySelector?.('.timer-ring');
+ dialog.style.removeProperty('position');dialog.style.removeProperty('top');dialog.style.removeProperty('max-height');
+ const badge=s.layer.querySelector('.mc-live-clock');badge.hidden=true;
+ if(!timer)return;const t=timer.getBoundingClientRect(),m=dialog.getBoundingClientRect();
+ if(t.bottom<=m.top||t.right<=m.left||t.left>=m.right)return;
+ const floor=Math.ceil(t.bottom+10),available=innerHeight-floor-12;
+ if(innerHeight>innerWidth&&available>=180){dialog.style.position='absolute';dialog.style.top=floor+'px';dialog.style.maxHeight=available+'px';}
+ else{badge.hidden=false;badge.textContent=timer.querySelector('.play-timer')?.textContent||'';}
+}
 function syncModifierCard(){
  if(!modifierCardSession)return;
  if(!modifierCardRoundMatches()){closeModifierCard(false,false);return;}
- modifierCardHideTask();
+ modifierCardHideTask();fitModifierCard();
 }
 function openModifierCard(index,trigger){
  if(modifierCardSession||modifierCardBackPending||activeScene!=='game'||game?.current?.feedbackHold||!['task','countdown','play','judge'].includes(game?.phase))return false;
@@ -27,18 +37,19 @@ function openModifierCard(index,trigger){
  const shell=document.querySelector('.site-shell');
  if(shell?.inert)return false;
  const layer=document.createElement('div');layer.id='modifier-card-backdrop';layer.className='mc-live-layer';
- layer.innerHTML='<section class="mc-live-dialog" role="dialog" aria-modal="true" aria-labelledby="modifier-card-title"><header class="mc-live-head"><span>УСЛОЖНЕНИЕ'+(rules.length>1?' '+(index+1)+' / '+rules.length:'')+'</span><button type="button" class="mc-live-close" aria-label="Закрыть">×</button></header><h2 id="modifier-card-title">'+escapeHTML(info.title)+'</h2><p>'+escapeHTML(info.rule)+'</p>'+(info.example?'<span class="mc-live-example-label">ПРИМЕР</span><p class="mc-live-example">'+escapeHTML(info.example)+'</p>':'')+'<button type="button" class="mc-live-confirm">Понятно</button></section>';
+ layer.innerHTML='<section class="mc-live-dialog" role="dialog" aria-modal="true" aria-labelledby="modifier-card-title"><header class="mc-live-head"><span>УСЛОЖНЕНИЕ'+(rules.length>1?' '+(index+1)+' / '+rules.length:'')+'</span><span class="mc-live-clock" hidden></span><button type="button" class="mc-live-close" aria-label="Закрыть">×</button></header><h2 id="modifier-card-title">'+escapeHTML(info.title)+'</h2><p>'+escapeHTML(info.rule)+'</p>'+(info.example?'<span class="mc-live-example-label">ПРИМЕР</span><p class="mc-live-example">'+escapeHTML(info.example)+'</p>':'')+'<button type="button" class="mc-live-confirm">Понятно</button></section>';
  modifierCardSession={match:game.matchId||game,round:game.roundIndex,phase:game.phase,layer,shell,index,trigger,history:false};
  try{window.history.pushState({...window.history.state,[MODIFIER_CARD_HISTORY]:true},'',window.location.href);modifierCardSession.history=true;}catch{}
  shell.inert=true;modifierCardHideTask();document.body.append(layer);
  layer.querySelector('.mc-live-close').addEventListener('click',()=>closeModifierCard());
  layer.querySelector('.mc-live-confirm').addEventListener('click',()=>closeModifierCard());
+ fitModifierCard();window.addEventListener('resize',fitModifierCard);modifierCardSession.clock=setInterval(()=>{const badge=layer.querySelector('.mc-live-clock');if(!badge.hidden){const text=$('play-content').querySelector?.('.timer-ring .play-timer')?.textContent||'';if(badge.textContent!==text)badge.textContent=text;}},150);
  layer.querySelector('.mc-live-close').focus({preventScroll:true});
  return true;
 }
 function closeModifierCard(restore=true,focus=true,fromBack=false){
  const s=modifierCardSession;if(!s)return false;
- const same=modifierCardRoundMatches();modifierCardSession=null;s.layer.remove();s.shell.inert=false;
+ const same=modifierCardRoundMatches();modifierCardSession=null;clearInterval(s.clock);window.removeEventListener('resize',fitModifierCard);s.layer.remove();s.shell.inert=false;
  if(!restore&&same)$('play-content').querySelector?.('.challenge-card')?.removeAttribute('aria-hidden');
  if(restore&&same){
   const card=$('play-content').querySelector?.('.challenge-card');

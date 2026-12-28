@@ -4,6 +4,7 @@
 // renderer alive; each navigation still loads fresh HTML/JS and fresh storage.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),F=require('./task024-fixtures.cjs');
+const {execFileSync}=require('node:child_process'),{historicalRuntimeFiles}=require('./profile-fixtures.cjs');
 const paint=page=>page.evaluate(()=>({
  fonts:[...document.fonts].map(f=>({family:f.family,weight:f.weight,status:f.status})),fontStatus:document.fonts.status,
  nodes:[...document.querySelectorAll('.match-team-meta,.match-team-meta small,.match-team-label,.mode-name,.play-title,.approx-question')].map(n=>{
@@ -41,13 +42,15 @@ async function installHistoricalFonts(ctx,fontResponses=new Map(),routeErrors=[]
 async function compareApprox({browser,w,h,url,oldFiles,folder}){
  const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'});
  const images=[],evidence=[],fontResponses=new Map(),routeErrors=[];
+ const base129='c29fb97c70b7a842199e60563cf61a6290c452a6',git=a=>execFileSync('git',a,{cwd:path.resolve(__dirname,'../..'),maxBuffer:30e6});
+ const v129Files=new Map(historicalRuntimeFiles(git,base129,['index.html','style.css','sw.js']).map(n=>[n,git(['show',base129+':party-game/'+n])]));
  try{
   const anchorURL=new URL('/__task024_raster_anchor__',url).href,origin=new URL(url).origin;
   await ctx.route(anchorURL,r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Raster process anchor</title>'}));
   // A URL denotes one response for this comparison. The production stylesheets
   // still choose the fonts. An absent/failed font must not silently use fallback.
   let version='';
-  await installHistoricalFonts(ctx,fontResponses,routeErrors,()=>version==='after');
+  await installHistoricalFonts(ctx,fontResponses,routeErrors,()=>version!=='before'&&version!=='before-control');
   const anchor=await ctx.newPage();await anchor.goto(anchorURL);
   const popup=anchor.waitForEvent('popup');await anchor.evaluate(url=>window.open(url,'task024_raster')!==null,anchorURL);const page=await popup;
   await page.waitForLoadState();await page.bringToFront();
@@ -55,20 +58,20 @@ async function compareApprox({browser,w,h,url,oldFiles,folder}){
   const isolate=(await keeper.send('Runtime.getIsolateId')).id;
   await page.route('**/party-game/**',r=>{
    const name=new URL(r.request().url()).pathname.split('/party-game/')[1]||'index.html';
-   const source=version==='after'?(name==='index.html'?fs.readFileSync(path.join(__dirname,'../index.html')):null):oldFiles.get(name);
+   const source=version==='after'?(name==='index.html'?fs.readFileSync(path.join(__dirname,'../index.html')):null):version==='before'||version==='before-control'?oldFiles.get(name):v129Files.get(name);
    if(!source)return r.continue();
    const body=name==='index.html'?source.toString().replace('<head>','<head><style id="approx-first-paint">html{visibility:hidden!important}</style>'):source;
    return r.fulfill({body,contentType:name.endsWith('.js')?'application/javascript':name.endsWith('.css')?'text/css':'text/html'});
   });
   const snap=label=>page.screenshot({path:path.join(folder,w+'-approx-'+label+'.png'),animations:'disabled'});
-  for(version of ['before','after','before-control']){
+  for(version of ['before','v129-control','before-control','approved-reference','after','approved-reference-control']){
    // Unload the previous game before resetting all state, including pending
    // pagehide writes. Only these disposable localhost test origins are cleared.
    await page.goto(anchorURL);await cdp.send('Storage.clearDataForOrigin',{origin,storageTypes:'all'});
    assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
    const script=page.waitForResponse(r=>new URL(r.url()).pathname===new URL('./app.js',url).pathname);
    const [,loaded]=await Promise.all([F.setup(page,url),script]);
-   const actual=await loaded.body(),expected=version==='after'?fs.readFileSync(path.join(__dirname,'../app.js')):oldFiles.get('app.js');
+   const actual=await loaded.body(),expected=version==='after'?fs.readFileSync(path.join(__dirname,'../app.js')):version==='before'||version==='before-control'?oldFiles.get('app.js'):v129Files.get('app.js');
    assert.ok(actual.equals(expected),'Wrong app.js executed in '+version);
    const appSHA256=createHash('sha256').update(actual).digest('hex');
    assert.equal((await cdp.send('Runtime.getIsolateId')).id,isolate,'Approx documents must share one renderer isolate');
@@ -79,7 +82,7 @@ async function compareApprox({browser,w,h,url,oldFiles,folder}){
    await page.evaluate(async()=>{await Promise.all([...document.fonts].map(f=>f.load()));await document.fonts.ready;});
    assert.deepEqual(routeErrors,[]);
    assert.ok(await page.evaluate(()=>['Manrope','Unbounded'].every(n=>[...document.fonts].some(f=>f.family===n&&f.status==='loaded'))),'Required production fonts not loaded');
-   if(version!=='after')await page.addStyleTag({content:fs.readFileSync(path.join(__dirname,'fixtures/modifier-cards-approved.css'),'utf8')});
+   if(version.startsWith('approved-reference'))await page.addStyleTag({content:fs.readFileSync(path.join(__dirname,'fixtures/modifier-cards-approved.css'),'utf8')});
    await F.settled(page);await page.locator('#approx-first-paint').evaluate(n=>n.remove());await F.settled(page);
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,0)))));
    await page.waitForTimeout(500);await F.settled(page);
@@ -97,7 +100,9 @@ async function compareApprox({browser,w,h,url,oldFiles,folder}){
   }
   for(const entry of evidence)assert.ok(entry.samePageRepeatExact,'Same-document repeat changed: '+w+' '+entry.version);
   assert.ok(images[0].equals(images[2]),'Historical Approx control not repeatable '+w);
-  assert.ok(images[0].equals(images[1])&&images[1].equals(images[2]),'Approx pixels changed beyond approved NEON presentation '+w);
+  assert.ok(images[0].equals(images[1])&&images[1].equals(images[2]),'Historical v87→v129 Approx exact pixels '+w);
+  assert.ok(images[3].equals(images[5]),'Approved reference not repeatable '+w);
+  assert.ok(images[3].equals(images[4])&&images[4].equals(images[5]),'Approx pixels changed beyond approved NEON presentation '+w);
  }finally{
   fs.writeFileSync(path.join(folder,w+'-approx-paint.json'),JSON.stringify({width:w,height:h,playwright:require('playwright-core/package.json').version,evidence,fontURLs:[...fontResponses.keys()].sort(),routeErrors},null,2));
   await ctx.close();
