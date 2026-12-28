@@ -69,7 +69,7 @@
 #scene-wizard #wizard-extra .gp-risk-settings{padding:0 0 12px;border-bottom:1px solid #939ac331;margin:0 0 16px}
 #scene-wizard #wizard-extra #gp-modifier-settings,#scene-wizard #wizard-extra #gp-modifier-options{display:block;min-inline-size:0;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0}
 #scene-wizard #wizard-extra #gp-modifier-options[hidden]{display:none!important}
-#scene-wizard #wizard-extra .modifier-toggle{display:grid;grid-template-columns:minmax(0,1fr) 24px;grid-template-areas:"copy toggle";align-items:start;gap:12px;min-height:44px;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;margin:0;cursor:pointer}
+#scene-wizard #wizard-extra .modifier-toggle{display:grid;grid-template-columns:minmax(0,1fr) 24px;grid-template-areas:"copy toggle";align-items:start;gap:12px;min-height:64px;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;margin:0;cursor:pointer}
 #scene-wizard #wizard-extra .modifier-toggle>input{grid-area:toggle;justify-self:end;width:22px;height:22px;margin:0;align-self:start;accent-color:#91ece4}
 #scene-wizard #wizard-extra .modifier-toggle>span{grid-area:copy;min-width:0;gap:4px;display:grid;align-content:start}
 #scene-wizard #wizard-extra .modifier-toggle strong{display:block;color:#f0eafa;font-size:.875rem;line-height:1.45;font-weight:700;overflow-wrap:anywhere}

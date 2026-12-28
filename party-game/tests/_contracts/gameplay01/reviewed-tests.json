@@ -1,5 +1,10 @@
 [
   {
+    "path": "party-game/tests/task031-browser.cjs",
+    "before": "daecbd6cf9d91f47dcebcf62ca08e1f0e1045358ee616668c22d74c5a2c30b0f",
+    "after": "8cb939adecfd73b9da941879eba84f90914a95966e7819efdea3b9004b878787"
+  },
+  {
     "path": "party-game/tests/team-engine.test.cjs",
     "before": "b50da8c5b1c713d968c15601d3cab5b3853251b2732f65608739c7e9cc0e4b62",
     "after": "ef6a82b8c7199c8dba8f143dc5a4cbcbdc197999a54cdd1c8e2248f3de072eba"
