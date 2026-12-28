@@ -57,7 +57,12 @@ module.exports=async function thematicUI(browser,url){
      if(mode==='blitz'){
       assert.equal(await page.evaluate(()=>new Set(game.current.blitzWords).size),3);if(await page.locator('[data-action="gp-brief-done"]').count())await page.locator('[data-action="gp-brief-done"]').click();await page.locator('[data-action="toggle-word"]').click();await page.waitForFunction(()=>game.phase==='play');
       for(let i=0;i<3;i++){if(i)await page.waitForTimeout(260);await page.locator('[data-action="blitz-correct"]').click();}
-      await page.locator('[data-action="base"]').click();assert.equal(await page.evaluate(()=>game.history[0].reward),2);
+      await page.waitForFunction(()=>game.phase==='judge');
+      assert.equal(await page.evaluate(()=>game.current.blitzCorrect),3);
+      const modified=await page.evaluate(()=>Boolean(game.current.complication));
+      if(modified){assert.equal(await page.locator('[data-action="base"]').isVisible(),true);await page.locator('[data-action="base"]').click();}
+      else{assert.equal(await page.evaluate(()=>game.current.modifierVersion),3);assert.equal(await page.locator('[data-action="base"]').count(),0);assert.equal(await page.evaluate(()=>game.current.modifierPoints),0);await page.locator('[data-action="yes"]').click();}
+      assert.equal(await page.evaluate(()=>game.history[0].reward),2);
      }else if(mode==='approx'){
       await screenshot(page,topic,'phone-approx-question');await page.locator('[data-action="reveal-approx"]').click();await screenshot(page,topic,'phone-approx-answer');
       for(const action of ['award-a','award-b','award-both','award-none'])assert.equal(await page.locator('[data-action="'+action+'"]').isVisible(),true);

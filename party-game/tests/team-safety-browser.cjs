@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),{chromium}=require('playwright-core');
-const {URL,idle,click,start,select,begin,answer,raw,seedDuel}=require('./team-game-browser.cjs');
+const {URL,idle,click,start,select,begin,answer,raw,seedDuel,preparePrivateTask}=require('./team-game-browser.cjs');
 const duel=p=>p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)}));
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']});
  try{
@@ -25,6 +25,8 @@ const duel=p=>p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:lo
    // select a task, consume RNG, or replace the winner's newer revision.
    const b=await ctx.newPage();await b.goto(URL+'?setup=wizard');await click(b,'#continue-teams');const stale=await raw(p);await select(p);const newer=await raw(p);assert.notEqual(newer,stale);
    await b.evaluate(()=>{Math.random=()=>{throw Error('Stale action consumed RNG')};});await b.locator('[data-action="roll"]').click();await b.evaluate(()=>QuipTeams.whenIdle());assert.equal(await b.evaluate(()=>QuipTeams.blocked),true);assert.equal(await raw(b),newer);assert.match(await b.locator('#team-save-message').textContent(),/другой вкладке/);await b.close();
+   // Complete the public V3 handoff (if any) before testing the private reveal.
+   await preparePrivateTask(p);assert.equal(await p.evaluate(()=>game.current.visible),false);
    // A held native lock blocks before running an action. No queued stale move.
    const lock=await ctx.newPage();await lock.goto(URL);await lock.evaluate(()=>{window.held=false;window.unlock=null;navigator.locks.request(QuipTeamStorage.LOCK,async()=>{held=true;await new Promise(r=>unlock=r)});});await lock.waitForFunction(()=>held);
    const beforeLock=await raw(p);await p.locator('[data-action="toggle-word"]').click();await p.evaluate(()=>QuipTeams.whenIdle());assert.equal(await p.evaluate(()=>QuipTeams.blocked),true);assert.equal(await raw(p),beforeLock);await lock.evaluate(()=>unlock());await lock.close();await click(p,'#team-reload');

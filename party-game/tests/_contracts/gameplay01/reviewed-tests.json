@@ -3,5 +3,10 @@
     "path": "party-game/tests/team-engine.test.cjs",
     "before": "b50da8c5b1c713d968c15601d3cab5b3853251b2732f65608739c7e9cc0e4b62",
     "after": "ef6a82b8c7199c8dba8f143dc5a4cbcbdc197999a54cdd1c8e2248f3de072eba"
+  },
+  {
+    "path": "party-game/tests/team-safety-browser.cjs",
+    "before": "055917c5bf7cb07505ed21e3b46044f4886dacfca8d8cd80c6bee74c4b065dd4",
+    "after": "ae7798663d222c44a6e72272c07190a6d26829e4937c31f1db42b8687a1e013f"
   }
 ]
