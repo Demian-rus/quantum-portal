@@ -121,7 +121,7 @@ async function run(){
   await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
   assert.equal(await p.evaluate(()=>game.contentPack.edition.version),3,'historical party does not advance edition on resume');
   await p.locator('#exit-game').click();await p.locator('#new-game-menu').click();await p.locator('#standard-game').click();
-  const pin=await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version);assert.equal(pin,8);
+  const pin=await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version);assert.equal(pin,9);
   // Ordinary navigation while an already active v124 has lost a named entry.
   // The host ignores ?v (as Pages does), so a successful but different 200 must
   // be rejected before stamping HTML or executing any part of either app.
@@ -147,7 +147,7 @@ async function run(){
   generation='old';await ctx.setOffline(false);assert.equal(await update(),'activated');await ctx.setOffline(true);
   await p.goto(entry);await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
   assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({success:true,base,release:sel('new'),exactCachedResponses:items.length,dependencies:loaded.length,oldEdition:3,newEdition:8,onlineAndOfflineMixedLaunches:8,teamSavePreserved:true,launcherIdentityPreserved:true,damagedPriorCache:"fail-closed",mixed200Install:"rejected",damagedActiveCache:"2 rejected then precisely repaired",incompleteUpdate:'old app resumed offline',rollback:true}));
+  console.log(JSON.stringify({success:true,base,release:sel('new'),exactCachedResponses:items.length,dependencies:loaded.length,oldEdition:3,newEdition:9,onlineAndOfflineMixedLaunches:8,teamSavePreserved:true,launcherIdentityPreserved:true,damagedPriorCache:"fail-closed",mixed200Install:"rejected",damagedActiveCache:"2 rejected then precisely repaired",incompleteUpdate:'old app resumed offline',rollback:true}));
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

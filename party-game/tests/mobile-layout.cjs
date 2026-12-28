@@ -118,7 +118,7 @@ function fitsViewport(g,device,stage) {
       await ny.click();assert.equal(await ny.getAttribute('aria-pressed'),'true');
       await kitchen.click();assert.equal(await kitchen.getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('#theme-list [aria-pressed="true"]').count(),2,'One shared deck supports several selected themes');
-      const union=await page.evaluate(()=>QuipExpansion08.selectionInfo(QuipExpansion08.compose(['cx-new-year','cx-kitchen'])).union.size);
+      const union=await page.evaluate(()=>QuipExpansion09.selectionInfo(QuipExpansion09.compose(['cx-new-year','cx-kitchen'])).union.size);
       assert((await page.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(union)),'Visible total is a unique union');
       assert.equal(await next.isEnabled(),true,'A nonempty draft can advance');
       await ny.click();assert.equal(await ny.getAttribute('aria-pressed'),'false','Repeat tap removes only the tapped theme');

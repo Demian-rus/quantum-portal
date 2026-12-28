@@ -52,7 +52,12 @@
   {
     "path": "party-game/tests/ge01-pwa-browser.cjs",
     "before": "2c3390267ee8977747fb9ee9da1cf88e28477e3d83fa27c0939e64673455a323",
-    "after": "c81d4476e0ec89629b2a576bdabb8bbe75f249e3e67f11b74356bf3088b36d94"
+    "after": "35eb3f05117d8853876a2aa2ee8b0b65c54dda68640e5355311b8733f77ac785"
+  },
+  {
+    "path": "party-game/tests/mobile-layout.cjs",
+    "before": "c9368bab345267723a0ed3b3f9a4682facaad15fcca55de8a412befe99613666",
+    "after": "2d02ee70c9cc127a8de08ce5ae19abe1c62f55749480bb897bacc5e94871d9e6"
   },
   {
     "path": "party-game/tests/modifier-cards.test.cjs",
