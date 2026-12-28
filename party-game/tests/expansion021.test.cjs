@@ -28,7 +28,7 @@ test('standard two complete 100-turn games: risk/score/restoration and all eight
 test('New Year 2x2 and duel: 100 turns, all five modes, Blitz, task memory, risk and restore; no silent change of source',()=>{
  for(const team of [false,true])for(const selected of [null,'cx-kitchen']){
   const h=sim(team?777:888);h.context.second=selected;h.context.team=team;h.context.check=(a,msg)=>assert(a,msg);
-  h.eval(`const choice=QuipExpansion08.compose(second?['cx-new-year',second]:['cx-new-year']),packId=choice.id,cards=QuipExpansion08.selectionInfo(choice).union,accepted=(row)=>check(cards.has(row),String(row)+' not a member');
+  h.eval(`const choice=QuipExpansion09.compose(second?['cx-new-year',second]:['cx-new-year']),packId=choice.id,cards=QuipExpansion09.selectionInfo(choice).union,accepted=(row)=>check(cards.has(row),String(row)+' not a member');
    const modes=['talk','mime','draw','blitz','secret'],policy={...options,contentPack:choice,modes,promptTypes:['word'],awardTo:team?'setter':'guesser',rounds:100,finishType:'rounds',difficulty:'mixed',complications:true,modifierChance:40,riskRounds:true,dice:false};
    // Standard tier preferences may be changed by the owner; test this pack at
    // all tiers without requiring every subset to have three hard Blitz cards.

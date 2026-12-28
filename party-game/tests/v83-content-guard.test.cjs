@@ -14,6 +14,12 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
  for(const f of [
   'party-game/content/expansion02/reviewed-source.json',
   'party-game/content/expansion021/reviewed-source.json',
+  'party-game/content/expansion03/reviewed-source.json',
+  'party-game/content/expansion03/baseline-runtime.json',
+  'party-game/content/expansion03/reviewed-cards.tsv',
+  'party-game/content/expansion03/rejected-candidates.tsv',
+  'party-game/content/expansion03/existing-theme-links.tsv',
+  'party-game/content/expansion03/CONTINUATION.md',
   'party-game/content/expansion02/editorial-wip-01.zip',
   'party-game/content/ge01/core-SOURCES.md',
   'party-game/content/ge01/core-origins.json',
@@ -46,7 +52,7 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
 test('78 scripts match service-worker precache and inherited content URLs',()=>{
  const html=fs.readFileSync(path.join(root,'party-game/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'party-game/sw.js'),'utf8');
  const scripts=[...html.matchAll(/<script src="\.\/([^?"/]+\.js)\?v=(\d+)"/g)].map(x=>'./'+x[1]+'?v='+x[2]);
- assert.equal(scripts.length,84);for(const s of scripts)assert.ok(sw.includes("'"+s+"'"),s);
+ assert.equal(scripts.length,86);for(const s of scripts)assert.ok(sw.includes("'"+s+"'"),s);
  assert.match(sw,/const CACHE=\x27kvip-pwa-v131-20261229-content-expansion-03\x27;/);
  for(const x of ['cards.js?v=12','content-packs.js?v=23']){assert.ok(html.includes(x));assert.ok(sw.includes(x));}
 });

@@ -121,6 +121,12 @@ test('published historical source JSON remains byte-exact; explicit G37–VG6 ad
  for(const f of [
   'party-game/content/expansion02/reviewed-source.json',
   'party-game/content/expansion021/reviewed-source.json',
+  'party-game/content/expansion03/reviewed-source.json',
+  'party-game/content/expansion03/baseline-runtime.json',
+  'party-game/content/expansion03/reviewed-cards.tsv',
+  'party-game/content/expansion03/rejected-candidates.tsv',
+  'party-game/content/expansion03/existing-theme-links.tsv',
+  'party-game/content/expansion03/CONTINUATION.md',
   'party-game/content/expansion02/editorial-wip-01.zip',
   'party-game/content/ge01/core-SOURCES.md',
   'party-game/content/ge01/core-origins.json',
