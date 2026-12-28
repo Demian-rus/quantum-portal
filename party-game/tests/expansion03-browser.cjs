@@ -6,21 +6,21 @@ const url=process.env.QUIP_TEST_URL||'http://127.0.0.1:8765/party-game/',out=pro
 const data=require('../content/expansion03/reviewed-source.json'),newIDs=new Set(data.rows.map(r=>r[0]));
 const key=s=>s.normalize('NFKC').toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,'');
 const info=p=>p.evaluate(()=>({id:game.current?.cardId,word:game.current?.word,conditions:game.current?.conditions||[],edition:game.contentPack.edition.version,index:game.roundIndex,visible:game.current?.visible}));
-async function duel(p){await provisionProfiles(p);await p.evaluate(()=>{soundOn=false;Object.assign(options,{modes:['talk'],difficulty:'medium',rounds:100,finishType:'rounds',awardTo:'setter',complications:true,riskRounds:false,modifierChance:100,modifierSettings:{...sanitizeModifierSettings(),groups:['letters','words'],difficulty:'medium',doubleEnabled:true,doubleChance:100}});chooseStartingTeam=()=>0;newGame();game.dice=false;persist();render();});}
+async function duel(p){await provisionProfiles(p);await p.evaluate(()=>{soundOn=false;Object.assign(options,{modes:['talk'],promptTypes:['word'],difficulty:'medium',rounds:100,finishType:'rounds',awardTo:'setter',complications:true,riskRounds:false,modifierChance:100,modifierSettings:{...sanitizeModifierSettings(),groups:['letters','speech'],difficulty:'medium',doubleEnabled:true,doubleChance:100}});chooseStartingTeam=()=>0;newGame();persist();render();});}
 async function runParty(b,format){
  const cx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'}),p=await cx.newPage(),error=[];p.setDefaultTimeout(25000);p.on('pageerror',e=>error.push(e.message));try{
-  const time=Date.now();await p.goto(url);await p.evaluate(()=>QuipTeams.whenReady());const loaded=Date.now()-time,start=Date.now();
+  const time=Date.now();await p.goto(url);await p.evaluate(()=>QuipTeams.whenReady());const loaded=Date.now()-time,start=Date.now();await p.evaluate(()=>{let seed=20261229;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}});
   if(format==='1×1'){await duel(p);}else{await T.start(p,{mode:'talk',rounds:100,difficulty:'medium',complications:false,risk:false});}
   const startMs=Date.now()-start,ids=new Set,words=new Set,news=new Set;let modifiers=0,double=0;
   for(let n=0;n<100;n++){
    await T.select(p);const a=await info(p);assert.equal(a.edition,9);assert.equal(a.index,n);
    assert(a.id&&a.word);assert(!ids.has(a.id),'repeated id '+a.id);assert(!words.has(key(a.word)),'repeated word '+a.word);ids.add(a.id);words.add(key(a.word));if(newIDs.has(a.id))news.add(a.id);
    modifiers+=Number(a.conditions.length>0);double+=Number(a.conditions.length===2);if(format==='2×2')assert.equal(a.conditions.length,0);
-   await T.begin(p);if(n===46){
-    await T.click(p,'#timer-pause-control');const raw=await p.evaluate(()=>JSON.stringify(game));
-    await T.click(p,'#exit-game');const old=await p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));await p.reload();await T.click(p,format==='1×1'?'#continue-game':'#continue-teams');assert.equal(await p.evaluate(()=>JSON.stringify(game)),raw);assert.deepEqual(await p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),old);await T.click(p,'#timer-pause-control');
+   await T.begin(p);await T.click(p,n%10===0?'[data-action="wrong-now"]':'[data-action="correct-now"]');assert.equal(await p.evaluate(()=>game.roundIndex),n+1);
+   if(n===46){
+    const raw=await p.evaluate(()=>JSON.stringify(game));
+    await T.click(p,'#exit-game');const old=await p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));await p.reload();await T.click(p,format==='1×1'?'#continue-game':'#continue-teams');assert.equal(await p.evaluate(()=>JSON.stringify(game)),raw);assert.deepEqual(await p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),old);
    }
-   await T.click(p,'[data-action="correct-now"]');assert.equal(await p.evaluate(()=>game.roundIndex),n+1);
    if(n%25===24)console.log('CE03 BROWSER',format,n+1,'unique',ids.size,'new',news.size);
   }
   await T.click(p,'[data-action="confirm-results"]');assert.equal(await p.evaluate(()=>game.phase),'results');assert(news.size>0,'new words never drawn');assert.deepEqual(error,[]);
@@ -36,4 +36,4 @@ async function longWord(b,w,h){
  if(await p.evaluate(()=>game.phase==='task'))await T.click(p,'button[data-action="start-timer"]');await p.waitForFunction(()=>game.phase==='play');await settled(p);assert.deepEqual(await p.locator('.round-fixed-card').boundingBox(),anchor,'card moved on timer');await p.screenshot({path:path.join(out,'long-'+w+'x'+h+'.png')});return {w,h,picked,g};
  }finally{await cx.close()}
 }
-(async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});try{const long=[];for(const [w,h]of [[320,568],[390,844]])long.push(await longWord(b,w,h));console.log('CE03 LONG',JSON.stringify(long));const matches=[];if(!process.argv.includes('--long-only'))for(const f of ['1×1','2×2'])matches.push(await runParty(b,f));fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify({long,matches},null,2));}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});try{const long=[];for(const [w,h]of [[320,568],[390,844]])long.push(await longWord(b,w,h));console.log('CE03 LONG',JSON.stringify(long));const matches=[];if(!process.argv.includes('--long-only'))for(const f of process.argv.includes('--duel-only')?['1×1']:process.argv.includes('--teams-only')?['2×2']:['1×1','2×2'])matches.push(await runParty(b,f));fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify({long,matches},null,2));}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

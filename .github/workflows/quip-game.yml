@@ -11,6 +11,7 @@ on:
       - 'codex/quip-design-01-neon'
       - 'codex/quip-gameplay-01-neon'
       - 'codex/quip-modifier-cards-01'
+      - 'codex/quip-content-expansion-03'
     paths:
       - 'party-game/**'
       - 'diagnostics/task034/**'
@@ -42,7 +43,7 @@ jobs:
       - run: node party-game/scripts/expansion02-build.cjs --check
       - run: node party-game/scripts/expansion021-build.cjs --check
       - run: node --test party-game/tests/expansion021.test.cjs party-game/tests/expansion021-data.test.cjs party-game/tests/neon-contract.test.cjs
-      - run: node --test party-game/tests/gameplay01-*.test.cjs party-game/tests/modifier-cards.test.cjs
+      - run: node --test party-game/tests/gameplay01-*.test.cjs party-game/tests/modifier-cards.test.cjs party-game/tests/expansion03.test.cjs
       - run: node --test party-game/tests/expansion02.test.cjs party-game/tests/content-expansion02-data.test.cjs
       - run: node --test party-game/tests/ge01-infra.test.cjs party-game/tests/ge01-engine.test.cjs party-game/tests/ge01-integration.test.cjs party-game/tests/ge01-core.test.cjs party-game/tests/ge01-history-cache.test.cjs party-game/tests/ge01-special.test.cjs party-game/tests/ge01-persons.test.cjs
       - run: node party-game/tests/ge01-engine-soak.cjs
@@ -101,6 +102,7 @@ jobs:
           node party-game/tests/expansion021-pwa-browser.cjs --from-v127
           node party-game/tests/gameplay01-pwa-browser.cjs
           node party-game/tests/gameplay01-pwa-browser.cjs --from-v129
+          node party-game/tests/gameplay01-pwa-browser.cjs --from-v130
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
         run: |
           git archive 8d583808dc5601b326a13478006db14ef52ab4a8 party-game | tar -x -C /tmp
@@ -132,6 +134,9 @@ jobs:
         run: node party-game/tests/team-safety-browser.cjs
       - if: ${{ !cancelled() && matrix.suite == 'teams' }}
         run: node party-game/tests/team-upgrade-browser.cjs
+      - if: ${{ !cancelled() && matrix.suite == 'teams' }}
+        run: node party-game/tests/expansion03-browser.cjs
+        timeout-minutes: 15
       - if: ${{ !cancelled() && matrix.suite == 'catalog' }}
         run: node party-game/tests/catalog-counts-browser.cjs
       - if: ${{ !cancelled() && matrix.suite == 'android' }}

@@ -32,7 +32,7 @@
   {
     "path": "party-game/tests/expansion03-browser.cjs",
     "before": null,
-    "after": "1e9d9288879f39ff8d705cbb126707e34f35aee7e907adcff292f7195a078f1d"
+    "after": "90d04e51cf4bf91de90a314508ee3bf12634d0a72e6d918f42d9497e7ee3e785"
   },
   {
     "path": "party-game/tests/gameplay01-pwa-browser.cjs",
