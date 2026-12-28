@@ -126,13 +126,14 @@ function gpRenderSettings(){
  const s=sanitizeModifierSettings(options.modifierSettings),off=!options.complications;
  const wrapper=$('gp-modifier-options');if(!wrapper)return;
  wrapper.hidden=off;
+ $('gp-mod-enabled-help').textContent=off?'Отключены во всех режимах, включая Секретку.':'В Секретке — всегда, если есть подходящее условие. В Примерно — никогда.';
  $('gp-mod-difficulty').value=s.difficulty;$('gp-mod-double').checked=s.doubleEnabled;$('gp-mod-share').value=String(s.doubleChance);
  $('gp-mod-share-row').hidden=!s.doubleEnabled;$('gp-mod-share').disabled=!s.doubleEnabled||off;
  $('gp-mod-opponent').checked=s.opponentChoice;$('gp-mod-opponent').disabled=off||!window.QuipTeams?.active||!s.groups.includes('letters');
  document.querySelectorAll('[data-gp-group]').forEach(x=>{x.checked=s.groups.includes(x.dataset.gpGroup);});
  $('gp-mod-reset').hidden=!!s.groups.length;
  const notice=gpNotice(options,!!window.QuipTeams?.active);$('gp-mod-notice').hidden=!notice;$('gp-mod-notice').textContent=notice;
- const badge=$('gp-mod-summary');if(badge)badge.textContent=gpModifierSummary();
+ const badge=$('gp-mod-summary');if(badge)badge.textContent=(options.riskRounds?'Риск · Вкл.':'Риск · Выкл.')+' · '+gpModifierSummary();
 }
 function gpRegisterSettings(){
  if(typeof sanitizeModifierSettings!=='function')return;
@@ -214,7 +215,7 @@ function registerSetupControls() {
     options.finishType=event.target.value;persist();renderOptions();sfx('button');
   }));
   $('toggle-risk').addEventListener('change',event=>{
-    options.riskRounds=event.target.checked;persist();
+    options.riskRounds=event.target.checked;persist();gpRenderSettings();
   });
   $('toggle-complications').addEventListener('change',event=>{
     options.complications=event.target.checked;gpWriteDraft();persist();renderOptions();

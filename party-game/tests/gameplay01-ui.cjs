@@ -13,13 +13,23 @@ async function run(){
  const open=async()=>{await click('#new-game-menu');await click('#standard-game');};
  const expand=async()=>{if(!await p.locator('#wizard-extra').evaluate(e=>e.open))await click('#wizard-extra>summary');};
  try{
-  await p.goto(url);await p.evaluate(()=>QuipTeams.whenReady());await provisionProfiles(p);await open();await step(3);await expand();
+  await p.goto(url);await p.evaluate(()=>QuipTeams.whenReady());await provisionProfiles(p);await open();await step(2);
+  await click('#wizard-format-teams');
+  const gaps=()=>p.evaluate(()=>[0,1].map(t=>document.querySelector('#team-profile-'+t+'-0').getBoundingClientRect().top-document.querySelector('#team-title-'+t).getBoundingClientRect().bottom));
+  assert.deepEqual(await gaps(),[10,10],'intentional focus-safe gap in both teams');
+  await p.locator('#team-profile-0-0').focus();assert.deepEqual(await gaps(),[10,10]);
+  await click('#wizard-format-duel');await step(3);await expand();
+  const row=await p.evaluate(()=>{const q=s=>document.querySelector(s),r=s=>q(s).getBoundingClientRect(),c=s=>getComputedStyle(q(s));return {frequency:{background:c('#modifier-chance-settings').backgroundColor,border:c('#modifier-chance-settings').borderTopWidth,left:r('#modifier-chance-settings').left,track:r('#modifier-chance').left},risk:[r('#toggle-risk').top,r('#toggle-risk + span strong').top],conditions:[r('#toggle-complications').top,r('#toggle-complications + span strong').top],details:r('.gp-risk-detail>summary').height}});
+  assert.equal(row.frequency.background,'rgba(0, 0, 0, 0)');assert.equal(row.frequency.border,'0px');assert.equal(row.frequency.left,row.frequency.track);assert(Math.abs(row.risk[0]-row.risk[1])<=2);assert(Math.abs(row.conditions[0]-row.conditions[1])<=2);assert(row.details>=44);
+  await click('.gp-risk-detail>summary');assert.match(await p.locator('.gp-risk-detail p').innerText(),/Счёт не может стать отрицательным/);await click('.gp-risk-detail>summary');
   await p.locator('#gp-mod-difficulty').selectOption('medium');await p.locator('#gp-mod-double').check();await p.locator('#gp-mod-share').selectOption('35');
   for(const node of await p.locator('[data-gp-group]').all())await node.uncheck();
   await p.locator('#gp-mod-notice').scrollIntoViewIfNeeded();assert.match(await p.locator('#gp-mod-notice').textContent(),/Усложнения выключены/);assert(await p.locator('#gp-mod-reset').isVisible());
   await click('#gp-mod-reset');assert.equal(await p.locator('[data-gp-group]:checked').count(),8);
   await p.locator('#toggle-complications').uncheck();
-  assert(await p.locator('#gp-modifier-options').isHidden());await p.locator('#gp-mod-summary').scrollIntoViewIfNeeded();assert.match(await p.locator('#gp-mod-summary').textContent(),/Выкл/);
+  assert(await p.locator('#gp-modifier-options').isHidden());assert.equal(await p.locator('#gp-modifier-options').evaluate(e=>e.getClientRects().length),0);assert.match(await p.locator('#gp-mod-enabled-help').textContent(),/Отключены во всех режимах, включая Секретку/);
+  const independentRisk=await p.locator('#toggle-risk').isChecked();await p.locator('#toggle-risk').setChecked(!independentRisk);assert(await p.locator('#gp-modifier-options').isHidden());await p.locator('#toggle-risk').setChecked(independentRisk);
+  await p.locator('#gp-mod-summary').scrollIntoViewIfNeeded();assert.match(await p.locator('#gp-mod-summary').textContent(),/Выкл/);
   await step(2);await click('#wizard-format-teams');await step(3);assert(!await p.locator('#toggle-complications').isChecked());await step(2);await click('#wizard-format-duel');
   await p.reload();await p.evaluate(()=>QuipTeams.whenReady());await open();await step(3);await expand();
   assert(!await p.locator('#toggle-complications').isChecked());await p.locator('#toggle-complications').check();

@@ -96,7 +96,9 @@
    would align a short page at the top. Content remains naturally scrollable. */
 #scene-home:not([hidden]){display:block}
 #scene-wizard .wizard-page .team-profile-grid>fieldset{display:block}
-#scene-wizard .team-profile-grid .team-title{margin-bottom:3px}
+#scene-wizard .team-profile-grid .team-title{display:block;margin-bottom:10px}
+/* One intentional gap, not the sum of input margin, inline line box and row margin. */
+#scene-wizard .team-profile-grid .team-title+.gp-player-row{margin-top:0}
 /* Title and illustration occupy separate tracks. The image yields first with
    larger system text; it must never paint behind the letters. */
 #scene-home .gp-hero{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px 8px;align-items:end}

@@ -60,3 +60,35 @@
    optional display fonts must still render the secret word and all labels. */
 #scene-game .gp-gameplay-turn,#scene-game .gp-brief{--font-title:"Quip Manrope",system-ui,sans-serif;--font-body:"Quip Manrope",system-ui,sans-serif}
 #scene-game .gp-rules-detail>summary{box-sizing:border-box;min-height:44px;padding:.45rem 0;align-content:center}
+
+/* v129 final owner review: the outer disclosure is the only surface. A native
+   label is the full tap target; its checkbox aligns with the title, not the
+   explanatory paragraph. No selector here changes other wizard controls. */
+#scene-wizard #wizard-extra .extra-rules{display:block;margin:0;padding:0;gap:0;border:0;background:transparent;box-shadow:none;border-radius:0}
+#scene-wizard #wizard-extra .extra-rules>legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+#scene-wizard #wizard-extra .gp-risk-settings{padding:0 0 12px;border-bottom:1px solid #939ac331;margin:0 0 16px}
+#scene-wizard #wizard-extra #gp-modifier-settings,#scene-wizard #wizard-extra #gp-modifier-options{display:block;min-inline-size:0;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0}
+#scene-wizard #wizard-extra #gp-modifier-options[hidden]{display:none!important}
+#scene-wizard #wizard-extra .modifier-toggle{display:grid;grid-template-columns:minmax(0,1fr) 24px;grid-template-areas:"copy toggle";align-items:start;gap:12px;min-height:44px;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;margin:0;cursor:pointer}
+#scene-wizard #wizard-extra .modifier-toggle>input{grid-area:toggle;justify-self:end;width:22px;height:22px;margin:0;align-self:start;accent-color:#91ece4}
+#scene-wizard #wizard-extra .modifier-toggle>span{grid-area:copy;min-width:0;gap:4px;display:grid;align-content:start}
+#scene-wizard #wizard-extra .modifier-toggle strong{display:block;color:#f0eafa;font-size:.875rem;line-height:1.45;font-weight:700;overflow-wrap:anywhere}
+#scene-wizard #wizard-extra .modifier-toggle small{display:block;margin:0;color:#bbc1da;font-size:.75rem;line-height:1.5;overflow-wrap:anywhere}
+#scene-wizard #wizard-extra .gp-risk-detail{margin:0;padding:0;font-size:.75rem;line-height:1.5;color:#bbc1da}
+#scene-wizard #wizard-extra .gp-risk-detail>summary{display:flex;align-items:center;min-height:44px;padding:0;color:#a8e8db;text-decoration:underline;text-underline-offset:.16em;cursor:pointer}
+#scene-wizard #wizard-extra .gp-risk-detail p{margin:0 0 6px;overflow-wrap:anywhere}
+#scene-wizard #wizard-extra #modifier-chance-settings{display:grid;gap:4px;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0 0 16px;margin:12px 0 0;min-width:0}
+#scene-wizard #wizard-extra #modifier-chance-settings .slider-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:.875rem}
+#scene-wizard #wizard-extra #modifier-chance-settings .slider-title label{min-width:0;overflow-wrap:anywhere}
+#scene-wizard #wizard-extra #modifier-chance-settings .slider-title output{margin-inline-start:auto;font-size:.875rem}
+#scene-wizard #wizard-extra #modifier-chance-settings input[type=range]{margin:0;min-height:44px}
+#scene-wizard #wizard-extra #modifier-chance-settings small{font-size:.75rem;line-height:1.5}
+#scene-wizard #wizard-extra .gp-select-row{padding:16px 0;margin:0;border-top:1px solid #939ac331;border-bottom:0;border-radius:0;background:transparent;box-shadow:none;gap:6px 12px;align-items:start}
+#scene-wizard #wizard-extra .gp-select-row>span{flex:1 1 8rem;min-width:0;font-size:.875rem;overflow-wrap:anywhere}
+#scene-wizard #wizard-extra .gp-select-row select{flex:0 1 auto;margin:0 0 0 auto;min-width:0;font-size:.875rem}
+#scene-wizard #wizard-extra .gp-group-list{margin:0;padding:0 0 16px;border:0;background:transparent;border-radius:0;box-shadow:none}
+#scene-wizard #wizard-extra .gp-group-list>legend{margin:0 0 4px;padding:0;font:.875rem/1.45 var(--font-body);font-weight:700}
+#scene-wizard #wizard-extra .gp-group-list>.gp-help{margin:0 0 4px}
+#scene-wizard #wizard-extra #gp-modifier-options>.modifier-toggle{border-top:1px solid #939ac331;padding:16px 0;margin:0}
+#scene-wizard #wizard-extra #gp-modifier-options>.modifier-toggle:last-child{padding-bottom:8px}
+#scene-wizard #wizard-extra .gp-risk-detail>summary:focus-visible,#scene-wizard #wizard-extra .modifier-toggle>input:focus-visible{outline:2px solid #aff6e7;outline-offset:3px}

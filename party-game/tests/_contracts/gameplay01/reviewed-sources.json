@@ -72,12 +72,12 @@
   {
     "path": "party-game/gameplay-art.css",
     "before": null,
-    "after": "d67c7856c25491cc54b20e3e81da0d19750fc1fba0a46611ec42028a710fd2b2"
+    "after": "f9b5e3570c75a0ddaf0167e00382a16fd4958d6019b323aabbf33d6611246f7c"
   },
   {
     "path": "party-game/gameplay-modifiers.css",
     "before": null,
-    "after": "899d7ebcfa008b5b19b10b3cf2752f96982303d91c8565019c32d5469ee4e642"
+    "after": "8f36999c9256939b375f05c49fc447d8d5f6aa797d836b9426a59493dc7deab2"
   },
   {
     "path": "party-game/gameplay-modifiers.js",
@@ -97,7 +97,7 @@
   {
     "path": "party-game/index.html",
     "before": "ad86f30b00e49ae075c1d0552465d0417428cb5072854f9e0f3761509d0a29a1",
-    "after": "d0f171bbd93c92c3dea1dc29f2d9a119cc56ea5684e47cd8d75ee8c53ac038c5"
+    "after": "ed8eba0eafa0d26e80230d0dd8f76c034369b870f484a3bd15aa7b230f99a48f"
   },
   {
     "path": "party-game/legacy-fonts.css",
@@ -122,7 +122,7 @@
   {
     "path": "party-game/precache-v129.json",
     "before": null,
-    "after": "00955a4c2fcbab38cacb528bcbb373c0bb01c6a44932d059cfdade88ae41f2ee"
+    "after": "42605c2264700a83b78d22dde10cfdcc3ba5ef512167ca8c2fbe9df9c47f68ad"
   },
   {
     "path": "party-game/profile-views.js",
@@ -172,7 +172,7 @@
   {
     "path": "party-game/setup-controls.js",
     "before": "773c0274c15d3f61242e6d02c0ece47a98ba82dbcbfe1e4a12fe68c7e43bbe96",
-    "after": "2508e79020b001c7bb0209eb260290d1c4c5d516ea01bebfcb4079432c793040"
+    "after": "9b7c17e99cd5bde38c5a84877781159206ba287fda5bf5218ea82fe26b06d4b6"
   },
   {
     "path": "party-game/setup-view.js",
@@ -192,7 +192,7 @@
   {
     "path": "party-game/sw.js",
     "before": "7abc9fc3de737f1d782bb4391f86759fa93b62f48a8d8ed5668cca690d2c1c83",
-    "after": "2f183f16f1472efbb9dcacc0341212878e78192872183cae56f9e3ad2b1aec71"
+    "after": "f9e38b8f45cf3b6f438941769608c73b7e50b72756b206455798d8b025f1db1c"
   },
   {
     "path": "party-game/team-controller.js",
