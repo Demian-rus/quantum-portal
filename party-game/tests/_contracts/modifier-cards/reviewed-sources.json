@@ -17,7 +17,7 @@
   {
     "path": "party-game/modifier-cards-data.js",
     "before": null,
-    "after": "8fb5538cb62c6520929c1d913fe142da7c05f9c9ba8fd647830caacbab6a14e5"
+    "after": "0cb13e6c76c83e8fcc39928f28fb928c15a4717400be9e1dbb31b39d6bc18c71"
   },
   {
     "path": "party-game/modifier-cards-dialog.js",
@@ -27,7 +27,7 @@
   {
     "path": "party-game/modifier-cards.css",
     "before": null,
-    "after": "c7458c2319f8c3b48bb1482f196947cce57fdb2703be44954b946b93347c2f48"
+    "after": "ea6b31c95563b99f4e2d84cd74b10cae3a4f906590ebf2a60cf3ae331d1b580f"
   },
   {
     "path": "party-game/modifier-cards.js",
@@ -37,7 +37,7 @@
   {
     "path": "party-game/precache-v130.json",
     "before": null,
-    "after": "5e3750390b7f8aa5a1fbde500517c75d5da150bcee7584a0084ab8559e0d4bba"
+    "after": "f07ddb8dcf5e853d9980ef6e5cc2d0b0e9e3c80a2c8033ec15cb2cb0fe8684bc"
   },
   {
     "path": "party-game/result-review-view.js",
@@ -52,7 +52,7 @@
   {
     "path": "party-game/sw.js",
     "before": "59fdd25139bb3db139b864c4c52ea8e8bad0ab64214a70ab9d3cdae3cacbdd7e",
-    "after": "45bb0f05e212112fe8e3f8bdda83cbe6a76dc86f30205ca53ff0ce9a8638f824"
+    "after": "806f0291e53451f0762ea2208fc63a04760921d8a7044c0e4a3e7d7c4c65a527"
   },
   {
     "path": "party-game/team-controller.js",
