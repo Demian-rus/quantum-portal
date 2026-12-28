@@ -1,12 +1,12 @@
 /* Approved 2Б + 3Б + 4Б. Existing viewport, game and score geometry remain authoritative. */
 body[data-screen="game"]::before{background:#100e24;background-image:none}
 body[data-screen="game"]::after{background:none}
-#scene-game{background:radial-gradient(ellipse at 87% -12%,#352750 0,transparent 38%),#100e24;color:#fbf8ff;--decision-bottom:16px}
+#scene-game{background:radial-gradient(ellipse at 87% -12%,#352750 0,transparent 38%),#100e24;color:#fbf8ff}
 #scene-game .play-card{background:transparent;border-color:transparent;backdrop-filter:none;box-shadow:none}
 #scene-game .match-team{background:#292537;border-color:#51465f;backdrop-filter:none}
 #scene-game .match-team.is-turn{border-color:#9aeee6}
 #scene-game .challenge-card:not(.is-hidden){background:linear-gradient(130deg,#50405e,#332740);border-color:#c3a9dc}
-#scene-game .verdict-actions .judgement-option{gap:11px}
+#scene-game .verdict-actions .judgement-option>span{position:relative;top:6px}
 #scene-game .round-action--partial svg{width:34px;height:34px;max-width:60%;max-height:60%}
 #scene-game .gp-card-slot{justify-content:flex-start;padding:15px 5px 0;align-items:stretch}
 #scene-game .round-condition.gp-card-rules{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:0;min-width:0;background:transparent;border:0;box-shadow:none;overflow:visible}
@@ -26,8 +26,28 @@ body[data-screen="game"]::after{background:none}
 .mc-live-dialog .mc-live-example{color:#e0d6ed;margin-bottom:20px}
 .mc-live-confirm{min-height:50px;width:100%;background:linear-gradient(100deg,#a4f3df,#7ad6ee);color:#14213a;border:0;border-radius:13px;font:700 1.0625rem/1.2 "Quip Manrope",sans-serif;cursor:pointer}
 @media(max-width:350px){.mc-live-dialog{padding:18px}#scene-game .gp-card-rules .mc-live-row{font-size:1.1875rem}}
-@media(max-height:650px){#scene-game .gp-card-slot{padding-top:2px}#scene-game .gp-card-rules .mc-live-row{min-height:48px;padding:5px 3px}#scene-game{--decision-bottom:12px}.mc-live-layer{padding-top:60px}.mc-live-dialog{max-height:calc(100% - 12px)}}
+@media(max-height:650px){#scene-game .gp-card-slot{padding-top:6px}#scene-game .gp-card-rules .mc-live-row{min-height:48px;padding:5px 3px}.mc-live-layer{padding-top:60px}.mc-live-dialog{max-height:calc(100% - 12px)}}
 @media(max-height:500px){.mc-live-layer{padding:10px 20px}.mc-live-dialog{max-height:100%}}
 #scene-game .gp-brief .gp-card-rules{width:100%;margin-block:4px}
 .mc-live-head .mc-live-clock{font:800 1rem/1 "Quip Manrope",sans-serif;letter-spacing:0;color:#d9f0b5;margin-left:auto}
 .mc-live-head .mc-live-clock[hidden]{display:none}
+/* Landscape keeps the condition label in the same row as its 48px
+   interaction target; the fixed verdict strip must never scroll away. */
+@media(max-height:480px){
+ #scene-game .gp-card-slot{padding-top:0}
+ #scene-game .round-condition.gp-card-rules{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 6px}
+ #scene-game .round-condition.gp-card-rules:has(.mc-live-row:nth-of-type(2)){grid-template-columns:auto repeat(2,minmax(0,1fr))}
+ #scene-game .gp-card-rules .mc-caption{margin:0}
+ #scene-game .gp-card-rules .mc-live-row{font-size:clamp(.875rem,2.1vw,1.125rem);padding:0 3px;min-height:48px}
+ #scene-game .gp-card-rules .gp-blitz-hint{grid-column:1/-1}
+}
+@media(max-height:380px){
+ #scene-game .gp-card-slot{padding-top:5px}
+ #scene-game .gp-card-rules .mc-live-row{min-height:44px}
+ #scene-game .stable-round:not(.large-blitz-text):not(.large-round-landscape):has(.gp-card-slot){row-gap:12px}
+}
+@media(max-height:480px){
+ #scene-game .stable-round.large-round-landscape:has(.gp-card-slot){
+  grid-template-rows:58px minmax(min-content,1fr) calc(var(--decision-size) + var(--decision-label) + var(--decision-bottom) + 5px)
+ }
+}

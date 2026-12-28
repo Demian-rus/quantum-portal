@@ -1,10 +1,9 @@
 /* Approved 4Б and 11px spacing applied ONLY to frozen historical fixture. */
 body[data-screen="game"]::before{background:#100e24;background-image:none}
 body[data-screen="game"]::after{background:none}
-#scene-game{background:radial-gradient(ellipse at 87% -12%,#352750 0,transparent 38%),#100e24;color:#fbf8ff;--decision-bottom:16px}
+#scene-game{background:radial-gradient(ellipse at 87% -12%,#352750 0,transparent 38%),#100e24;color:#fbf8ff}
 #scene-game .play-card{background:transparent;border-color:transparent;backdrop-filter:none;box-shadow:none}
 #scene-game .match-team{background:#292537;border-color:#51465f;backdrop-filter:none}
 #scene-game .match-team.is-turn{border-color:#9aeee6}
 #scene-game .challenge-card:not(.is-hidden){background:linear-gradient(130deg,#50405e,#332740);border-color:#c3a9dc}
-#scene-game .verdict-actions .judgement-option{gap:11px}
-@media(max-height:650px){#scene-game{--decision-bottom:12px}}
+#scene-game .verdict-actions .judgement-option>span{position:relative;top:6px}

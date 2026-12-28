@@ -86,7 +86,8 @@ async function restoreClock(page){await page.evaluate(()=>{Date.now=window.__pol
      'Disabling selection must not block typing a team name');
    await page.evaluate(()=>{options.modes=['talk'];options.dice=false;options.difficulty='easy';});
    await startFromSetup(page);
-   assert.ok((await art('game')).bg.includes('bg-game.webp?v=3'),'Game background mismatch');
+   assert.equal((await art('game')).bg,'none','Obsolete game wallpaper must stay hidden');
+   assert.deepEqual(await page.locator('#scene-game').evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,getComputedStyle(el.querySelector('.play-card')).backgroundColor]}),['rgb(16, 14, 36)','radial-gradient(at 87% -12%, rgb(53, 39, 80) 0px, rgba(0, 0, 0, 0) 38%), none','rgba(0, 0, 0, 0)'],'Approved NEON game background mismatch');
    await page.waitForSelector('[data-action="roll"]');
    if(device.name==='phone')await capture(page,{path:'artifacts/quip-polish/phone-kvip-game-ready.png'});
    const ready=await page.evaluate(()=>{

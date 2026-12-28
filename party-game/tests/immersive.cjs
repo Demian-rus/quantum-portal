@@ -71,10 +71,14 @@ const URL='http://127.0.0.1:8765/party-game/';
       const ready=await page.evaluate(()=>({
         viewport:innerHeight,scroll:document.documentElement.scrollHeight,
         bg:getComputedStyle(document.body,'::before').backgroundImage,
+        gameBackground:getComputedStyle(document.getElementById('scene-game')).backgroundImage,
+        gameColor:getComputedStyle(document.getElementById('scene-game')).backgroundColor,
         viewScroll:document.getElementById('scene-game').scrollHeight,
         viewHeight:document.getElementById('scene-game').clientHeight
       }));
-      assert.ok(ready.bg.includes('bg-game.webp'),JSON.stringify(ready));
+      assert.equal(ready.bg,'none',JSON.stringify(ready));
+      assert.equal(ready.gameBackground,'radial-gradient(at 87% -12%, rgb(53, 39, 80) 0px, rgba(0, 0, 0, 0) 38%), none',JSON.stringify(ready));
+      assert.equal(ready.gameColor,'rgb(16, 14, 36)',JSON.stringify(ready));
       assert.ok(ready.scroll<=ready.viewport+2,'Game scrolls document');
       assert.ok(ready.viewScroll<=ready.viewHeight+3,'Game itself overflows: '+JSON.stringify(ready));
       await capture(page,{path:'artifacts/quip-immersive/'+device.name+'-ready.png',fullPage:true});
