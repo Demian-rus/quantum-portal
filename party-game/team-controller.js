@@ -385,6 +385,7 @@
   if(s.context&&s.inSetup&&target.id==='start-game'){event.preventDefault();event.stopImmediatePropagation();startTeam();return;}
   if(!s.context||s.inSetup||s.tx?.executing||target.closest('#team-home,#team-save-error,#team-data-backdrop'))return;
   if(target.id==='exit-game'){event.preventDefault();event.stopImmediatePropagation();leave();return;}
+  if(target.matches('[data-modifier-card]'))return; // Transient read-only help; never replay in a write transaction.
   if(target.matches('[data-review-expand]')||target.closest('.review-compact-bar')&&!target.closest('[data-review-choice]')||target.matches('[data-review-tab]')&&!game.resultEditor&&game.phase!=='review')return;
   // Replay only game buttons, inside the lock. File/share actions keep their
   // native trusted click and user activation; they never mutate team scores.

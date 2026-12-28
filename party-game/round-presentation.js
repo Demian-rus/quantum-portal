@@ -18,7 +18,7 @@ const CONTROL_ICONS=Object.freeze({
   x:'<path d="M6 6l12 12M18 6 6 18"/>',
   pause:'<path d="M9 5v14M15 5v14"/>',
   play:'<path d="m8 5 11 7-11 7V5Z"/>',
-  'check-minus':'<path d="m3 12 4 4 7-9M15 16h6"/>',
+  'check-minus':'<circle cx="12" cy="12" r="9.5"/><path d="m7.6 12 3.1 3.2 5.8-6.2"/>',
   check:'<path d="m4 12 5 5L20 6"/>'
 });
 function iconButton(icon,action,label,variant='muted') {
@@ -193,6 +193,7 @@ const CONDITION_PRESENTATION=Object.freeze({
   }
 });
 function displayedRoundCondition(c){
+ const projected=QuipModifierCards.roundRules(c);if(projected.length)return QuipModifierCards.short(c);
  const alias=c?.modifierVersion===2?CONDITION_PRESENTATION[c.complicationId]:null;
  return alias&&alias.sources.includes(c.complication)?alias.short:c?.complication||'';
 }
@@ -206,11 +207,14 @@ function gpRoleNames(){
  return {performer:currentTeam(),guesser:guessingTeam(),rivals:''};
 }
 function gpRuleLine(r,full=false){
- const marked=new Set([...(r.params?.letters||[]),r.params?.selected].filter(v=>typeof v==='string'&&/^[А-ЯЁ]$/u.test(v)));
- // Separate letter tokens only; never splice unescaped condition text into HTML.
- const text=String(r.text).split(/([А-ЯЁа-яё]+)/u).map(token=>marked.has(token)?'<b class="gp-letter">'+token+'</b>':escapeHTML(token)).join('');
- return '<span class="gp-turn-line"><b class="gp-turn-role">'+(r.actor==='guesser'?'Отгадывает':'Загадывает')+' · </b>'+text+
- (r.alternative?.text&&!String(r.text).includes(r.alternative.text)?' <small>'+escapeHTML(r.alternative.text)+'</small>':'')+(full?' <small class="gp-criterion">'+escapeHTML(r.criterion)+(r.alternative?.criterion?' '+escapeHTML(r.alternative.criterion):'')+'</small>':'')+'</span>';
+ const v=QuipModifierCards.describe(r,game?.current);if(!v)return '';
+ return '<span class="gp-turn-line"><b class="gp-turn-role">'+(r.actor==='guesser'?'Отгадывает':'Загадывает')+' · </b>'+escapeHTML(v.title)+(full?' <small class="gp-criterion">'+escapeHTML(v.rule)+'</small>':'')+'</span>';
+}
+function modifierCardRow(r,i,c){
+ const v=QuipModifierCards.describe(r,c),mixed=new Set(QuipModifierCards.roundRules(c).map(x=>x.actor)).size>1;
+ if(!v)return '';
+ const prefix=v.actor==='guesser'?'Отгадывающий · ':mixed?'Загадывающий · ':'';
+ return '<button type="button" class="mc-live-row" data-modifier-card="'+i+'" aria-haspopup="dialog"><strong class="mc-label">'+escapeHTML(prefix+v.title)+'</strong><span class="mc-chevron" aria-hidden="true"></span></button>';
 }
 function gpBriefMarkup(c){
  const rules=gpConditions(c),op=rules.find(r=>r.mechanic==='opponent-letter'),waiting=!!op&&!op.params.selected,n=gpRoleNames(),guesser=rules.filter(r=>r.actor==='guesser');
@@ -219,7 +223,7 @@ function gpBriefMarkup(c){
  '<h2 class="gp-handoff-name">'+escapeHTML(who)+'</h2>'+
  (waiting?'<p>Соперники, выберите одну букву. Её нельзя будет использовать в начале слов подсказки.</p><div class="gp-brief-letters">'+op.params.choices.map((l,i)=>makeButton(escapeHTML(l),'gp-letter-'+i)).join('')+'</div>'+makeButton('Выбрать случайно','gp-letter-random'):
  (op?'<p>Выбрана буква: <b class="gp-letter">'+escapeHTML(op.params.selected)+'</b>.</p>':'')+
- (guesser.length?'<p>Отгадывающий, прочитайте своё условие:</p>'+guesser.map(r=>gpRuleLine(r,true)).join(''):'')+
+ (guesser.length?'<p>Отгадывающий, прочитайте своё условие:</p><div class="gp-card-rules">'+guesser.map(r=>modifierCardRow(r,rules.indexOf(r),c)).join('')+'</div>':'')+
  '<p>Теперь передайте телефон: <b>'+escapeHTML(n.performer)+'</b>. Таймер ещё не идёт.</p>')+
  '</div><div class="ready-action-slot">'+(waiting?'':makeButton('Телефон у меня','gp-brief-done','button-primary'))+'</div>';
 }
@@ -237,22 +241,20 @@ function gpDynamicHint(c,remaining,phase){
 }
 
 function roundConditionMarkup(){
-  const c=game.current,rules=gpConditions(c);
-  if(rules.length){
-   const hint=gpDynamicHint(c,c.seconds*1000,game.phase),beforeStart=game.phase==='task';
-   return '<div class="round-condition gp-condition-lines" tabindex="0" role="region" aria-label="Условия хода">'+rules.map(r=>gpRuleLine(r)).join('')+
-    (hint?'<p id="gp-blitz-hint" class="gp-blitz-hint" aria-live="polite">'+escapeHTML(hint)+'</p>':'')+
-    (beforeStart?'<details class="gp-rules-detail"><summary>Как проверить</summary>'+rules.map(r=>'<p>'+escapeHTML(r.criterion)+(r.alternative?.criterion?' '+escapeHTML(r.alternative.criterion):'')+'</p>').join('')+'</details>':'')+'</div>';
-  }
-  const condition=displayedRoundCondition(game.current);
-  return condition?'<div class="round-condition" tabindex="0" role="region" aria-label="Усложнение" title="'+escapeHTML(condition)+'"><strong>УСЛОЖНЕНИЕ: '+escapeHTML(condition)+'</strong></div>':'';
+ const c=game.current,rules=QuipModifierCards.roundRules(c);
+ if(rules.length){
+  const hint=gpDynamicHint(c,c.seconds*1000,game.phase);
+  return '<div class="round-condition gp-condition-lines gp-card-rules" role="group" aria-label="Усложнения"><span class="mc-caption">'+(rules.length===2?'УСЛОЖНЕНИЯ':'УСЛОЖНЕНИЕ')+'</span>'+rules.map((r,i)=>modifierCardRow(r,i,c)).join('')+(hint?'<p id="gp-blitz-hint" class="gp-blitz-hint" aria-live="polite">'+escapeHTML(hint)+'</p>':'')+'</div>';
+ }
+ const condition=displayedRoundCondition(c);
+ return condition?'<div class="round-condition" tabindex="0" role="region" aria-label="Усложнение"><strong>УСЛОЖНЕНИЕ: '+escapeHTML(condition)+'</strong></div>':'';
 }
 // Independent lower grid row: neither long text nor notes move the card/timer.
 function roundConditionSlotMarkup(){
  const c=game.current,condition=roundConditionMarkup();
  const notes=(c.modeId==='secret'?'<span class="secret-flag">СЕКРЕТКА · +'+c.points+' '+pointNoun(c.points)+'</span>':'')+
   (c.risk?'<p class="risk-notice">⚡ РИСК: ПРОВАЛ — ДО −'+ruleSetForGame(game).risk.loss+' ОЧКОВ</p>':'');
- return '<div class="round-condition-slot'+(c.modeId==='blitz'?' round-blitz-layout':' round-standard-layout')+'"'+(condition||notes?' tabindex="0" role="region" aria-label="Усложнение и награда"':' aria-hidden="true"')+'>'+condition+'<div class="round-notes">'+notes+'</div></div>';
+ return '<div class="round-condition-slot'+(c.modeId==='blitz'?' round-blitz-layout':' round-standard-layout')+(QuipModifierCards.roundRules(c).length?' gp-card-slot':'')+'"'+(condition||notes?' tabindex="0" role="region" aria-label="Усложнение и награда"':' aria-hidden="true"')+'>'+condition+'<div class="round-notes">'+notes+'</div></div>';
 }
 // Keyboard focus follows the same card when a phase rebuilds its DOM.
 function taskCardHasKeyboardFocus(){

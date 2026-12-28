@@ -14,6 +14,7 @@ function updateContinue() {
   const score=$('gp-duel-score');if(score)score.textContent=possible?['1 на 1',homeScore(game.scores)].filter(Boolean).join(' · '):'Нет начатой партии';
 }
 function setScene(which) {
+  if(which!=='game')closeModifierCard(false,false);
   activeScene=which;
   for(const scene of ['home','other-games','preferences','statistics','game-type','themes','setup','advanced','game','results'])
     $('scene-'+scene).hidden=scene!==which;
@@ -48,6 +49,7 @@ function backWithinKvip(){
   }
 }
 function onBrowserBack(){
+  if(modifierCardConsumeBack())return;
   if(!backGuardArmed)return;
   backGuardArmed=false;
   if(activeScene==='home'&&$('backup-backdrop').hidden&&$('report-backdrop').hidden&&$('profile-backdrop').hidden&&$('rules-backdrop').hidden&&$('mode-options-backdrop').hidden){

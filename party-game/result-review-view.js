@@ -51,7 +51,7 @@ function reviewedRowDetailsMarkup(match,index,editable){
  const row=match.history[index],round=row.review?.round;
  const setter=row.setterIndex??((game.startingTeamIndex??0)+index)%2,guesser=row.guesserIndex??(game.scoringVersion===2?1-setter:setter);
  const method=row.methodId&&row.methodId!==row.mode?' · '+(getMode(row.methodId)?.title||row.methodId):'';
- const condition=round?displayedRoundCondition(round):row.complication;
+ const condition=round?displayedRoundCondition(round):QuipModifierCards.historical(row.complication);
  return '<h3>Ход '+(index+1)+' · '+escapeHTML(getMode(row.mode)?.title||row.mode)+escapeHTML(method)+'</h3><p class="review-word">'+escapeHTML(row.word)+'</p>'+
   '<p class="profile-muted">'+(row.mode==='approx'?'Отвечали оба: '+game.teams.map(escapeHTML).join(' · '):'Загадывал: '+escapeHTML(game.teams[setter])+' · Отгадывал: '+escapeHTML(game.teams[guesser]))+'</p>'+
   (condition?'<p class="review-condition">Усложнение: '+escapeHTML(condition)+'</p>':'')+

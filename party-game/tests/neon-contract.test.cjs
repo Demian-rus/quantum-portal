@@ -19,7 +19,7 @@ test('NEON preserves all preexisting game/content source bytes except exact pres
  for(const f of ['catalog-expansion-v8.js','editorial-release-v8.js','legacy-word-members-v8.js','manifest.webmanifest','style.css','team-game.css','setup-wizard.js','setup-wizard.css'])assert.equal(read(f),git('show',base+':party-game/'+f),f);
 });
 test('All local NEON fonts, icons, presentation sources carry verified exact offline URLs',()=>{
- const inventory=JSON.parse(live('precache-v129.json'));const list=['./neon-wizard.css?v=1','./neon-wizard.js?v=2','./neon-font.css?v=1','./neon-sheets.css?v=1','./neon-layout.css?v=1','./collections-v8-ui.js?v=2','./assets/neon/icons.svg?v=1','./assets/neon/fonts/manrope-regular.woff?v=1','./assets/neon/fonts/manrope-bold.woff?v=1'];
+ const inventory=JSON.parse(live('precache-v130.json'));const list=['./neon-wizard.css?v=1','./neon-wizard.js?v=2','./neon-font.css?v=1','./neon-sheets.css?v=1','./neon-layout.css?v=1','./collections-v8-ui.js?v=2','./assets/neon/icons.svg?v=1','./assets/neon/fonts/manrope-regular.woff?v=1','./assets/neon/fonts/manrope-bold.woff?v=1'];
  for(const u of list){const f=u.split('?')[0];const sha=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex');assert.equal(inventory[u],sha,u);assert(live('sw.js').includes("'"+u+"'"),u);}
  assert.match(read('assets/neon/fonts/OFL-Manrope.txt'),/SIL OPEN FONT LICENSE/i);
  assert(!read('neon-font.css').includes('https:'));

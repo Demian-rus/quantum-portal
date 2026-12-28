@@ -15,15 +15,16 @@ test('TASK021: full V1/V2 audit; all ten alternatives and other caveats are disp
  for(const row of v2){
   assert.ok(!/(физически недоступно|удобн|безопасн|задерживай дыхание|без усилия|не кричи|можно показывать сидя)/iu.test(row.display),row.id);
   h.context.snapshot={modifierVersion:2,complicationId:row.id,complication:row.source};
-  assert.equal(h.eval('displayedRoundCondition(snapshot)'),row.display);
+  const card=h.eval('QuipModifierCards.describe(QuipModifierCards.roundRules(snapshot)[0],snapshot)');assert(card?.title&&card?.rule&&card?.example,row.id);
+  assert.equal(h.eval('displayedRoundCondition(snapshot)'),card.title);
   h.eval('game={current:snapshot}');const before=h.eval('JSON.stringify(game)');const html=h.eval('roundConditionMarkup()');
-  assert.ok(html.includes(row.display));assert.equal(h.eval('JSON.stringify(game)'),before);
+  assert.ok(html.includes(card.title));assert.equal(h.eval('JSON.stringify(game)'),before);
   assert.ok(!/(физически недоступно|удобн|безопасн|задерживай дыхание)/iu.test(html),row.id+' tooltip/aria/visible');
   assert.equal(h.eval('displayedRoundCondition({...snapshot,complication:"Мой исторический текст. Если это физически недоступно — другое правило."})'),'Мой исторический текст. Если это физически недоступно — другое правило.');
  }
  for(const row of alternatives){
   h.context.snapshot={modifierVersion:2,complicationId:row.id,complication:row.text};
-  assert.equal(h.eval('displayedRoundCondition(snapshot)'),v2.find(r=>r.id===row.id).display,'Base-only historical variant '+row.id);
+  assert.equal(h.eval('displayedRoundCondition(snapshot)'),h.eval('QuipModifierCards.describe(QuipModifierCards.roundRules(snapshot)[0],snapshot).title'),'Base-only historical variant '+row.id);
  }
  assert.equal(h.storage.get('iskra-party:v1'),raw);assert.equal(h.storage.get('kvip-player-profiles:v1'),profiles);
  // A meaningful second sentence is a rule, never a blanket sentence-strip.

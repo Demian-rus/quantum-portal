@@ -1,0 +1,6 @@
+# QUIP MODIFIER CARDS 01 — v130 candidate
+Owner accepted combined 2Б + 3Б + 4Б on 2026-12-28: text-only underlined rows and small chevrons, centred explanation from 1Б, yellow circle/check, 11 CSS px verdict-label gap, NEON wizard's #100e24/radial background without outer panel or illustration. The approval is for implementation on an isolated branch; main/Pages require separate approval.
+- 148 registered V3 stable condition IDs. 136 explicitly authored static presentations, 12 dynamic presentations; 299 finite combinations including opponent choice and Blitz sequences. Examples stored offline, independently authored, with alternatives selected against current/Blitz words. No changes to authoritative original condition/criterion/alternative snapshots or the selection, scoring, dictionary, save and timer rules.
+- Modal has no game mutation, no extra hold or pause, uses existing clock; screen behind is inert and answer is not present in the visible/accessible card. Back/Escape/close/confirm dismiss it; expiry dismisses before judgement.
+- V2 known exact snapshots use new projection, unknown/custom V1/V2 remain historical. Result details use the presentation rather than rewriting the stored condition.
+- v129 was main c29fb97c70b7a842199e60563cf61a6290c452a6. No publication authorized. Exact historical v129 recovery, PWA v130 inventory.

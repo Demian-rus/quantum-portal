@@ -11,11 +11,11 @@
   <style>html[data-quip-hold] body{visibility:hidden!important}</style>
   <script>
   (()=>{
-    // Only the active v129 worker stamps a navigation served from its complete
+    // Only the active v130 worker stamps a navigation served from its complete
     // immutable generation. A fresh, uncontrolled visit retains normal loading.
     const owner=navigator.serviceWorker?.controller;
     if(!owner||new URL(owner.scriptURL).pathname!==new URL('./sw.js',location.href).pathname||
-       document.documentElement.dataset.quipBundle==='129')return;
+       document.documentElement.dataset.quipBundle==='130')return;
     document.documentElement.dataset.quipHold='1';
     // Parser-inert: no candidate CSS or app scripts may run on this path.
     document.write('<template id="quip-release-pending">');
@@ -43,6 +43,7 @@
       // Exact published generations, newest first. Never trust a mixed cache or
       // fall back to an arbitrary or unknown set of scripts.
       const priorReleases=[
+        {name:'kvip-pwa-v129-20261228-gameplay-01-neon',version:'129',shell:'ed8eba0eafa0d26e80230d0dd8f76c034369b870f484a3bd15aa7b230f99a48f',assets:'537b4dd16526ec74d29a0c370e6f26466656effafb6770c6314a51deeef69269'},
         {name:'kvip-pwa-v128-20261227-design-01-neon',version:'128',shell:'ad86f30b00e49ae075c1d0552465d0417428cb5072854f9e0f3761509d0a29a1',assets:'0030579caa18ce625158810983ba7cc9de85d58bc505dfe82564605e0ae0d2fe'},
         {name:'kvip-pwa-v127-20261227-content-expansion-02-1',version:'127',shell:'f366ba9b4f18488084c0d10225daf3caa3abd37e04867382e8651d22aa6774af',assets:'c3b260622d83331065377a3aef8ac17c02346de188bd8cb755665aa534b7ccc2'},
         {name:'kvip-pwa-v126-20261227-content-expansion-02',version:'126',shell:'345ceedc4ec87f400aa776c31fb45a09d3438a534d76507d989b0bffd723b862',assets:'0cb6068f66de00b2806aa8475890584d03b97d0469ac62419018868e29aa69a5'},
@@ -106,6 +107,7 @@
   <link rel="stylesheet" href="./neon-layout.css?v=1">
   <link rel="stylesheet" href="./gameplay-art.css?v=2">
   <link rel="stylesheet" href="./gameplay-modifiers.css?v=2">
+  <link rel="stylesheet" href="./modifier-cards.css?v=1">
   <script src="./words.js?v=2" defer></script>
   <script src="./extra-words.js?v=1" defer></script>
   <script src="./curated-words.js?v=1" defer></script>
@@ -135,7 +137,7 @@
   <script src="./presets.js?v=4" defer></script>
   <script src="./immersive-viewport.js?v=1" defer></script>
   <script src="./rules-guide.js?v=2" defer></script>
-  <script src="./menu-navigation.js?v=15" defer></script>
+  <script src="./menu-navigation.js?v=16" defer></script>
   <script src="./setup-view.js?v=10" defer></script>
   <script src="./setup-controls.js?v=7" defer></script>
   <script src="./audio.js?v=1" defer></script>
@@ -146,7 +148,10 @@
   <script src="./tiebreak.js?v=6" defer></script>
   <script src="./round-settlement.js?v=7" defer></script>
   <script src="./timer-controller.js?v=4" defer></script>
-  <script src="./round-presentation.js?v=13" defer></script>
+  <script src="./modifier-cards-data.js?v=1" defer></script>
+  <script src="./modifier-cards.js?v=1" defer></script>
+  <script src="./modifier-cards-dialog.js?v=1" defer></script>
+  <script src="./round-presentation.js?v=14" defer></script>
   <script src="./round-actions.js?v=4" defer></script>
   <script src="./storage-controller.js?v=6" defer></script>
   <script src="./session-restoration.js?v=17" defer></script>
@@ -161,7 +166,7 @@
   <script src="./feedback-clock.js?v=2" defer></script>
   <script src="./card-feedback-view.js?v=4" defer></script>
   <script src="./result-review.js?v=3" defer></script>
-  <script src="./result-review-view.js?v=6" defer></script>
+  <script src="./result-review-view.js?v=7" defer></script>
   <script src="./editorial-edition-v2.js?v=1" defer></script>
   <script src="./catalog-delta.js?v=1" defer></script>
   <script src="./editorial-release-v2.js?v=3" defer></script>
@@ -177,12 +182,12 @@
   <script src="./legacy-word-members-v8.js?v=1" defer></script>
   <script src="./catalog-expansion-v8.js?v=1" defer></script>
   <script src="./editorial-release-v8.js?v=1" defer></script>
-  <script src="./app.js?v=73" defer></script>
+  <script src="./app.js?v=74" defer></script>
   <script src="./setup-wizard.js?v=17" defer></script>
   <script src="./team-format.js?v=3" defer></script>
   <script src="./team-storage.js?v=10" defer></script>
   <script src="./team-engine.js?v=19" defer></script>
-  <script src="./team-controller.js?v=22" defer></script>
+  <script src="./team-controller.js?v=23" defer></script>
   <script src="./device-dictionary-sync.js?v=1" defer></script>
   <script src="./device-dictionary-view.js?v=1" defer></script>
   <script src="./collections-v8-ui.js?v=2" defer></script>

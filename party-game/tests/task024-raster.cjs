@@ -79,6 +79,7 @@ async function compareApprox({browser,w,h,url,oldFiles,folder}){
    await page.evaluate(async()=>{await Promise.all([...document.fonts].map(f=>f.load()));await document.fonts.ready;});
    assert.deepEqual(routeErrors,[]);
    assert.ok(await page.evaluate(()=>['Manrope','Unbounded'].every(n=>[...document.fonts].some(f=>f.family===n&&f.status==='loaded'))),'Required production fonts not loaded');
+   if(version!=='after')await page.addStyleTag({content:fs.readFileSync(path.join(__dirname,'fixtures/modifier-cards-approved.css'),'utf8')});
    await F.settled(page);await page.locator('#approx-first-paint').evaluate(n=>n.remove());await F.settled(page);
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,0)))));
    await page.waitForTimeout(500);await F.settled(page);
@@ -96,7 +97,7 @@ async function compareApprox({browser,w,h,url,oldFiles,folder}){
   }
   for(const entry of evidence)assert.ok(entry.samePageRepeatExact,'Same-document repeat changed: '+w+' '+entry.version);
   assert.ok(images[0].equals(images[2]),'Historical Approx control not repeatable '+w);
-  assert.ok(images[0].equals(images[1])&&images[1].equals(images[2]),'Approx pixels changed '+w);
+  assert.ok(images[0].equals(images[1])&&images[1].equals(images[2]),'Approx pixels changed beyond approved NEON presentation '+w);
  }finally{
   fs.writeFileSync(path.join(folder,w+'-approx-paint.json'),JSON.stringify({width:w,height:h,playwright:require('playwright-core/package.json').version,evidence,fontURLs:[...fontResponses.keys()].sort(),routeErrors},null,2));
   await ctx.close();

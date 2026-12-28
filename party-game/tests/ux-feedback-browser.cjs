@@ -76,7 +76,7 @@ async function start(page,difficulty='hard',mode='talk'){
     // Complete real historical conditions remain visible without an inner scroll.
     await page.evaluate(()=>{game.current.complicationId=null;game.current.complication='После каждой музыкальной фразы сделай паузу на два ровных счёта, затем продолжай.';render()});fits(await geometry(page));
     const historicalCondition=await page.evaluate(()=>{const row=QUIP_MODIFIERS_V2.find(r=>r.id==='v2-unique-nouns');game.current.complicationId=row.id;game.current.complication=row.text;render();return {raw:row.text,display:displayedRoundCondition(game.current)};});
-    assert.equal(await page.locator('.round-condition strong').innerText(),'УСЛОЖНЕНИЕ: '+historicalCondition.display);fits(await geometry(page));
+    assert.equal(await page.locator('.round-condition strong').innerText(),historicalCondition.display);assert(await page.locator('.round-condition button[aria-haspopup=dialog]').isVisible());fits(await geometry(page));
     assert.equal(await page.evaluate(()=>game.current.complication),historicalCondition.raw,'Presentation never rewrites historical condition');
     assert.equal(await page.locator('.round-condition').evaluate(el=>getComputedStyle(el).overflowY),'visible');
     const conditionScroll=await page.locator('.round-condition-slot').evaluate(el=>{el.scrollTop=el.scrollHeight;return el.scrollTop});assert.equal(conditionScroll,0,'Historical condition has no inner scroll');

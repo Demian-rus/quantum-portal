@@ -111,6 +111,7 @@ function taskIsCovered(){
   return !!game?.current && coveredTask?.match===(game.matchId||game) && coveredTask.round===game.roundIndex;
 }
 function coverCurrentTask(){
+  closeModifierCard(false,false);
   if(!game?.current||game.current.modeId==='approx'||!['task','play','countdown','judge'].includes(game.phase))return;
   coveredTask={match:game.matchId||game,round:game.roundIndex};
   coverCurrentReportText();
@@ -164,6 +165,7 @@ const PARTY_VOCABULARY=Object.freeze(Object.fromEntries(
 // The wheel is a window into a repeating ring, not a strip that ends on the prize.
 
 function render(keepCardFocus=taskCardHasKeyboardFocus()) {
+  if(modifierCardIsOpen()&&!modifierCardRoundMatches())closeModifierCard(false,false);
   if(!game||game.phase==='home'){setScene('home');return;}
   if(game.phase==='results'){stopTicking();showResults();return;}
   setScene('game');
@@ -180,7 +182,8 @@ function render(keepCardFocus=taskCardHasKeyboardFocus()) {
   if(!game.current?.feedbackHold&&(game.phase==='countdown'||(game.phase==='play'&&!game.current.paused)))startTicking();
   else stopTicking();
   refreshCardApproval();restoreFeedbackPanel();restoreResultHistory();
-  if(keepCardFocus)focusTaskCard();
+  syncModifierCard();
+  if(keepCardFocus&&!modifierCardIsOpen())focusTaskCard();
 }
 function newGame() {
   flushSetupRangeWrite();
@@ -313,6 +316,7 @@ function setupEvents() {
   registerCardReportControls();
   registerCardFeedbackControls();
   registerTimerControls();
+  registerModifierCards();
   registerResultReviewControls();
   $('new-game-menu').addEventListener('click',openGameType);
   $('game-type-back').addEventListener('click',()=>setScene('home'));
