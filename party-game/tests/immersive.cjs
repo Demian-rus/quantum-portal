@@ -31,7 +31,10 @@ const URL='http://127.0.0.1:8765/party-game/';
           button:document.getElementById('new-game-menu').getBoundingClientRect().height};
       });
       assert.equal(home.gameDisabled,true);
-      assert.ok(home.bg.includes('bg-home.webp'),JSON.stringify(home));
+      // The approved NEON 01 home replaces the wallpaper with a local deck
+      // illustration on a matte surface. Prove the asset actually decoded.
+      assert.equal(home.bg,'none',JSON.stringify(home));
+      assert.equal(await page.locator('#scene-home .gp-deck').evaluate(async img=>{await img.decode();return img.getAttribute('src')==='./assets/neon/home-deck.svg'&&img.naturalWidth>0;}),true);
       assert.ok(home.scroll<=home.viewport+2,'Home scrolls: '+JSON.stringify(home));
       await capture(page,{path:'artifacts/quip-immersive/'+device.name+'-home.png',fullPage:true});
       await page.locator('#new-game-menu').click();

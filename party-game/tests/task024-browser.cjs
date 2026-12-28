@@ -37,7 +37,7 @@ function fits(g){
  console.log('TASK024 exact raster environment',JSON.stringify({playwright:require('playwright-core/package.json').version,chromium:browser.version()}));
  try{for(const[w,h]of devices){
   const contexts=[];try{
-   const old=await browser.newContext({viewport:{width:w,height:h},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'});contexts.push(old);const before=await old.newPage();
+   const old=await browser.newContext({viewport:{width:w,height:h},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'});contexts.push(old);await require('./task024-raster.cjs').installHistoricalFonts(old);const before=await old.newPage();
    await before.route('**/party-game/**',async route=>{const name=new globalThis.URL(route.request().url()).pathname.split('/party-game/')[1]||'index.html';if(!oldFiles.has(name))return route.continue();return route.fulfill({body:oldFiles.get(name),contentType:name.endsWith('.js')?'application/javascript':name.endsWith('.css')?'text/css':'text/html'});});
    await F.setup(before,URL);
    const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:true,reducedMotion:'reduce'});contexts.push(ctx);const after=await ctx.newPage(),errors=[];after.on('pageerror',e=>errors.push(e.message));await F.setup(after,URL);

@@ -119,3 +119,12 @@
 body[data-screen="home"]::before{background:#161422}
 body[data-screen="home"]::after{background:none}
 #scene-home{animation:none}
+/* TASK034: in a short landscape viewport, increased system text can consume
+   the reserved ordinary-round tracks. Keep their 100% geometry exact; allow
+   the existing round surface to scroll at the user's larger text size. */
+@media(max-height:480px){
+ .scene--game .play-inner.stable-round.large-round-landscape{
+   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+   grid-template-rows:58px minmax(0,1fr) calc(var(--decision-size) + var(--decision-label) + var(--decision-bottom) + 5px);
+ }
+}

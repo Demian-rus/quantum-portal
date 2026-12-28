@@ -137,9 +137,10 @@ function fitsViewport(g,device,stage) {
       await page.locator('#new-game-menu').click();
       await page.locator('#standard-game').click();
       if(device.width>=780){
-        const setup=await page.locator('#scene-wizard').evaluate(n=>({width:n.getBoundingClientRect().width,viewport:innerWidth,columns:getComputedStyle(document.querySelector('.wizard-steps')).gridTemplateColumns}));
+        const setup=await page.locator('#scene-wizard').evaluate(n=>({width:n.getBoundingClientRect().width,viewport:innerWidth,steps:[...document.querySelectorAll('.wizard-steps button')].map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right};})}));
         assert.ok(setup.width>=Math.min(device.width,850)-2,'Wizard uses its accepted readable width: '+JSON.stringify(setup));
-        assert.equal(setup.columns.split(' ').length,4,'All four steps remain in one row');
+        assert.equal(setup.steps.length,4,'Four wizard steps are available');
+        assert.ok(setup.steps.every((b,i)=>Math.abs(b.y-setup.steps[0].y)<1&&(!i||b.x>=setup.steps[i-1].right-1)),'All four steps remain in one row, in order without overlap: '+JSON.stringify(setup));
         await capture(page,{path:'artifacts/quip-mobile-layout/'+device.name+'-setup.png'});
       }
       await chooseNamedProfile(page,0,'ПЕРВЫЙСУПЕРДЛИННЫЙИГРОК');

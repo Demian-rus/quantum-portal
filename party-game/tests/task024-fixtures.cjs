@@ -1,4 +1,5 @@
 'use strict';
+// This fixed single-condition fixture is a historical V2 game, not a V3 game whose round was corrupted after selection.
 const {provisionProfiles}=require('./profile-fixtures.cjs');
 const scenarios=[{id:'sing',mode:'sing',modifier:null,word:'ОБЛАКА'},{id:'secret',mode:'secret',method:'talk',modifier:'v2-analogy',word:'ВОДОВОРОТ'},
  {id:'mime',mode:'mime',modifier:'v2-no-touch',word:'ВЕЛОСИПЕД'},{id:'talk-two',mode:'talk',modifier:null,word:'УВЕДОМЛЕНИЕ'},
@@ -12,7 +13,7 @@ async function fixture(p,scenario={mode:'sing',modifier:null}){
   if(!$('result-history-backdrop').hidden)closeResultHistory(false);if(!$('report-backdrop').hidden)closeReportPanel();
   soundOn=false;chooseStartingTeam=()=>0;Math.random=()=>0;window.__now=1792930000000;Date.now=()=>window.__now;
   Object.assign(options,{modes:[s.mode],dice:false,difficulty:s.difficulty||'easy',complications:true,modifierChance:100,riskRounds:true,awardTo:s.awardTo||'setter',finishType:'rounds',rounds:12});
-  newGame();game.dice=false;roll();game.dice=true;options.dice=true;
+  newGame();if(game.modifierSelectionVersion===3){game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;}game.dice=false;roll();game.dice=true;options.dice=true;
   const c=game.current,m=QUIP_MODIFIERS_V2.find(r=>r.id===s.modifier);
   Object.assign(c,{modeId:s.mode,methodId:s.mode==='secret'?s.method||'talk':s.mode,visible:false,risk:s.risk||false,
    modifierVersion:2,complicationId:m?.id||null,complication:m?.text||'',deadline:null,remainingMs:null,paused:false});

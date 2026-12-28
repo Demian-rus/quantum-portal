@@ -11,7 +11,7 @@ async function fixture(page,{modifier=true,policy='setter',mode='talk',long=fals
   chooseStartingTeam=()=>0;Math.random=()=>0;
   selectedProfileIds=[long?'ПЕРВАЯСУПЕРДЛИННАЯКОМАНДА':'ПА',long?'ВТОРАЯСУПЕРДЛИННАЯКОМАНДА':'ДС'].map(name=>Array.from(name).slice(0,24).join('')).map((name,i)=>
    (profileStore.profiles.find(p=>p.name===name)||createPlayerProfile(name,i?'cyan':'coral')).id);
-  newGame();game.rulesVersion=version;roll();game.dice=true;options.dice=true;persist();render();
+  newGame();game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;game.rulesVersion=version;roll();game.dice=true;options.dice=true;persist();render();
  },{modifier,policy,mode,long,version});
  await page.locator('#scene-game').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{}))));
  await page.locator('[data-action="toggle-word"]').click();await page.locator('button[data-action="start-timer"]').click();

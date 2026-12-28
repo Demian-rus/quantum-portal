@@ -10,6 +10,34 @@ const paint=page=>page.evaluate(()=>({
   const s=getComputedStyle(n);return{text:n.textContent,rect:n.getBoundingClientRect().toJSON(),font:s.font,spacing:s.letterSpacing,transform:s.transform,opacity:s.opacity};
  })
 }));
+async function installHistoricalFonts(ctx,fontResponses=new Map(),routeErrors=[],isCandidate=()=>false){
+  // The baseline really used these versioned remote font responses. The exact
+  // response CSS and WOFF2 bytes are retained as immutable local provenance.
+  // Serve those bytes at their ORIGINAL URLs in the historical document only.
+  // The candidate independently loads the same bytes via its own production
+  // local stylesheet. This removes CDN drift and preserves the byte-exact PNG
+  // gate (including the positive baseline repeat and deliberate 1px regression).
+  const fontCSS=fs.readFileSync(path.join(__dirname,'fixtures/task024-google-fonts.css'));
+  const fontSource=require('./fixtures/task024-google-fonts.json');
+  assert.equal(createHash('sha256').update(fontCSS).digest('hex'),fontSource.css,'Historical CSS source checksum');
+  const fontAssets=new Map(Object.entries(fontSource.originalFonts).map(([url,{path:rel,sha256}])=>{
+   const body=fs.readFileSync(path.join(__dirname,'..',rel));
+   assert.equal(createHash('sha256').update(body).digest('hex'),sha256,'Historical font source checksum '+url);
+   return [url,body];
+  }));
+  const fontCssURL='https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800;900&display=swap';
+  await ctx.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,async r=>{
+   try{
+    assert(!isCandidate(),'Candidate must not load a legacy font from the Internet');
+    const key=r.request().url();
+    if(!fontResponses.has(key)){
+      const body=key===fontCssURL?fontCSS:fontAssets.get(key);assert(body,'Unknown historical font URL '+key);
+      fontResponses.set(key,{body,contentType:key===fontCssURL?'text/css':'font/woff2',headers:{'access-control-allow-origin':'*'}});
+    }
+    await r.fulfill(fontResponses.get(key));
+   }catch(e){routeErrors.push(String(e));await r.abort();}
+  });
+}
 async function compareApprox({browser,w,h,url,oldFiles,folder}){
  const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'});
  const images=[],evidence=[],fontResponses=new Map(),routeErrors=[];
@@ -18,22 +46,13 @@ async function compareApprox({browser,w,h,url,oldFiles,folder}){
   await ctx.route(anchorURL,r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Raster process anchor</title>'}));
   // A URL denotes one response for this comparison. The production stylesheets
   // still choose the fonts. An absent/failed font must not silently use fallback.
-  await ctx.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,async r=>{
-   try{
-    const key=r.request().url();
-    if(!fontResponses.has(key))fontResponses.set(key,(async()=>{
-     const res=await r.fetch();try{assert.ok(res.ok(),'font HTTP '+res.status()+' '+key);
-      return{body:await res.body(),contentType:res.headers()['content-type'],headers:{'access-control-allow-origin':'*'}};}finally{await res.dispose();}
-    })());
-    await r.fulfill(await fontResponses.get(key));
-   }catch(e){routeErrors.push(String(e));await r.abort();}
-  });
+  let version='';
+  await installHistoricalFonts(ctx,fontResponses,routeErrors,()=>version==='after');
   const anchor=await ctx.newPage();await anchor.goto(anchorURL);
   const popup=anchor.waitForEvent('popup');await anchor.evaluate(url=>window.open(url,'task024_raster')!==null,anchorURL);const page=await popup;
   await page.waitForLoadState();await page.bringToFront();
   const cdp=await ctx.newCDPSession(page),keeper=await ctx.newCDPSession(anchor);
   const isolate=(await keeper.send('Runtime.getIsolateId')).id;
-  let version='';
   await page.route('**/party-game/**',r=>{
    const name=new URL(r.request().url()).pathname.split('/party-game/')[1]||'index.html';
    const source=version==='after'?(name==='index.html'?fs.readFileSync(path.join(__dirname,'../index.html')):null):oldFiles.get(name);
@@ -54,7 +73,7 @@ async function compareApprox({browser,w,h,url,oldFiles,folder}){
    const appSHA256=createHash('sha256').update(actual).digest('hex');
    assert.equal((await cdp.send('Runtime.getIsolateId')).id,isolate,'Approx documents must share one renderer isolate');
    assert.equal(await page.evaluate(()=>window.opener.document.title),'Raster process anchor');
-   await page.evaluate(()=>{Math.random=()=>0;Object.assign(options,{modes:['approx'],dice:false,difficulty:'easy'});newGame();game.dice=false;roll();
+   await page.evaluate(()=>{Math.random=()=>0;Object.assign(options,{modes:['approx'],dice:false,difficulty:'easy'});newGame();if(game.modifierSelectionVersion===3){game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;}game.dice=false;roll();
     const q=QUIP_APPROX_QUESTIONS.find(q=>q.id==='approx-0007');if(!q)throw Error('Missing published question fixture');
     game.current.question={...q};game.current.word=q.question;game.current.cardId=q.id;render();stopTicking();});
    await page.evaluate(async()=>{await Promise.all([...document.fonts].map(f=>f.load()));await document.fonts.ready;});
@@ -83,4 +102,4 @@ async function compareApprox({browser,w,h,url,oldFiles,folder}){
   await ctx.close();
  }
 }
-module.exports={compareApprox};
+module.exports={compareApprox,installHistoricalFonts};

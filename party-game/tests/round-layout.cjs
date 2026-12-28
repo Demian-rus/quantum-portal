@@ -15,7 +15,7 @@ async function fixture(page,mode,modified=false){
  await page.evaluate(({mode,modified})=>{
   soundOn=false;chooseStartingTeam=()=>0;Math.random=()=>0;
   Object.assign(options,{modes:[mode],dice:false,difficulty:'easy',complications:modified,riskRounds:false,awardTo:'guesser'});
-  newGame();roll();
+  newGame();if(game.modifierSelectionVersion===3){game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;}roll();
   if(game.phase!=='task'||game.current.modeId!==mode)throw Error('Layout fixture did not start '+mode+': '+game.phase+'/'+game.current?.modeId);
   if(mode==='secret'){
    game.current.methodId='draw';

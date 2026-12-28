@@ -139,7 +139,7 @@ async function ui(browser,url,width,height){
   }
   // The current condition remains available through reveal and timer start, without moving the word card.
   await setup(page);await page.evaluate(condition=>{
-   Object.assign(options,{modes:['draw','secret'],difficulty:'easy',dice:false,complications:true});newGame();const originalPick=pickMode;pickMode=()=>getMode('secret');try{roll()}finally{pickMode=originalPick}
+   Object.assign(options,{modes:['draw','secret'],difficulty:'easy',dice:false,complications:true});newGame();game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;const originalPick=pickMode;pickMode=()=>getMode('secret');try{roll()}finally{pickMode=originalPick}
    game.current.complication=condition;game.current.risk=true;render();
   },LONG);await settle(page);
   const fixed=await cardBox(page);const conditionGeometry=await fullCondition(page,LONG);sameBox(await cardBox(page),fixed,'Scrolling moved card');

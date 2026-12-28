@@ -210,7 +210,7 @@ function gpRuleLine(r,full=false){
  // Separate letter tokens only; never splice unescaped condition text into HTML.
  const text=String(r.text).split(/([А-ЯЁа-яё]+)/u).map(token=>marked.has(token)?'<b class="gp-letter">'+token+'</b>':escapeHTML(token)).join('');
  return '<span class="gp-turn-line"><b class="gp-turn-role">'+(r.actor==='guesser'?'Отгадывает':'Загадывает')+' · </b>'+text+
- (r.alternative?.text?' <small>'+escapeHTML(r.alternative.text)+'</small>':'')+(full?' <small class="gp-criterion">'+escapeHTML(r.criterion)+(r.alternative?.criterion?' '+escapeHTML(r.alternative.criterion):'')+'</small>':'')+'</span>';
+ (r.alternative?.text&&!String(r.text).includes(r.alternative.text)?' <small>'+escapeHTML(r.alternative.text)+'</small>':'')+(full?' <small class="gp-criterion">'+escapeHTML(r.criterion)+(r.alternative?.criterion?' '+escapeHTML(r.alternative.criterion):'')+'</small>':'')+'</span>';
 }
 function gpBriefMarkup(c){
  const rules=gpConditions(c),op=rules.find(r=>r.mechanic==='opponent-letter'),waiting=!!op&&!op.params.selected,n=gpRoleNames(),guesser=rules.filter(r=>r.actor==='guesser');
@@ -221,7 +221,7 @@ function gpBriefMarkup(c){
  (op?'<p>Выбрана буква: <b class="gp-letter">'+escapeHTML(op.params.selected)+'</b>.</p>':'')+
  (guesser.length?'<p>Отгадывающий, прочитайте своё условие:</p>'+guesser.map(r=>gpRuleLine(r,true)).join(''):'')+
  '<p>Теперь передайте телефон: <b>'+escapeHTML(n.performer)+'</b>. Таймер ещё не идёт.</p>')+
- '</div><div class="ready-action-slot">'+(waiting?'':makeButton('Я загадываю · телефон у меня','gp-brief-done','button-primary'))+'</div>';
+ '</div><div class="ready-action-slot">'+(waiting?'':makeButton('Телефон у меня','gp-brief-done','button-primary'))+'</div>';
 }
 function gpBriefAction(action,c){
  const rule=gpConditions(c).find(r=>r.mechanic==='opponent-letter');

@@ -242,11 +242,32 @@ test('statistics: 10,000 matches retain lifetime totals, cap recent results, rej
 });
 test('statistics integration: real V5 settlement routes either recipient, full Blitz, and Secret methods',()=>{
  const {createSimulation}=require('../scripts/game-simulation.cjs');
- for(const mode of ['talk','secret','blitz'])for(const award of ['setter','guesser']){
-  const h=createSimulation();h.context.mode=mode;h.context.award=award;
+ for(const version of [2,3])for(const mode of ['talk','secret','blitz'])for(const award of ['setter','guesser']){
+  const h=createSimulation();h.context.mode=mode;h.context.award=award;h.context.version=version;
   h.eval(`chooseStartingTeam=()=>0;Object.assign(options,{modes:[mode],awardTo:award,finishType:'rounds',rounds:2,dice:false,complications:true,modifierChance:100});newGame();
-   roll();if(mode==='blitz')game.current.blitzCorrect=3;game.phase='judge';judge(true,false);
-   roll();if(mode==='blitz')game.current.blitzCorrect=2;game.phase='judge';judge(false);confirmReviewedResults();`);
+   if(version===2){
+    // Preserve the original real settlement-route fixture on its intended V2 rules.
+    game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;
+    roll();if(mode==='blitz')game.current.blitzCorrect=3;game.phase='judge';judge(true,false);
+    roll();if(mode==='blitz')game.current.blitzCorrect=2;game.phase='judge';judge(false);
+   }else{
+    // V3 adds public handover and legitimate unmodified rounds even at 100%; use the real controls.
+    for(let i=0;i<2;i++){
+     handleAction('roll');
+     if(gpBriefPending(game.current)){
+      if(game.current.conditions.some(c=>c.mechanic==='opponent-letter'&&!c.params.selected))handleAction('gp-letter-0');
+      handleAction('gp-brief-done');
+      if(gpBriefPending(game.current)||game.current.visible)throw Error('Incorrect public handoff');
+     }
+     handleAction('toggle-word');if(game.phase==='countdown')beginAutomaticRound();else handleAction('start-timer');
+     if(mode==='blitz'){
+      for(let j=0;j<(i===0?3:2);j++)handleAction('blitz-correct');
+      if(game.phase==='play')handleAction('finish-early');
+      handleAction(i===0?(allowsModifierResult()?'base':'yes'):'no');
+     }else handleAction(i===0?(allowsModifierResult()?'base-now':'correct-now'):'wrong-now');
+    }
+   }
+   confirmReviewedResults();`);
   assert.equal(h.eval('game.phase'),'results');assert.equal(h.eval('profileResultProblem'),null);
   const data=plain(h.eval('game')),archive=JSON.parse(h.storage.get('kvip-player-profiles:v1'));
   assert.equal(archive.recent.length,1);assert.deepEqual(archive.recent[0].scores,data.scores);

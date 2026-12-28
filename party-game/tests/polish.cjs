@@ -55,7 +55,8 @@ async function restoreClock(page){await page.evaluate(()=>{Date.now=window.__pol
        neon:getComputedStyle(document.documentElement).getPropertyValue('--kvip-electric').trim()};
    },expected);
    const homeArt=await art('home');
-   assert.ok(homeArt.bg.includes('bg-home.webp?v=4'),'Home artwork was not loaded');
+   assert.equal(homeArt.bg,'none','NEON home retains its matte backdrop');
+   assert.equal(await page.locator('#scene-home .gp-deck').evaluate(async img=>{await img.decode();return img.getAttribute('src')==='./assets/neon/home-deck.svg'&&img.naturalWidth>0;}),true,'Home artwork was not loaded');
    assert.equal(homeArt.neon,'#54e8ff');
    if(device.name==='phone')await capture(page,{path:'artifacts/quip-polish/phone-kvip-home.png'});
    await page.locator('#settings-menu').click();

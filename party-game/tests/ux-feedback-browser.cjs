@@ -1,4 +1,5 @@
 'use strict';
+// This fixed single-condition fixture is a historical V2 game, not a V3 game whose round was corrupted after selection.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{execFileSync}=require('node:child_process');
 const {chromium}=require('playwright-core'),{provisionProfiles}=require('./profile-fixtures.cjs');
 const URL=process.env.QUIP_TEST_URL||'http://127.0.0.1:8765/party-game/',base='0584e0df435782eec8a31d5f5040ac517d300315';
@@ -9,7 +10,7 @@ const same=(a,b)=>{for(const k of ['x','y','w','h'])assert.ok(Math.abs(a[k]-b[k]
 async function layoutFixture(page,{phase='play',mode='secret',modified=true}={}){
  await page.evaluate(({phase,mode,modified})=>{
   soundOn=false;window.__now=Date.now();Date.now=()=>window.__now;Math.random=()=>0;
-  Object.assign(options,{modes:[mode],difficulty:'easy',complications:modified,dice:false});newGame();game.dice=false;roll();game.dice=true;options.dice=true;
+  Object.assign(options,{modes:[mode],difficulty:'easy',complications:modified,dice:false});newGame();if(game.modifierSelectionVersion===3){game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;}game.dice=false;roll();game.dice=true;options.dice=true;
   const c=game.current,card=PARTY_CARDS.find(c=>c.type==='phrase'&&c.text.length>=34&&c.text.length<=48);
   c.word=card.text;c.cardId=card.id;c.visible=true;
   if(mode==='secret')c.methodId='sing';
@@ -41,7 +42,7 @@ function fits(g){
 async function start(page,difficulty='hard',mode='talk'){
  await page.evaluate(({difficulty,mode})=>{
   window.__now=Date.now();Date.now=()=>window.__now;soundOn=false;
-  Object.assign(options,{modes:[mode],difficulty,complications:false,dice:false});newGame();game.dice=false;roll();game.dice=true;options.dice=true;persist();render();
+  Object.assign(options,{modes:[mode],difficulty,complications:false,dice:false});newGame();if(game.modifierSelectionVersion===3){game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;}game.dice=false;roll();game.dice=true;options.dice=true;persist();render();
  },{difficulty,mode});
  await page.locator('.challenge-card').tap();
  if(difficulty==='easy')await page.locator('button[data-action="start-timer"]').click();
@@ -105,7 +106,7 @@ async function start(page,difficulty='hard',mode='talk'){
     await page.locator('#report-backdrop').waitFor({state:'visible'});assert.deepEqual(await state(page),held);assert.equal(await page.evaluate(()=>game.current.feedbackHold.remainingMs),remaining);
     await page.locator('#report-close').click();assert.ok(await page.evaluate(remaining=>Math.abs(game.current.deadline-Date.now()-remaining)<300,remaining));assert.equal(await page.evaluate(()=>game.history.length),0);assert.equal(await page.evaluate(()=>document.activeElement.dataset.feedback),'report');
     if(width===390){
-     await page.evaluate(()=>{window.__now=Date.now();Date.now=()=>window.__now;Object.assign(options,{modes:['talk'],difficulty:'hard',dice:false});newGame();game.dice=false;roll();game.dice=true;options.dice=true;persist()});
+     await page.evaluate(()=>{window.__now=Date.now();Date.now=()=>window.__now;Object.assign(options,{modes:['talk'],difficulty:'hard',dice:false});newGame();if(game.modifierSelectionVersion===3){game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;}game.dice=false;roll();game.dice=true;options.dice=true;persist()});
      await page.locator('.challenge-card').tap();await page.evaluate(()=>{stopTicking();window.__now=game.current.autoStartAt+1});
      assert.equal(await page.locator('#report-card').isVisible(),false);await page.evaluate(()=>tick());await page.locator('[data-feedback="report"]').tap();assert.equal(await page.evaluate(()=>game.current.feedbackHold.phase),'play');
      await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>document.activeElement.dataset.feedback),'report');

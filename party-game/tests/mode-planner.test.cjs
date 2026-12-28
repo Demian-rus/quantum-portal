@@ -43,12 +43,14 @@ test('TASK010 rewards come from the frozen rule table; Secret includes mandatory
  }
  const before=h.eval('JSON.stringify([QUIP_RULESETS,QUIP_MODE_CONFIGS,QUIP_PLANNER_VERSION])');
  for(const mode of ['talk','secret','blitz','approx']){
-  h.context.mode=mode;h.eval('options.modes=[mode];options.complications=false;newGame();roll()');
+  h.context.mode=mode;h.eval('options.modes=[mode];options.complications=false;newGame();game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;roll()');
   assert.equal(h.eval('game.current.modeId'),mode);
   if(mode==='secret')assert.equal(h.eval('Boolean(game.current.complication)&&game.current.points===3'),true);
   if(mode==='blitz')assert.equal(h.eval('game.current.blitzWords.length===3&&game.current.basePoints===2'),true);
   if(mode==='approx')assert.equal(h.eval('game.current.usesTimer||game.current.risk||Boolean(game.current.complication)'),false);
  }
+ h.eval('options.modes=["secret"];options.complications=false;newGame();roll()');
+ assert.equal(h.eval('game.modifierSelectionVersion===3&&game.current.conditions.length===0&&game.current.points===game.current.basePoints&&game.current.modifierPoints===0'),true);
  assert.equal(h.eval('JSON.stringify([QUIP_RULESETS,QUIP_MODE_CONFIGS,QUIP_PLANNER_VERSION])'),before);
 });
 test('TASK010 shared Approx is neutral while single Secret balances complete pairs without RNG',()=>{

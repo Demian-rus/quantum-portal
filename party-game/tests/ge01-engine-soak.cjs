@@ -15,6 +15,11 @@ for(const team of [false,true]){
   h.eval(`handleAction('roll');
   if(game.current.modeId==='approx'){handleAction('reveal-approx');handleAction('award-'+['a','b','both','none'][turn%4]);}
   else{
+   if(gpBriefPending(game.current)){
+    if(game.current.conditions.some(c=>c.mechanic==='opponent-letter'&&!c.params.selected))handleAction('gp-letter-0');
+    handleAction('gp-brief-done');
+    if(gpBriefPending(game.current)||game.current.visible)throw Error('Incorrect public handoff');
+   }
    handleAction('toggle-word');if(game.phase==='countdown')beginAutomaticRound();else handleAction('start-timer');
    if(game.current.modeId==='blitz'){if(turn%2===0)handleAction('blitz-skip');for(let j=0;j<(turn%5===0?2:3);j++)handleAction('blitz-correct');
     if(game.phase==='play')handleAction('finish-early');handleAction(turn%5===0?'no':'yes');}

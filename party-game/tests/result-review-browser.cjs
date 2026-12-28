@@ -1,11 +1,12 @@
 'use strict';
+// Retain the full historically approved single-condition review/restore suite on genuine V2 state. GAMEPLAY01 has its own V3 match and review checks.
 const assert=require('node:assert/strict'),fs=require('node:fs'),{chromium}=require('playwright-core');
 const {provisionProfiles}=require('./profile-fixtures.cjs');
 const URL=process.env.QUIP_TEST_URL||'http://127.0.0.1:8765/party-game/',folder='artifacts/quip-result-review';
 const snapshot=p=>p.evaluate(()=>({game:JSON.stringify(game),raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY),reports:localStorage.getItem(QUIP_CARD_REPORTS_KEY)}));
 async function start(page,mode='talk',difficulty='easy',modifier=true,awardTo='setter'){
  await page.evaluate(({mode,difficulty,modifier,awardTo})=>{
-  soundOn=false;chooseStartingTeam=()=>0;Object.assign(options,{modes:[mode],difficulty,awardTo,modifierChance:modifier?100:0,complications:modifier,dice:false,finishType:'rounds',rounds:8,riskRounds:false});newGame();game.dice=false;persist();
+  soundOn=false;chooseStartingTeam=()=>0;Object.assign(options,{modes:[mode],difficulty,awardTo,modifierChance:modifier?100:0,complications:modifier,dice:false,finishType:'rounds',rounds:8,riskRounds:false});newGame();if(game.modifierSelectionVersion===3){game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;}game.dice=false;persist();
  },{mode,difficulty,modifier,awardTo});
 }
 async function settle(page,result='yes'){
@@ -105,7 +106,7 @@ async function rectCheck(page,id){
    await ctx.setOffline(false);
    // 102 settled real tasks, long profile names and a bounded scrolling panel.
    await page.evaluate(()=>{
-    options.rounds=100;options.finishType='score';options.targetScore=100;newGame();game.dice=false;game.targetScore=10000;
+    options.rounds=100;options.finishType='score';options.targetScore=100;newGame();if(game.modifierSelectionVersion===3){game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;}game.dice=false;game.targetScore=10000;
     for(let i=0;i<102;i++){roll();revealApprox();awardApprox('none')}
     game.teams=['Очень длинное имя игрока','Ещё одно длинное имя'];delete game.profileMatch;delete game.matchId;
     for(const row of game.history){row.setter=game.teams[row.setterIndex];row.recipientNames=row.recipients.map(i=>game.teams[i]);}persist();

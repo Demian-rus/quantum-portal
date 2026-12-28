@@ -5,6 +5,61 @@
     "after": "9e2c25ab9a9ba20fd6343e7dcc707c067012925e05b0e1a2e5c63df38c4c4070"
   },
   {
+    "path": "party-game/assets/legacy-fonts/manrope-xn7gYHE41ni1AdIRggOxSuXd.woff2",
+    "before": null,
+    "after": "447c49583b1b735cc6f566151db1d24354cec41076c55dd98455cfbde9e806c1"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/manrope-xn7gYHE41ni1AdIRggSxSuXd.woff2",
+    "before": null,
+    "after": "e507c109c31789b33994646b457ee288639324516357250607c9b1398186e069"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/manrope-xn7gYHE41ni1AdIRggexSg.woff2",
+    "before": null,
+    "after": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/manrope-xn7gYHE41ni1AdIRggixSuXd.woff2",
+    "before": null,
+    "after": "dbf64d973b3987844df30992c93f47d24ac8935ee8c9b1e320942aeb1b367703"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/manrope-xn7gYHE41ni1AdIRggmxSuXd.woff2",
+    "before": null,
+    "after": "2f7335119075b2079f1d882530bbc18728461612bf90743203d73a74a48f4d9b"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/manrope-xn7gYHE41ni1AdIRggqxSuXd.woff2",
+    "before": null,
+    "after": "3c09135e88bbfcd848e99be137710afbb615a8d9a73c5c48e6cb0245a162af1d"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/unbounded-Yq6W-LOTXCb04q32xlpwtMZfrxE.woff2",
+    "before": null,
+    "after": "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/unbounded-Yq6W-LOTXCb04q32xlpwtcZfrxE.woff2",
+    "before": null,
+    "after": "845e1c9fe2e9a7bfbedfeb447fbeba4bc1b5ecd6246277910ccdaad35a7a532c"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/unbounded-Yq6W-LOTXCb04q32xlpwtsZfrxE.woff2",
+    "before": null,
+    "after": "f25c38d28da3d57b68419590e7165c382e99bab3548baf4a498af93f87d3e518"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/unbounded-Yq6W-LOTXCb04q32xlpwu8Zf.woff2",
+    "before": null,
+    "after": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6"
+  },
+  {
+    "path": "party-game/assets/legacy-fonts/unbounded-Yq6W-LOTXCb04q32xlpwv8ZfrxE.woff2",
+    "before": null,
+    "after": "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf"
+  },
+  {
     "path": "party-game/assets/neon/home-deck.svg",
     "before": null,
     "after": "7f0ceef9029704e8634a53e48a082a2a89b4c91b402057f1e7c73dd7cf027d58"
@@ -17,7 +72,7 @@
   {
     "path": "party-game/gameplay-art.css",
     "before": null,
-    "after": "5b78710947effafc3a26627f03cf1dc23be6eda99d4eefb18aded015a9c2dcee"
+    "after": "d67c7856c25491cc54b20e3e81da0d19750fc1fba0a46611ec42028a710fd2b2"
   },
   {
     "path": "party-game/gameplay-modifiers.css",
@@ -42,7 +97,12 @@
   {
     "path": "party-game/index.html",
     "before": "ad86f30b00e49ae075c1d0552465d0417428cb5072854f9e0f3761509d0a29a1",
-    "after": "22771dcd774b9e9d7313cff5984b2f378457fd1fdca78c1e65b1c0bae4877788"
+    "after": "d0f171bbd93c92c3dea1dc29f2d9a119cc56ea5684e47cd8d75ee8c53ac038c5"
+  },
+  {
+    "path": "party-game/legacy-fonts.css",
+    "before": null,
+    "after": "87a3cec19bd74624f507c3cece36445592d386bf49da2ebbff70c3699c965d81"
   },
   {
     "path": "party-game/menu-navigation.js",
@@ -62,7 +122,7 @@
   {
     "path": "party-game/precache-v129.json",
     "before": null,
-    "after": "7ac904a2e2475d4cddc32d55abb5f5bf36e71e158722487034230c0059134b6a"
+    "after": "00955a4c2fcbab38cacb528bcbb373c0bb01c6a44932d059cfdade88ae41f2ee"
   },
   {
     "path": "party-game/profile-views.js",
@@ -82,7 +142,7 @@
   {
     "path": "party-game/round-presentation.js",
     "before": "6384980c60d37a8efcc1aab5b02339c2120f50911e261c5709b5c6bbd80d3bee",
-    "after": "02a98ecfabd61944b00f74abc32ed4dc90d4ad454641b3a329632a512fc4d4c0"
+    "after": "c1a56513cfe039c184fc302557a46d3b6b3caeaa4b6cdf3bbddd6fd7698a23a2"
   },
   {
     "path": "party-game/round-selection.js",
@@ -132,7 +192,7 @@
   {
     "path": "party-game/sw.js",
     "before": "7abc9fc3de737f1d782bb4391f86759fa93b62f48a8d8ed5668cca690d2c1c83",
-    "after": "866d0d1dd0669b70f29828fd3baf6b4ecb28d283ff2d91841eef72e7c255adf0"
+    "after": "2f183f16f1472efbb9dcacc0341212878e78192872183cae56f9e3ad2b1aec71"
   },
   {
     "path": "party-game/team-controller.js",
@@ -152,6 +212,6 @@
   {
     "path": "party-game/timer-view.js",
     "before": "ce8e1cac5ac98c021422d050a4c9a851ec305ba684d50ba05d9c5d2b35776cc8",
-    "after": "5c84290a8537cbd49e1170ecf2216de154828290acec06e0718145b26f1cc7df"
+    "after": "30d9c91404210822ae2f4c5cea2f7ee25a5d61c92faeeff56a3d4ef5e1a90600"
   }
 ]
