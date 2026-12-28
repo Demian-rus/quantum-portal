@@ -2,7 +2,7 @@
 // The picker edits the v8 draft. Only an explicit wizard advance commits it.
 (()=>{
  if(typeof document.createElement!=='function')return;
- const api=QuipExpansion08,hol=api.packs.find(p=>p.id==='cx-new-year'),legacy=api.legacy;
+ const api=QuipExpansion09,hol=api.packs.find(p=>p.id==='cx-new-year'),legacy=api.legacy;
  const catalog=[...api.packs,...legacy.map(id=>getContentPack(latestContentPackSelection(id)))],all=new Map(catalog.map(p=>[p.id,p]));
  const store='kvip.collection-draft.v8',norm=s=>s.normalize('NFKC').toLowerCase().replace(/ё/g,'е').trim();
  const words=n=>n.toLocaleString('ru-RU')+' '+ruCountText(n,['задание','задания','заданий']).split(' ').at(-1),themes=n=>ruCountText(n,['тема','темы','тем']),esc=escapeHTML;
@@ -14,7 +14,7 @@
  function persistDraft(){try{localStorage.setItem(store,JSON.stringify({ids:[...selected],priority}));}catch{}}
  function draft(){return selected.size?api.compose([...selected],priority):null;}
  function totals(){const s=draft();return s?contentPackCount(s):0;}
- const card=document.createElement('button');card.type='button';card.id='new-year-game';card.className='game-type-choice collection-holiday';card.innerHTML='<span class="choice-number" aria-hidden="true"></span><strong>Новый год</strong><span class="choice-count">'+words(hol.unionSize)+'</span><span class="qn-description holiday-copy">Зимние традиции, забавы и угощения.</span><span class="choice-next" aria-hidden="true"></span>';card.onclick=()=>selectTheme(hol.id,2);$('thematic-game').before(card);
+ const card=document.createElement('button');card.type='button';card.id='new-year-game';card.className='game-type-choice collection-holiday';card.innerHTML='<span class="choice-number" aria-hidden="true"></span><strong>Новый год</strong><span class="choice-count">'+words(hol.unionSize)+'</span><span class="qn-description holiday-copy">Зимние традиции, забавы и угощения.</span><span class="choice-next" aria-hidden="true"></span>';card.onclick=()=>selectTheme(hol.id,hol.version);$('thematic-game').before(card);
  for(const [id,pic,description] of [['standard-game','hero-standard','Общий словарь и все игровые режимы.'],['new-year-game','hero-new-year',null],['thematic-game','hero-collections','Одна тема или смесь из нескольких.']]){
   const el=$(id),head=el.querySelector('.choice-number'),count=head.querySelector('.choice-count');
   if(count)el.insertBefore(count,el.querySelector('strong').nextSibling);

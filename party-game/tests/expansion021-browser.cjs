@@ -21,7 +21,7 @@ const sizes=[[320,568],[360,800],[390,844],[412,915],[430,932],[844,390]];
    await shoot('02-library');const search=p.locator('#collection-search');
    await search.fill('неттакогослованавсейземле');assert(await p.locator('#collection-empty').isVisible());await shoot('02a-empty-search');
    await search.fill('Новый год');await p.locator('[data-theme="cx-new-year"]').click();await search.fill('Кухня');await p.locator('[data-theme="cx-kitchen"]').click();
-   await shoot('02b-selected-search');await search.fill('');const expected=await p.evaluate(()=>QuipExpansion08.selectionInfo(QuipExpansion08.compose(['cx-new-year','cx-kitchen'])).union.size);assert((await p.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(expected)));
+   await shoot('02b-selected-search');await search.fill('');const expected=await p.evaluate(()=>QuipExpansion09.selectionInfo(QuipExpansion09.compose(['cx-new-year','cx-kitchen'])).union.size);assert((await p.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(expected)));
    // Only the visible UI is driven. Android/browser Back dismisses the top layer,
    // not the picker. Hiding every row with a filter must never lose membership.
    if(width===390){
@@ -47,7 +47,7 @@ const sizes=[[320,568],[360,800],[390,844],[412,915],[430,932],[844,390]];
    await p.locator('[data-wizard-step="4"]').click();assert((await p.locator('#wizard-summary').innerText()).includes('Новый год'));await shoot('04-newyear-summary');
    const start=Date.now();await team.click(p,'#start-game');await p.waitForFunction(()=>activeScene==='game');const startMs=Date.now()-start,matchId=await p.evaluate(()=>game.matchId);
    assert.equal(await p.evaluate(()=>game.contentPack.pack.id),'cx-new-year');await shoot('05-handoff');
-   for(let i=0;i<4;i++){await team.select(p);let id=await p.evaluate(()=>game.current.cardId);if(i===0){await team.click(p,'[data-action="toggle-word"]');await team.click(p,'[data-action="replace-word"]');const replacement=await p.evaluate(()=>game.current.cardId);assert.notEqual(replacement,id);id=replacement;}assert(await p.evaluate(id=>QUIP_EXPANSION_V8.collections.find(c=>c.id==='cx-new-year').ids.includes(id),id));
+   for(let i=0;i<4;i++){await team.select(p);let id=await p.evaluate(()=>game.current.cardId);if(i===0){await team.click(p,'[data-action="toggle-word"]');await team.click(p,'[data-action="replace-word"]');const replacement=await p.evaluate(()=>game.current.cardId);assert.notEqual(replacement,id);id=replacement;}assert(await p.evaluate(id=>QUIP_EXPANSION_V9.collections.find(c=>c.id==='cx-new-year').ids.includes(id),id));
     const box=()=>p.locator('.challenge-card').boundingBox();await settled(p);const hidden=await box();await team.click(p,'[data-action="toggle-word"]');await settled(p);assert.deepEqual(await box(),hidden,'card movement on reveal');
     if(i===0)await shoot('06-revealed');await team.click(p,'button[data-action="start-timer"]');await p.waitForFunction(()=>game.phase==='play');await settled(p);assert.deepEqual(await box(),hidden,'card movement on timer');
     if(i===0){await shoot('07-timer');await team.click(p,'#timer-pause-control');await team.click(p,'#exit-game');await p.reload();await team.click(p,'#continue-game');assert.equal(await p.evaluate(()=>game.current.cardId),id);assert.equal(await p.evaluate(()=>game.current.paused),true);await team.click(p,'#timer-pause-control');}
@@ -71,7 +71,7 @@ const sizes=[[320,568],[360,800],[390,844],[412,915],[430,932],[844,390]];
    await team.config(p,{mode,rounds:4,difficulty:'easy',complications:true,risk:true});await team.click(p,'#start-game');
    await p.waitForFunction(()=>activeScene==='game');assert.equal(await p.evaluate(()=>game.contentPack.pack.id),'cx-new-year');
    await team.select(p);const current=await p.evaluate(()=>({mode:game.current.modeId,ids:game.current.blitzCardIds||[game.current.cardId],word:game.current.word}));
-   assert.equal(current.mode,mode);assert(await p.evaluate(ids=>ids.every(id=>QUIP_EXPANSION_V8.collections.find(x=>x.id==='cx-new-year').ids.includes(id)),current.ids));
+   assert.equal(current.mode,mode);assert(await p.evaluate(ids=>ids.every(id=>QUIP_EXPANSION_V9.collections.find(x=>x.id==='cx-new-year').ids.includes(id)),current.ids));
    assert(!(await p.locator('#play-content').innerText()).includes(current.word),'first handoff showed the hidden word');await settled(p);await p.screenshot({path:path.join(dir,width+'x'+height+'-team-'+mode+'-hidden.png')});
    await team.begin(p);await settled(p);await p.screenshot({path:path.join(dir,width+'x'+height+'-team-'+mode+'-round.png')});await team.click(p,'#timer-pause-control');const saved=await team.raw(p);await team.click(p,'#exit-game');await p.reload();await team.click(p,'#continue-teams');assert.equal(await team.raw(p),saved);assert(await p.evaluate(()=>game.current.paused));
    if(mode==='secret'){await settled(p);assert.equal(await p.locator('.challenge-card').getAttribute('aria-pressed'),'false');assert(!(await p.locator('.challenge-card').innerText()).includes(current.word));await p.screenshot({path:path.join(dir,width+'x'+height+'-team-secret-return.png')});}

@@ -11,11 +11,11 @@
   <style>html[data-quip-hold] body{visibility:hidden!important}</style>
   <script>
   (()=>{
-    // Only the active v130 worker stamps a navigation served from its complete
+    // Only the active v131 worker stamps a navigation served from its complete
     // immutable generation. A fresh, uncontrolled visit retains normal loading.
     const owner=navigator.serviceWorker?.controller;
     if(!owner||new URL(owner.scriptURL).pathname!==new URL('./sw.js',location.href).pathname||
-       document.documentElement.dataset.quipBundle==='130')return;
+       document.documentElement.dataset.quipBundle==='131')return;
     document.documentElement.dataset.quipHold='1';
     // Parser-inert: no candidate CSS or app scripts may run on this path.
     document.write('<template id="quip-release-pending">');
@@ -43,6 +43,7 @@
       // Exact published generations, newest first. Never trust a mixed cache or
       // fall back to an arbitrary or unknown set of scripts.
       const priorReleases=[
+        {name:'kvip-pwa-v130-20261228-modifier-cards-01',version:'130',shell:'583b9030937405b26a3974552d1a9e34df5fbde70a796dc602a7efc8e98b17cb',assets:'db5f0a9aac1e1fb7c392d1a7be7cf3d3ec2a6660ad491d55da195702fcafadd1'},
         {name:'kvip-pwa-v129-20261228-gameplay-01-neon',version:'129',shell:'ed8eba0eafa0d26e80230d0dd8f76c034369b870f484a3bd15aa7b230f99a48f',assets:'537b4dd16526ec74d29a0c370e6f26466656effafb6770c6314a51deeef69269'},
         {name:'kvip-pwa-v128-20261227-design-01-neon',version:'128',shell:'ad86f30b00e49ae075c1d0552465d0417428cb5072854f9e0f3761509d0a29a1',assets:'0030579caa18ce625158810983ba7cc9de85d58bc505dfe82564605e0ae0d2fe'},
         {name:'kvip-pwa-v127-20261227-content-expansion-02-1',version:'127',shell:'f366ba9b4f18488084c0d10225daf3caa3abd37e04867382e8651d22aa6774af',assets:'c3b260622d83331065377a3aef8ac17c02346de188bd8cb755665aa534b7ccc2'},
@@ -182,6 +183,8 @@
   <script src="./legacy-word-members-v8.js?v=1" defer></script>
   <script src="./catalog-expansion-v8.js?v=1" defer></script>
   <script src="./editorial-release-v8.js?v=1" defer></script>
+  <script src="./catalog-expansion-v9.js?v=1" defer></script>
+  <script src="./editorial-release-v9.js?v=1" defer></script>
   <script src="./app.js?v=74" defer></script>
   <script src="./setup-wizard.js?v=17" defer></script>
   <script src="./team-format.js?v=3" defer></script>
@@ -190,8 +193,8 @@
   <script src="./team-controller.js?v=23" defer></script>
   <script src="./device-dictionary-sync.js?v=1" defer></script>
   <script src="./device-dictionary-view.js?v=1" defer></script>
-  <script src="./collections-v8-ui.js?v=2" defer></script>
-  <script src="./neon-wizard.js?v=2" defer></script>
+  <script src="./collections-v8-ui.js?v=3" defer></script>
+  <script src="./neon-wizard.js?v=3" defer></script>
   <!-- End parser quarantine; ignored outside the legacy transition. -->
   </template>
 </head>

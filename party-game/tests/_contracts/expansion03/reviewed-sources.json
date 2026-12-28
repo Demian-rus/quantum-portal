@@ -1,0 +1,47 @@
+[
+  {
+    "path": "party-game/catalog-expansion-v9.js",
+    "before": null,
+    "after": "7549e733303b2e1248dffb77ee16812b4c085eda53af7f396ec01580d4746179"
+  },
+  {
+    "path": "party-game/collections-v8-ui.js",
+    "before": "bb080f59dba945a8b488c1cc008b117038b75cc0078f47bd4190ccbbf7acd6aa",
+    "after": "552052d6d14db6c59201f6a3cef87ffdf186119ffb4d099add67548827bb3bfb"
+  },
+  {
+    "path": "party-game/content/expansion03/baseline-runtime.json",
+    "before": null,
+    "after": "cb32ead3e47abf8d390e8c2a28c330de5edb3f1831380b76b0ac0cd82f21705e"
+  },
+  {
+    "path": "party-game/content/expansion03/reviewed-source.json",
+    "before": null,
+    "after": "55e10140c7d21767c9f0454d3e2ca7a42496373060f71570bade9234ba7b198f"
+  },
+  {
+    "path": "party-game/editorial-release-v9.js",
+    "before": null,
+    "after": "874a20ef4aa1afa90542699a65bbc6d589ce1986407169445bdf716fa3fb5597"
+  },
+  {
+    "path": "party-game/index.html",
+    "before": "583b9030937405b26a3974552d1a9e34df5fbde70a796dc602a7efc8e98b17cb",
+    "after": "1247fcac1fa8cffd8e96848e3f1fb8f9f8851e9f391fc21d38843e6ae8873546"
+  },
+  {
+    "path": "party-game/neon-wizard.js",
+    "before": "b57fd626e9b4c32483f323857af334f5f932c9129eec2c7fdb02f7004a10d67e",
+    "after": "3fe75657fccd9d7346a262d257ae929a32b579c38a954450be3d1f549c7c4011"
+  },
+  {
+    "path": "party-game/precache-v131.json",
+    "before": null,
+    "after": "123bad0fe33cc93b172b686cbf4bd1216d300a51b3c63d6ac01797391a2fabbc"
+  },
+  {
+    "path": "party-game/sw.js",
+    "before": "806f0291e53451f0762ea2208fc63a04760921d8a7044c0e4a3e7d7c4c65a527",
+    "after": "11021ca285e6b86846b7195f3a5fb30cd2c1e380f508357694d6eb104a1ff569"
+  }
+]

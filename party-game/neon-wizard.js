@@ -38,12 +38,12 @@
   // Content changes originate in the game and can include arbitrary owner text.
   // Never parse names with separators or trust profile text as markup.
   let pack;try{pack=getContentPack(options.contentPack)}catch{}
-  const info=QuipExpansion08.selectionInfo(options.contentPack),ids=info?.ids||[],general=options.contentPack.id==='general',winter=options.contentPack.id==='cx-new-year',mixed=ids.length>1;
+  const info=QuipExpansion09.selectionInfo(options.contentPack),ids=info?.ids||[],general=options.contentPack.id==='general',winter=options.contentPack.id==='cx-new-year',mixed=ids.length>1;
   let amount=info?.union?.size;if(!Number.isFinite(amount)&&general){const label=$id('standard-content-count')?.textContent||'';if(/\d/.test(label))amount=Number(label.replace(/\D/g,''));}if(!Number.isFinite(amount)&&pack&&!general)amount=contentPackCount(pack);
   const art=general?'hero-standard':winter?'hero-new-year':mixed?'hero-collections':ids[0]||options.contentPack.id;
   const sourceName=mixed?'Смесь '+ids.length+' '+plural(ids.length,'темы','тем','тем'):(pack?.name||'Набор недоступен');
   const latest=source.querySelector('dd');source.className='qn-source-summary'+(winter?' qn-s-ice':'');
-  const labels=ids.map(id=>QuipExpansion08.name(id)),members=mixed?(labels.length>3?'<details class="qn-mix-members"><summary>Состав: '+labels.length+' '+plural(labels.length,'тема','темы','тем')+'</summary><span>'+labels.map(q).join(' · ')+'</span></details>':'<small class="qn-members">'+labels.map(q).join(' · ')+'</small>'):'';
+  const labels=ids.map(id=>QuipExpansion09.name(id)),members=mixed?(labels.length>3?'<details class="qn-mix-members"><summary>Состав: '+labels.length+' '+plural(labels.length,'тема','темы','тем')+'</summary><span>'+labels.map(q).join(' · ')+'</span></details>':'<small class="qn-members">'+labels.map(q).join(' · ')+'</small>'):'';
   const keepOpened=latest.querySelector('details')?.open,sourceHTML='<div class="qn-pack-head">'+icon(art,'qn-pack-art')+'<span><small>Источник заданий</small><b>'+q(sourceName)+'</b>'+(Number.isFinite(amount)?'<em>'+unique(amount)+'</em>':'')+'</span></div>'+members;
   latest.innerHTML=sourceHTML;if(keepOpened&&latest.querySelector('details'))latest.querySelector('details').open=true;
   const priority=k.get('Основная тема');source.classList.toggle('qn-has-priority',Boolean(priority));if(priority){priority.className='qn-priority-summary';}
