@@ -34,7 +34,7 @@ async function go(p,selector,team){
     const mode=await p.evaluate(()=>game.current.modeId),success=i%5!==0;
     if(mode==='approx'){await go(p,'[data-action="reveal-approx"]',team);await go(p,'[data-action="award-'+['a','b','both','none'][i%4]+'"]',team);}
     else{
-     await go(p,'[data-action="toggle-word"]',team);await go(p,'button[data-action="start-timer"]',team);
+     if(team)await p.evaluate(()=>QuipTeams.whenIdle());await require('./team-game-browser.cjs').preparePrivateTask(p);await go(p,'[data-action="toggle-word"]',team);await go(p,'button[data-action="start-timer"]',team);
      if(mode==='blitz'){
       for(let j=0;j<(success?3:2);j++){if(j)await p.waitForTimeout(260);await go(p,'[data-action="blitz-correct"]',team);}
       if(!success)await go(p,'[data-action="finish-early"]',team);

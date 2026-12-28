@@ -152,7 +152,7 @@ module.exports=async function frequencyUI(browser,url){
    await frequency(page,100);await setupPlayers(page);
    await page.evaluate(()=>{soundOn=false;options.modes=['talk'];options.dice=false;chooseStartingTeam=()=>0;Math.random=()=>.9999});
    await startFromSetup(page);await page.locator('[data-action="roll"]').click();
-   assert.equal(await page.evaluate(()=>game.modifierChance),100);assert.equal(await page.evaluate(()=>game.modifierSelectionVersion),2);assert.ok(await page.evaluate(()=>game.current.complication));
+   assert.equal(await page.evaluate(()=>game.modifierChance),100);assert.equal(await page.evaluate(()=>game.modifierSelectionVersion),3);assert.ok(await page.evaluate(()=>game.current.complication));
    await page.evaluate(()=>{game.dice=true;options.dice=true;persist()});
    const snapshot=await page.evaluate(()=>({game:JSON.stringify(game),round:JSON.stringify(game.current),recent:JSON.stringify(game.modifierRecent)}));
    await page.locator('#exit-game').click();await openSetup(page);await advanced(page);await frequency(page,20);await checkbox.uncheck();await setupPlayers(page);
@@ -162,9 +162,9 @@ module.exports=async function frequencyUI(browser,url){
    assert.equal(await page.evaluate(()=>JSON.stringify(game.current)),snapshot.round);assert.equal(await page.evaluate(()=>JSON.stringify(game.modifierRecent)),snapshot.recent);assert.equal(await page.evaluate(()=>game.modifierChance),100);
    await page.locator('[data-action="toggle-word"]').click();await page.locator('button[data-action="start-timer"]').click();await page.locator('[data-action="base-now"]').click();
    assert.deepEqual(await page.evaluate(()=>game.scores),[1,0]);
-   // The special modes keep their conditions even offline and with opposite flags.
+   // V3 never schedules a condition for Secret when disabled, even offline.
    await page.evaluate(()=>{options.modes=['secret'];options.complications=false;options.modifierChance=10;options.dice=false;newGame();roll()});
-   assert.ok(await page.evaluate(()=>game.current.complication));
+   assert.deepEqual(await page.evaluate(()=>[game.current.conditions,game.current.modifierPoints,game.current.complication]),[[],0,'']);
    await page.evaluate(()=>{options.modes=['approx'];options.complications=true;options.modifierChance=100;newGame();roll()});
    assert.equal(await page.evaluate(()=>game.current.complication),'');assert.equal(await page.evaluate(()=>game.current.usesTimer),false);
    assert.deepEqual(errors,[]);console.log('task007c frequency PASS',device.name);

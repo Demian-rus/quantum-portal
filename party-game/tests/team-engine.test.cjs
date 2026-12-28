@@ -5,7 +5,8 @@ function install(h){for(const file of ['team-format.js','team-engine.js'])if(h.e
 const plain=v=>JSON.parse(JSON.stringify(v));
 function start(settings={},bits=[0,0,0],seed=71){
  const h=install(createSimulation(seed)),legacy=new Map(h.storage);h.context.settings=settings;let draws=0;h.context.openingRandom=()=>bits[draws++] ? .75 : .25;
- h.eval(`var teamRecord=QuipTeamsEngine.createRecord({...options,finishType:'rounds',rounds:12,difficulty:'easy',modes:['talk'],complications:false,riskRounds:false,...settings},[['ДС','ПА'],['Мама','Папа']],{id:'engine-fixture-match-0001',random:openingRandom});
+ h.eval(`function openFixtureRound(){const c=game.current;if(gpBriefPending(c)){if(c.conditions.some(x=>x.mechanic==='opponent-letter'&&!x.params.selected))gpBriefAction('gp-letter-0',c);gpBriefAction('gp-brief-done',c);if(gpBriefPending(c)||c.visible)throw Error('Briefing leaked or failed');}toggleWord();}
+ var teamRecord=QuipTeamsEngine.createRecord({...options,finishType:'rounds',rounds:12,difficulty:'easy',modes:['talk'],complications:false,riskRounds:false,...settings},[['ДС','ПА'],['Мама','Папа']],{id:'engine-fixture-match-0001',random:openingRandom});
  game=teamRecord.game;options=teamRecord.options;taskMemory=teamRecord.taskMemory;game.dice=false;
  // The pure-engine suite injects a staging sink. Real durable actions are tested
  // separately through the browser controller and native HTTP/SW/localStorage.
@@ -16,8 +17,8 @@ function start(settings={},bits=[0,0,0],seed=71){
 function check(h){assert.equal(h.eval('QuipTeamsEngine.validateRecord({...teamRecord,game,taskMemory})'),true);assert.deepEqual(h.storage,h.legacy,'team mechanics cannot write duel/profile/backup keys');}
 function answer(h,{success=true,modifier=true,shared='none'}={}){
  h.context.result={success,modifier,shared};h.eval(`roll();if(game.current.modeId==='approx'){revealApprox();awardApprox(result.shared)}else if(game.current.modeId==='blitz'){
- toggleWord();startTimer();if(game.phase==='countdown')beginAutomaticRound();for(let i=0;i<(result.success?3:2);i++)advanceBlitz(true);if(game.phase==='play')finishTimer('early');judge(result.success,result.modifier);
- }else{toggleWord();startTimer();if(game.phase==='countdown')beginAutomaticRound();recordAnswer(result.success,result.modifier)}`);check(h);
+ openFixtureRound();startTimer();if(game.phase==='countdown')beginAutomaticRound();for(let i=0;i<(result.success?3:2);i++)advanceBlitz(true);if(game.phase==='play')finishTimer('early');judge(result.success,result.modifier);
+ }else{openFixtureRound();startTimer();if(game.phase==='countdown')beginAutomaticRound();recordAnswer(result.success,result.modifier)}`);check(h);
 }
 test('real task selection and settlement: all eight starts, 4/8/12 turns, team/partner rotation and no duel writes',()=>{
  for(const first of [0,1])for(const a of [0,1])for(const b of [0,1])for(const turns of [4,8,12]){
@@ -37,8 +38,8 @@ test('all eight real modes: native rewards, required modifiers, three-word Blitz
    assert.equal(h.eval('game.current.usesTimer'),false);h.eval('revealApprox();awardApprox("both")');assert.deepEqual(plain(h.eval('game.scores')),[1,1]);
   }else{
    assert.equal(h.eval('game.current.complication.length>0'),true,mode+'/'+difficulty);
-   if(mode==='blitz'){assert.equal(h.eval('game.current.blitzWords.length'),3);assert.equal(h.eval('game.current.basePoints'),2);h.eval('toggleWord();if(game.phase==="task")startTimer();if(game.phase==="countdown")beginAutomaticRound();advanceBlitz(true);advanceBlitz(false);advanceBlitz(true);advanceBlitz(true);judge(true)');}
-   else h.eval('toggleWord();if(game.phase==="task")startTimer();if(game.phase==="countdown")beginAutomaticRound();recordAnswer(true)');
+   if(mode==='blitz'){assert.equal(h.eval('game.current.blitzWords.length'),3);assert.equal(h.eval('game.current.basePoints'),2);h.eval('openFixtureRound();if(game.phase==="task")startTimer();if(game.phase==="countdown")beginAutomaticRound();advanceBlitz(true);advanceBlitz(false);advanceBlitz(true);advanceBlitz(true);judge(true)');}
+   else h.eval('openFixtureRound();if(game.phase==="task")startTimer();if(game.phase==="countdown")beginAutomaticRound();recordAnswer(true)');
    assert.deepEqual(plain(h.eval('game.scores')),[0,h.eval('getModeConfig("'+mode+'").basePoints+1')]);
   }
   check(h);
@@ -46,7 +47,7 @@ test('all eight real modes: native rewards, required modifiers, three-word Blitz
 });
 test('team guesser conditions are supported without awarding the opposing team, and base-only outcome is replayable',()=>{
  const h=start({modes:['yesno'],complications:true,modifierChance:100,rounds:4});h.eval('roll()');assert.equal(h.eval('QUIP_MODIFIERS_V2.find(m=>m.id===game.current.complicationId).actor'),'guesser');
- h.eval('toggleWord();startTimer();recordAnswer(true,false)');assert.deepEqual(plain(h.eval('game.scores')),[2,0]);assert.equal(h.eval('game.history[0].outcome'),'base-only');check(h);
+ h.eval('openFixtureRound();startTimer();recordAnswer(true,false)');assert.deepEqual(plain(h.eval('game.scores')),[2,0]);assert.equal(h.eval('game.history[0].outcome'),'base-only');check(h);
 });
 test('risk uses real balanced planner and never subtracts points from the other team',()=>{
  const h=start({rounds:12,complications:true,modifierChance:100,riskRounds:true});
@@ -54,7 +55,7 @@ test('risk uses real balanced planner and never subtracts points from the other 
  assert.deepEqual(plain(h.eval('game.scores')),[Math.max(0,before[0]-2),before[1]]);check(h);
 });
 test('historical correction replays real team deltas and retains selected task/roles/planners without RNG',()=>{
- const h=start({rounds:8});for(let i=0;i<4;i++)answer(h);h.eval('roll();toggleWord();startTimer();pauseTimer()');
+ const h=start({rounds:8});for(let i=0;i<4;i++)answer(h);h.eval('roll();openFixtureRound();startTimer();pauseTimer()');
  const selected=h.eval('JSON.stringify([game.current,game.riskPlannerState,game.modePlannerState,game.plannerState])');
  h.eval(`Math.random=()=>{throw Error('Review RNG')};var next=reviewCopy(game);next.history[0]=changeReviewedOutcome(next.history[0],'failed');var out=replayResultHistory(next);next.history=out.history;next.scores=out.scores;next.tiebreak=out.tiebreak;next.reviewRevision++;commitReviewState(next)`);
  assert.deepEqual(plain(h.eval('game.scores')),[1,2]);assert.equal(h.eval('JSON.stringify([game.current,game.riskPlannerState,game.modePlannerState,game.plannerState])'),selected);check(h);
@@ -70,7 +71,7 @@ test('unreachable reply and round-count winner retain current finish policy',()=
  const rounds=start({rounds:4});for(let i=0;i<4;i++)answer(rounds,{success:i!==1});rounds.eval('confirmReviewedResults()');assert.deepEqual(plain(rounds.eval('game.scores')),[2,1]);assert.equal(rounds.eval('game.phase'),'results');check(rounds);
 });
 test('serialized active timer, exact snapshot, header and deterministic role restoration require no RNG',()=>{
- const h=start({modes:['secret'],difficulty:'easy',complications:true,modifierChance:100});answer(h);h.eval('roll();toggleWord();startTimer();pauseTimer()');check(h);
+ const h=start({modes:['secret'],difficulty:'easy',complications:true,modifierChance:100});answer(h);h.eval('roll();openFixtureRound();startTimer();pauseTimer()');check(h);
  const raw=h.eval('JSON.stringify({...teamRecord,game,taskMemory})'),next=install(createSimulation(902));next.context.raw=raw;
  next.eval('Math.random=()=>{throw Error("Restore RNG")};var restored=JSON.parse(raw);QuipTeamsEngine.validateRecord(restored);game=restored.game;taskMemory=restored.taskMemory;options=restored.options;render()');assert.equal(next.eval('JSON.stringify(game)'),h.eval('JSON.stringify(game)'));assert.deepEqual(plain(next.eval('QuipTeamsEngine.roles(game)')),plain(h.eval('QuipTeamsEngine.roles(game)')));
 });

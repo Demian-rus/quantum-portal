@@ -2,10 +2,15 @@
 let profilePanelTarget=0,profilePanelMode='list',profilePanelColor='coral',profilePanelFocus=null,profileCreating=false;
 function profileDot(color){return '<span class="profile-dot" style="--profile-color:'+QUIP_PROFILE_COLORS[color]+'" aria-hidden="true"></span>';}
 function profileLabel(profile){return profile?profileDot(profile.color)+'<span>'+escapeHTML(profile.name)+'</span>':'<span>ВЫБРАТЬ ПРОФИЛЬ</span>';}
+// One native participant button owns its small label, colour/name and focus.
+function participantRow(profile,id,number){
+ const dot=profile?profileDot(profile.color):'<span class="profile-dot gp-dot-empty" aria-hidden="true"></span>';
+ return '<small id="'+id+'-label">Игрок '+number+'</small>'+dot+'<span class="gp-profile-name" id="'+id+'-name">'+(profile?escapeHTML(profile.name):'ВЫБРАТЬ ПРОФИЛЬ')+'</span><span class="profile-chevron" aria-hidden="true">›</span>';
+}
 function renderProfileSelectors(){
   for(const [i,id] of ['team-a','team-b'].entries()){
     const profile=profileStore?.profiles.find(p=>p.id===selectedProfileIds[i]);
-    $(id).innerHTML=profileLabel(profile)+'<span class="profile-chevron" aria-hidden="true">⌄</span>';
+    $(id).innerHTML=participantRow(profile,id,i+1);
   }
   $('setup-profile-notice').textContent=profileStoreProblem||(selectedPlayerProfiles()?'':'Выберите два разных профиля, чтобы начать партию.');
 }

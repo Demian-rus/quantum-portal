@@ -90,7 +90,7 @@ function scoreReplyReachable(match){
       return rewardForRound(match,id,difficulty,false)>=gap;
     }
     const modifier=rules.version>=4&&config.usesModifiers&&
-      (id==='secret'||match.complications&&match.modifierChance>0);
+      (match.modifierSelectionVersion===3?gameplayModifiersEnabled(match)&&(id==='secret'||match.modifierChance>0):id==='secret'||match.complications&&match.modifierChance>0);
     const reward=rewardForRound(match,id,difficulty,modifier);
     if(recipient===laggard&&reward>=gap)return true;
     // The next recipient can be the leader under guesser-scoring.

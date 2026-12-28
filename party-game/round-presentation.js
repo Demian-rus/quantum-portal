@@ -196,7 +196,54 @@ function displayedRoundCondition(c){
  const alias=c?.modifierVersion===2?CONDITION_PRESENTATION[c.complicationId]:null;
  return alias&&alias.sources.includes(c.complication)?alias.short:c?.complication||'';
 }
+function gpConditions(c){return c?.modifierVersion===3&&Array.isArray(c.conditions)?c.conditions:[];}
+function gpBriefPending(c){return !!c&&!c.ruleBriefed&&gpConditions(c).some(r=>r.actor==='guesser'||r.mechanic==='opponent-letter');}
+function gpRoleNames(){
+ if(game.teamFormat?.format==='teams-2x2'){
+  const r=QuipTeamFormat.roles(game.teamFormat,game.roundIndex);
+  return {performer:r.setterName,guesser:r.guesserName,rivals:game.teamFormat.teams[1-r.teamIndex].name};
+ }
+ return {performer:currentTeam(),guesser:guessingTeam(),rivals:''};
+}
+function gpRuleLine(r,full=false){
+ const marked=new Set([...(r.params?.letters||[]),r.params?.selected].filter(v=>typeof v==='string'&&/^[А-ЯЁ]$/u.test(v)));
+ // Separate letter tokens only; never splice unescaped condition text into HTML.
+ const text=String(r.text).split(/([А-ЯЁа-яё]+)/u).map(token=>marked.has(token)?'<b class="gp-letter">'+token+'</b>':escapeHTML(token)).join('');
+ return '<span class="gp-turn-line"><b class="gp-turn-role">'+(r.actor==='guesser'?'Отгадывает':'Загадывает')+' · </b>'+text+
+ (r.alternative?.text?' <small>'+escapeHTML(r.alternative.text)+'</small>':'')+(full?' <small class="gp-criterion">'+escapeHTML(r.criterion)+(r.alternative?.criterion?' '+escapeHTML(r.alternative.criterion):'')+'</small>':'')+'</span>';
+}
+function gpBriefMarkup(c){
+ const rules=gpConditions(c),op=rules.find(r=>r.mechanic==='opponent-letter'),waiting=!!op&&!op.params.selected,n=gpRoleNames(),guesser=rules.filter(r=>r.actor==='guesser');
+ const who=waiting?n.rivals:guesser.length?n.guesser:n.performer;
+ return '<div class="ready-content gp-brief-content" tabindex="0" role="region" aria-label="Передача без ответа"><span class="game-eyebrow">ПЕРЕДАЧА ТЕЛЕФОНА · БЕЗ ОТВЕТА</span>'+
+ '<h2 class="gp-handoff-name">'+escapeHTML(who)+'</h2>'+
+ (waiting?'<p>Соперники, выберите одну букву. Её нельзя будет использовать в начале слов подсказки.</p><div class="gp-brief-letters">'+op.params.choices.map((l,i)=>makeButton(escapeHTML(l),'gp-letter-'+i)).join('')+'</div>'+makeButton('Выбрать случайно','gp-letter-random'):
+ (op?'<p>Выбрана буква: <b class="gp-letter">'+escapeHTML(op.params.selected)+'</b>.</p>':'')+
+ (guesser.length?'<p>Отгадывающий, прочитайте своё условие:</p>'+guesser.map(r=>gpRuleLine(r,true)).join(''):'')+
+ '<p>Теперь передайте телефон: <b>'+escapeHTML(n.performer)+'</b>. Таймер ещё не идёт.</p>')+
+ '</div><div class="ready-action-slot">'+(waiting?'':makeButton('Я загадываю · телефон у меня','gp-brief-done','button-primary'))+'</div>';
+}
+function gpBriefAction(action,c){
+ const rule=gpConditions(c).find(r=>r.mechanic==='opponent-letter');
+ if(/^gp-letter-(?:[012]|random)$/.test(action)&&rule&&!rule.params.selected){
+  const suffix=action.slice(10),choices=rule.params.choices,letter=suffix==='random'?randomOne(choices):choices[Number(suffix)];
+  if(!QuipGameplayModifiers.chooseLetter(c,letter))return;
+ }else if(action==='gp-brief-done'&&(!rule||rule.params.selected)){c.ruleBriefed=true;c.visible=false;}
+ else return;
+ persist();sfx('button');render();
+}
+function gpDynamicHint(c,remaining,phase){
+ return c?.modifierVersion===3&&c.modeId==='blitz'&&typeof QuipGameplayModes!=='undefined'?QuipGameplayModes.blitzHint(c,remaining,phase)||'':'';
+}
+
 function roundConditionMarkup(){
+  const c=game.current,rules=gpConditions(c);
+  if(rules.length){
+   const hint=gpDynamicHint(c,c.seconds*1000,game.phase),beforeStart=game.phase==='task';
+   return '<div class="round-condition gp-condition-lines" tabindex="0" role="region" aria-label="Условия хода">'+rules.map(r=>gpRuleLine(r)).join('')+
+    (hint?'<p id="gp-blitz-hint" class="gp-blitz-hint" aria-live="polite">'+escapeHTML(hint)+'</p>':'')+
+    (beforeStart?'<details class="gp-rules-detail"><summary>Как проверить</summary>'+rules.map(r=>'<p>'+escapeHTML(r.criterion)+(r.alternative?.criterion?' '+escapeHTML(r.alternative.criterion):'')+'</p>').join('')+'</details>':'')+'</div>';
+  }
   const condition=displayedRoundCondition(game.current);
   return condition?'<div class="round-condition" tabindex="0" role="region" aria-label="Усложнение" title="'+escapeHTML(condition)+'"><strong>УСЛОЖНЕНИЕ: '+escapeHTML(condition)+'</strong></div>':'';
 }
@@ -215,7 +262,7 @@ function focusTaskCard(){
   $('play-content').querySelector('.challenge-card[data-action="toggle-word"]')?.focus({preventScroll:true});
 }
 function taskMarkup(hidden) {
-  hidden=hidden||taskIsCovered()||document.hidden===true;
+  hidden=hidden||gpBriefPending(game.current)||taskIsCovered()||document.hidden===true;
   const word=displayPrompt(game.current.word);
   const wordLength=game.current.word.length;
   const lengthStyle=wordLength>45?' challenge-word--very-long':wordLength>23?' challenge-word--long':'';
@@ -257,11 +304,11 @@ function allowsModifierResult(){
  return ruleSetForGame(game).splitModifierOutcome===true&&Boolean(game.current?.complication);
 }
 function resultControls(duringPlay=false){
- const modified=allowsModifierResult();
+ const modified=allowsModifierResult(),rules=gpConditions(game.current);
  const option=(icon,action,label,variant)=>'<div class="judgement-option">'+iconButton(icon,action,label,variant+' prominent')+'<span>'+label+'</span></div>';
  return '<div class="three-answer-actions verdict-actions'+(duringPlay?'':' judgement-grid')+'">'+
   option('x',duringPlay?'wrong-now':'no','НЕ УГАДАЛИ','danger')+
-  (modified?option('check-minus',duringPlay?'base-now':'base','БЕЗ УСЛОЖНЕНИЯ','partial'):
+  (modified?option('check-minus',duringPlay?'base-now':'base',rules.length?'ТОЛЬКО ОТВЕТ':'БЕЗ УСЛОЖНЕНИЯ','partial'):
    '<span aria-hidden="true"></span>')+
-  option('check',duringPlay?'correct-now':'yes',modified?'ВЫПОЛНИЛИ':'УГАДАЛИ','success')+'</div>';
+  option('check',duringPlay?'correct-now':'yes',rules.length===2?'ОТВЕТ И ОБА УСЛОВИЯ':rules.length?'ОТВЕТ И УСЛОВИЕ':modified?'ВЫПОЛНИЛИ':'УГАДАЛИ','success')+'</div>';
 }

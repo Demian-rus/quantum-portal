@@ -65,11 +65,27 @@ function editorialAvailability(selection,settings,mode,level,method=null){
  const count=editorialPoolCounts.get(pool);
  return {available:count>=minimum,count,minimum,reason:count>=minimum?'':getModeConfig(mode).title+': доступно '+count+', нужно '+minimum+'. Измените сложность, категории или тему.'};
 }
+// All legacy physical pack declarations and their evaluator remain byte-for-byte unchanged.
+// In V3, task eligibility (not compulsory modifier availability) limits the Secret method.
+function gameplayUsesV3ModifierSettings(s){return s.modifierSelectionVersion===3||s.modifierSelectionVersion==null&&s.modifierSettings!=null;}
+const secretMethodsBeforeGameplay01=secretMethodsForPack;
+secretMethodsForPack=function(selection,settings,registry=QUIP_CONTENT_PACKS,difficulty=null,cards=PARTY_CARDS){
+ if(!gameplayUsesV3ModifierSettings(settings)||!modeCompatibilityPolicy(settings))return secretMethodsBeforeGameplay01(selection,settings,registry,difficulty,cards);
+ const pack=selection?getContentPack(selection,registry):null,explicit=settings.modes.filter(id=>getModeConfig(id).secretMethod);
+ const candidates=explicit.length?explicit:modeCompatibilityPolicy(settings).soloSecretMethods;
+ const levels=difficulty?[difficulty]:settings.difficulty==='mixed'?PARTY_CARD_LEVELS:[settings.difficulty];
+ return candidates.filter(id=>getModeConfig(id).secretMethod&&modeAwardAvailability(id,settings).available&&
+  (!pack?.allowedModes||pack.allowedModes.includes(id))&&(!pack?.secretMethods||pack.secretMethods.includes(id))&&levels.some(level=>{
+   let rows=getPackCardPool(selection,getModeConfig(id).cardType,level,settings.promptTypes,cards,registry);
+   if(id==='sing')rows=filterSongLanguagePool(rows,settings,'secret');
+   return new Set(rows.map(r=>r.text)).size>=Math.max(1,pack?.minCardsPerPool??1);
+  }));
+};
 function editorialSecretMethods(selection,settings,level){
  const pack=getContentPack(selection),policy=modeCompatibilityPolicy(settings),explicit=settings.modes.filter(id=>getModeConfig(id).secretMethod);
  const candidates=explicit.length?explicit:(policy?.soloSecretMethods||QuipEditorialSelection.METHODS);
  return candidates.filter(method=>modeAwardAvailability(method,settings).available&&(!pack.secretMethods||pack.secretMethods.includes(method))&&editorialAvailability(selection,settings,'secret',level,method).available&&
-  (getV2ModifierPool(method,level,settings).length>0||editorialPoolFor(selection,settings,'secret',level,method).every(card=>getV2ModifierPool(method,level,settings,{card}).length>0)));
+  (gameplayUsesV3ModifierSettings(settings)||getV2ModifierPool(method,level,settings).length>0||editorialPoolFor(selection,settings,'secret',level,method).every(card=>getV2ModifierPool(method,level,settings,{card}).length>0)));
 }
 function checkEditorialPack(selection,settings){
  const problems=[];

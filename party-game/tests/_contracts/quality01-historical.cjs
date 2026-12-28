@@ -12,7 +12,10 @@ function frozenRoot(ref){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'quip-frozen-v5-'));
  process.once('exit',()=>fs.rmSync(dir,{recursive:true,force:true}));
  fs.writeFileSync(path.join(dir,'index.html'),html);
- for(const [,name]of html.matchAll(/<script src="\.\/([^?"/]+\.js)(?:\?[^" ]*)?" defer><\/script>/g))fs.symlinkSync(path.join(root,name),path.join(dir,name));
+ for(const [,name]of html.matchAll(/<script src="\.\/([^?"/]+\.js)(?:\?[^" ]*)?" defer><\/script>/g)){
+  const file=path.join(root,name),raw=fs.readFileSync(file,'utf8'),legacy=require('./gameplay01/source-contract.cjs').undo(raw);
+  if(raw===legacy)fs.symlinkSync(file,path.join(dir,name));else fs.writeFileSync(path.join(dir,name),legacy);
+ }
  roots.set(ref,dir);return dir;
 }
 const v5root=()=>frozenRoot(ref),v6root=()=>frozenRoot('7eb089f66ef2e234868d7bd0cd96fe7f89cfe868');

@@ -1,0 +1,924 @@
+{
+  "seed": 7446990,
+  "choices": 50040,
+  "single": 17335,
+  "double": 178,
+  "none": 32527,
+  "byMode": {
+    "secret": 3838,
+    "yesno": 7359,
+    "sing": 7378,
+    "talk": 7448,
+    "blitz": 7745,
+    "mime": 7396,
+    "draw": 7271,
+    "approx": 1605
+  },
+  "byFamily": {
+    "contact-exclusion": 145,
+    "guess-attempts": 1201,
+    "parts-of-speech": 397,
+    "guess-phrasing": 1086,
+    "guess-time": 1274,
+    "hint-repetition": 278,
+    "guess-turn": 559,
+    "verbal-only": 233,
+    "forbidden-fillers": 176,
+    "hint-budget": 135,
+    "proper-name-search": 785,
+    "context-trace": 108,
+    "interior-detail": 140,
+    "stroke-crossing": 109,
+    "aftermath": 71,
+    "speech-chain": 118,
+    "vocal-syllable": 201,
+    "blitz-transfer": 221,
+    "drift": 69,
+    "foot-motion": 92,
+    "object-use": 95,
+    "stroke-budget": 110,
+    "guess-questions": 464,
+    "vocal-rhythm": 133,
+    "letters": 391,
+    "question-category": 790,
+    "question-budget": 782,
+    "vocal-volume": 400,
+    "body-orientation": 86,
+    "draw-no-retrace": 127,
+    "continuous-line": 128,
+    "mark-type": 116,
+    "vocal-budget": 143,
+    "negative-words": 93,
+    "verb-opening": 96,
+    "gesture-budget": 79,
+    "word-length": 171,
+    "vocal-entry": 134,
+    "negative-definition": 112,
+    "perspective": 60,
+    "verb-tense": 93,
+    "lyrics-substitution": 138,
+    "hint-length": 323,
+    "arm-height": 96,
+    "elbow-position": 72,
+    "word-budget": 152,
+    "hand-shape": 95,
+    "hands-exclusion": 142,
+    "blitz-sequence": 173,
+    "mirrored-movement": 73,
+    "open-contours": 120,
+    "mini-scene": 88,
+    "relative-size": 79,
+    "drawing-geometry": 298,
+    "tempo": 144,
+    "wrist-motion": 139,
+    "pose-count": 191,
+    "sales-story": 44,
+    "cross-card-vocabulary": 229,
+    "definition": 73,
+    "clue-budget": 99,
+    "vocal-style": 311,
+    "analogy": 101,
+    "part-view": 208,
+    "initial-filter": 120,
+    "outline": 107,
+    "phrase-pauses": 153,
+    "melody-repetition": 134,
+    "number-filter": 123,
+    "drawing-hand": 125,
+    "facial-expression": 116,
+    "interrogative": 75,
+    "closed-mouth": 133,
+    "detached-parts": 123,
+    "gesture-loop": 121,
+    "stop-motion": 74,
+    "first-person": 99,
+    "dashed-lines": 114,
+    "drawing-scale": 123,
+    "gesture-area": 118,
+    "line-orientation": 117,
+    "reaction": 80,
+    "procedure": 25,
+    "traces": 20,
+    "one-arm": 64,
+    "blitz-timed-method": 81,
+    "narrative": 31,
+    "consequences": 26
+  },
+  "byRole": {
+    "performer": 10750,
+    "guesser": 6941
+  },
+  "byTier": {
+    "hard": 5548,
+    "medium": 6049,
+    "easy": 6094
+  },
+  "byChance": {
+    "10:1": 1888,
+    "10:0": 14769,
+    "20:0": 13537,
+    "20:1": 3104,
+    "100:1": 12343,
+    "100:0": 4221,
+    "100:2": 116,
+    "10:2": 23,
+    "20:2": 39
+  },
+  "pairHits": {
+    "gp-mime-loop+v2-neutral-face": 76,
+    "v2-other-hand+v2-straight": 19,
+    "g01-initial-one+v2-hands-still": 75,
+    "g01-advert+gp-guess-three": 8
+  },
+  "activeRules": 148,
+  "reachable": 148,
+  "witnesses": {
+    "v2-quiet": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-no-fillers": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-first-person": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-hands-still": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-no-adjectives": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-questions": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-no-r": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-negation": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-nouns-only": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-no-verbs": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-two-words": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-no-nouns": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-long-words": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-no-pronouns": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-analogy": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-use-only": [
+      "talk",
+      "easy",
+      "word-020001"
+    ],
+    "v2-hints-once": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "v2-verb-opening": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "v2-three-hints": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "v2-unique-nouns": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "v2-fists": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-below-shoulders": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-one-arm": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-neutral-face": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-elbows-close": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-no-hands": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-wrists-still": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-fixed-feet": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-front-facing": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-no-touch": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "v2-dashed": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-other-hand": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-continuous": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-five-strokes": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-shapes": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-straight": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-open-contours": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-diagonal": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-top-view": [
+      "draw",
+      "easy",
+      "word-020105"
+    ],
+    "v2-surroundings": [
+      "draw",
+      "easy",
+      "word-020105"
+    ],
+    "v2-no-inner-detail": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-no-retrace": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "v2-la": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "v2-closed-mouth": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "v2-volume-change": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "v2-phrase-pause": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "v2-fragment-once": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "v2-beep": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "v2-question-budget": [
+      "yesno",
+      "easy",
+      "person-000001"
+    ],
+    "v2-no-names-search": [
+      "yesno",
+      "easy",
+      "person-000001"
+    ],
+    "v2-no-biography": [
+      "yesno",
+      "easy",
+      "person-000001"
+    ],
+    "g01-initial-one": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-initial-two": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-initial-three": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-no-vowel": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-clue-initial": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-no-either": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-no-ending": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-alternate-initials": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-opponent-letter": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-telegram": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-one-clue": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-chain": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-short-words": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-past": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-future": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-plurals": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-no-negative": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-no-category": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-three-associations": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-downside": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-advert": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-refund": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-instructions": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-vanish": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-traces": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-witness": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-no-synonyms": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-no-repeat": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-one-word": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-ladder": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-effects": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-first-sight": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "g01-opposite": [
+      "talk",
+      "easy",
+      "word-000320"
+    ],
+    "gp-mime-freeze-frames": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-rewind": [
+      "mime",
+      "easy",
+      "word-000338"
+    ],
+    "gp-mime-loop": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-invisible": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-fingers": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-three-moves": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-photo": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-aftermath": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-giant": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-pocket": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-mirror": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-silent-scene": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-zero-g": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-lag": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-mime-fright": [
+      "mime",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-inverted": [
+      "draw",
+      "easy",
+      "word-000014"
+    ],
+    "gp-draw-half": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-squares": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-dots": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-curves": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-two-shapes": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-detail": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-traces": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-before-after": [
+      "draw",
+      "easy",
+      "word-000338"
+    ],
+    "gp-draw-mirror": [
+      "draw",
+      "easy",
+      "word-000013"
+    ],
+    "gp-draw-no-cross": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-mini": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-outline": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-comic": [
+      "draw",
+      "easy",
+      "word-000338"
+    ],
+    "gp-draw-zigzag": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-draw-apart": [
+      "draw",
+      "easy",
+      "word-000001"
+    ],
+    "gp-blitz-one-first": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-one-hint": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-fresh-first": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-initial-pair": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-no-numbers": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-mime-middle": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-noun-verb": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-switch-method": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-five": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-no-transfer": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-one-transfer": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-silent-start": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-blitz-link": [
+      "blitz",
+      "easy",
+      "word-000113"
+    ],
+    "gp-sing-meow": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "gp-sing-lullaby": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "gp-sing-slow": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "gp-sing-short": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "gp-sing-middle": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "gp-sing-verse": [
+      "sing",
+      "easy",
+      "song-020009"
+    ],
+    "gp-sing-tap-alternate": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "gp-sing-rhythm": [
+      "sing",
+      "easy",
+      "song-020131"
+    ],
+    "gp-sing-instrument": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "gp-sing-styles": [
+      "sing",
+      "easy",
+      "song-000018"
+    ],
+    "gp-guess-three": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "gp-guess-final": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "gp-guess-patience": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "gp-guess-no-questions": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "gp-guess-interval": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "gp-guess-sentence": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "gp-guess-listen": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "gp-guess-silent": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "gp-guess-two-questions": [
+      "talk",
+      "easy",
+      "word-000001"
+    ],
+    "gp-guess-confidence": [
+      "talk",
+      "easy",
+      "word-000001"
+    ]
+  },
+  "pairs": [
+    {
+      "ids": [
+        "v2-hands-still",
+        "g01-initial-one"
+      ],
+      "method": "talk",
+      "level": "easy",
+      "card": "word-000001"
+    },
+    {
+      "ids": [
+        "v2-no-r",
+        "v2-nouns-only"
+      ],
+      "method": "talk",
+      "level": "hard",
+      "card": "word-000743"
+    },
+    {
+      "ids": [
+        "gp-mime-loop",
+        "v2-neutral-face"
+      ],
+      "method": "mime",
+      "level": "easy",
+      "card": "word-000001"
+    },
+    {
+      "ids": [
+        "v2-other-hand",
+        "v2-straight"
+      ],
+      "method": "draw",
+      "level": "easy",
+      "card": "word-000001"
+    },
+    {
+      "ids": [
+        "gp-guess-three",
+        "g01-advert"
+      ],
+      "method": "talk",
+      "level": "easy",
+      "card": "word-000001"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ test('CQ01 release shell and worker reverse only the exact reviewed edits',()=>{
    assert.notEqual(normalizeQuality(now.replace(h.after,()=>h.after+'/* unreviewed */')),before,n);
   }
  }
- for(const n of ['precache-v124.json','manifest.webmanifest','style.css','app.js','round-selection.js','team-engine.js','timer-controller.js','storage-controller.js'])assert.deepEqual(fs.readFileSync(path.join(root,n)),old(n),n);
+ for(const n of ['precache-v124.json','manifest.webmanifest','style.css','app.js','round-selection.js','team-engine.js','timer-controller.js','storage-controller.js'])assert.deepEqual(Buffer.from(require('./_contracts/gameplay01/source-contract.cjs').undo(fs.readFileSync(path.join(root,n),'utf8'))),old(n),n);
  cp.execFileSync(process.execPath,[path.join(root,'scripts/ge01-precache-integrity.cjs')],{cwd:repo});
 });
 test('CQ01 has a replacement for every previously reachable long ordinary card',()=>{

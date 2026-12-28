@@ -1,0 +1,121 @@
+/* Nightprint — a physical deck and one clear next move. No external assets. */
+#scene-home{
+ --gp-ink:#f7f5ff;--gp-muted:#beb8cc;--gp-accent:#a5ecdc;
+ --gp-gutter:20px;
+ color:var(--gp-ink);font-family:"Quip Manrope",system-ui,sans-serif;
+ background:#161422;overflow:auto;overscroll-behavior:contain;color-scheme:dark;
+}
+#scene-home::before{content:none}
+#scene-home .gp-home-frame{
+ width:100%;max-width:596px;min-height:100%;margin:auto;box-sizing:border-box;
+ padding-top:max(24px,env(safe-area-inset-top));padding-right:max(var(--gp-gutter),env(safe-area-inset-right));
+ padding-bottom:max(16px,env(safe-area-inset-bottom));padding-left:max(var(--gp-gutter),env(safe-area-inset-left));
+ display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:12px;
+}
+#scene-home .gp-hero{
+ position:relative;isolation:isolate;overflow:hidden;border-radius:22px;border:1px solid #49425e;
+ display:flex;align-items:flex-end;min-height:190px;padding:24px;
+ background:repeating-radial-gradient(ellipse at 87% 29%,transparent 0 23px,#c2b9ec10 24px,transparent 25px 31px),linear-gradient(125deg,#302a45,#222033 72%);box-sizing:border-box;
+}
+#scene-home .gp-brand{position:relative;z-index:1;pointer-events:none}
+#scene-home .gp-brand h1{margin:0;letter-spacing:-.07em;font:700 clamp(46px,8vw,72px)/1.07 "Quip Manrope",system-ui,sans-serif;letter-spacing:-.065em;color:#fff;text-shadow:none}
+#scene-home .gp-brand p{margin:12px 0 0;font:400 14px/1.5 "Quip Manrope",system-ui,sans-serif;color:#d9d4e5;letter-spacing:0;text-wrap:pretty}
+#scene-home .gp-deck{position:absolute;z-index:0;top:3%;right:1%;width:43%;height:auto;max-height:88%;object-fit:contain;pointer-events:none}
+#scene-home .home-menu{width:100%;position:static;transform:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;inset:auto}
+#scene-home .home-action,#scene-home #team-home button{
+ position:static;inset:auto;transform:none;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-width:0;min-height:52px;padding:10px 15px;border:1px solid #4b455f;border-radius:14px;color:var(--gp-ink);background:#292537;
+ font:700 15px/1.35 "Quip Manrope",system-ui,sans-serif;text-transform:none;text-shadow:none;letter-spacing:0;text-align:left;box-shadow:none;backdrop-filter:none;transition:background .12s,border-color .12s;
+}
+#scene-home .home-action>span{min-width:0;overflow-wrap:anywhere;white-space:normal}
+#scene-home .gp-icon{width:20px;height:20px;flex:none;display:block;color:#c4b8df}
+#scene-home .home-action>.gp-icon:last-child{margin-inline-start:auto}
+#scene-home #continue-game,#scene-home #new-game-menu,#scene-home #team-home{grid-column:1/-1}
+#scene-home #new-game-menu,#scene-home #continue-game{min-height:58px}
+#scene-home .home-action small,#scene-home #team-home small{display:block;color:inherit;font:400 12px/1.45 "Quip Manrope",system-ui,sans-serif}
+#scene-home #continue-game:disabled{background:transparent;color:#aaa4b9;border-style:dashed;border-color:#494354;filter:none;opacity:1}
+#scene-home #continue-game:disabled>.gp-icon{color:#8e879e}
+#scene-home #continue-game:disabled>.gp-icon:last-child{visibility:hidden}
+#scene-home #new-game-menu{background:linear-gradient(105deg,#aff2d9,#7adbe6);border-color:#b3efe4;color:#142936}
+#scene-home #new-game-menu .gp-icon{color:inherit}
+#scene-home:has(#continue-game:not(:disabled)) #new-game-menu,#scene-home.has-team-save #new-game-menu{background:#302a43;border-color:#665875;color:#ede8fa}
+#scene-home #continue-game:not(:disabled),#scene-home.has-team-save #continue-teams{background:linear-gradient(105deg,#aff2d9,#7adbe6);border-color:#b3efe4;color:#142936}
+#scene-home #continue-game:not(:disabled){order:-2}
+#scene-home #continue-game:not(:disabled) .gp-icon{color:inherit}
+#scene-home #team-home{order:-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+#scene-home #team-home button{display:block;text-align:left}
+#scene-home #team-archive-open{font-size:13px}
+#scene-home #other-games-menu{border:0;border-radius:0;border-top:1px solid #3b3749;padding-inline:0;color:#d1c9e3;background:none;min-height:48px;font-weight:400}
+#scene-home .home-footnote{position:static;inset:auto;margin:0;letter-spacing:0;font:400 12px/1.4 "Quip Manrope",system-ui,sans-serif;text-shadow:none;text-transform:none;text-align:left;color:#a6a0b6}
+#scene-home .home-action:hover:not(:disabled),#scene-home #team-home button:hover{border-color:#c8b7ed;filter:brightness(1.05);transform:none}
+#scene-home .home-action:focus-visible,#scene-home #team-home button:focus-visible{outline:3px solid #c5adef;outline-offset:2px}
+@media(min-width:660px){#scene-home .gp-hero{min-height:204px;padding:30px}}
+@media(max-width:359px){#scene-home{--gp-gutter:16px}#scene-home .gp-hero{min-height:148px;padding:18px}#scene-home .gp-brand p{font-size:12px}#scene-home .home-action{gap:7px;padding-inline:11px}}
+@media(max-height:450px) and (orientation:landscape){
+ #scene-home .gp-home-frame{max-width:712px;gap:7px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ #scene-home .gp-hero{min-height:70px;padding:10px 15px;align-items:center;border-radius:14px}
+ #scene-home .gp-brand{display:flex;align-items:center;gap:16px}#scene-home .gp-brand h1{font-size:40px}#scene-home .gp-brand p{margin:0}
+ #scene-home .gp-deck{right:1%;top:0;width:86px;height:70px}
+ #scene-home .home-menu{gap:6px}#scene-home #continue-game,#scene-home #new-game-menu{min-height:48px}
+ #scene-home .home-action{min-height:44px;padding-block:6px}#scene-home #other-games-menu{min-height:44px}
+}
+/* One participant = one native button. Group tint belongs to its edge or legend,
+   not to another box behind the same control. */
+#scene-wizard .wizard-page button.gp-player-row{
+ display:grid;grid-template-columns:16px minmax(0,1fr) 12px;grid-template-rows:auto auto;
+ align-items:center;align-content:center;justify-items:start;gap:3px 9px;width:100%;min-width:0;min-height:66px;margin:0;padding:10px 13px;
+ border:1px solid #544962;border-radius:14px;background:#282235;box-shadow:none;
+ color:var(--qn-ink);text-transform:none;text-align:start;
+}
+#scene-wizard .wizard-page button.gp-player-row::before,#scene-wizard .wizard-page button.gp-player-row::after{content:none}
+#scene-wizard .wizard-page .gp-player-row small{grid-column:2;grid-row:1;min-width:0;margin:0;font:400 12px/1.4 var(--font-body);letter-spacing:0;color:#c1b6cf}
+#scene-wizard .wizard-page .gp-player-row .gp-profile-name{grid-column:2;grid-row:2;display:block;margin:0;min-width:0;color:#f5f2fb;font:700 15px/1.35 var(--font-body);letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere}
+#scene-wizard .wizard-page .gp-player-row .profile-dot{grid-column:1;grid-row:1/3;align-self:center;display:block;width:13px;height:13px;border-radius:50%;margin:0;box-shadow:0 0 0 2px #241f33,0 0 0 3px #8f839b}
+#scene-wizard .wizard-page .gp-player-row .gp-dot-empty{background:none;border:1px dashed #aa9cb8;box-shadow:none}
+#scene-wizard .wizard-page .gp-player-row .profile-chevron{grid-column:3;grid-row:1/3;justify-self:end;margin:0;line-height:1;font-size:21px;color:#c1b4d7}
+#scene-wizard .wizard-page .gp-player-row:focus-visible{outline:3px solid #c4b0ef;outline-offset:1px}
+#scene-wizard .team-profile-grid>fieldset{border-radius:0;padding:10px 0 0;border:0;border-top:2px solid #857196;background:transparent;box-shadow:none}
+#scene-wizard .team-profile-grid>fieldset:nth-child(2){border-top-color:#6b958e}
+#scene-wizard .team-profile-grid>fieldset legend{padding:0 8px 0 0;margin:0;font-size:12px;color:#d9d1e8}
+#scene-wizard .team-profile-grid input.team-title{width:100%;min-width:0;min-height:44px;box-sizing:border-box;padding:8px 11px;background:#262131;border:1px solid #695b74;border-radius:9px;color:#f5f0fa}
+#scene-wizard .team-profile-grid button.gp-player-row{background:transparent;border:0;border-radius:0;min-height:54px;padding:7px 4px}
+#scene-wizard .team-profile-grid button.gp-player-row+button.gp-player-row{border-top:1px solid #42394d}
+#scene-wizard .wizard-page button.gp-player-row:has(.gp-dot-empty) .gp-profile-name{font-weight:600;font-size:14px}
+@media(max-width:599px){#scene-wizard .wizard-page .setup-grid,#scene-wizard .team-profile-grid{grid-template-columns:minmax(0,1fr);gap:8px}#scene-wizard .team-profile-grid{gap:16px}}
+/* Keep the step names intact as the OS increases text size. Numbers may move
+   above labels, and whole steps wrap before text would overflow. */
+#scene-wizard>.wizard-header #wizard-back{width:max-content;max-width:100%;flex:none;white-space:normal}
+#scene-wizard>.wizard-steps{display:flex;flex-wrap:wrap}
+#scene-wizard>.wizard-steps button{width:auto;flex:1 1 max-content;min-width:44px;max-width:100%;flex-wrap:wrap;row-gap:2px;text-align:left;align-content:center}
+#scene-wizard>.wizard-steps button>b{width:auto;min-width:.65em}
+#scene-wizard>.wizard-steps button>span{white-space:normal;overflow-wrap:anywhere}
+#scene-wizard[data-qn-layout="landscape"]{grid-template-columns:max-content minmax(0,1fr)}
+#scene-wizard #wizard-extra>summary{white-space:normal;overflow-wrap:anywhere}
+#scene-wizard .wizard-page .gp-player-row:has(.gp-dot-empty) .gp-profile-name{text-transform:lowercase}
+#scene-wizard .wizard-page .gp-player-row:has(.gp-dot-empty) .gp-profile-name::first-letter{text-transform:uppercase}
+/* A single bounded column, optically centred even when the previous home grid
+   would align a short page at the top. Content remains naturally scrollable. */
+#scene-home:not([hidden]){display:block}
+#scene-wizard .wizard-page .team-profile-grid>fieldset{display:block}
+#scene-wizard .team-profile-grid .team-title{margin-bottom:3px}
+/* Title and illustration occupy separate tracks. The image yields first with
+   larger system text; it must never paint behind the letters. */
+#scene-home .gp-hero{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px 8px;align-items:end}
+#scene-home .gp-brand{display:contents}
+#scene-home .gp-brand h1{z-index:1;grid-area:1/1;font-size:clamp(32px,10.5vw,70px)}
+#scene-home .gp-brand p{grid-area:2/1/3/3;margin:4px 0 0}
+#scene-home .gp-deck{position:static;grid-area:1/2;justify-self:end;align-self:center;width:100%;height:auto;max-width:174px;max-height:125px;object-position:center right}
+#scene-home .home-menu{display:flex;flex-flow:row wrap}
+#scene-home #continue-game,#scene-home #new-game-menu,#scene-home #team-home{flex:0 0 100%}
+#scene-home #settings-menu,#scene-home #statistics-menu{width:auto;max-width:100%;flex:1 1 max-content}
+#scene-home.has-team-save:has(#continue-game:not(:disabled)) #continue-teams{background:#302a43;border-color:#665875;color:#ede8fa}
+@media(max-height:450px) and (orientation:landscape){
+ #scene-home .gp-hero{grid-template-columns:max-content minmax(0,1fr) minmax(32px,13%);grid-template-rows:auto;align-items:center}
+ #scene-home .gp-brand h1{align-self:center;font-size:36px}
+ #scene-home .gp-brand p{grid-area:1/2;margin:0}
+ #scene-home .gp-deck{grid-area:1/3;max-height:52px;align-self:center}
+}
+/* Returning from a live round must not momentarily show the retired neon
+   city poster through the inherited page-wide fade. */
+body[data-screen="home"]::before{background:#161422}
+body[data-screen="home"]::after{background:none}
+#scene-home{animation:none}

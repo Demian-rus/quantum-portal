@@ -26,12 +26,30 @@ async function start(p,settings={},bits=[0,0,0]){
  assert.equal(await p.evaluate(()=>activeScene),'game');assert.equal(await p.evaluate(()=>game.awardTo),'setter');return protectedBefore;
 }
 async function select(p){await click(p,'[data-action="roll"]');await p.waitForFunction(()=>game.phase==='task');await idle(p);}
-async function begin(p){await click(p,'[data-action="toggle-word"]');if(await p.evaluate(()=>game.phase==='task'))await click(p,'button[data-action="start-timer"]');await p.waitForFunction(()=>game.phase==='play');await idle(p);}
+async function preparePrivateTask(p){
+ if(await p.evaluate(()=>game?.current?.modifierVersion===3&&gpBriefPending(game.current))){
+  await p.locator('.gp-brief').waitFor();assert.equal(await p.locator('#play-content .challenge-card').count(),0);
+  if(await p.locator('[data-action="gp-letter-random"]').isVisible())await click(p,'[data-action="gp-letter-random"]');
+  await click(p,'[data-action="gp-brief-done"]');assert.equal(await p.evaluate(()=>game.current.ruleBriefed),true);
+ }
+}
+async function tryTransfer(p){
+ const legacy=await p.evaluate(()=>game.current.modifierVersion!==3), rule=await p.evaluate(()=>game.current.conditions?.find(c=>c.mechanic?.startsWith('blitz-transfer'))?.mechanic||null);
+ const button=p.locator('[data-action="blitz-skip"]');
+ if(!legacy&&rule==='blitz-transfer-zero'){assert.equal(await button.isDisabled(),true);const before=await p.evaluate(()=>JSON.stringify(game.current.blitzQueue));await button.evaluate(n=>n.click());assert.equal(await p.evaluate(()=>JSON.stringify(game.current.blitzQueue)),before);return false;}
+ assert.equal(await button.isEnabled(),true);
+ const before=await p.evaluate(()=>({queue:game.current.blitzQueue?.slice(),correct:game.current.blitzCorrect,deadline:game.current.deadline}));
+ await click(p,'[data-action="blitz-skip"]');
+ const after=await p.evaluate(()=>({queue:game.current.blitzQueue?.slice(),correct:game.current.blitzCorrect,deadline:game.current.deadline}));
+ if(before.queue?.length)assert.deepEqual(after.queue,[...before.queue.slice(1),before.queue[0]],'legal transfer keeps every original card');
+ assert.equal(after.correct,before.correct);assert.equal(after.deadline,before.deadline);return true;
+}
+async function begin(p){await preparePrivateTask(p);await click(p,'[data-action="toggle-word"]');if(await p.evaluate(()=>game.phase==='task'))await click(p,'button[data-action="start-timer"]');await p.waitForFunction(()=>game.phase==='play');await idle(p);}
 async function answer(p,{success=true,base=false,shared='both',blitzSkip=false}={}){
  await select(p);const c=await p.evaluate(()=>JSON.parse(JSON.stringify(game.current))),before=await p.evaluate(()=>game.scores.slice()),team=await p.evaluate(()=>currentTeamIndex());
  if(c.modeId==='approx'){assert.match(await p.locator('.play-subtitle').textContent(),/Каждая команда/);await click(p,'[data-action="reveal-approx"]');await click(p,'[data-action="award-'+shared+'"]');}
  else{await begin(p);if(c.modeId==='blitz'){
-  assert.equal(c.blitzWords.length,3);assert.equal(c.basePoints,2);if(blitzSkip)await click(p,'[data-action="blitz-skip"]');for(let n=0;n<(success?3:2);n++)await click(p,'[data-action="blitz-correct"]');
+  assert.equal(c.blitzWords.length,3);assert.equal(c.basePoints,2);if(blitzSkip)await tryTransfer(p);for(let n=0;n<(success?3:2);n++)await click(p,'[data-action="blitz-correct"]');
   if(!success)await click(p,'[data-action="finish-early"]');await click(p,'[data-action="'+(success?'yes':'no')+'"]');
  }else await click(p,'[data-action="'+(success?base?'base-now':'correct-now':'wrong-now')+'"]');}
  const row=await p.evaluate(()=>JSON.parse(JSON.stringify(game.history.at(-1))));assert.equal(row.setterIndex,team);assert.equal(row.guesserIndex,team);
@@ -43,7 +61,7 @@ const protectedRaw=p=>p.evaluate(()=>Object.fromEntries(Object.keys(localStorage
 const raw=p=>p.evaluate(()=>localStorage.getItem(QuipTeamStorage.KEY));
 async function seedDuel(p){await provisionProfiles(p);await p.evaluate(()=>{soundOn=false;Object.assign(options,{modes:['talk'],difficulty:'easy',dice:false,finishType:'rounds',rounds:8,complications:false,riskRounds:false});newGame();game.dice=false;roll();game.phase='judge';recordAnswer(true);roll();toggleWord();startTimer();pauseTimer();game.dice=true;options=sanitizeOptions(options);persist();backToMenu();});}
 async function geometry(p,label,measurements){await settled(p);const row=await p.evaluate(()=>{const r=n=>{const a=n.getBoundingClientRect();return {x:a.x,y:a.y,right:a.right,bottom:a.bottom,width:a.width,height:a.height};};const card=document.querySelector('.challenge-card'),action=document.querySelector('[data-action="roll"]');return {width:innerWidth,height:innerHeight,documentWidth:document.documentElement.scrollWidth,card:card?r(card):null,action:action?r(action):null,footer:document.querySelector('.wizard-footer')?.getClientRects().length?r(document.querySelector('.wizard-footer')):null,content:r($('play-content')),buttons:[...document.querySelectorAll('#scene-game button,#scene-wizard button')].filter(n=>n.getClientRects().length).map(n=>({label:n.getAttribute('aria-label')||n.textContent,...r(n)}))};});assert(row.documentWidth<=row.width+1,label+' document overflow');if(row.action)assert(row.action.bottom<=row.height+1,label+' handoff action visible');if(row.footer)assert(row.footer.bottom<=row.height+1,label+' wizard footer visible');measurements.push({label,...row});return row;}
-module.exports={URL,names,idle,click,range,config,start,select,begin,answer,protectedRaw,raw,seedDuel};
+module.exports={URL,names,idle,preparePrivateTask,tryTransfer,click,range,config,start,select,begin,answer,protectedRaw,raw,seedDuel};
 if(require.main===module)(async()=>{fs.mkdirSync(folder,{recursive:true});const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']}),measurements=[];
  try{
   // UI creates real games, runs native timers/actions and writes through SHA-256

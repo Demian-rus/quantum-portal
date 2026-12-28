@@ -8,6 +8,7 @@ function advanceBlitz(correct) {
   if(!Array.isArray(c.blitzQueue))
     c.blitzQueue=Array.from({length:c.blitzWords.length},(_,i)=>i).slice(c.blitzIndex);
   if(!c.blitzQueue.length)return;
+  if(!correct&&c.modifierVersion===3&&typeof QuipGameplayModes!=='undefined'&&!QuipGameplayModes.blitzSkip(c).allowed)return;
   const index=c.blitzQueue.shift();
   if(correct)c.blitzCorrect++;
   else c.blitzQueue.push(index);
@@ -41,6 +42,7 @@ function roll() {
 
 function toggleWord() {
   if(!game||!roundUsesTimer()||!['task','countdown','play'].includes(game.phase))return;
+  if(gpBriefPending(game.current))return;
   const phase=game.phase;
   // Revealing or hiding an answer never pauses or restarts the clock.
   game.current.visible=!game.current.visible;
@@ -59,6 +61,13 @@ function toggleWord() {
 
 function replaceWord() {
   if(!game||!roundUsesTimer()||game.phase!=='task'||!allowPause()||game.current.modeId==='blitz')return;
+  if(game.modifierSelectionVersion===3){
+    const c=game.current,method=getMode(c.methodId);
+    let pool=editorialSelection(game.contentPack)?editorialPool(game,c.modeId,c.difficulty,c.modeId==='secret'?c.methodId:null):getPackCardPool(game.contentPack,method.kind,c.difficulty,game.promptTypes);
+    if(method.kind==='songs')pool=filterSongLanguagePool(pool,game,c.modeId);
+    if(!replaceGameplayWord(c,pool))return;
+    persist();sfx('button');render();return;
+  }
   const identity={cardId:null};
   game.current.word=pullWord(getMode(game.current.methodId).kind,game.current.difficulty,[],undefined,identity);
   game.current.cardId=identity.cardId;

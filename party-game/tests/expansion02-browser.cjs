@@ -62,7 +62,7 @@ const sizes=[[320,568],[360,800],[390,844],[412,915],[430,932],[844,390]];
    assert(!(await p.locator('#play-content').innerText()).includes(current.word),'first handoff showed the hidden word');await settled(p);await p.screenshot({path:path.join(dir,'390x844-team-'+mode+'-hidden.png')});
    await team.begin(p);await team.click(p,'#timer-pause-control');const saved=await team.raw(p);await team.click(p,'#exit-game');await p.reload();await team.click(p,'#continue-teams');assert.equal(await team.raw(p),saved);assert(await p.evaluate(()=>game.current.paused));
    if(mode==='secret'){await settled(p);assert.equal(await p.locator('.challenge-card').getAttribute('aria-pressed'),'false');assert(!(await p.locator('.challenge-card').innerText()).includes(current.word));await p.screenshot({path:path.join(dir,'390x844-team-secret-return.png')});}
-   await team.click(p,'#timer-pause-control');if(mode==='blitz'){await team.click(p,'[data-action="blitz-skip"]');for(let n=0;n<3;n++)await team.click(p,'[data-action="blitz-correct"]');await team.click(p,'[data-action="yes"]');}else await team.click(p,'[data-action="correct-now"]');
+   await team.click(p,'#timer-pause-control');if(mode==='blitz'){await team.tryTransfer(p);for(let n=0;n<3;n++)await team.click(p,'[data-action="blitz-correct"]');await team.click(p,'[data-action="yes"]');}else await team.click(p,'[data-action="correct-now"]');
    assert.equal(await p.evaluate(()=>game.roundIndex),1);assert.equal(await p.evaluate(()=>QuipTeamsEngine.validateRecord(QuipTeams.record())),true);
   }finally{await ctx.close();}
  }

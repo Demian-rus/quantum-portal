@@ -51,10 +51,11 @@ function setupRangeDefinitions(){
  return [['modifier-chance','modifierChance',policy.minChance,policy.maxChance,policy.step],
   ['base-duration','duration',30,90,5],['target-score','targetScore',15,100,5],['custom-rounds','rounds',2,100,2]];
 }
-let setupRangeWrite=null;
+let setupRangeWrite=null,gpChanceDirty=false;
 function flushSetupRangeWrite(){
  if(setupRangeWrite===null)return;
  clearTimeout(setupRangeWrite);setupRangeWrite=null;
+ if(gpChanceDirty){gpChanceDirty=false;gpWriteDraft();}
  if(window.QuipTeams?.active)QuipTeams.persistSetupRanges();else persist();
 }
 function scheduleSetupRangeWrite(){
@@ -80,7 +81,74 @@ function selectSetupMode(id,enabled){
   if(!modes.length){toast('Нужен хотя бы один режим');return false;}
   options.modes=DEFAULT_MODES.filter(mode=>modes.includes(mode));return true;
 }
+const GP_DIFFICULTIES=Object.freeze({party:'Как в партии',easy:'Лёгкая',medium:'Средняя',hard:'Сложная',mixed:'Микс'});
+const GP_GROUPS=Object.freeze({letters:'Буквы',speech:'Речевые',story:'Сюжетные',gestures:'Жесты',draw:'Рисование',blitz:'Блиц',sing:'Напой',guesser:'Отгадывающий'});
+const gpDraftKeys=['kvip:modifier-draft:v1','kvip:teams-2x2:modifier-draft:v1'];
+// The last explicit edit follows a setup across formats/themes. Never rewrite a
+// saved match, and never write to the duel namespace from the team controller.
+function gpLastDraft(){
+ let latest=null;
+ try{for(const key of gpDraftKeys){const v=JSON.parse(localStorage.getItem(key));if(v&&Number.isSafeInteger(v.seq)&&v.seq>0&&typeof v.complications==='boolean'&&(!latest||v.seq>latest.seq))latest=v;}}catch{}
+ return latest;
+}
+function gpWriteDraft(){
+ if(typeof sanitizeModifierSettings!=='function')return;
+ const value={seq:(gpLastDraft()?.seq||0)+1,complications:options.complications,modifierChance:options.modifierChance,modifierSettings:sanitizeModifierSettings(options.modifierSettings)};
+ try{localStorage.setItem(gpDraftKeys[window.QuipTeams?.active?1:0],JSON.stringify(value));}catch{/* The live draft remains usable. */}
+}
+function gpReadDraft(){
+ if(typeof sanitizeModifierSettings!=='function'||gpChanceDirty)return;
+ const v=gpLastDraft();if(!v)return;
+ options.complications=v.complications;options.modifierChance=sanitizeModifierChance(v.modifierChance);options.modifierSettings=sanitizeModifierSettings(v.modifierSettings);
+}
+function gpNotice(o,teamed){
+ const s=sanitizeModifierSettings(o.modifierSettings);
+ if(!o.complications)return '';
+ if(!s.groups.length)return 'Усложнения выключены: не выбрана ни одна группа.';
+ const modes=o.modes||[];
+ if(modes.length&&modes.every(id=>id==='approx'))return 'В «Примерно» ход всегда без усложнений.';
+ if(!teamed&&((o.awardTo==='guesser'&&!s.groups.includes('guesser'))||(o.awardTo!=='guesser'&&s.groups.every(id=>id==='guesser'))))return 'В дуэли условие получает участник, которому начисляются очки. Для него нет выбранной группы.';
+ const eligibleMode=id=>id==='secret'||(['talk','yesno'].includes(id)?s.groups.some(g=>['letters','speech','story','guesser'].includes(g)):s.groups.includes(({mime:'gestures',draw:'draw',blitz:'blitz',sing:'sing'})[id]));
+ return modes.length&&!modes.some(eligibleMode)?'Для выбранных режимов и групп нет совместимых условий. Режимы останутся включёнными.':'';
+}
+function gpModifierSummary(full=false){
+ if(!options.complications)return 'Усложнения · Выкл.';
+ if(typeof sanitizeModifierSettings!=='function')return 'Усложнения · '+options.modifierChance+'%';
+ const s=sanitizeModifierSettings(options.modifierSettings),teamed=!!window.QuipTeams?.active;
+ let text='Усложнения · '+options.modifierChance+'% · '+GP_DIFFICULTIES[s.difficulty];
+ if(!full)return s.groups.length?text:'Усложнения · Нет групп';
+ const groups=s.groups.length===Object.keys(GP_GROUPS).length?'все':s.groups.map(id=>GP_GROUPS[id]).join(', ')||'нет';
+ const rival=s.opponentChoice?(teamed&&s.groups.includes('letters')?'вкл.':'только в 2 на 2 с буквами'):'выкл.';
+ return text+'. Группы: '+groups+'. Два условия: '+(s.doubleEnabled?s.doubleChance+'% среди усложнений':'выкл.')+'. Выбор буквы соперниками: '+rival+'. '+gpNotice(options,teamed);
+}
+function gpRenderSettings(){
+ if(typeof sanitizeModifierSettings!=='function')return;
+ const s=sanitizeModifierSettings(options.modifierSettings),off=!options.complications;
+ const wrapper=$('gp-modifier-options');if(!wrapper)return;
+ wrapper.hidden=off;
+ $('gp-mod-difficulty').value=s.difficulty;$('gp-mod-double').checked=s.doubleEnabled;$('gp-mod-share').value=String(s.doubleChance);
+ $('gp-mod-share-row').hidden=!s.doubleEnabled;$('gp-mod-share').disabled=!s.doubleEnabled||off;
+ $('gp-mod-opponent').checked=s.opponentChoice;$('gp-mod-opponent').disabled=off||!window.QuipTeams?.active||!s.groups.includes('letters');
+ document.querySelectorAll('[data-gp-group]').forEach(x=>{x.checked=s.groups.includes(x.dataset.gpGroup);});
+ $('gp-mod-reset').hidden=!!s.groups.length;
+ const notice=gpNotice(options,!!window.QuipTeams?.active);$('gp-mod-notice').hidden=!notice;$('gp-mod-notice').textContent=notice;
+ const badge=$('gp-mod-summary');if(badge)badge.textContent=gpModifierSummary();
+}
+function gpRegisterSettings(){
+ if(typeof sanitizeModifierSettings!=='function')return;
+ const guide=$('gp-letter-guide');
+ if(guide&&typeof QuipGameplayWords!=='undefined')guide.innerHTML=Object.values(QuipGameplayWords.guide).map(t=>'<p>'+escapeHTML(t)+'</p>').join('');
+ const change=fn=>{const s=sanitizeModifierSettings(options.modifierSettings);fn(s);options.modifierSettings=sanitizeModifierSettings(s);gpWriteDraft();persist();renderOptions();sfx('button');};
+ $('gp-mod-difficulty').addEventListener('change',e=>change(s=>s.difficulty=e.target.value));
+ $('gp-mod-double').addEventListener('change',e=>change(s=>s.doubleEnabled=e.target.checked));
+ $('gp-mod-share').addEventListener('change',e=>change(s=>s.doubleChance=Number(e.target.value)));
+ $('gp-mod-opponent').addEventListener('change',e=>change(s=>s.opponentChoice=e.target.checked));
+ $('gp-mod-groups').addEventListener('change',e=>{const id=e.target.dataset.gpGroup;if(Object.hasOwn(GP_GROUPS,id))change(s=>s.groups=e.target.checked?[...s.groups,id]:s.groups.filter(g=>g!==id));});
+ $('gp-mod-reset').addEventListener('click',()=>change(s=>s.groups=Object.keys(GP_GROUPS)));
+}
+
 function registerSetupControls() {
+  gpRegisterSettings();
   $('mode-options-backdrop').hidden=true;
   $('mode-toggles').addEventListener('click',event=>{
     const button=event.target.closest('[data-mode-settings]');
@@ -114,6 +182,7 @@ function registerSetupControls() {
       if(!Number.isFinite(requested)){renderSetupValues();return;}
       options[key]=Math.max(min,Math.min(max,step*Math.round(requested/step)));
       input.value=String(options[key]);
+      if(key==='modifierChance')gpChanceDirty=true;
       renderSetupValues();
       document.dispatchEvent(new CustomEvent('quip:setup-values'));
       scheduleSetupRangeWrite();
@@ -148,6 +217,6 @@ function registerSetupControls() {
     options.riskRounds=event.target.checked;persist();
   });
   $('toggle-complications').addEventListener('change',event=>{
-    options.complications=event.target.checked;persist();renderOptions();
+    options.complications=event.target.checked;gpWriteDraft();persist();renderOptions();
   });
 }

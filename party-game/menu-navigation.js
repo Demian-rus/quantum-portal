@@ -3,12 +3,15 @@
 function hasUnfinishedGame() {
   return Boolean(game && !['results','home'].includes(game.phase));
 }
+// Home may show the settled public score, never the active task or its answer.
+function homeScore(scores){return Array.isArray(scores)&&scores.length===2&&scores.every(Number.isSafeInteger)?'Счёт '+scores.join(' : '):'';}
 function updateContinue() {
   const button=$('continue-game');
   if(!button)return;
   const possible=hasUnfinishedGame();
   button.disabled=!possible;
   button.setAttribute('aria-disabled',String(!possible));
+  const score=$('gp-duel-score');if(score)score.textContent=possible?['1 на 1',homeScore(game.scores)].filter(Boolean).join(' · '):'Нет начатой партии';
 }
 function setScene(which) {
   activeScene=which;

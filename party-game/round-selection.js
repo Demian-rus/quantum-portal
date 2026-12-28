@@ -110,9 +110,10 @@ function rollOutcome() {
   let actualMode=mode;
   const level=plannedLevel??chooseDifficulty();
   if(mode.id==='secret'){
-    actualMode=getMode(randomOne(game.modifierSelectionVersion===2?v2SecretMethods(game.contentPack,game,level):secretMethodsForPack(game.contentPack,game,QUIP_CONTENT_PACKS,game.songLanguagePolicyVersion===2?level:null)));
+    actualMode=getMode(randomOne(game.modifierSelectionVersion>=2?v2SecretMethods(game.contentPack,game,level):secretMethodsForPack(game.contentPack,game,QUIP_CONTENT_PACKS,game.songLanguagePolicyVersion===2?level:null)));
   }
-  let selection=game.modifierSelectionVersion!==2&&config.usesModifiers?choosePartyModifier(game,{modeId:mode.id,methodId:actualMode.id,
+  const v3=game.modifierSelectionVersion===3;
+  let selection=!v3&&game.modifierSelectionVersion!==2&&config.usesModifiers?choosePartyModifier(game,{modeId:mode.id,methodId:actualMode.id,
     difficulty:level,complications:game.complications}):null;
   const question=config.cardType==='number'?pullApproxQuestion(level):null;
   // V2 applies the pinned language snapshot to every singing method; V1 keeps Secret historical.
@@ -123,16 +124,19 @@ function rollOutcome() {
   if(blitzWords)while(blitzWords.length<config.blitzWordsCount){
     const picked={cardId:null};blitzWords.push(pullWord('blitz',level,blitzWords,'blitz',picked));blitzCardIds.push(picked.cardId);
   }
-  if(game.modifierSelectionVersion===2&&config.usesModifiers){
-    const card=(editorialSelection(game.contentPack)?editorialPool(game,mode.id,level,mode.id==='secret'?actualMode.id:null):mode.id==='blitz'&&ruleSetForGame(game).version>=6?
-      blitzFullWordPool(game.contentPack):getPackCardPool(game.contentPack,actualMode.kind,level,game.promptTypes)).find(row=>row.text===word);
-    selection=choosePartyModifier(game,{modeId:mode.id,methodId:actualMode.id,difficulty:level,complications:game.complications,card,memory:taskMemory});
+  if(config.usesModifiers&&(game.modifierSelectionVersion===2||v3&&gameplayModifiersEnabled(game))){
+    const pool=(editorialSelection(game.contentPack)?editorialPool(game,mode.id,level,mode.id==='secret'?actualMode.id:null):mode.id==='blitz'&&ruleSetForGame(game).version>=6?
+      blitzFullWordPool(game.contentPack):getPackCardPool(game.contentPack,actualMode.kind,level,game.promptTypes));
+    const card=pool.find(row=>v3&&identity.cardId?row.id===identity.cardId:row.text===word);
+    const blitzCards=v3&&blitzCardIds?blitzCardIds.map(id=>pool.find(row=>row.id===id)):[];
+    selection=choosePartyModifier(game,{modeId:mode.id,methodId:actualMode.id,difficulty:level,complications:game.complications,card,blitzCards,memory:taskMemory});
   }
   const modifier=selection?.modifier||null;
   if(selection&&game.modifierSelectionVersion!=null)game.modifierRecent=selection.recent;
   if(selection?.taskHistory)game.taskHistory=selection.taskHistory;
   return {
     modeId:mode.id,methodId:actualMode.id,word,cardId:question?.id??identity.cardId,...(question?{question}:{}),complication:modifier?.text||'',
+    ...(v3?{conditions:selection?.conditions??[],ruleBriefed:false}:{}),
     complicationId:modifier?.id||null,modifierVersion:game.modifierCatalogVersion??QUIP_MODIFIER_VERSION,difficulty:level,
     basePoints:rewardForRound(game,mode.id,level),
     modifierPoints:ruleSetForGame(game).version>=4&&modifier?config.modifierBonus:0,
@@ -145,4 +149,11 @@ function rollOutcome() {
     visible:false,paused:false,remainingMs:null,deadline:null,autoStartAt:null,
     finishedReason:null,replaced:false
   };
+}
+
+function replaceGameplayWord(c,pool){
+ const eligible=pool.filter(card=>card.id!==c.cardId&&card.text!==c.word&&QuipGameplayModifiers.fitsRound(game,c,card));
+ if(!eligible.length){toast('Другого задания для этих условий нет.');return false;}
+ const card=chooseRememberedTask(eligible);rememberLegacyWordUse(getMode(c.methodId).kind,c.difficulty,card.text,c.modeId);
+ c.word=card.text;c.cardId=card.id;c.visible=false;c.replaced=true;return true;
 }

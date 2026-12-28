@@ -42,6 +42,7 @@ function renderModeSettings(useSnapshot=false){
 // Numeric values never determine catalog eligibility. This small projection also
 // updates the actual controls, quick choices and all labels synchronously.
 function renderSetupValues(){
+  gpRenderSettings();
   for(const setting of ['difficulty','duration','rounds','targetScore','awardTo']) {
     document.querySelectorAll('.choices[data-setting="'+setting+'"] button').forEach(button=>{
       const selected=String(options[setting])===button.dataset.value;
@@ -87,7 +88,7 @@ function renderOptions() {
     input.disabled=!status.available&&!(removable&&input.checked);tile.title=status.reason;
     input.dataset.categoryUnavailable=String(removable&&!status.available);
     const config=getModeConfig(input.value),label=tile.querySelector('b');
-    label.textContent='+'+(config.basePoints+(config.id==='secret'?config.modifierBonus:0))+
+    label.textContent='+'+(config.basePoints+(config.id==='secret'&&(typeof gameplayModifiersEnabled!=='function'||gameplayModifiersEnabled(options))?config.modifierBonus:0))+
       (config.blitzWordsCount?' · '+config.blitzWordsCount+'/'+config.blitzWordsCount:'');
   });
   document.querySelectorAll('#content-toggles input').forEach(input=>{

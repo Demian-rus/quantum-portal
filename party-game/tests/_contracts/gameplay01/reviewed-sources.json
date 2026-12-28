@@ -1,0 +1,157 @@
+[
+  {
+    "path": "party-game/app.js",
+    "before": "1007e76fbd6849110fd5ca4ac0b85d5d64ae6567bc3a76213b7e5dcd7ec241de",
+    "after": "9e2c25ab9a9ba20fd6343e7dcc707c067012925e05b0e1a2e5c63df38c4c4070"
+  },
+  {
+    "path": "party-game/assets/neon/home-deck.svg",
+    "before": null,
+    "after": "7f0ceef9029704e8634a53e48a082a2a89b4c91b402057f1e7c73dd7cf027d58"
+  },
+  {
+    "path": "party-game/editorial-runtime.js",
+    "before": "8e5fb14dc5627fb461c0b87d4166027be8a4b3373a290fa4b15d0c7a68693737",
+    "after": "d05e184ff1513209965153c0dc1f1df074d7e8ff4ab54195543bd83469448887"
+  },
+  {
+    "path": "party-game/gameplay-art.css",
+    "before": null,
+    "after": "5b78710947effafc3a26627f03cf1dc23be6eda99d4eefb18aded015a9c2dcee"
+  },
+  {
+    "path": "party-game/gameplay-modifiers.css",
+    "before": null,
+    "after": "899d7ebcfa008b5b19b10b3cf2752f96982303d91c8565019c32d5469ee4e642"
+  },
+  {
+    "path": "party-game/gameplay-modifiers.js",
+    "before": null,
+    "after": "22327d20f8bdc845aa7ed0455fa5644afa5b6c2223760ebb4bdd88ae2843fe53"
+  },
+  {
+    "path": "party-game/gameplay01-modes.js",
+    "before": null,
+    "after": "fea4dcdd209dfb67820be82cc3415f41835ef49bd4b51f40757467607da3b516"
+  },
+  {
+    "path": "party-game/gameplay01-words.js",
+    "before": null,
+    "after": "a5afa064b1d4b095539b2281532af7671e0bb6520547e9dbe26a32d9e601ea03"
+  },
+  {
+    "path": "party-game/index.html",
+    "before": "ad86f30b00e49ae075c1d0552465d0417428cb5072854f9e0f3761509d0a29a1",
+    "after": "22771dcd774b9e9d7313cff5984b2f378457fd1fdca78c1e65b1c0bae4877788"
+  },
+  {
+    "path": "party-game/menu-navigation.js",
+    "before": "b70cb0eb5b262a3767a7c70014f30057cd813f7b9e0efb6daa940824107fdd9d",
+    "after": "831b707f27ce5465282584f22c379430abec50097e1095e566819ef01d9a5d93"
+  },
+  {
+    "path": "party-game/modifiers.js",
+    "before": "a1587b6323ad53e7eec2ffe50dbe136a587b69d02cc4a10c0ce4525900834f63",
+    "after": "b171c661956cdb35b2258afe84f7c38d0e7c9a039b14d52fc34b7b8e82494ffe"
+  },
+  {
+    "path": "party-game/neon-wizard.js",
+    "before": "7e38d6a444e4d32b6b7d9f17f7e0e2450e48c2158e030b7291d24d41038c3546",
+    "after": "b57fd626e9b4c32483f323857af334f5f932c9129eec2c7fdb02f7004a10d67e"
+  },
+  {
+    "path": "party-game/precache-v129.json",
+    "before": null,
+    "after": "7ac904a2e2475d4cddc32d55abb5f5bf36e71e158722487034230c0059134b6a"
+  },
+  {
+    "path": "party-game/profile-views.js",
+    "before": "a36565a366b0f22e5336e2ca61b88b6d22a1364d9dd48dd2ba9da6c02ec3e5be",
+    "after": "0de392e8fcc06c5afa47ad28fc803beca1e359698a746ba81982ff5ec2f63f04"
+  },
+  {
+    "path": "party-game/round-actions.js",
+    "before": "66a0058b5f7992e8960a0bcf126d89587bccd5a0e42bad6cd5803391d922a5eb",
+    "after": "0562a3523495e0d56ef8043d3bbac2c57a5a96383b80ad4353238aceb18ac660"
+  },
+  {
+    "path": "party-game/round-planner.js",
+    "before": "ffaefad4d49da2eb03d5d6bb2a035c36d00de2712ea4789eaede84648719fbe8",
+    "after": "860cc6d411b00a9171f3f9583f11a183db0baf534af4d3e1f37588cc96a691de"
+  },
+  {
+    "path": "party-game/round-presentation.js",
+    "before": "6384980c60d37a8efcc1aab5b02339c2120f50911e261c5709b5c6bbd80d3bee",
+    "after": "02a98ecfabd61944b00f74abc32ed4dc90d4ad454641b3a329632a512fc4d4c0"
+  },
+  {
+    "path": "party-game/round-selection.js",
+    "before": "c150d5387bcae299724030be2ad10af7cedb1ce057d4e16bd4567d53414623ce",
+    "after": "ddd2ea7e9bf96fa6c7eaa5e525ea82885d1057e399c913c906ce544eff20b25f"
+  },
+  {
+    "path": "party-game/round-views.js",
+    "before": "641b31803e2f1553caf3f5f6951012d6c946fdbcda43adb04ada9aab0e5906e2",
+    "after": "4b909dada3037bc7443f3b6101a6e77156b40d33abeb035a351fee6a0772e5f4"
+  },
+  {
+    "path": "party-game/rules-guide.js",
+    "before": "50e2bc803f14ce0a89408c34d41479c0eca786954e6feb02c00d56489d7a8d51",
+    "after": "047453d85e601cada7f56acda63e07dc32ec45f7adf2f603a7b68d9e3d039ada"
+  },
+  {
+    "path": "party-game/rules.js",
+    "before": "7f46b179ff89154cc23a054f2b542cafb5b079f8e470fcc7816dca63603b6b2e",
+    "after": "4b14849b5e20f21fafa0e8e3cc700332558f0d0bd83a6b2f60c13343b62f39d4"
+  },
+  {
+    "path": "party-game/session-restoration.js",
+    "before": "b3b6ea71a387b38b54fc8ea1389e4d689625dd3f34efca1d903ce05d1322a7e0",
+    "after": "a9213d4bac3584e31c759fbb647dc5839e5b8e738e31ef0bab87e812834ecc99"
+  },
+  {
+    "path": "party-game/setup-controls.js",
+    "before": "773c0274c15d3f61242e6d02c0ece47a98ba82dbcbfe1e4a12fe68c7e43bbe96",
+    "after": "2508e79020b001c7bb0209eb260290d1c4c5d516ea01bebfcb4079432c793040"
+  },
+  {
+    "path": "party-game/setup-view.js",
+    "before": "4a097c494b972aacbc0f34bcb9af2dc57df4cb110b2d28351e4783a20d65db9b",
+    "after": "b5e6062d5b26995b31b23724e92307b3c86a6e4e36c093e1f14f12ca5bf30daf"
+  },
+  {
+    "path": "party-game/setup-wizard.js",
+    "before": "bbf081817d22344f992541b651adb8a3eadea2988f2d57ddaa9dc3e33e296543",
+    "after": "0ab05cba2d90fb930494bf69dc31054e7c30affd60e50d4cd865a5774b6483d5"
+  },
+  {
+    "path": "party-game/style.css",
+    "before": "dcce3f4aa1bf55e976bf3fd181934c84c550e79f0b7c4297397f092539eeeaaa",
+    "after": "362aac289c27e37edbd4db2dd7ddee0be13779de21050abe4b950849986d82cf"
+  },
+  {
+    "path": "party-game/sw.js",
+    "before": "7abc9fc3de737f1d782bb4391f86759fa93b62f48a8d8ed5668cca690d2c1c83",
+    "after": "866d0d1dd0669b70f29828fd3baf6b4ecb28d283ff2d91841eef72e7c255adf0"
+  },
+  {
+    "path": "party-game/team-controller.js",
+    "before": "d87f4c73bc79c0a427d190d99b6b1852cd47558e8b6773ddc96c97a12095762c",
+    "after": "5dae0ff22ff074cc85d8b9e432e1fa72236f4610a1ce1eed0b4a2cc686ad94da"
+  },
+  {
+    "path": "party-game/team-engine.js",
+    "before": "f1c3f4d875f25f42029dea2cccc294c6231b2d5611877461cc245429fd3d3bfb",
+    "after": "72ff3e1b24048adc0452fd59e96d03afa46183d472b22541605acbc21b3fdf40"
+  },
+  {
+    "path": "party-game/timer-controller.js",
+    "before": "33d9b2fb2d13df313c298a5e952eaefc1da33423ea84df13b8bc037260c76e22",
+    "after": "b405954071a335410d2dabbf6b53d601936651d83b8613ac60650cb3f4dcbd66"
+  },
+  {
+    "path": "party-game/timer-view.js",
+    "before": "ce8e1cac5ac98c021422d050a4c9a851ec305ba684d50ba05d9c5d2b35776cc8",
+    "after": "5c84290a8537cbd49e1170ecf2216de154828290acec06e0718145b26f1cc7df"
+  }
+]

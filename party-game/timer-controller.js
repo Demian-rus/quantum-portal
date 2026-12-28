@@ -58,6 +58,7 @@ function finishTimer(reason) {
 }
 
 function startTimer() {
+  if(gpBriefPending(game?.current))return;
   if(!game||!roundUsesTimer()||game.phase!=='task'||!game.current.visible||!allowPause())return;
   game.phase='play';
   game.current.deadline=Date.now()+game.current.seconds*1000;

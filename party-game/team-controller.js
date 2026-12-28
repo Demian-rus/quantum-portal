@@ -12,7 +12,7 @@
  const clone=value=>JSON.parse(JSON.stringify(value)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const $q=selector=>document.querySelector(selector);
  const panel=document.createElement('section');panel.id='team-setup';panel.hidden=true;
- panel.innerHTML='<div class="team-profile-grid">'+[0,1].map(t=>'<fieldset><legend>КОМАНДА '+(t+1)+'</legend><input class="team-title" id="team-title-'+t+'" aria-label="Название команды '+(t+1)+'" placeholder="Команда '+(t+1)+'" maxlength="24" autocomplete="off" enterkeyhint="done">'+[0,1].map(p=>'<div class="team-profile-slot participant-card"><span id="team-profile-label-'+t+'-'+p+'">Игрок '+(p+1)+'</span><button id="team-profile-'+t+'-'+p+'" data-team-profile="'+(t*2+p)+'" type="button" class="profile-selector" aria-haspopup="dialog" aria-labelledby="team-profile-label-'+t+'-'+p+' team-profile-'+t+'-'+p+'">ВЫБРАТЬ ПРОФИЛЬ</button></div>').join('')+'</fieldset>').join('')+'</div><p id="team-name-error" role="status"></p><p class="profile-muted">Выберите четыре разных постоянных профиля. Результаты 2 НА 2 учитываются отдельно от дуэлей. Настройки сохранятся при старте.</p>';
+ panel.innerHTML='<div class="team-profile-grid">'+[0,1].map(t=>'<fieldset><legend>КОМАНДА '+(t+1)+'</legend><input class="team-title" id="team-title-'+t+'" aria-label="Название команды '+(t+1)+'" placeholder="Команда '+(t+1)+'" maxlength="24" autocomplete="off" enterkeyhint="done">'+[0,1].map(p=>{const id='team-profile-'+t+'-'+p;return '<button id="'+id+'" data-team-profile="'+(t*2+p)+'" type="button" class="team-profile-slot participant-card profile-selector gp-player-row" aria-haspopup="dialog" aria-labelledby="'+id+'-label '+id+'-name">'+participantRow(null,id,p+1)+'</button>';}).join('')+'</fieldset>').join('')+'</div><p id="team-name-error" role="status"></p><p class="profile-muted">Выберите четыре разных постоянных профиля. Результаты 2 НА 2 учитываются отдельно от дуэлей. Настройки сохранятся при старте.</p>';
  $('wizard-players').after(panel);
  const fields=[0,1].map(i=>$('team-title-'+i));
  let editedTitles=false;
@@ -37,7 +37,7 @@
  document.body.append(error);
  const dialog=document.createElement('div');dialog.id='team-data-backdrop';dialog.hidden=true;dialog.className='dialog-backdrop';
  dialog.innerHTML='<section class="team-data-dialog" role="dialog" aria-modal="true" aria-labelledby="team-data-title"><h2 id="team-data-title">ПАРТИИ 2 НА 2</h2><div id="team-data-body" tabindex="0"></div><p id="team-data-status" role="status"></p><div class="team-data-actions"><button id="team-export" type="button" class="button button-secondary">СКАЧАТЬ ПАРТИИ 2 НА 2</button><button id="team-recover-before" type="button" class="button button-secondary" hidden>ВЕРНУТЬ ПРЕДЫДУЩЕЕ СОСТОЯНИЕ</button><button id="team-recover-after" type="button" class="button button-primary" hidden>ПРИНЯТЬ НОВОЕ СОСТОЯНИЕ</button><button id="team-clear-archive" type="button" class="button button-secondary" hidden>УДАЛИТЬ ТОЛЬКО АРХИВ 2 НА 2</button><button id="team-data-close" type="button" class="button button-primary">ЗАКРЫТЬ</button></div></section>';
- document.body.append(dialog);const homeFootnote=$q('.home-footnote'),originalHomeFootnote=homeFootnote.textContent;let dataFocus=null,pendingJournal=null,dataURL=null,dataInert=false,revealToken=0;
+ document.body.append(dialog);let dataFocus=null,pendingJournal=null,dataURL=null,dataInert=false,revealToken=0;
  function setBusy(value){s.busy=value;}
  function fault(e){s.blocked=true;error.hidden=false;$('team-save-message').textContent='Изменение не подтверждено. Игра остановлена; сохранённые данные защищены от дальнейшей записи. Откройте сохранение заново. '+String(e?.message||e).replace(/^TEAM_(?:GAME|FORMAT):\s*/,'');stopTicking();}
  function root(){const base=s.tx?.proposal||s.record;if(!base||!E.isGame(game))throw Error('Нет активной командной партии.');return {...base,teamFormat:game.teamFormat,game,taskMemory};}
@@ -53,7 +53,13 @@
   flushSetupRangeWrite();
   if(!s.context)s.duel=snapshotDuel();s.context=true;s.inSetup=setup;stopTicking();
   game=record?clone(record.game):null;taskMemory=record?clone(record.taskMemory):freshTaskMemory();options=E.optionsFor(record?.options||s.duel.options);
-  if(setup)readSetupRanges();
+  if(setup){
+   readSetupRanges();
+   // An older team record may predate cross-format drafts. Do not resurrect
+   // modifiers disabled by the originating setup when switching to 2 × 2.
+   if(!gpLastDraft()&&(s.duel.options.complications===false||record?.game?.complications===false))options.complications=false;
+   gpReadDraft();
+  }
   loadTitles(record);
   storageBlocked=false;storageProblem=null;loadedSaveRaw=null;profileResultProblem=null;
   document.body.classList.toggle('teams-active',!setup);paintSetup();
@@ -216,7 +222,7 @@
   const profiles=selectedTeamProfiles(),names=profiles?.map(team=>team.map(p=>p.name));
   for(let t=0;t<2;t++)for(let p=0;p<2;p++){
    const selected=profileStore?.profiles.find(profile=>profile.id===s.profileIds[t*2+p]);
-   $('team-profile-'+t+'-'+p).innerHTML=profileLabel(selected)+'<span class="profile-chevron" aria-hidden="true">⌄</span>';
+   const id='team-profile-'+t+'-'+p;$(id).innerHTML=participantRow(selected,id,p+1);
   }
   const titles=readTitles();
   for(const field of fields)field.setAttribute('aria-invalid',String(!titles));
@@ -228,7 +234,9 @@
   for(const copy of panel.ownerDocument.querySelectorAll('#wizard-rule-list .wizard-rule-copy p'))copy.textContent=copy.textContent.replace(/Соперник/g,'Партнёр').replace(/соперник/g,'партнёр');
  }
  function paintHome(){
-  home.hidden=!s.record&&s.status!=='blocked';if(home.hidden)home.remove();else if(!home.isConnected)$('continue-game').after(home);$('scene-home').classList.toggle('has-team-save',!home.hidden);homeFootnote.textContent=home.hidden?originalHomeFootnote:'1 НА 1 ИЛИ 2 НА 2 · ОДИН ТЕЛЕФОН';continueTeamsButton.textContent=s.status==='blocked'?'ВОССТАНОВИТЬ 2 НА 2':s.record?.game.phase==='results'?'ИТОГИ 2 НА 2':'ПРОДОЛЖИТЬ 2 НА 2';
+  home.hidden=!s.record&&s.status!=='blocked';if(home.hidden)home.remove();else if(!home.isConnected)$('continue-game').after(home);$('scene-home').classList.toggle('has-team-save',!home.hidden);
+  continueTeamsButton.textContent=s.status==='blocked'?'Восстановить 2 на 2':s.record?.game.phase==='results'?'Итоги 2 на 2':'Продолжить 2 на 2';
+  if(s.record&&s.status!=='blocked'){const score=document.createElement('small');score.textContent=homeScore(s.record.game.scores);if(score.textContent)continueTeamsButton.append(score);}
   archiveTeamsButton.hidden=!s.record;paintSetup();
  }
  function paintHeader(){
@@ -270,6 +278,7 @@
   paintHeader();if(game.phase==='results')paintResults();
   else if(game.phase==='tiebreak'){$('play-step').textContent='2 НА 2 · РЕШАЮЩИЙ ОБЩИЙ ВОПРОС';const p=$q('.is-tiebreak .play-subtitle');if(p)p.textContent=game.tiebreak.stage==='question'?'Каждая команда совместно называет одно число.':'Сравните совместные ответы команд.';}
   else if(game.current?.modeId==='approx'){const p=$q('.is-approx .play-subtitle');if(p)p.textContent='Каждая команда совместно называет одно число.';}
+  else if(game.phase==='task'&&gpBriefPending(game.current)){$('play-step').textContent='2 НА 2 · УСЛОВИЕ ДО РАСКРЫТИЯ';$('play-step').removeAttribute('title');}
   else if(!['review'].includes(game.phase)){const r=E.roles(game),text=r.teamName+' · '+r.setterName+' → '+r.guesserName;$('play-step').textContent=text;$('play-step').title=text;}
  }
  function normaliseRestored(){

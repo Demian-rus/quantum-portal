@@ -11,11 +11,11 @@
   <style>html[data-quip-hold] body{visibility:hidden!important}</style>
   <script>
   (()=>{
-    // Only the active v128 worker stamps a navigation served from its complete
+    // Only the active v129 worker stamps a navigation served from its complete
     // immutable generation. A fresh, uncontrolled visit retains normal loading.
     const owner=navigator.serviceWorker?.controller;
     if(!owner||new URL(owner.scriptURL).pathname!==new URL('./sw.js',location.href).pathname||
-       document.documentElement.dataset.quipBundle==='128')return;
+       document.documentElement.dataset.quipBundle==='129')return;
     document.documentElement.dataset.quipHold='1';
     // Parser-inert: no candidate CSS or app scripts may run on this path.
     document.write('<template id="quip-release-pending">');
@@ -43,6 +43,7 @@
       // Exact published generations, newest first. Never trust a mixed cache or
       // fall back to an arbitrary or unknown set of scripts.
       const priorReleases=[
+        {name:'kvip-pwa-v128-20261227-design-01-neon',version:'128',shell:'ad86f30b00e49ae075c1d0552465d0417428cb5072854f9e0f3761509d0a29a1',assets:'0030579caa18ce625158810983ba7cc9de85d58bc505dfe82564605e0ae0d2fe'},
         {name:'kvip-pwa-v127-20261227-content-expansion-02-1',version:'127',shell:'f366ba9b4f18488084c0d10225daf3caa3abd37e04867382e8651d22aa6774af',assets:'c3b260622d83331065377a3aef8ac17c02346de188bd8cb755665aa534b7ccc2'},
         {name:'kvip-pwa-v126-20261227-content-expansion-02',version:'126',shell:'345ceedc4ec87f400aa776c31fb45a09d3438a534d76507d989b0bffd723b862',assets:'0cb6068f66de00b2806aa8475890584d03b97d0469ac62419018868e29aa69a5'},
         {name:'kvip-pwa-v125-20261226-content-quality-01',version:'125',shell:'edd17bfd715d45687cacc8b2e6cbf89c951985c35411039b301e7ad72b1ac65a',assets:'56e0ae62d6c4117c5879342ca14972c0ebc1ec85b1e4d7f77f99ff30454e1487'},
@@ -90,7 +91,7 @@
   <link rel="manifest" href="./manifest.webmanifest?v=3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="./style.css?v=46">
+  <link rel="stylesheet" href="./style.css?v=47">
   <link rel="stylesheet" href="./setup-wizard.css?v=11">
   <link rel="stylesheet" href="./team-game.css?v=5">
   <link rel="stylesheet" href="./responsive-layout.css?v=3">
@@ -102,6 +103,8 @@
   <link rel="stylesheet" href="./neon-wizard.css?v=1">
   <link rel="stylesheet" href="./neon-sheets.css?v=1">
   <link rel="stylesheet" href="./neon-layout.css?v=1">
+  <link rel="stylesheet" href="./gameplay-art.css?v=1">
+  <link rel="stylesheet" href="./gameplay-modifiers.css?v=1">
   <script src="./words.js?v=2" defer></script>
   <script src="./extra-words.js?v=1" defer></script>
   <script src="./curated-words.js?v=1" defer></script>
@@ -112,40 +115,43 @@
   <script src="./approx-questions.js?v=7" defer></script>
   <script src="./mode-config.js?v=4" defer></script>
   <script src="./mode-compatibility.js?v=1" defer></script>
-  <script src="./rules.js?v=6" defer></script>
+  <script src="./rules.js?v=7" defer></script>
   <script src="./penalties.js?v=3" defer></script>
   <script src="./risk-planner.js?v=1" defer></script>
-  <script src="./modifiers.js?v=3" defer></script>
-  <script src="./round-planner.js?v=3" defer></script>
+  <script src="./modifiers.js?v=4" defer></script>
+  <script src="./round-planner.js?v=4" defer></script>
   <script src="./task-history.js?v=2" defer></script>
   <script src="./modifiers-v2.js?v=3" defer></script>
+  <script src="./gameplay01-words.js?v=1" defer></script>
+  <script src="./gameplay01-modes.js?v=1" defer></script>
+  <script src="./gameplay-modifiers.js?v=1" defer></script>
   <script src="./content-packs.js?v=23" defer></script>
   <script src="./editorial-edition.js?v=1" defer></script>
-  <script src="./editorial-runtime.js?v=4" defer></script>
+  <script src="./editorial-runtime.js?v=5" defer></script>
   <script src="./prompt-revisions.js?v=1" defer></script>
   <script src="./device-dictionary.js?v=2" defer></script>
   <script src="./device-dictionary-runtime.js?v=2" defer></script>
   <script src="./presets.js?v=4" defer></script>
   <script src="./immersive-viewport.js?v=1" defer></script>
-  <script src="./rules-guide.js?v=1" defer></script>
-  <script src="./menu-navigation.js?v=14" defer></script>
-  <script src="./setup-view.js?v=9" defer></script>
-  <script src="./setup-controls.js?v=5" defer></script>
+  <script src="./rules-guide.js?v=2" defer></script>
+  <script src="./menu-navigation.js?v=15" defer></script>
+  <script src="./setup-view.js?v=10" defer></script>
+  <script src="./setup-controls.js?v=6" defer></script>
   <script src="./audio.js?v=1" defer></script>
-  <script src="./round-views.js?v=4" defer></script>
+  <script src="./round-views.js?v=5" defer></script>
   <script src="./match-views.js?v=7" defer></script>
-  <script src="./timer-view.js?v=10" defer></script>
-  <script src="./round-selection.js?v=10" defer></script>
+  <script src="./timer-view.js?v=11" defer></script>
+  <script src="./round-selection.js?v=11" defer></script>
   <script src="./tiebreak.js?v=6" defer></script>
   <script src="./round-settlement.js?v=7" defer></script>
-  <script src="./timer-controller.js?v=3" defer></script>
-  <script src="./round-presentation.js?v=12" defer></script>
-  <script src="./round-actions.js?v=3" defer></script>
+  <script src="./timer-controller.js?v=4" defer></script>
+  <script src="./round-presentation.js?v=13" defer></script>
+  <script src="./round-actions.js?v=4" defer></script>
   <script src="./storage-controller.js?v=6" defer></script>
-  <script src="./session-restoration.js?v=16" defer></script>
+  <script src="./session-restoration.js?v=17" defer></script>
   <script src="./team-statistics.js?v=2" defer></script>
   <script src="./player-profiles.js?v=8" defer></script>
-  <script src="./profile-views.js?v=5" defer></script>
+  <script src="./profile-views.js?v=6" defer></script>
   <script src="./profile-backup.js?v=2" defer></script>
   <script src="./profile-backup-view.js?v=2" defer></script>
   <script src="./card-reports.js?v=3" defer></script>
@@ -170,16 +176,16 @@
   <script src="./legacy-word-members-v8.js?v=1" defer></script>
   <script src="./catalog-expansion-v8.js?v=1" defer></script>
   <script src="./editorial-release-v8.js?v=1" defer></script>
-  <script src="./app.js?v=72" defer></script>
-  <script src="./setup-wizard.js?v=16" defer></script>
+  <script src="./app.js?v=73" defer></script>
+  <script src="./setup-wizard.js?v=17" defer></script>
   <script src="./team-format.js?v=3" defer></script>
   <script src="./team-storage.js?v=10" defer></script>
-  <script src="./team-engine.js?v=18" defer></script>
-  <script src="./team-controller.js?v=21" defer></script>
+  <script src="./team-engine.js?v=19" defer></script>
+  <script src="./team-controller.js?v=22" defer></script>
   <script src="./device-dictionary-sync.js?v=1" defer></script>
   <script src="./device-dictionary-view.js?v=1" defer></script>
   <script src="./collections-v8-ui.js?v=2" defer></script>
-  <script src="./neon-wizard.js?v=1" defer></script>
+  <script src="./neon-wizard.js?v=2" defer></script>
   <!-- End parser quarantine; ignored outside the legacy transition. -->
   </template>
 </head>
@@ -188,15 +194,21 @@
 <div class="site-shell">
   <main id="app">
 
-    <section class="scene scene--home immersive-screen" id="scene-home">
-      <div class="home-menu">
-        <button id="continue-game" class="home-action home-action--continue" type="button" disabled>ПРОДОЛЖИТЬ</button>
-        <button id="new-game-menu" class="home-action home-action--primary" type="button">НОВАЯ ИГРА</button>
-        <button id="statistics-menu" class="home-action home-action--settings" type="button">СТАТИСТИКА</button>
-        <button id="settings-menu" class="home-action home-action--settings" type="button">НАСТРОЙКИ</button>
+    <section class="scene scene--home immersive-screen" id="scene-home" aria-labelledby="gp-home-name">
+      <div class="gp-home-frame">
+        <header class="gp-hero">
+          <div class="gp-brand"><h1 id="gp-home-name">КВИП</h1><p>1 на 1 или 2 на 2 · Один телефон</p></div>
+          <img class="gp-deck" src="./assets/neon/home-deck.svg" alt="" width="210" height="174">
+        </header>
+        <div class="home-menu">
+          <button id="new-game-menu" class="home-action home-action--primary" type="button"><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-plus"></use></svg><span>Новая игра</span><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-arrow"></use></svg></button>
+          <button id="continue-game" class="home-action home-action--continue" type="button" disabled><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-play"></use></svg><span>Продолжить<small id="gp-duel-score">Нет начатой партии</small></span><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-chevron"></use></svg></button>
+          <button id="statistics-menu" class="home-action home-action--settings" type="button"><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-list"></use></svg><span>Статистика</span></button>
+          <button id="settings-menu" class="home-action home-action--settings" type="button"><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-settings"></use></svg><span>Настройки</span></button>
+        </div>
+        <button id="other-games-menu" class="home-action other-games-menu" type="button"><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-grid"></use></svg><span>Другие игры</span><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-chevron"></use></svg></button>
+        <p class="home-footnote">Прогресс сохраняется на этом устройстве</p>
       </div>
-      <button id="other-games-menu" class="home-action home-action--settings other-games-menu" type="button">ДРУГИЕ ИГРЫ</button>
-      <p class="home-footnote">1 НА 1 ИЛИ 2 НА 2 · ОДИН ТЕЛЕФОН</p>
     </section>
     <section class="scene scene--other-games immersive-screen" id="scene-other-games" hidden aria-labelledby="other-games-title">
       <button class="scene-back" id="other-games-back" type="button" aria-label="Вернуться в меню">‹ <span>МЕНЮ</span></button>
@@ -285,8 +297,8 @@
               <div class="setup-panel" id="setup-panel">
         <div class="setup-top"><span class="section-kicker">НАСТРОЙКИ ПАРТИИ</span><span class="setup-pack-caption" id="setup-pack-caption">Общий словарь</span></div>
         <div class="setup-grid">
-          <div class="team-input-wrap participant-card"><span id="team-a-label">ИГРОК 1</span><button id="team-a" class="profile-selector" type="button" aria-haspopup="dialog" aria-labelledby="team-a-label team-a">ВЫБРАТЬ ПРОФИЛЬ</button></div>
-          <div class="team-input-wrap participant-card"><span id="team-b-label">ИГРОК 2</span><button id="team-b" class="profile-selector" type="button" aria-haspopup="dialog" aria-labelledby="team-b-label team-b">ВЫБРАТЬ ПРОФИЛЬ</button></div>
+          <button id="team-a" class="team-input-wrap participant-card profile-selector gp-player-row" type="button" aria-haspopup="dialog" aria-labelledby="team-a-label team-a-name"><small id="team-a-label">Игрок 1</small><span id="team-a-name" class="gp-profile-name">Выбрать профиль</span></button>
+          <button id="team-b" class="team-input-wrap participant-card profile-selector gp-player-row" type="button" aria-haspopup="dialog" aria-labelledby="team-b-label team-b-name"><small id="team-b-label">Игрок 2</small><span id="team-b-name" class="gp-profile-name">Выбрать профиль</span></button>
         </div>
         <p id="setup-profile-notice" class="profile-muted" role="status"></p>
         <fieldset class="option-set award-policy"><legend>КТО ПОЛУЧАЕТ ОЧКИ</legend><div id="award-policy-choices" class="choices" data-setting="awardTo" aria-label="Кто получает очки"><button type="button" data-value="setter">ЗАГАДЫВАЮЩИЙ</button><button type="button" data-value="guesser">ОТГАДЫВАЮЩИЙ</button></div></fieldset>
@@ -342,9 +354,16 @@
             </details>
             <fieldset class="advanced-section extra-rules"><legend>ДОПОЛНИТЕЛЬНЫЕ ПРАВИЛА</legend>
             <label class="modifier-toggle"><input id="toggle-risk" type="checkbox" checked><span><strong>Риск-раунды ⚡</strong><small>Около 20% подходящих ходов после первых двух. Риск-возможности сбалансированы между получателями очков, разница — не более двух. При разном числе подходящих ходов частота может быть ниже. В «Примерно» риска нет. В риск-раунде успех — обычные очки, провал — потеря до 2 очков. Счёт не может стать отрицательным.</small></span></label>
-            <div class="modifier-settings">
-              <label class="modifier-toggle"><input id="toggle-complications" type="checkbox" checked><span><strong>Случайные усложнения</strong><small>В «Секретке» усложнение обязательно, в «Примерно» его нет. Выполнение условия добавляет +1 к базовым очкам.</small></span></label>
-              <div class="slider-option modifier-frequency" id="modifier-chance-settings"><div class="slider-title"><label for="modifier-chance">Частота усложнений</label><output id="modifier-chance-value">20%</output></div><input id="modifier-chance" type="range" min="10" max="100" step="5" value="20"><div class="slider-extremes"><span>10%</span><span>100%</span></div><small>Шанс в каждом подходящем раунде, без гарантированного числа выпадений.</small></div>
+            <div class="modifier-settings" id="gp-modifier-settings">
+              <label class="modifier-toggle"><input id="toggle-complications" type="checkbox" checked aria-controls="gp-modifier-options"><span><strong>Усложнения</strong><small>Во всех режимах, включая Секретку. В «Примерно» условий нет.</small></span></label>
+              <div id="gp-modifier-options">
+                <div class="slider-option modifier-frequency" id="modifier-chance-settings"><div class="slider-title"><label for="modifier-chance">Частота усложнений</label><output id="modifier-chance-value" for="modifier-chance">20%</output></div><input id="modifier-chance" type="range" min="10" max="100" step="5" value="20"><div class="slider-extremes"><span>10%</span><span>100%</span></div><small>Шанс для обычного хода. В Секретке условие выпадает всегда, если есть подходящее.</small></div>
+                <label class="gp-select-row" for="gp-mod-difficulty"><span>Сложность условий<small>Не меняет сложность заданий</small></span><select id="gp-mod-difficulty"><option value="party">Как в партии</option><option value="easy">Лёгкая</option><option value="medium">Средняя</option><option value="hard">Сложная</option><option value="mixed">Микс</option></select></label>
+                <fieldset class="gp-group-list"><legend>Группы условий</legend><p class="gp-help">Правило на стыке групп требует обеих: например, «Буквы» и «Блиц».</p><div id="gp-mod-groups"><label><input type="checkbox" data-gp-group="letters" checked><span>Буквы</span></label><label><input type="checkbox" data-gp-group="speech" checked><span>Речевые</span></label><label><input type="checkbox" data-gp-group="story" checked><span>Сюжетные и артистические</span></label><label><input type="checkbox" data-gp-group="gestures" checked><span>Жесты</span></label><label><input type="checkbox" data-gp-group="draw" checked><span>Рисование</span></label><label><input type="checkbox" data-gp-group="blitz" checked><span>Блиц</span></label><label><input type="checkbox" data-gp-group="sing" checked><span>Напой</span></label><label><input type="checkbox" data-gp-group="guesser" checked><span>Отгадывающий</span></label></div><p id="gp-mod-notice" class="gp-help" role="status" hidden></p><details class="gp-help-guide"><summary>Как считаются буквы и слова</summary><div id="gp-letter-guide"></div></details><button hidden id="gp-mod-reset" type="button" class="button button-secondary">Восстановить стандартные группы</button></fieldset>
+                <label class="modifier-toggle"><input id="gp-mod-double" type="checkbox" aria-controls="gp-mod-share-row"><span><strong>Два условия за ход</strong><small>Только совместимая пара. Бонус один и только за оба условия.</small></span></label>
+                <label hidden id="gp-mod-share-row" class="gp-select-row" for="gp-mod-share"><span>Доля пар<small>Среди ходов, в которых уже выпало условие</small></span><select id="gp-mod-share"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20" selected>20%</option><option value="25">25%</option><option value="30">30%</option><option value="35">35%</option><option value="40">40%</option><option value="45">45%</option><option value="50">50%</option><option value="55">55%</option><option value="60">60%</option><option value="65">65%</option><option value="70">70%</option><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option><option value="90">90%</option><option value="95">95%</option><option value="100">100%</option></select></label>
+                <label class="modifier-toggle"><input id="gp-mod-opponent" type="checkbox"><span><strong>Букву выбирают соперники</strong><small>Только 2 на 2, если включена группа «Буквы». Выбор до показа ответа.</small></span></label>
+              </div>
             </div>
             </fieldset>
           </div>

@@ -48,6 +48,7 @@ function harness(existing=new Map(),randomizeStarter=false,fixturePack=null) {
   vm.runInContext(read('round-planner.js'),context);
   vm.runInContext(read('task-history.js'),context);
   vm.runInContext(read('modifiers-v2.js'),context);
+  for(const name of ['gameplay01-words.js','gameplay01-modes.js','gameplay-modifiers.js'])vm.runInContext(read(name),context);
   // This manually loaded v1 harness freezes its four catalog declarations;
   // the HTML simulator and TASK043 exercise the installed v2 release separately.
   const legacyPacks=read('content-packs.js').split('\n').filter(line=>!['general@69','animals@3','geography@7','science@9'].some(key=>{const [id,v]=key.split('@');return line.trimStart().startsWith('{\"id\":\"'+id+'\",\"version\":'+v+',');})).join('\n');
@@ -65,6 +66,9 @@ function harness(existing=new Map(),randomizeStarter=false,fixturePack=null) {
   }
   vm.runInContext(editionSource,context);
   vm.runInContext(read('editorial-runtime.js'),context);
+  // This frozen V1 harness has no device dictionary; use the identical builtin
+  // record lookup from device-dictionary-runtime.js without installing later editions.
+  vm.runInContext('function editorialRecordForId(match,id){return QUIP_EDITORIAL_EDITION.records[id]}',context);
   vm.runInContext(read('presets.js'),context);
   vm.runInContext(read('rules-guide.js'),context);
    vm.runInContext(read('menu-navigation.js'),context);
@@ -98,7 +102,7 @@ function harness(existing=new Map(),randomizeStarter=false,fixturePack=null) {
     if(profileStore&&!selectedPlayerProfiles())selectedProfileIds=profileStore.profiles.slice(0,2).map(p=>p.id);`,context);
   // Existing regression fixtures explicitly retain V3 rules and five-word Blitz.
   // New V4 scenarios below call the production newGame() directly.
-  vm.runInContext(`function startHistoricalFixture(){const awardTo=options.awardTo;options.awardTo='guesser';newGame();options.awardTo=awardTo;if(game){delete game.taskDifficultyPolicy;game.contentPack=baseContentPackSelection(game.contentPack);delete game.profileMatch;delete game.matchId;delete game.riskPolicyVersion;delete game.riskPlannerState;delete game.resultReviewVersion;delete game.reviewRevision;delete game.reviewConfirmed;game.awardTo=awardTo;delete game.modeCompatibilityVersion;delete game.modePlannerVersion;delete game.modePlannerState;delete game.songLanguagePolicyVersion;delete game.songLanguages;delete game.timerPolicyVersion;}}
+  vm.runInContext(`function startHistoricalFixture(){const awardTo=options.awardTo;options.awardTo='guesser';newGame();options.awardTo=awardTo;if(game){game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;delete game.taskDifficultyPolicy;game.contentPack=baseContentPackSelection(game.contentPack);delete game.profileMatch;delete game.matchId;delete game.riskPolicyVersion;delete game.riskPlannerState;delete game.resultReviewVersion;delete game.reviewRevision;delete game.reviewConfirmed;game.awardTo=awardTo;delete game.modeCompatibilityVersion;delete game.modePlannerVersion;delete game.modePlannerState;delete game.songLanguagePolicyVersion;delete game.songLanguages;delete game.timerPolicyVersion;}}
   function legacyGame(version=3){
     options.modes=options.modes.filter(id=>id!=='approx');
     if(options.contentPack?.id==='general')options.contentPack={id:'general',version:1};
@@ -107,7 +111,7 @@ function harness(existing=new Map(),randomizeStarter=false,fixturePack=null) {
     }
   }`,context);
   vm.runInContext("function v4Game(){startHistoricalFixture();game.rulesVersion=4;game.modeConfigVersion=1;delete game.taskHistoryVersion;delete game.taskHistory;delete game.modifierCatalogVersion;delete game.modifierSelectionVersion;delete game.modifierChance;delete game.modifierRecent;persist()}",context);
-  vm.runInContext("function startPreReviewFixture(){newGame();delete game.taskDifficultyPolicy;game.contentPack=baseContentPackSelection(game.contentPack);delete game.riskPolicyVersion;delete game.riskPlannerState;delete game.resultReviewVersion;delete game.reviewRevision;delete game.reviewConfirmed;persist()}",context);
+  vm.runInContext("function startPreReviewFixture(){newGame();game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;delete game.taskDifficultyPolicy;game.contentPack=baseContentPackSelection(game.contentPack);delete game.riskPolicyVersion;delete game.riskPlannerState;delete game.resultReviewVersion;delete game.reviewRevision;delete game.reviewConfirmed;persist()}",context);
   // Scoring fixtures choose a fixed starting player; dedicated tests exercise both draws.
   if(!randomizeStarter)vm.runInContext('chooseStartingTeam=()=>0',context);
   return {context,elements,pending,storage:existing,eval:expr=>vm.runInContext(expr,context)};
@@ -116,7 +120,7 @@ test('round views keep V1-V5 snapshots without RNG, writes or reward recalculati
  for(const version of [1,2,3,4,5]){
   const h=harness();
   h.eval('soundOn=false;options.modes=["talk"];options.dice=false;Math.random=()=>0;'+
-   (version<4?'legacyGame('+version+')':'newGame();game.rulesVersion='+version)+';'+
+   (version<4?'legacyGame('+version+')':'newGame();game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;game.rulesVersion='+version)+';'+
    (version===1?'delete game.scoringVersion;':''));
   const check=view=>{
    const before=h.eval('JSON.stringify([game,options,taskMemory])'),raw=h.storage.get('iskra-party:v1');
@@ -162,7 +166,7 @@ test('timer views preserve restored V1-V5 clocks without RNG, writes or new inte
  for(const version of [1,2,3,4,5])for(const mode of ['talk','blitz']){
   const stored=new Map(),a=harness(stored);
   a.eval('soundOn=false;options.modes=["'+mode+'"];options.dice=false;options.difficulty="easy";Math.random=()=>0;'+
-   (version===5?'newGame()':version===4?'v4Game()':'legacyGame('+version+')')+';'+
+   (version===5?'newGame();game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings':version===4?'v4Game()':'legacyGame('+version+')')+';'+
    (version===1?'delete game.scoringVersion;':'')+'roll();toggleWord();startTimer();pauseTimer();'+
    'game.current.remainingMs=65000;game.dice=true;persist()');
   const saved=a.eval('JSON.stringify(game)'),raw=stored.get('iskra-party:v1'),h=harness(stored);
@@ -297,7 +301,7 @@ test('last Blitz answer checks the exact deadline before changing its queue or c
   const h=harness();let clock=1792756800000;
   h.context.Date=class extends Date{static now(){return clock}};
   h.eval('soundOn=false;options.modes=["blitz"];options.difficulty="easy";options.dice=false;'+
-   (version>=5?'newGame();game.rulesVersion='+version+';game.modeConfigVersion='+(version===5?1:2):version===4?'v4Game()':'legacyGame('+version+')')+';'+
+   (version>=5?'newGame();game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;game.rulesVersion='+version+';game.modeConfigVersion='+(version===5?1:2):version===4?'v4Game()':'legacyGame('+version+')')+';'+
    (version===1?'delete game.scoringVersion;':'')+'roll();toggleWord();startTimer();'+
    'for(let n=0;n<10&&game.current.blitzQueue.length>1;n++)advanceBlitz(true);if(game.current.blitzQueue.length>1)throw Error("Blitz fixture never entered play: "+game.phase+" v"+game.rulesVersion)' );
   const before=JSON.parse(h.eval('JSON.stringify(game.current)'));
@@ -393,7 +397,7 @@ test('restoring expired countdowns uses the saved start and preserves RAW at bot
    now=1792756800000;
    const stored=new Map(),first=harness(stored);
    first.eval(`soundOn=false;options.modes=['${mode}'];options.difficulty='${level}';options.dice=false;`+
-    (version===5?'newGame()':version===4?'v4Game()':'legacyGame('+version+')')+';'+
+    (version===5?'newGame();game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings':version===4?'v4Game()':'legacyGame('+version+')')+';'+
     (version===1?'delete game.scoringVersion;':'')+'roll();toggleWord();game.dice=true;options.dice=true;persist()');
    const raw=stored.get('iskra-party:v1'),saved=JSON.parse(raw),start=saved.game.current.autoStartAt;
    const deadline=start+saved.game.current.seconds*1000;
@@ -2141,7 +2145,7 @@ test('new modifier selection defaults and ranges come from the independent polic
  for(const [raw,expected] of [[undefined,20],[0,10],[102,100],[36,35],[100,100]]){
   h.context.rawChance=raw;assert.equal(h.eval('sanitizeModifierChance(rawChance)'),expected);
  }
- h.eval('soundOn=false;newGame()');assert.equal(h.eval('game.modifierSelectionVersion'),2);assert.equal(h.eval('game.modifierChance'),20);assert.equal(h.eval('game.rulesVersion'),6);
+ h.eval('soundOn=false;newGame()');assert.equal(h.eval('game.modifierSelectionVersion'),3);assert.equal(h.eval('game.modifierChance'),20);assert.equal(h.eval('game.modifierSettings.doubleEnabled'),false);assert.equal(h.eval('QUIP_MODIFIER_SELECTION_POLICIES[2].defaultChance'),20);assert.equal(h.eval('game.rulesVersion'),6);
 });
 test('optional modifier probability has deterministic boundaries and no guaranteed batch quota',()=>{
  for(const chance of [10,20,50,100]){

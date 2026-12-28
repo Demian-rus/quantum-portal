@@ -10,7 +10,7 @@ function v4root(t){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'quip-before-persons-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const html=fs.readFileSync(path.join(v5root(),'index.html'),'utf8').replace(/^  <script src="\.\/(?:editorial-release-v5|catalog-persons-v5)\.js\?v=1" defer><\/script>\n/gm,'');
  assert(!html.includes('src="./editorial-release-v5'));fs.writeFileSync(path.join(dir,'index.html'),html);
- for(const [,name]of html.matchAll(/<script src="\.\/([^?"/]+\.js)(?:\?[^" ]*)?" defer><\/script>/g))fs.symlinkSync(path.join(root,name),path.join(dir,name));
+ for(const [,name]of html.matchAll(/<script src="\.\/([^?"/]+\.js)(?:\?[^" ]*)?" defer><\/script>/g))fs.symlinkSync(path.join(v5root(),name),path.join(dir,name));
  return dir;
 }
 test('v5 compiles exactly 742 reviewed stable IDs, binds the v4 digest, and never rewrites historical people or game rules',()=>{
@@ -49,18 +49,23 @@ test('all 742 are actually reachable in their tier and allowed themes in both di
 });
 test('frozen v4 duel RAW remains byte-exact and seeded subsequent rolls match on the new reader; unknown v5 digest protects the original bytes',t=>{
  const old=createSimulation(191,new Map(),v4root(t));old.eval(setup+'newGame();roll();game.dice=true;persist()');assert.equal(old.eval('game.contentPack.edition.version'),4);
- const raw=old.storage.get('iskra-party:v1'),store=new Map(old.storage),now=createSimulation(51,store);
- assert.equal(store.get('iskra-party:v1'),raw);assert.equal(now.eval('JSON.stringify(game)'),old.eval('JSON.stringify(game)'));
- // The menu is a preview of *new* parties; opening it must never move a saved party forward.
- assert.equal(now.eval('gameTypeCountSnapshot().general'),now.eval('editorialCategoryCounts(latestGeneralPackSelection()).total'));assert.equal(now.eval('game.contentPack.edition.version'),4);assert.equal(store.get('iskra-party:v1'),raw);
- const s=7771;for(const sim of [old,now]){sim.context.rng=seededRandom(s);sim.eval("var calls=0;Math.random=()=>{calls++;return rng()};");}
- for(let i=0;i<32;i++)assert.equal(old.eval('JSON.stringify([rollOutcome(),game.taskHistory,calls])'),now.eval('JSON.stringify([rollOutcome(),game.taskHistory,calls])'));
- const corrupted=JSON.parse(raw);corrupted.game.contentPack.edition={id:'quip',version:5,digest:'0'.repeat(64)};const invalid=' '+JSON.stringify(corrupted)+'\n';store.set('iskra-party:v1',invalid);
- const stop=createSimulation(9,store);assert.equal(stop.eval('storageBlocked'),true);stop.eval('persist();newGame()');assert.equal(store.get('iskra-party:v1'),invalid);
+ const raw=old.storage.get('iskra-party:v1');
+ // The exact v5 release still checks its original migration, and the live
+ // candidate must also read that genuine v4 fixture without moving its edition.
+ for(const sourceRoot of [v5root(),root]){
+  const store=new Map(old.storage),before=createSimulation(191,new Map(old.storage),v4root(t)),now=createSimulation(51,store,sourceRoot);
+  assert.equal(store.get('iskra-party:v1'),raw);assert.equal(before.eval('JSON.stringify(game)'),old.eval('JSON.stringify(game)'));assert.equal(now.eval('JSON.stringify(game)'),old.eval('JSON.stringify(game)'));
+  // The menu is a preview of *new* parties; opening it must never move a saved party forward.
+  assert.equal(now.eval('gameTypeCountSnapshot().general'),now.eval('editorialCategoryCounts(latestGeneralPackSelection()).total'));assert.equal(now.eval('game.contentPack.edition.version'),4);assert.equal(store.get('iskra-party:v1'),raw);
+  const s=7771;for(const sim of [before,now]){sim.context.rng=seededRandom(s);sim.eval("var calls=0;Math.random=()=>{calls++;return rng()};");}
+  for(let i=0;i<32;i++)assert.equal(before.eval('JSON.stringify([rollOutcome(),game.taskHistory,calls])'),now.eval('JSON.stringify([rollOutcome(),game.taskHistory,calls])'));
+  const corrupted=JSON.parse(raw);corrupted.game.contentPack.edition={id:'quip',version:5,digest:'0'.repeat(64)};const invalid=' '+JSON.stringify(corrupted)+'\n';store.set('iskra-party:v1',invalid);
+  const stop=createSimulation(9,store,sourceRoot);assert.equal(stop.eval('storageBlocked'),true);stop.eval('persist();newGame()');assert.equal(store.get('iskra-party:v1'),invalid);
+ }
 });
 test('v4 team snapshots validate unchanged and new 1x1 / 2x2 rounds reach and remember new people in both game modes',t=>{
  const old=createSimulation(33,new Map(),v4root(t));old.eval(setup+`QuipTeamsEngine.install();var rec=QuipTeamsEngine.createRecord({...options,awardTo:'setter'},[['Ася','Лев'],['Валя','Юра']],{id:'person-release-four-team',random:Math.random});options=rec.options;game=rec.game;taskMemory=rec.taskMemory;game.current=rollOutcome();game.phase='task';`);
- const raw=' '+old.eval('JSON.stringify({...rec,game,taskMemory})')+'\n';const now=createSimulation(13);now.context.recordRaw=raw;now.eval('QuipTeamsEngine.install()');assert.equal(now.eval('QuipTeamsEngine.validateRecordJSON(recordRaw)'),true);assert.equal(now.context.recordRaw,raw);
+ const raw=' '+old.eval('JSON.stringify({...rec,game,taskMemory})')+'\n';for(const sourceRoot of [v5root(),root]){const now=createSimulation(13,undefined,sourceRoot);now.context.recordRaw=raw;now.eval('QuipTeamsEngine.install()');assert.equal(now.eval('QuipTeamsEngine.validateRecordJSON(recordRaw)'),true);assert.equal(now.context.recordRaw,raw);}
  for(const team of [false,true]){
   const h=createSimulation(711+Number(team));h.context.team=team;h.eval(setup+`if(team){QuipTeamsEngine.install();var rec=QuipTeamsEngine.createRecord({...options,awardTo:'setter'},[['Ася','Лев'],['Валя','Юра']],{id:'person-release-five-team',random:Math.random});options=rec.options;game=rec.game;taskMemory=rec.taskMemory;persist=()=>true;commitReviewState=(next,mem=taskMemory)=>{QuipTeamsEngine.validateRecord({...rec,game:next,taskMemory:mem});game=next;taskMemory=mem;return true;};}else newGame();game.dice=false;`);
   assert.equal(h.eval('game.contentPack.edition.version'),5);const modes=new Set(),ids=new Set();

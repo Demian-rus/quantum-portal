@@ -1,0 +1,62 @@
+/* GAMEPLAY 01: readable at the user's text size. Native controls keep touch,
+   keyboard and screen-reader semantics. No changes to the task-card grid. */
+#gp-modifier-settings{min-inline-size:0}
+#gp-modifier-options{color:inherit;min-inline-size:0}
+#gp-modifier-options [hidden],#gp-modifier-options[hidden]{display:none!important}
+#gp-modifier-options .gp-select-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem 1rem;padding:.75rem 0;border-bottom:1px solid #939ac331}
+#gp-modifier-options .gp-select-row span{font-weight:700;line-height:1.45}
+#gp-modifier-options .gp-select-row small,.gp-help{display:block;color:#bbc1da;font-size:.81rem;font-weight:450;line-height:1.55}
+#gp-modifier-options select{color:#eef2ff;background:#222944;border:1px solid #697295;border-radius:.65rem;min-height:44px;padding:.45rem .8rem;font:inherit;max-width:100%}
+#gp-modifier-options fieldset{margin:.75rem 0 0;padding:0;border:0;min-inline-size:0}
+#gp-modifier-options legend{font-weight:750}
+#gp-mod-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.15rem .65rem}
+#gp-mod-groups label{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.25rem 0;line-height:1.35;overflow-wrap:anywhere}
+#gp-mod-groups input{width:1.14rem;height:1.14rem;flex:none;accent-color:#91ece4}
+#gp-modifier-options :focus-visible,#gp-modifier-settings input:focus-visible{outline:2px solid #aff6e7;outline-offset:3px}
+#gp-mod-reset{margin-block:.45rem}
+#gp-mod-notice{margin:.45rem 0;color:#e3ddff}
+#wizard-extra .gp-short-status{display:block;font-size:.77rem;line-height:1.5;font-weight:550;letter-spacing:normal;color:#b8c5ed;white-space:normal}
+.gp-condition-lines{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+.gp-condition-lines .gp-turn-line{display:block;line-height:1.35;text-align:start;text-transform:none;font-weight:650}
+.gp-condition-lines .gp-turn-line+.gp-turn-line{margin-top:.25em}
+.gp-turn-role{font-size:.77em;font-weight:750;color:#c6c1fd}
+.gp-letter{font-weight:850;font-style:normal;text-decoration:underline;text-underline-offset:.14em}
+.gp-blitz-hint{margin:.3em 0 0;font-weight:750;color:#abece4}
+.gp-brief-content{min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:.8rem;text-align:start}
+.gp-brief-content h2,.gp-brief-content p{margin:0}
+.gp-brief-letters{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.gp-brief-letters button{min-width:48px;min-height:48px;font-weight:800;font-size:1.2rem}
+.gp-brief-content .gp-turn-line{display:block;text-align:start}
+.round-action:disabled{opacity:.52}
+.gp-rules-detail{margin:.25rem 0 0;text-align:start;font-size:.81rem;line-height:1.45}
+.gp-rules-detail summary{color:#d8d1ff;cursor:pointer;text-decoration:underline;text-underline-offset:.14em}
+.gp-rules-detail p,.gp-judge-rules p{margin:.3rem 0}
+.gp-judge-rules{margin:.5rem auto;max-width:40rem}
+.gp-turn-line .gp-criterion{display:block;color:#cad2ea;font-size:.87em;font-weight:450}
+.gp-help-guide{margin:.4rem 0;color:#d4d7e9;font-size:.875rem;line-height:1.55}
+.gp-help-guide summary{display:list-item;padding:.45rem 0;color:#c5c9ef;cursor:pointer}
+.gp-help-guide p{margin:.3rem 0}
+#scene-wizard .gp-help-guide>summary,#scene-wizard #gp-mod-reset{min-height:44px}
+#scene-wizard #wizard-summary .qn-advanced-summary summary{display:grid;grid-template-columns:18px minmax(0,1fr) 18px;white-space:normal}
+#scene-wizard #wizard-summary .qn-advanced-summary summary span{min-width:0;overflow-wrap:anywhere}
+/* Narrow split-screen / enlarged text: intrinsic widths choose how many
+   controls fit rather than splitting a Russian word at the viewport edge. */
+#scene-wizard #wizard-difficulty .choices{display:flex;flex-wrap:wrap}
+#scene-wizard #wizard-difficulty .choices button{flex:1 1 max-content;min-width:0;max-width:100%;height:auto;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#scene-wizard #wizard-finish .finish-choices{display:flex;flex-wrap:wrap}
+#scene-wizard #wizard-finish .finish-choices label{flex:1 1 max-content;min-width:0;max-width:100%}
+#scene-wizard #wizard-finish .finish-choices span,#scene-wizard #wizard-finish .slider-title label{min-width:0;overflow-wrap:anywhere}
+#scene-game .gp-brief .gp-brief-content{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:start;gap:.8rem;padding:.8rem clamp(.3rem,3vw,1.3rem);overflow:auto}
+#scene-game .gp-brief .gp-brief-content>*{flex:0 0 auto;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#scene-game .gp-brief .gp-handoff-name{font:800 clamp(1.6rem,6.6vw,2.1rem)/1.15 var(--font-body);letter-spacing:-.03em;color:#e5e9ff}
+#scene-game .gp-brief .gp-turn-line{border-inline-start:2px solid #aff6e7;padding:.2rem .7rem;line-height:1.55}
+#scene-game .gp-brief .ready-action-slot button{width:min(100%,510px);min-height:50px;height:auto;padding:.6rem 1rem;white-space:normal;line-height:1.35}
+#scene-game .gp-brief .gp-brief-content>button{min-height:44px;padding:.45rem 1rem}
+#scene-wizard #wizard-extra .extra-rules>legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-height:520px){#scene-game .gp-brief .gp-brief-content{justify-content:flex-start}}
+/* Start-align oversized content; centering alone can put its first lines above scrollTop=0. */
+#scene-game .gp-brief .gp-brief-content{justify-content:safe center}
+/* Bundle the known Cyrillic typeface on new rounds. A device without the
+   optional display fonts must still render the secret word and all labels. */
+#scene-game .gp-gameplay-turn,#scene-game .gp-brief{--font-title:"Quip Manrope",system-ui,sans-serif;--font-body:"Quip Manrope",system-ui,sans-serif}
+#scene-game .gp-rules-detail>summary{box-sizing:border-box;min-height:44px;padding:.45rem 0;align-content:center}

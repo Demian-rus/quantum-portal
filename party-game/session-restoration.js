@@ -19,11 +19,34 @@ function sanitizeOptions(raw) {
     modeCompatibilityVersion:QUIP_MODE_COMPATIBILITY_VERSION,
     awardTo,
     modeSettings:sanitizeModeSettings(raw.modeSettings),
+    ...(Object.hasOwn(raw,'modifierSettings')?{modifierSettings:sanitizeModifierSettings(raw.modifierSettings)}:{}),
     modifierChance:sanitizeModifierChance(raw.modifierChance),
     packPreferences:Object.fromEntries(Object.entries(raw.packPreferences||{}).filter(([key,value])=>/^[a-z][a-z0-9-]*@[1-9][0-9]*$/.test(key)&&value&&Array.isArray(value.modes)&&Array.isArray(value.promptTypes)).map(([key,value])=>[key,{modes:DEFAULT_MODES.filter(id=>value.modes.includes(id)),promptTypes:PROMPT_TYPES.filter(id=>value.promptTypes.includes(id))}])) ,
     dice:true,complications:raw.complications!==false,scoring:'duel',
     contentPack:raw.contentPack?(categoryPolicy?generalCategorySelection(raw.contentPack,categoryPolicy):{id:raw.contentPack.id,version:raw.contentPack.version}):base.contentPack,
     preset:raw.preset?{id:raw.preset.id,version:raw.preset.version}:base.preset};
+}
+// All selected V3 conditions are snapshots: validate them against the original pinned
+// cards, including all three original Blitz cards, without rolling a replacement.
+function validateDuelConditionSnapshots(match){
+ if(match.modifierSelectionVersion!==3)return;
+ const caches=new Map(),rounds=new Set([match.current,match.reviewSuspendedRound?.current,
+  ...(match.history??[]).map(r=>r.review?.round),...(match.resultEditor?.history??[]).map(r=>r.review?.round)]);
+ for(const c of rounds){if(!c)continue;
+  let card=null,blitzCards=[];
+  if(c.conditions?.length){
+   const key=JSON.stringify([c.modeId,c.methodId,c.difficulty]);
+   if(!caches.has(key)){
+    const method=getMode(c.methodId);const rows=editorialSelection(match.contentPack)?editorialPool(match,c.modeId,c.difficulty,c.modeId==='secret'?c.methodId:null):
+     c.modeId==='blitz'?blitzFullWordPool(match.contentPack):getPackCardPool(match.contentPack,method.kind,c.difficulty,match.promptTypes);
+    caches.set(key,new Map(rows.map(row=>[row.id,row])));
+   }
+   const pool=caches.get(key);
+   if(c.modeId==='blitz'){blitzCards=c.blitzCardIds.map(id=>pool.get(id));if(blitzCards.length!==3||blitzCards.some(r=>!r))throw Error('Не найдены карточки Блица');}
+   card=blitzCards[0]??pool.get(c.cardId);if(!card)throw Error('Не найдена карточка условия');
+  }
+  QuipGameplayModifiers.validateRound(match,c,card,blitzCards);
+ }
 }
 function restoreSession() {
   const saved=readSaved();
@@ -60,6 +83,7 @@ function restoreSession() {
     finishPolicyVersion(candidate);
     validateTiebreakState(candidate);
     validateResultReview(candidate);
+    validateDuelConditionSnapshots(candidate);
     validateGameRiskPlan(candidate);
   }catch{storageBlocked=true;return;}
   // Validate the active state before advancing clocks or handing it to a view.

@@ -59,7 +59,7 @@
   for(const [key,cl] of [['Общие правила','difficulty'],['Базовое время','time'],['Цель','goal']]){const n=k.get(key);if(n){n.className='qn-fact qn-'+cl;n.dataset.qnKey=key;if(cl==='difficulty')n.querySelector('dt').textContent='Сложность';}}
   let modeCount=summary.querySelector('[data-qn-extra="count"]');if(!modeCount){modeCount=tag('fact qn-num-modes','<dt>Режимы</dt><dd></dd>');modeCount.dataset.qnExtra='count';summary.append(modeCount);}modeCount.lastElementChild.textContent=ruCountText(options.modes.length,['режим','режима','режимов']);
   const extras=['Очки получает','Дополнительные правила','Сложности заданий','Источники «Напой»'],more=extras.flatMap(key=>k.has(key)?[[key,k.get(key).querySelector('dd').textContent]]:[]);
-  let adv=summary.querySelector('[data-qn-extra="advanced"]');if(!adv){adv=tag('advanced-summary','<details><summary>'+icon('ui-settings')+'Дополнительные правила'+icon('ui-chevron-down')+'</summary><dl></dl></details>');adv.dataset.qnExtra='advanced';summary.append(adv);}
+  let adv=summary.querySelector('[data-qn-extra="advanced"]');if(!adv){adv=tag('advanced-summary','<details><summary>'+icon('ui-settings')+'<span>Дополнительные правила</span>'+icon('ui-chevron-down')+'</summary><dl></dl></details>');adv.dataset.qnExtra='advanced';summary.append(adv);}
   adv.querySelector('dl').innerHTML=more.map(([key,val])=>'<div><dt>'+q(key)+'</dt><dd>'+q(val)+'</dd></div>').join('');
   for(const key of [...extras,'Формат']){const n=k.get(key);if(n)n.hidden=true;}
  }

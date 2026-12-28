@@ -26,7 +26,7 @@ function timerMarkup(ms) { return formatTimer(ms); }
 function pointNoun(n) { return n%10===1&&n%100!==11?'ОЧКО':([2,3,4].includes(n%10)&&!(n%100>=12&&n%100<=14)?'ОЧКА':'ОЧКОВ'); }
 const freshOptions = () => {
   const settings=optionsForPartyPreset('classic-duel',3);
-  return {...settings,modeSettings:sanitizeModeSettings(),contentPack:latestGeneralPackSelection(),packPreferences:{},modifierChance:QUIP_MODIFIER_SELECTION_POLICIES[QUIP_MODIFIER_SELECTION_VERSION].defaultChance};
+  return {...settings,modeSettings:sanitizeModeSettings(),contentPack:latestGeneralPackSelection(),packPreferences:{},modifierSettings:sanitizeModifierSettings(),modifierChance:QUIP_MODIFIER_SELECTION_POLICIES[QUIP_MODIFIER_SELECTION_VERSION].defaultChance};
 };
 let options = freshOptions();
 let soundOn = true;
@@ -140,8 +140,8 @@ function installRoundInputGuard(){
     }
     if(!['blitz-skip','blitz-correct'].includes(action)||game.phase!=='play'||game.current.paused)return;
     const now=performance.now();
-    if(lastBlitz?.round===game.current&&now-lastBlitz.time<240){block();return;}
-    lastBlitz={round:game.current,time:now};
+    if(lastBlitz?.match===(game.matchId||game)&&lastBlitz.index===game.roundIndex&&now-lastBlitz.time<240){block();return;}
+    lastBlitz={match:game.matchId||game,index:game.roundIndex,time:now};
   },true);
 }
 function continueGame() {
@@ -197,7 +197,7 @@ function newGame() {
     const requested=getContentPack(contentPack);
     if(requested.enabled)contentPack=latestContentPackSelection(requested.id);
     contentPack=pinEditorialSelection(setupCategorySelection(contentPack));
-    const settings={...options,...songPolicy,modeCompatibilityVersion:QUIP_MODE_COMPATIBILITY_VERSION};
+    const settings={...options,modifierSettings:sanitizeModifierSettings(options.modifierSettings),...songPolicy,modeCompatibilityVersion:QUIP_MODE_COMPATIBILITY_VERSION};
     const availability=checkContentPack(contentPack,settings);
     if(!availability.available){
       toast(availability.problems[0]);return;
@@ -230,7 +230,7 @@ function newGame() {
     riskRounds:options.riskRounds,scoringVersion:2,rulesVersion:QUIP_RULE_VERSION,modeConfigVersion:QUIP_MODE_CONFIG_VERSION,
     awardPolicyVersion:QUIP_AWARD_POLICY_VERSION,awardTo:['setter','guesser'].includes(options.awardTo)?options.awardTo:'setter',
     modeCompatibilityVersion:QUIP_MODE_COMPATIBILITY_VERSION,
-    modifierCatalogVersion:QUIP_MODIFIER_CATALOG_V2,modifierSelectionVersion:QUIP_MODIFIER_SELECTION_VERSION,modifierChance:sanitizeModifierChance(options.modifierChance),modifierRecent:[],
+    modifierSettings:sanitizeModifierSettings(options.modifierSettings),modifierCatalogVersion:3,modifierSelectionVersion:QUIP_MODIFIER_SELECTION_VERSION,modifierChance:sanitizeModifierChance(options.modifierChance),modifierRecent:[],
     plannerVersion:QUIP_PLANNER_VERSION,plannerState:freshRoundPlan(),
     modePlannerVersion:QUIP_MODE_PLANNER_VERSION,modePlannerState:freshModePlan(),
     duration:options.duration,difficulty:options.difficulty,
@@ -271,6 +271,7 @@ function backToMenu() {
 }
 function handleAction(action) {
   if(game?.current?.feedbackHold)return;
+  if(game?.phase==='task'&&gpBriefPending(game.current)&&action!=='menu')return gpBriefAction(action,game.current);
   switch(action) {
     case 'confirm-results':return confirmReviewedResults();
     case 'roll':return roll();
@@ -296,6 +297,8 @@ function handleAction(action) {
     case 'again':if(game?.phase==='results'){
       if(!saveCompletedProfileResult()){toast(profileResultProblem);return;}
       // Let newGame replace the previous result only after START is durable.
+      if(gpLastDraft())gpReadDraft();
+      else if(game.complications===false)options.complications=false;
       if(selectedPlayerProfiles())newGame();
       else{archiveCurrentTaskHistory();game=null;openSetup();}
     }return;

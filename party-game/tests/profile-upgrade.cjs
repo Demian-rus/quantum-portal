@@ -39,8 +39,8 @@ module.exports=async function profileUpgrade(browser,url){
    const cache=await caches.open(cacheName),scripts=Array.from(document.querySelectorAll('script[src]'),el=>el.src);
    return Promise.all(scripts.map(async url=>({name:new URL(url).pathname.split('/').pop(),cached:!!await cache.match(url)})));
   },newCache);
-  assert.equal(coverage.length,78,'Current v128 runtime includes the v8 scripts plus the NEON presentation adapter');
-  for(const name of ['legacy-word-members-v8.js','catalog-expansion-v8.js','editorial-release-v8.js','collections-v8-ui.js','neon-wizard.js'])assert.ok(coverage.some(entry=>entry.name===name&&entry.cached),'Missing v8 runtime script '+name);
+  assert.equal(coverage.length,81,'Current v129 runtime includes the v8 scripts, NEON and three gameplay modules');
+  for(const name of ['legacy-word-members-v8.js','catalog-expansion-v8.js','editorial-release-v8.js','collections-v8-ui.js','neon-wizard.js','gameplay01-words.js','gameplay01-modes.js','gameplay-modifiers.js'])assert.ok(coverage.some(entry=>entry.name===name&&entry.cached),'Missing v8 runtime script '+name);
   assert.ok(coverage.every(entry=>entry.cached),JSON.stringify(coverage.filter(entry=>!entry.cached)));
   assert.deepEqual(errors,[]);console.log('v72 → current candidate offline upgrade PASS: exact legacy RAW, paused Mixed / Secret song V1, no automatic profiles; precache '+coverage.length+'/'+coverage.length);
  }finally{write(current);await context.close()}

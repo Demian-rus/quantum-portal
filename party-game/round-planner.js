@@ -62,7 +62,7 @@ function validateModePlan(version,state){
   throw Error('Invalid shared QUIP mode balance');
 }
 function modeOpportunityRewards(match,modes,level){
- return Object.fromEntries(modes.map(id=>[id,rewardForRound(match,id,level,id==='secret')]));
+ return Object.fromEntries(modes.map(id=>[id,rewardForRound(match,id,level,id==='secret'&&(match.modifierSelectionVersion!==3||gameplayModifiersEnabled(match)))]));
 }
 // Pure transition. This interface deliberately has no scores, outcomes or skills.
 // balance[id] is opportunities for recipient 0 minus those for recipient 1.

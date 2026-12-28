@@ -2,9 +2,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {read,validate,build}=require('../scripts/modifiers-v2.cjs'),{createSimulation}=require('../scripts/game-simulation.cjs');
 const plain=value=>JSON.parse(JSON.stringify(value));
+// Install the exact V2 match contract before rolling; never use current-new-game policy as a stand-in for an old save.
+function pinV2(h){h.eval('game.modifierSelectionVersion=2;game.modifierCatalogVersion=2;delete game.modifierSettings;game.modifierRecent=[];');}
 function match(mode='talk',level='easy',awardTo='setter'){
  const h=createSimulation(9);h.context.testMode=mode;h.context.testLevel=level;h.context.testAward=awardTo;
- h.eval('options.modes=[testMode];options.difficulty=testLevel;options.awardTo=testAward;options.modifierChance=100;options.dice=false;newGame()');return h;
+ h.eval('options.modes=[testMode];options.difficulty=testLevel;options.awardTo=testAward;options.modifierChance=100;options.dice=false;newGame()');pinV2(h);return h;
 }
 test('TASK009 C all 112 historical decisions and the complete 51-record V2 are reproducible',()=>{
  const data=read();assert.deepEqual(validate(data),{modifiers:51,audited:112});
@@ -39,7 +41,7 @@ test('TASK009 C family and safe-alternative history skip optional repeats, while
 });
 test('TASK009 C Secret always receives an applicable modifier across packs, levels and recipients',()=>{
  for(const id of ['general','geography','science'])for(const level of ['easy','medium','hard'])for(const awardTo of ['setter','guesser']){
-  const h=match('secret',level,awardTo);h.context.pack=id;h.eval('options.contentPack={id:pack,version:2};options.complications=false;options.modes=["secret"];newGame()');
+  const h=match('secret',level,awardTo);h.context.pack=id;h.eval('options.contentPack={id:pack,version:2};options.complications=false;options.modes=["secret"];newGame()');pinV2(h);
   for(let i=0;i<12;i++){
    h.eval('game.current=rollOutcome()');const c=plain(h.eval('game.current'));
    assert.ok(c.complication&&c.complicationId);assert.equal(c.modifierVersion,2);assert.equal(c.points,3);

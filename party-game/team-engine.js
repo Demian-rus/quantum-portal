@@ -64,7 +64,11 @@ const QuipTeamsEngine=(function teamEngine(){
   assert(c.basePoints===rewardForRound(match,c.modeId,c.difficulty)&&c.modifierPoints===(c.complication?config.modifierBonus:0)&&c.points===c.basePoints+c.modifierPoints,'изменена награда хода');
   assert(c.seconds===(config.usesTimer?match.duration+method.durationBonus:0),'изменено время хода');
   assert(typeof c.risk==='boolean'&&typeof c.visible==='boolean'&&typeof c.paused==='boolean','повреждён снимок хода');
-  if(c.complication){const modifier=QUIP_MODIFIERS_V2.find(m=>m.id===c.complicationId),card=c.modeId==='approx'?null:catalog(match,c.modeId==='blitz'&&match.rulesVersion>=6?'blitz':method.kind,c.difficulty,c.modeId,c.methodId).byId.get(c.modeId==='blitz'?c.blitzCardIds?.[0]:c.cardId);assert(config.usesModifiers&&c.modifierVersion===2&&modifier?.text===c.complication&&getV2ModifierPool(c.methodId,c.difficulty,match,{card}).some(m=>m.id===c.complicationId),'изменено усложнение');}
+  if(match.modifierSelectionVersion===3){
+   const pool=c.modeId==='approx'?null:catalog(match,c.modeId==='blitz'?'blitz':method.kind,c.difficulty,c.modeId,c.methodId).byId;
+   const cards=c.modeId==='blitz'?c.blitzCardIds.map(id=>pool.get(id)):[];
+   QuipGameplayModifiers.validateRound(match,c,cards[0]??pool?.get(c.cardId),cards);
+  }else if(c.complication){const modifier=QUIP_MODIFIERS_V2.find(m=>m.id===c.complicationId),card=c.modeId==='approx'?null:catalog(match,c.modeId==='blitz'&&match.rulesVersion>=6?'blitz':method.kind,c.difficulty,c.modeId,c.methodId).byId.get(c.modeId==='blitz'?c.blitzCardIds?.[0]:c.cardId);assert(config.usesModifiers&&c.modifierVersion===2&&modifier?.text===c.complication&&getV2ModifierPool(c.methodId,c.difficulty,match,{card}).some(m=>m.id===c.complicationId),'изменено усложнение');}
   else assert(c.complication===''&&c.complicationId===null&&c.modeId!=='secret','нет обязательного усложнения');
   if(c.modeId==='approx'){
    const question=catalog(match,'number',c.difficulty,c.modeId,c.methodId).byId.get(c.question?.id);
@@ -81,13 +85,14 @@ const QuipTeamsEngine=(function teamEngine(){
    if(method.kind==='songs')assert(filterSongLanguagePool([card],match,c.modeId).length===1,'неверный язык песни');
   }
  }
- const GAME_FIELDS=['taskDifficultyPolicy','matchId','teamFormat','teamPolicyVersion','teams','scores','roundIndex','startingTeamIndex','resultReviewVersion','reviewRevision','reviewConfirmed','songLanguagePolicyVersion','songLanguages','timerPolicyVersion','finishPolicyVersion','taskHistoryVersion','taskHistory','rounds','targetScore','finishType','riskPolicyVersion','riskPlannerState','riskRounds','scoringVersion','rulesVersion','modeConfigVersion','awardPolicyVersion','awardTo','modeCompatibilityVersion','modifierCatalogVersion','modifierSelectionVersion','modifierChance','modifierRecent','plannerVersion','plannerState','modePlannerVersion','modePlannerState','duration','difficulty','contentPack','preset','modes','promptTypes','dice','complications','blitzCount','current','modeHistory','used','history','phase','pendingReview','resultEditor','reviewSuspendedRound','reviewTiebreakArchive','tiebreak'];
+ const GAME_FIELDS=['taskDifficultyPolicy','matchId','teamFormat','teamPolicyVersion','teams','scores','roundIndex','startingTeamIndex','resultReviewVersion','reviewRevision','reviewConfirmed','songLanguagePolicyVersion','songLanguages','timerPolicyVersion','finishPolicyVersion','taskHistoryVersion','taskHistory','rounds','targetScore','finishType','riskPolicyVersion','riskPlannerState','riskRounds','scoringVersion','rulesVersion','modeConfigVersion','awardPolicyVersion','awardTo','modeCompatibilityVersion','modifierSettings','modifierCatalogVersion','modifierSelectionVersion','modifierChance','modifierRecent','plannerVersion','plannerState','modePlannerVersion','modePlannerState','duration','difficulty','contentPack','preset','modes','promptTypes','dice','complications','blitzCount','current','modeHistory','used','history','phase','pendingReview','resultEditor','reviewSuspendedRound','reviewTiebreakArchive','tiebreak'];
  function validateGame(match,memory){
   assert(installed&&isGame(match),'неизвестная версия командной механики');QuipTeamFormat.validate(match.teamFormat);
   assert(Object.keys(match).every(k=>GAME_FIELDS.includes(k))&&!Object.hasOwn(match,'profileMatch')&&match.matchId===match.teamFormat.id,'неверная идентичность партии');
   assert(equal(match.teams,match.teamFormat.teams.map(t=>t.name))&&match.startingTeamIndex===match.teamFormat.opening.teamIndex,'изменены команды или старт');
   assert((match.rulesVersion===5&&match.modeConfigVersion===1)||(match.rulesVersion===6&&match.modeConfigVersion===2),'неизвестная версия начисления');
-  for(const [key,value]of Object.entries({scoringVersion:2,awardPolicyVersion:1,awardTo:'setter',modeCompatibilityVersion:1,resultReviewVersion:1,taskHistoryVersion:1,timerPolicyVersion:1,finishPolicyVersion:1,riskPolicyVersion:1,modifierCatalogVersion:2,modifierSelectionVersion:2,plannerVersion:1,modePlannerVersion:1,blitzCount:3}))assert(match[key]===value,'неизвестная политика '+key);
+  for(const [key,value]of Object.entries({scoringVersion:2,awardPolicyVersion:1,awardTo:'setter',modeCompatibilityVersion:1,resultReviewVersion:1,taskHistoryVersion:1,timerPolicyVersion:1,finishPolicyVersion:1,riskPolicyVersion:1,plannerVersion:1,modePlannerVersion:1,blitzCount:3}))assert(match[key]===value,'неизвестная политика '+key);
+  assert([2,3].includes(match.modifierSelectionVersion)&&match.modifierCatalogVersion===match.modifierSelectionVersion&&(Object.hasOwn(match,'modifierSettings')===(match.modifierSelectionVersion===3)),'неизвестная редакция усложнений');
   assert(Array.isArray(match.scores)&&match.scores.length===2&&match.scores.every(n=>Number.isSafeInteger(n)&&n>=0)&&Number.isSafeInteger(match.roundIndex)&&match.roundIndex>=0&&Array.isArray(match.history)&&match.history.length===match.roundIndex,'неверные суммы или число ходов');
   assert(['easy','medium','hard','mixed'].includes(match.difficulty)&&Number.isInteger(match.duration)&&match.duration>=30&&match.duration<=90&&match.duration%5===0&&['score','rounds'].includes(match.finishType)&&Number.isInteger(match.rounds)&&match.rounds>=2&&match.rounds<=100&&match.rounds%2===0&&Number.isInteger(match.targetScore)&&match.targetScore>=15&&match.targetScore<=100&&match.targetScore%5===0,'неверные настройки партии');
   assert(Array.isArray(match.modes)&&match.modes.length>0&&new Set(match.modes).size===match.modes.length&&match.modes.every(id=>DEFAULT_MODES.includes(id))&&Array.isArray(match.promptTypes)&&match.promptTypes.every(t=>PROMPT_TYPES.includes(t)),'неверные режимы или типы');
@@ -297,14 +302,14 @@ const QuipTeamsEngine=(function teamEngine(){
  }
  function createRecord(settings,names,{id,random=Math.random,previous=null,profileBinding=null,teamNames}={}){
   assert(installed,'командный движок не подключён');if(previous)validateRecord(previous);
-  const o=optionsFor(settings),songPolicy=setupSongPolicy(o),pack=pinEditorialSelection(setupCategorySelection(latestContentPackSelection(getContentPack(o.contentPack).id))),available=checkContentPack(pack,{...o,...songPolicy});
+  const o=optionsFor({...settings,modifierSettings:sanitizeModifierSettings(settings.modifierSettings)}),songPolicy=setupSongPolicy(o),pack=pinEditorialSelection(setupCategorySelection(latestContentPackSelection(getContentPack(o.contentPack).id))),available=checkContentPack(pack,{...o,...songPolicy});
   assert(available.available,available.problems[0]||'набор недоступен');
   const header=profileBinding?QuipTeamFormat.createBound(profileBinding,{id,random,teamNames}):QuipTeamFormat.create(names,{id,random});let memory=previous?archiveTaskHistory(copy(previous.taskMemory),previous.game.taskHistory):freshTaskMemory();
   const started=startTaskHistory(memory);memory=started.memory;
   const match={matchId:header.id,teamFormat:header,teamPolicyVersion:VERSION,teams:header.teams.map(t=>t.name),scores:[0,0],roundIndex:0,startingTeamIndex:header.opening.teamIndex,
    resultReviewVersion:1,reviewRevision:0,reviewConfirmed:false,...songPolicy,timerPolicyVersion:1,finishPolicyVersion:1,taskHistoryVersion:1,taskHistory:started.history,
    rounds:o.rounds,targetScore:o.targetScore,finishType:o.finishType,riskPolicyVersion:1,riskPlannerState:freshRiskPlan(),riskRounds:o.riskRounds,scoringVersion:2,rulesVersion:QUIP_RULE_VERSION,modeConfigVersion:QUIP_MODE_CONFIG_VERSION,
-   awardPolicyVersion:1,awardTo:'setter',modeCompatibilityVersion:1,modifierCatalogVersion:2,modifierSelectionVersion:2,modifierChance:o.modifierChance,modifierRecent:[],
+   awardPolicyVersion:1,awardTo:'setter',modeCompatibilityVersion:1,modifierCatalogVersion:3,modifierSelectionVersion:3,modifierSettings:sanitizeModifierSettings(o.modifierSettings),modifierChance:o.modifierChance,modifierRecent:[],
    plannerVersion:1,plannerState:freshRoundPlan(),modePlannerVersion:1,modePlannerState:freshModePlan(),duration:o.duration,difficulty:o.difficulty,contentPack:{...pack},preset:null,
    modes:o.modes.slice(),promptTypes:o.promptTypes.slice(),dice:o.dice,complications:o.complications,blitzCount:3,current:null,modeHistory:[],used:{},history:[],phase:'ready'};
   const withProfiles=!!profileBinding||previous?.version===2,archived=previous?immutableArchiveEntry(previous):null;
@@ -355,6 +360,10 @@ const QuipTeamsEngine=(function teamEngine(){
    if(game.phase!=='task'||!allowPause()||game.current.modeId==='blitz'||!roundUsesTimer())return;
    const c=game.current,method=getMode(c.methodId);let pool=editorialSelection(game.contentPack)?editorialPool(game,c.modeId,c.difficulty,c.modeId==='secret'?c.methodId:null):getPackCardPool(game.contentPack,method.kind,c.difficulty,game.promptTypes);
    if(method.kind==='songs')pool=filterSongLanguagePool(pool,game,c.modeId);
+   if(game.modifierSelectionVersion===3){
+    if(!replaceGameplayWord(c,pool))return;
+    persist();sfx('button');render();return;
+   }
    if(c.complication)pool=pool.filter(card=>getV2ModifierPool(c.methodId,c.difficulty,game,{card}).some(m=>m.id===c.complicationId));
    const card=chooseRememberedTask(pool);rememberLegacyWordUse(method.kind,c.difficulty,card.text,c.modeId);
    c.word=card.text;c.cardId=card.id;c.visible=false;c.replaced=true;persist();sfx('button');render();

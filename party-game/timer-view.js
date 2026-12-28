@@ -48,10 +48,12 @@ function roundTimerSlotMarkup(shown,countdown=false,active=false){
 }
 
 function showTimer() {
-  $('play-content').className='play-inner is-play stable-round';
+  $('play-content').className='play-inner is-play stable-round'+(game.current?.modifierVersion===3?' gp-gameplay-turn':'');
   $('play-step').textContent=game.scoringVersion===2?'ОТГАДЫВАЕТ '+guessingTeam():'ВРЕМЯ ПОШЛО';
   const c=game.current,remaining=c.paused?c.remainingMs:c.deadline-Date.now();
   const shown=Math.max(0,remaining),blitz=c.modeId==='blitz';
+  const skip=blitz&&c.modifierVersion===3&&typeof QuipGameplayModes!=='undefined'?QuipGameplayModes.blitzSkip(c):null;
+  const skipButton=()=>iconButton('x','blitz-skip',skip?.label||'Пропустить слово','danger prominent').replace('<button ',skip&&!skip.allowed?'<button disabled ':'<button ');
   $('play-content').innerHTML=
     '<div class="round-top round-top--timer" tabindex="0" role="region" aria-label="Таймер и условия раунда">'+
       roundTimerSlotMarkup(shown,false,true)+
@@ -60,8 +62,8 @@ function showTimer() {
     roundConditionSlotMarkup()+
     '<div class="round-bottom round-bottom--play">'+
       (blitz?'<div class="three-answer-actions blitz-actions">'+
-        '<div class="blitz-control">'+iconButton('x','blitz-skip','Пропустить слово','danger prominent')+
-          '<span>ПРОПУСТИТЬ</span></div>'+
+        '<div class="blitz-control">'+skipButton()+
+          '<span>'+escapeHTML(skip?.label?.toUpperCase()||'ПРОПУСТИТЬ')+'</span></div>'+
         '<span aria-hidden="true"></span>'+
         '<div class="blitz-control">'+iconButton('check','blitz-correct',game.scoringVersion===2?'Слово отгадано':'Угадали — +1 очко','success prominent')+
           '<span>'+(game.scoringVersion===2?'ОТГАДАНО':'УГАДАЛИ +1')+'</span></div>'+
@@ -72,7 +74,7 @@ function showTimer() {
 }
 
 function showCountdown() {
-  $('play-content').className='play-inner is-countdown stable-round';
+  $('play-content').className='play-inner is-countdown stable-round'+(game.current?.modifierVersion===3?' gp-gameplay-turn':'');
   $('play-step').textContent='ПРИГОТОВЬТЕСЬ';
   $('play-content').innerHTML=
     '<div class="round-top round-top--timer" tabindex="0" role="region" aria-label="Таймер и условия раунда">'+
@@ -111,6 +113,9 @@ if(typeof ResizeObserver==='function'&&typeof MutationObserver==='function'){
 function updateTimerVisual(remaining) {
   const c=game?.current;
   if(!c)return;
+  if(c.modeId==='blitz'&&c.modifierVersion===3){
+    const target=$('gp-blitz-hint');if(target){const hint=gpDynamicHint(c,remaining,game.phase);if(target.textContent!==hint)target.textContent=hint;}
+  }
   const timer=$('active-timer'),progress=$('timer-progress');
   if(!timer||!progress)return;
   // Keep the text node: the dial advances at 10 Hz, but the digits (and
