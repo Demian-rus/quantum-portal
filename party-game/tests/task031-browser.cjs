@@ -45,7 +45,13 @@ async function rules(p,format,measurements){
  await p.locator('#wizard-mode-settings').scrollIntoViewIfNeeded();const scrollBefore=await p.locator('#wizard-scroll').evaluate(n=>n.scrollTop);
  await p.locator('#wizard-mode-settings').tap();assert.equal(await p.locator('#wizard-rules:visible').count(),1);assert.equal(await p.locator('#wizard-rule-list #mode-toggles input').count(),8);assert.equal(await p.locator('.wizard-rule-details[open]').count(),0);assert.equal(await p.evaluate(()=>__checks031),1,'cold center computes real source eligibility once');assert(await p.evaluate(()=>__nodes031.every(n=>$('mode-toggles').contains(n))),'same original delegated controls');
  await geometry(p,format+' rules closed',measurements);await shot(p,format+'-rules-closed');
- const expected=await p.evaluate(()=>MODE_LIST.map(m=>({id:m.id,title:m.title,guide:rulesGuidePage(m.id),status:packModeAvailability(options.contentPack,{...options,...setupSongPolicy(options)},m.id)})));
+ const expected=await p.evaluate(format=>MODE_LIST.filter(m=>format!=='teams'||m.id!=='approx').map(m=>({id:m.id,title:m.title,guide:rulesGuidePage(m.id),status:packModeAvailability(options.contentPack,{...options,...setupSongPolicy(options)},m.id)})),format);
+ if(format==='teams'){
+  const approx=p.locator('#mode-toggles input[value=approx]');assert.equal(await approx.isDisabled(),true);assert.equal(await approx.isVisible(),false);assert.equal(await approx.evaluate(n=>{n.focus();return document.activeElement===n}),false);
+  assert.equal(await p.locator('[data-wizard-rule=approx]').isVisible(),false);
+ }
+ assert.equal(expected.length,format==='teams'?7:8);
+
  await p.evaluate(()=>{__checks031=0;}); // Exclude only the test's explicit expected-value catalog queries.
  const ruleEvidence=[];
  for(const mode of expected){const row=p.locator('[data-wizard-rule="'+mode.id+'"]'),details=row.locator('details'),summaryNode=details.locator('summary'),before=await protectedState(p);
@@ -62,7 +68,7 @@ async function rules(p,format,measurements){
   if(width===390){await row.evaluate(n=>n.scrollIntoView({block:'start'}));await shot(p,format+'-mode-'+mode.id+'-closed');}
  }
  fs.writeFileSync(folder+'/'+format+'-rules-evidence.json',JSON.stringify({head:execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT}).toString().trim(),width,height,format,rules:ruleEvidence},null,2));
- assert.equal(await p.evaluate(()=>__checks031),0,'reading eight accordions does not revalidate catalog');
+ assert.equal(await p.evaluate(()=>__checks031),0,'reading every permitted accordion does not revalidate catalog');
  const sing=p.locator('[data-wizard-rule="sing"]');assert.equal(await sing.locator('.wizard-mode-settings [data-song-language]').count(),2);assert.equal(await sing.locator('details').evaluate(n=>n.open),false);
  await sing.scrollIntoViewIfNeeded();await shot(p,format+'-rules-closed-sing');
  const ru=p.locator('[data-song-language="ru"]'),en=p.locator('[data-song-language="en"]');if(await ru.getAttribute('aria-pressed')!=='true')await ru.tap();if(await en.getAttribute('aria-pressed')!=='true')await en.tap();await ru.tap();assert.deepEqual(await p.evaluate(()=>options.modeSettings.sing.songLanguages),['en']);const sourceGuard=await protectedState(p);await en.tap();assert.deepEqual(await protectedState(p),sourceGuard,'last song source guarded');await ru.tap();assert.deepEqual(await p.evaluate(()=>options.modeSettings.sing.songLanguages),['ru','en']);assert(await p.evaluate(()=>__checks031>0),'changed source still validates real availability');

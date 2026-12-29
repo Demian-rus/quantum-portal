@@ -22,7 +22,7 @@ const allowedTests=[
  'tournament-storage.test.cjs','tournament-source.test.cjs','silent-save.test.cjs','backup-reports-integration.test.cjs',
  'gameplay01-browser.cjs','ge01-long-browser.cjs','task041-runtime.test.cjs','team-engine.test.cjs','team-game-browser.cjs',
  'team-safety-browser.cjs','team-historical-browser.cjs','team-modes-legacy.json','team-modes-setup-browser.cjs',
- 'team-modes-setup.test.cjs','team-modes.test.cjs','logic.test.cjs','expansion021.test.cjs'
+ 'team-modes-setup.test.cjs','team-modes.test.cjs','logic.test.cjs','expansion021.test.cjs','ge01-engine-soak.cjs','task031-browser.cjs'
 ].map(n=>'party-game/tests/'+n);
 const contractFiles=['source-contract.cjs','generate-review.cjs','reviewed-sources.json','reviewed-tests.json'].map(n=>'party-game/tests/_contracts/tournament01/'+n);
 const git=args=>cp.execFileSync('git',args,{cwd:root,maxBuffer:40e6});

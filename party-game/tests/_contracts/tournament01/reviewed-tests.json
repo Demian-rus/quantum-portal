@@ -45,6 +45,11 @@
     "after": "57dcef39ad251cc2eab8262f61b0ba0c98b3a81cfce7da933a1c9f0863b6ae8a"
   },
   {
+    "path": "party-game/tests/ge01-engine-soak.cjs",
+    "before": "e22667cd849873f56f64dfd9285acdb4fe7e326a620924b27ee123f60378fb68",
+    "after": "5a09965811e457eef1f26b93fa9dace62d937691fae7f348dc89fe2913306276"
+  },
+  {
     "path": "party-game/tests/ge01-infra.test.cjs",
     "before": "2bdc73beadeba4b359259aa1afcdaf949da696d715bd2f77e77cb554e188494e",
     "after": "b1e9b1d90a59a4c8a6e2a3e04b7aca6036e69daca78d0ffd28a7b12aaba9b90e"
@@ -57,7 +62,7 @@
   {
     "path": "party-game/tests/ge01-pwa-browser.cjs",
     "before": "35eb3f05117d8853876a2aa2ee8b0b65c54dda68640e5355311b8733f77ac785",
-    "after": "d8c3666b5fb68bf2421807e7c5a64aafa833a50f9a11703928337a4a2fe80dd3"
+    "after": "4ec4f5d4e22385abdfbe28dff63e00fb45c94b58c9359ce8228112ef2ed71339"
   },
   {
     "path": "party-game/tests/logic.test.cjs",
@@ -98,6 +103,11 @@
     "path": "party-game/tests/task027-upgrade-browser.cjs",
     "before": "436f1d911678acc87358df5e3dd35b3ede5da0c1b0a8df9353a408110882521a",
     "after": "290c5cca03d8c944e2c3066edc42b17032462ef0310dac667008f931288da4f9"
+  },
+  {
+    "path": "party-game/tests/task031-browser.cjs",
+    "before": "766a68987acc30b7af9e1e0202e41fe5b503a45e542c3440f96b97460c8197f3",
+    "after": "f954dd04193e513efdbf0ce0c73aeb93abe9991c9ca081d7b6e9415308f3672c"
   },
   {
     "path": "party-game/tests/task032.test.cjs",

@@ -33,5 +33,5 @@ for(const team of [false,true]){
  }
  assert.equal(h.eval('game.phase'),'review');h.eval("handleAction('confirm-results')");assert.equal(h.eval('game.phase'),'results');
  const r=JSON.parse(h.eval(`JSON.stringify((()=>{const counts={},scorers=[0,0];for(const row of game.history){counts[row.mode]=(counts[row.mode]||0)+1;scorers[row.setterIndex]++;}const valid=team?QuipTeamsEngine.validateRecord({...record,game,taskMemory}):JSON.stringify(replayResultHistory(game).scores)===JSON.stringify(game.scores);return{format:team?'2x2':'1x1',turns:game.roundIndex,phase:game.phase,counts,scorers,scores:game.scores,risks:game.history.filter(r=>r.risk).length,valid};})())`));
- assert.equal(Object.keys(r.counts).length,8);assert.deepEqual(r.scorers,[50,50]);assert.equal(r.valid,true);summary.push(r);console.log(JSON.stringify(r));
+ assert.deepEqual(Object.keys(r.counts).sort(),['talk','mime','draw','sing','yesno','secret','blitz','approx'].filter(id=>!team||id!=='approx').sort());assert.deepEqual(r.scorers,[50,50]);assert.equal(r.valid,true);summary.push(r);console.log(JSON.stringify(r));
 }
