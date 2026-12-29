@@ -15,6 +15,11 @@
     "after": "632670dfd9955c7e2e728c7c06fabafb513f74f9f600ed4f66921462a07052d5"
   },
   {
+    "path": "party-game/tests/ce031-editorial.test.cjs",
+    "before": null,
+    "after": "be0c91d8b0b4da0439636b798eec137bf03301395ce49909c50bcb09ff758370"
+  },
+  {
     "path": "party-game/tests/expansion021-browser.cjs",
     "before": "02193c289d786d3f80fdfcd7b4d2be793e6b6c93b6d72bfe741d6aa0fdd30588",
     "after": "0f24b28a595ebf829e6246c54dd1902e7d01774963974031fcfab3e9cc8af0d4"
