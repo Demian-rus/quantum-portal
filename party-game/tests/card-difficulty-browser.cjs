@@ -58,6 +58,10 @@ async function run(b,url){
   const enlarged=await p.addStyleTag({content:'.challenge-word{font-size:36px!important}.challenge-difficulty{font-size:22px!important}'});await geometry(p,'844×390 doubled card text',true);await enlarged.evaluate(e=>e.remove());
   // Actual four-player route, selected via wizard and stored in native team transaction.
   await p.setViewportSize({width:390,height:844});await p.reload();await p.evaluate(()=>{localStorage.removeItem(QUIP_TASK_DIFFICULTY_KEY);taskDifficultyPreferenceCache=null;backToMenu();});await T.start(p,{mode:'talk',rounds:4,difficulty:'mixed',complications:false,risk:false});await T.select(p);await hidden(p);await T.begin(p);const team=await visible(p);const raw=await T.raw(p);await T.click(p,'#exit-game');await T.click(p,'#continue-teams');await hidden(p);await T.click(p,'.challenge-card');assert.equal((await visible(p)).id,team.id);assert.equal(await T.raw(p),raw);await T.click(p,'[data-action="correct-now"]');await hidden(p);
+  for(const success of [false,true,false])await T.answer(p,{success});assert.equal(await p.evaluate(()=>game.phase),'review');
+  await T.click(p,'#match-team-a');await p.locator('#result-history-backdrop').waitFor({state:'visible'});await p.locator('#result-history-rows [data-review-expand]').first().tap();
+  await p.keyboard.press('Escape');await T.idle(p);await p.locator('#result-history-backdrop').waitFor({state:'hidden'});assert.equal(await p.evaluate(()=>Boolean(game.resultEditor)),false);
+  await T.click(p,'[data-action="confirm-results"]');assert.equal(await p.evaluate(()=>game.phase),'results');assert.equal(await p.evaluate(()=>QuipTeams.record().game.phase),'results');await p.locator('#scene-results [data-action="menu"]').waitFor();await hidden(p);
   assert.deepEqual(errors,[]);console.log('DIFFICULTY BROWSER PASS',b.version(),JSON.stringify({mixed,mismatch,pair,team}));
  }finally{await cx.close();}
 }
