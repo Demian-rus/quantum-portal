@@ -13,6 +13,14 @@ async function settle(p,yes=true){
 const choice=(p,root,index,value)=>p.locator(root+' [data-review-turn="'+index+'"] .review-compact-controls [data-review-choice="'+value+'"]');
 const expand=(p,root,index)=>p.locator(root+' [data-review-expand="'+index+'"]');
 async function geometry(p,root,label){
+ // Measure settled rendered geometry, not fractional coordinates in the
+ // result scene's entrance transform. Keep the 44px touch-target gate exact.
+ await p.locator(root).evaluate(async el=>{
+  await document.fonts.ready;
+  const animations=el.closest('.scene')?.getAnimations()||[];
+  await Promise.all(animations.filter(a=>a.playState==='running'&&Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a=>a.finished.catch(()=>{})));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ });
  const g=await p.locator(root).evaluate(el=>{
   const box=n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
   return {viewport:{w:innerWidth,h:innerHeight},list:box(el),documentWidth:document.documentElement.scrollWidth,
@@ -22,7 +30,7 @@ async function geometry(p,root,label){
  });
  assert.ok(g.documentWidth<=g.viewport.w+1,label+' horizontal document overflow');assert.ok(g.list.x>=0&&g.list.right<=g.viewport.w+1,label+' list bounds');assert.ok(g.open<=1,label+' one expanded row');
  for(const row of g.rows){
-  assert.ok(row.row.x>=g.list.x-1&&row.row.right<=g.list.right+1,label+' row bounds');assert.ok(row.toggle.height>=44&&row.toggle.width>=44,label+' title target');
+  assert.ok(row.row.x>=g.list.x-1&&row.row.right<=g.list.right+1,label+' row bounds');assert.ok(row.toggle.height>=44&&row.toggle.width>=44,label+' title target '+JSON.stringify(row.toggle));
   let right=row.toggle.right;
   for(const b of row.buttons){assert.ok(b.box.width>=44&&b.box.height>=44,label+' outcome target');assert.ok(right<=b.box.x+.1,label+' overlapping touch targets');right=b.box.right;assert.ok(b.icon.width<=32&&b.icon.height<=32,label+' visual compact circle');assert.ok(b.iconFits,label+' icon fits its circle');if(b.pressed==='true'){assert.equal(b.selectedOutline.style,'solid',label+' selection shape independent of color');assert.ok(b.selectedOutline.width>=2)}assert.ok(b.label?.includes('Ход'),label+' meaningful ARIA');assert.ok(['true','false'].includes(b.pressed));assert.ok(['×','✓−','✓'].includes(b.text),label+' no visible labels');}
  }

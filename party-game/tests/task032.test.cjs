@@ -24,10 +24,10 @@ test('TASK032 exact delta preserves every inherited script, all game CSS, dictio
  const current=[...read('index.html').matchAll(/<script src="\.\/([^?]+\.js)\?/g)].map(m=>m[1]);same(current.slice().sort(),[...scripts,'team-statistics.js','editorial-edition.js','editorial-runtime.js','prompt-revisions.js','device-dictionary.js','device-dictionary-runtime.js','device-dictionary-sync.js','device-dictionary-view.js','editorial-edition-v2.js','catalog-delta.js','editorial-release-v2.js','catalog-delta-v4.js','editorial-release-v4.js','catalog-persons-v5.js','editorial-release-v5.js','quality01-words.js','catalog-quality-v6.js','editorial-release-v6.js','catalog-expansion-v7.js','editorial-release-v7.js','collections-v8-ui.js','catalog-expansion-v8.js','editorial-release-v8.js','catalog-expansion-v9.js','editorial-release-v9.js','legacy-word-members-v8.js','neon-wizard.js','gameplay01-words.js','gameplay01-modes.js','gameplay-modifiers.js','modifier-cards-data.js','modifier-cards.js','modifier-cards-dialog.js','tournament-engine.js','tournament-math.js','tournament-storage.js','tournament-view.js','tournament-controller.js','tournament-setup.js'].sort());
  assert.equal(require('../../diagnostics/task042/source-contract-b.cjs').normalizeTask042B(read('sw.js')).slice(require('../../diagnostics/task042/source-contract-b.cjs').normalizeTask042B(read('sw.js')).indexOf("self.addEventListener('install'")),before('sw.js').slice(before('sw.js').indexOf("self.addEventListener('install'")));
  assert.doesNotMatch(read('team-statistics.js'),/localStorage|indexedDB|Math\.random/);
- assert(!normalizeTask032(read('team-engine.js').replace("const VERSION=1,FORMAT='teams-2x2'","const VERSION=999,FORMAT='teams-2x2'")).includes("const VERSION=1,FORMAT='teams-2x2'"),'normalization cannot erase unrelated engine changes');
+ const engine=read('team-engine.js'),mutated=engine.replace('const VERSION=1,','const VERSION=999,');assert.notEqual(mutated,engine,'mutation must change actual engine');assert.notEqual(normalizeTask032(mutated),before('team-engine.js'),'normalization cannot erase unrelated engine changes');
 });
-function game(settings={},bits=[0,0,0]){
- const old=settings.modes?.length===1&&settings.modes[0]==='approx'?require('./team-modes-legacy.json')['task032-approx']:null;
+function game(settings={},bits=[0,0,0],legacyKey=null){
+ const old=legacyKey?require('./team-modes-legacy.json')[legacyKey]:settings.modes?.length===1&&settings.modes[0]==='approx'?require('./team-modes-legacy.json')['task032-approx']:null;
  const h=createSimulation(320,old?new Map(old.storage):new Map());h.context.legacyRecord=old?JSON.stringify(old.record):null;h.context.TextEncoder=TextEncoder;h.context.errorMessages=[];h.eval('toast=message=>errorMessages.push(message)');
  h.eval("if(!legacyRecord){createPlayerProfile('Третий','violet');createPlayerProfile('Четвёртый','green');}QuipTeamsEngine.install();");
  h.context.settings=settings;h.context.bits=bits;
@@ -110,7 +110,7 @@ test('TASK032 finalized ledger is append-only across archive cleanup, new partie
  }
 });
 test('TASK032 score-goal tiebreak is jointly participated and counted once only after the final confirmation',()=>{
- const h=game({finishType:'score',targetScore:15,rounds:100});for(let i=0;i<30;i++)turn(h,true);
+ const h=game({finishType:'score',targetScore:15,rounds:100},[0,0,0],'task032-score');assert.equal(h.eval('game.teamModePolicyVersion'),undefined,'numeric tie is tested against exact historical rules');for(let i=0;i<30;i++)turn(h,true);
  h.eval('confirmReviewedResults()');assert.equal(h.eval('game.phase'),'tiebreak');same(h.eval('QuipTeamsEngine.finalizeRecord({...teamRecord,game,taskMemory}).profileResults'),[]);
  h.eval("revealTiebreak();settleTiebreak('a')");assert.equal(h.eval('game.phase'),'review');same(h.eval('QuipTeamsEngine.finalizeRecord({...teamRecord,game,taskMemory}).profileResults'),[]);
  h.eval('confirmReviewedResults()');assert.equal(h.eval('game.phase'),'results');const r=plain(h.eval('QuipTeamsEngine.finalizeRecord({...teamRecord,game,taskMemory})'));assert.equal(r.profileResults.length,1);same(r.profileResults[0].scores,[16,15]);

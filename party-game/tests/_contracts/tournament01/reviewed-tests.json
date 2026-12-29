@@ -15,6 +15,11 @@
     "after": "35481d016256c4d962de469b983998007a4fbacc95e5718563f7390d871c1e28"
   },
   {
+    "path": "party-game/tests/compact-history-browser.cjs",
+    "before": "3e223df19f7f54dd1722dddac4f28b2c59279b0d03c14250a33142a243950627",
+    "after": "71a65642824e2e8e762115b7bbeea2ce4d03e07ea6f8f667904746041aad0473"
+  },
+  {
     "path": "party-game/tests/expansion021-pwa-browser.cjs",
     "before": "bd0c1b2e50722cec9d237e85ae0fae8227ff63b4af27793554aa04e3d74e6971",
     "after": "ff6901f6c165aefff00db747e4dbfb9d17c2b70891f8d77440a5658fedb1a8ce"
@@ -112,7 +117,7 @@
   {
     "path": "party-game/tests/task032.test.cjs",
     "before": "3d23b6cc3d5f19ef4f7d33ab1f6f5d1ee55f5bf62b2a15bfec22d9ef2185a1d8",
-    "after": "d913c9c42cd0dec89011b3e1dc7bd06aafae657e9fbb003803c827d2e151d524"
+    "after": "5b96869f74853191852c664dce80059fdaf718086bb031f1af222253acb02a3c"
   },
   {
     "path": "party-game/tests/task038.test.cjs",
@@ -142,7 +147,7 @@
   {
     "path": "party-game/tests/team-modes-legacy.json",
     "before": null,
-    "after": "7af0c19fa0727935dfa4b866bcc749d6ca50d64f58edc6d18e82e62bf2056781"
+    "after": "941f27e4971f48a87ac7114cacd4c32f15bdc364a53b135e82f7b5f15dfbfaae"
   },
   {
     "path": "party-game/tests/team-modes-setup-browser.cjs",
