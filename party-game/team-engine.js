@@ -27,6 +27,7 @@ const QuipTeamsEngine=(function teamEngine(){
  }
  function projection(match,history=match.history){
   const p={...match,history:history.map((r,i)=>projectRow(match,r,i)),teamProjectionVersion:VERSION};
+  if(isGame(match)&&match.tournamentFinishVersion===1)QuipTournamentEngine.markProjection(p);
   delete p.teamFormat;delete p.teamPolicyVersion;
   if(match.resultEditor)p.resultEditor={...match.resultEditor,history:match.resultEditor.history.map((r,i)=>projectRow(match,r,i))};
   return p;
@@ -88,7 +89,7 @@ const QuipTeamsEngine=(function teamEngine(){
  const GAME_FIELDS=['taskDifficultyPolicy','matchId','teamFormat','teamPolicyVersion','teams','scores','roundIndex','startingTeamIndex','resultReviewVersion','reviewRevision','reviewConfirmed','songLanguagePolicyVersion','songLanguages','timerPolicyVersion','finishPolicyVersion','taskHistoryVersion','taskHistory','rounds','targetScore','finishType','riskPolicyVersion','riskPlannerState','riskRounds','scoringVersion','rulesVersion','modeConfigVersion','awardPolicyVersion','awardTo','modeCompatibilityVersion','modifierSettings','modifierCatalogVersion','modifierSelectionVersion','modifierChance','modifierRecent','plannerVersion','plannerState','modePlannerVersion','modePlannerState','duration','difficulty','contentPack','preset','modes','promptTypes','dice','complications','blitzCount','current','modeHistory','used','history','phase','pendingReview','resultEditor','reviewSuspendedRound','reviewTiebreakArchive','tiebreak'];
  function validateGame(match,memory){
   assert(installed&&isGame(match),'неизвестная версия командной механики');QuipTeamFormat.validate(match.teamFormat);
-  assert(Object.keys(match).every(k=>GAME_FIELDS.includes(k))&&!Object.hasOwn(match,'profileMatch')&&match.matchId===match.teamFormat.id,'неверная идентичность партии');
+  assert((!Object.hasOwn(match,'tournamentFinishVersion')||match.tournamentFinishVersion===1&&match.teamFormat.version===2&&match.finishType==='rounds'&&match.rounds%4===0)&&Object.keys(match).every(k=>GAME_FIELDS.includes(k)||k==='tournamentFinishVersion')&&!Object.hasOwn(match,'profileMatch')&&match.matchId===match.teamFormat.id,'неверная идентичность партии');
   assert(equal(match.teams,match.teamFormat.teams.map(t=>t.name))&&match.startingTeamIndex===match.teamFormat.opening.teamIndex,'изменены команды или старт');
   assert((match.rulesVersion===5&&match.modeConfigVersion===1)||(match.rulesVersion===6&&match.modeConfigVersion===2),'неизвестная версия начисления');
   for(const [key,value]of Object.entries({scoringVersion:2,awardPolicyVersion:1,awardTo:'setter',modeCompatibilityVersion:1,resultReviewVersion:1,taskHistoryVersion:1,timerPolicyVersion:1,finishPolicyVersion:1,riskPolicyVersion:1,plannerVersion:1,modePlannerVersion:1,blitzCount:3}))assert(match[key]===value,'неизвестная политика '+key);
@@ -119,7 +120,7 @@ const QuipTeamsEngine=(function teamEngine(){
  function validateEntry(value,parsed=false){
   const entryKey=recordValidationKey(value,false,parsed);if(entryKey!==null&&recordValidationScope.keys.has(entryKey))return true;
   exact(value,['version','teamFormat','game','options','taskMemory']);assert(value.version===1&&equal(value.teamFormat,value.game.teamFormat),'неверный конверт партии');
-  assert(equal(value.options,optionsFor(value.options)),'неверные сохранённые настройки');const valid=validateGame(value.game,value.taskMemory);rememberRecordValidation(entryKey);return valid;
+  assert(equal(value.options,optionsFor(value.options)),'неверные сохранённые настройки');if(value.game.tournamentFinishVersion===1)QuipTournamentEngine.validateLegOptions(value.game,value.options);const valid=validateGame(value.game,value.taskMemory);rememberRecordValidation(entryKey);return valid;
  }
  // Only one controller transaction may reuse a successful record check.
  // Cache the entire strict JSON value, never just an ID/checksum/role header.
@@ -175,14 +176,17 @@ const QuipTeamsEngine=(function teamEngine(){
   }else freezeRecordJSON(record);
   return record;
  }
- function validateRecordJSON(raw,wrapped=false){
+ function requireOrdinary(record){
+  assert(!Object.hasOwn(record?.game||{},'tournamentFinishVersion')&&!record?.archives?.some(e=>Object.hasOwn(e?.game||{},'tournamentFinishVersion')),'турнир нельзя записать в обычное сохранение 2 на 2');
+ }
+ function validateRecordJSON(raw,wrapped=false,ordinaryOnly=false){
   assert(typeof raw==='string'&&typeof wrapped==='boolean','ожидается JSON командной записи');
   const scope=validationScope(),sources=scope?.sources[wrapped?1:0],saved=sources?.get(raw);
-  if(getContentPack===recordJSONResolver&&saved&&scope.keys.has(saved.key))return true;
+  if(getContentPack===recordJSONResolver&&saved&&scope.keys.has(saved.key)){if(ordinaryOnly)requireOrdinary(saved.record);return true;}
   // Only our own synchronous native parse authorizes the private parsed path.
   // JSON's grammar also permits overflowing exponents: reject those before
   // stringify could alias Infinity to a previously checked nullable field.
-  const record=parseFiniteRecordJSON(raw,wrapped);
+  const record=parseFiniteRecordJSON(raw,wrapped);if(ordinaryOnly)requireOrdinary(record);
   // Native JSON.parse guarantees ordinary own data properties and dense arrays.
   // Only numeric overflow still needs checking; no reviver/descriptors/second
   // serializer are necessary to establish the source of these private bytes.
@@ -288,7 +292,10 @@ const QuipTeamsEngine=(function teamEngine(){
   validateEntry(current,memoKey!==null);
   const results=record.version===2?QuipTeamStatistics.ledger(record.profileResults):[];
   if(record.version===1)assert(record.teamFormat.version===1&&record.archives.every(e=>e.teamFormat.version===1),'привязка профилей требует конверт v2');
-  for(const value of [record,...record.archives])if(value.teamFormat.version===2&&value.game.phase==='results'){
+  if(record.game.tournamentFinishVersion){
+   assert(record.version===2&&!results.length&&Array.isArray(record.archives)&&!record.archives.length,'турнир хранит статистику вне обычного журнала');
+  }else assert(!record.archives.some(e=>e.game?.tournamentFinishVersion),'турнир в обычном архиве');
+  for(const value of [record,...record.archives])if(!value.game.tournamentFinishVersion&&value.teamFormat.version===2&&value.game.phase==='results'){
    const expected=QuipTeamStatistics.result(value.game),saved=results.find(r=>r.id===value.teamFormat.id);assert(saved&&QuipTeamStatistics.same(saved,expected),'нет единственного подтверждённого результата профилей');
   }
   assert(Array.isArray(record.archives)&&record.archives.length<=100,'неверный архив командных партий');record.archives.forEach(value=>validateEntry(value,parsed));
@@ -300,23 +307,29 @@ const QuipTeamsEngine=(function teamEngine(){
   const archived=immutableArchiveEntry(before);
   return after.archives.some(e=>equal(e,archived||entry(before)))&&before.archives.every(e=>after.archives.some(n=>equal(n,e)))&&preservesResults(before,after);
  }
- function createRecord(settings,names,{id,random=Math.random,previous=null,profileBinding=null,teamNames}={}){
+ function createRecord(settings,names,args={}){return buildRecord(settings,names,args,null);}
+ function createTournamentRecord({options,edition,players,match,taskMemory=null,storeId=players?.[0]?.storeId}){
+  QuipTournamentEngine.validateSettings(options,edition);
+  const header=QuipTournamentEngine.bind(players,match,storeId);
+  return buildRecord(options,null,{}, {header,edition,memory:taskMemory});
+ }
+ function buildRecord(settings,names,{id,random=Math.random,previous=null,profileBinding=null,teamNames},tournament){
   assert(installed,'командный движок не подключён');if(previous)validateRecord(previous);
-  const o=optionsFor({...settings,modifierSettings:sanitizeModifierSettings(settings.modifierSettings)}),songPolicy=setupSongPolicy(o),pack=pinEditorialSelection(setupCategorySelection(latestContentPackSelection(getContentPack(o.contentPack).id))),available=checkContentPack(pack,{...o,...songPolicy});
+  const o=optionsFor({...settings,modifierSettings:sanitizeModifierSettings(settings.modifierSettings)}),songPolicy=tournament?copy(tournament.edition.policy):setupSongPolicy(o),pack=tournament?copy(tournament.edition.contentPack):pinEditorialSelection(setupCategorySelection(latestContentPackSelection(getContentPack(o.contentPack).id))),available=checkContentPack(pack,{...o,...songPolicy});
   assert(available.available,available.problems[0]||'набор недоступен');
-  const header=profileBinding?QuipTeamFormat.createBound(profileBinding,{id,random,teamNames}):QuipTeamFormat.create(names,{id,random});let memory=previous?archiveTaskHistory(copy(previous.taskMemory),previous.game.taskHistory):freshTaskMemory();
+  const header=tournament?tournament.header:profileBinding?QuipTeamFormat.createBound(profileBinding,{id,random,teamNames}):QuipTeamFormat.create(names,{id,random});let memory=tournament?.memory?copy(tournament.memory):previous?archiveTaskHistory(copy(previous.taskMemory),previous.game.taskHistory):freshTaskMemory();
   const started=startTaskHistory(memory);memory=started.memory;
-  const match={matchId:header.id,teamFormat:header,teamPolicyVersion:VERSION,teams:header.teams.map(t=>t.name),scores:[0,0],roundIndex:0,startingTeamIndex:header.opening.teamIndex,
+  const match={...(tournament?{tournamentFinishVersion:1}:{}),matchId:header.id,teamFormat:header,teamPolicyVersion:VERSION,teams:header.teams.map(t=>t.name),scores:[0,0],roundIndex:0,startingTeamIndex:header.opening.teamIndex,
    resultReviewVersion:1,reviewRevision:0,reviewConfirmed:false,...songPolicy,timerPolicyVersion:1,finishPolicyVersion:1,taskHistoryVersion:1,taskHistory:started.history,
    rounds:o.rounds,targetScore:o.targetScore,finishType:o.finishType,riskPolicyVersion:1,riskPlannerState:freshRiskPlan(),riskRounds:o.riskRounds,scoringVersion:2,rulesVersion:QUIP_RULE_VERSION,modeConfigVersion:QUIP_MODE_CONFIG_VERSION,
    awardPolicyVersion:1,awardTo:'setter',modeCompatibilityVersion:1,modifierCatalogVersion:3,modifierSelectionVersion:3,modifierSettings:sanitizeModifierSettings(o.modifierSettings),modifierChance:o.modifierChance,modifierRecent:[],
    plannerVersion:1,plannerState:freshRoundPlan(),modePlannerVersion:1,modePlannerState:freshModePlan(),duration:o.duration,difficulty:o.difficulty,contentPack:{...pack},preset:null,
    modes:o.modes.slice(),promptTypes:o.promptTypes.slice(),dice:o.dice,complications:o.complications,blitzCount:3,current:null,modeHistory:[],used:{},history:[],phase:'ready'};
-  const withProfiles=!!profileBinding||previous?.version===2,archived=previous?immutableArchiveEntry(previous):null;
+  const withProfiles=!!tournament||!!profileBinding||previous?.version===2,archived=previous?immutableArchiveEntry(previous):null;
   const record={version:withProfiles?2:1,teamFormat:header,game:match,options:o,taskMemory:memory,archives:previous?[...(archived?previous.archives:copy(previous.archives)),archived||entry(previous)]:[],...(withProfiles?{profileResults:copy(previous?.profileResults||[])}:{})};validateRecord(record);return record;
  }
  function finalizeRecord(record){
-  if(record.version!==2)return record;
+  if(record.version!==2||record.game?.tournamentFinishVersion===1)return record;
   const results=QuipTeamStatistics.ledger(record.profileResults);
   if(record.teamFormat.version===2&&record.game.phase==='results'){
    // Full replay validation precedes any statistics projection. Both are then
@@ -331,7 +344,8 @@ const QuipTeamsEngine=(function teamEngine(){
  }
  function validateTransition(before,after){
   validateRecord(before);validateRecord(after);
-  if(!preservesResults(before,after))return false;
+  if(before.game.tournamentFinishVersion!==after.game.tournamentFinishVersion||!preservesResults(before,after))return false;
+  if(before.game.tournamentFinishVersion&&(!QuipTournamentEngine.validMemoryTransition(before,after)||before.teamFormat.id!==after.teamFormat.id||!equal(before.options,after.options)||!equal(before.game.contentPack,after.game.contentPack)||!equal(before.game.taskDifficultyPolicy,after.game.taskDifficultyPolicy)||after.game.roundIndex<before.game.roundIndex||after.game.reviewRevision<before.game.reviewRevision||before.game.reviewConfirmed&&!equal(before,after)))return false;
   if(before.teamFormat.id!==after.teamFormat.id)return validateReplacement(before,after);
   if(!equal(before.teamFormat,after.teamFormat))return false;
   if(before.profileResults?.some(r=>r.id===before.teamFormat.id)&&after.game.phase!=='results')return false;
@@ -369,5 +383,5 @@ const QuipTeamsEngine=(function teamEngine(){
    c.word=card.text;c.cardId=card.id;c.visible=false;c.replaced=true;persist();sfx('button');render();
   };
  }
- return Object.freeze({VERSION,FORMAT,isGame,isSettings,roles,optionsFor,createRecord,validateGame,withRecordValidation,validateRecord,validateRecordJSON,readOnlyRecordJSON,validateReplacement,validateTransition,finalizeRecord,entry,replay,install});
+ return Object.freeze({VERSION,FORMAT,isGame,isSettings,roles,optionsFor,createRecord,createTournamentRecord,freezeTournamentSettings:raw=>QuipTournamentEngine.freezeSettings(raw),tournamentResult:(r,i)=>QuipTournamentEngine.result(r,i),validateGame,withRecordValidation,validateRecord,validateRecordJSON,validateOrdinaryRecordJSON:(raw,wrapped=false)=>validateRecordJSON(raw,wrapped,true),readOnlyRecordJSON,validateReplacement,validateTransition,finalizeRecord,entry,replay,install});
 })();

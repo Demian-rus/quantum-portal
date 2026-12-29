@@ -47,14 +47,15 @@
   const keepOpened=latest.querySelector('details')?.open,sourceHTML='<div class="qn-pack-head">'+icon(art,'qn-pack-art')+'<span><small>Источник заданий</small><b>'+q(sourceName)+'</b>'+(Number.isFinite(amount)?'<em>'+unique(amount)+'</em>':'')+'</span></div>'+members;
   latest.innerHTML=sourceHTML;if(keepOpened&&latest.querySelector('details'))latest.querySelector('details').open=true;
   const priority=k.get('Основная тема');source.classList.toggle('qn-has-priority',Boolean(priority));if(priority){priority.className='qn-priority-summary';}
-  const team=$id('wizard-format-teams')?.getAttribute('aria-pressed')==='true';
+  const tournament=!!globalThis.QuipTournamentSetup?.active,team=$id('wizard-format-teams')?.getAttribute('aria-pressed')==='true';
   const playerDD=players.querySelector('dd');players.className='qn-players-summary';const profiles=team?null:selectedPlayerProfiles();
-  if(team){
+  if(tournament){const roster=QuipTournamentSetup.selected();playerDD.innerHTML=roster.map((p,i)=>parts(p.name,QUIP_PROFILE_COLORS[p.color],roster.filter(x=>profileNameKey(x.name)===profileNameKey(p.name)).length>1?'Игрок №'+(i+1):'')).join('');}
+  else if(team){
    const names=[namesInTeam(0),namesInTeam(1)],titles=[0,1].map(i=>$id('team-title-'+i)?.value.trim()||'Команда '+(i+1));
    if(names.every(n=>n.length===2)){playerDD.innerHTML=names.map((n,i)=>parts(titles[i],i?'#86dacc':'#bfa3ec',n.join(' · '))).join('');}
    else playerDD.textContent='Выберите четыре разных профиля';
   }else if(profiles?.length===2){playerDD.innerHTML=profiles.map(p=>parts(p.name,QUIP_PROFILE_COLORS[p.color])).join('');}else playerDD.textContent='Выберите два разных профиля';
-  players.dataset.qnFormat=team?'2 на 2':'1 на 1';players.classList.toggle('qn-teams',team);players.querySelector('dt').setAttribute('aria-label',team?'Команды':'Игроки');
+  players.dataset.qnFormat=tournament?'Турнир':team?'2 на 2':'1 на 1';players.classList.toggle('qn-teams',team);players.querySelector('dt').setAttribute('aria-label',team?'Команды':'Игроки');
   const mode=k.get('Режимы');if(mode){mode.className='qn-mode-summary';mode.querySelector('dd').innerHTML=options.modes.map(id=>'<span class="qn-mode"><img alt="" src="'+q(MODE_ASSETS[id])+'"><span>'+q(title(getMode(id).title))+'</span></span>').join('')||'Выберите режим';}
   for(const [key,cl] of [['Общие правила','difficulty'],['Базовое время','time'],['Цель','goal']]){const n=k.get(key);if(n){n.className='qn-fact qn-'+cl;n.dataset.qnKey=key;if(cl==='difficulty')n.querySelector('dt').textContent='Сложность';}}
   let modeCount=summary.querySelector('[data-qn-extra="count"]');if(!modeCount){modeCount=tag('fact qn-num-modes','<dt>Режимы</dt><dd></dd>');modeCount.dataset.qnExtra='count';summary.append(modeCount);}modeCount.lastElementChild.textContent=ruCountText(options.modes.length,['режим','режима','режимов']);

@@ -26,7 +26,7 @@ async function exportProfileBackup(recovery=false){
     const text=await createProfileBackupText(store,Date.now(),{includeTeams:!recovery});
     // After asynchronous hashing the download uses the immutable checked snapshot.
     downloadProfileBackup(text,backupFileName(recovery?'kvip-profiles-previous':'kvip-profiles'));
-    backupMessage(recovery?'Файл подготовлен. Это точная защитная копия прежних профилей и сохранённых в ней показателей.':'Файл подготовлен к сохранению. В нём профили и записанная статистика 1 НА 1 и 2 НА 2; текущие партии не входят.');
+    backupMessage(recovery?'Файл подготовлен. Это точная защитная копия прежних профилей и сохранённых в ней показателей.':'Файл подготовлен к сохранению. В нём профили и записанная статистика 1 НА 1 и 2 НА 2; текущие партии, турниры и их таблицы не входят.');
     if(recovery){$('backup-recovery-saved-label').hidden=false;$('backup-recovery-saved').checked=false;$('backup-recovery-clear').disabled=true;}
   }catch(error){backupMessage(error.message);}
   finally{button.disabled=false;}
@@ -36,7 +36,7 @@ function renderBackupPreferences(){
   $('backup-recovery-clear').disabled=true;backupView.recoveryRaw=null;
   try{
     $('backup-recovery').hidden=localStorage.getItem(QUIP_PROFILE_BACKUP_RECOVERY_KEY)===null;
-    assertProfileBackupWritable();backupMessage('');
+    assertProfileBackupWritable();backupMessage('Экспорт включает профили и статистику 1 на 1 и 2 на 2. Турниры и их таблицы остаются на устройстве.');
   }catch(error){backupMessage(error.message);}
 }
 function openBackupPanel(){
@@ -73,7 +73,9 @@ async function previewProfileBackup(file){
     if(file.size>QUIP_PROFILE_BACKUP_MAX_CHARS)throw backupError('слишком большой архив. Максимум — 4 МБ.');
     const expectedRaw=localStorage.getItem(QUIP_PROFILES_KEY),expectedGameRaw=localStorage.getItem(QUIP_PROFILE_BACKUP_GAME_KEY);
     const text=await file.text(),preview=await inspectProfileBackupText(text,expectedRaw);
-    validateTeamProfileImport(JSON.parse(preview.sourceRaw));
+    const incoming=JSON.parse(preview.sourceRaw);
+    validateTeamProfileImport(incoming);
+    if(typeof QuipTournamentStorage!=='undefined')await QuipTournamentStorage.create().assertProfileReplacement(incoming);
     if(token!==backupView.token)return;
     backupView={...backupView,text,preview,expectedRaw,expectedGameRaw};
     $('backup-title').textContent='АРХИВ НАЙДЕН';

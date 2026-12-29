@@ -92,11 +92,13 @@ function gpLastDraft(){
  return latest;
 }
 function gpWriteDraft(){
+ if(globalThis.QuipTournamentSetup?.active)return;
  if(typeof sanitizeModifierSettings!=='function')return;
  const value={seq:(gpLastDraft()?.seq||0)+1,complications:options.complications,modifierChance:options.modifierChance,modifierSettings:sanitizeModifierSettings(options.modifierSettings)};
  try{localStorage.setItem(gpDraftKeys[window.QuipTeams?.active?1:0],JSON.stringify(value));}catch{/* The live draft remains usable. */}
 }
 function gpReadDraft(){
+ if(globalThis.QuipTournamentSetup?.active)return;
  if(typeof sanitizeModifierSettings!=='function'||gpChanceDirty)return;
  const v=gpLastDraft();if(!v)return;
  options.complications=v.complications;options.modifierChance=sanitizeModifierChance(v.modifierChance);options.modifierSettings=sanitizeModifierSettings(v.modifierSettings);
@@ -114,7 +116,7 @@ function gpNotice(o,teamed){
 function gpModifierSummary(full=false){
  if(!options.complications)return 'Усложнения · Выкл.';
  if(typeof sanitizeModifierSettings!=='function')return 'Усложнения · '+options.modifierChance+'%';
- const s=sanitizeModifierSettings(options.modifierSettings),teamed=!!window.QuipTeams?.active;
+ const s=sanitizeModifierSettings(options.modifierSettings),teamed=!!window.QuipTeams?.active||!!globalThis.QuipTournamentSetup?.active;
  let text='Усложнения · '+options.modifierChance+'% · '+GP_DIFFICULTIES[s.difficulty];
  if(!full)return s.groups.length?text:'Усложнения · Нет групп';
  const groups=s.groups.length===Object.keys(GP_GROUPS).length?'все':s.groups.map(id=>GP_GROUPS[id]).join(', ')||'нет';
@@ -129,10 +131,10 @@ function gpRenderSettings(){
  $('gp-mod-enabled-help').textContent=off?'Отключены во всех режимах, включая Секретку.':'В Секретке — всегда, если есть подходящее условие. В Примерно — никогда.';
  $('gp-mod-difficulty').value=s.difficulty;$('gp-mod-double').checked=s.doubleEnabled;$('gp-mod-share').value=String(s.doubleChance);
  $('gp-mod-share-row').hidden=!s.doubleEnabled;$('gp-mod-share').disabled=!s.doubleEnabled||off;
- $('gp-mod-opponent').checked=s.opponentChoice;$('gp-mod-opponent').disabled=off||!window.QuipTeams?.active||!s.groups.includes('letters');
+ $('gp-mod-opponent').checked=s.opponentChoice;$('gp-mod-opponent').disabled=off||!(window.QuipTeams?.active||globalThis.QuipTournamentSetup?.active)||!s.groups.includes('letters');
  document.querySelectorAll('[data-gp-group]').forEach(x=>{x.checked=s.groups.includes(x.dataset.gpGroup);});
  $('gp-mod-reset').hidden=!!s.groups.length;
- const notice=gpNotice(options,!!window.QuipTeams?.active);$('gp-mod-notice').hidden=!notice;$('gp-mod-notice').textContent=notice;
+ const notice=gpNotice(options,!!window.QuipTeams?.active||!!globalThis.QuipTournamentSetup?.active);$('gp-mod-notice').hidden=!notice;$('gp-mod-notice').textContent=notice;
  const badge=$('gp-mod-summary');if(badge)badge.textContent=(options.riskRounds?'Риск · Вкл.':'Риск · Выкл.')+' · '+gpModifierSummary();
 }
 function gpRegisterSettings(){

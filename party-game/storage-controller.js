@@ -77,6 +77,8 @@ function recoverCorruptSave(){
   }catch{toast('Сброс не выполнен. Исходные данные защищены; попробуйте перезагрузить страницу.');return false;}
 }
 function persist() {
+  // Tournament wizard edits are a separate in-memory draft, never an ordinary save.
+  if(globalThis.QuipTournamentSetup?.active)return true;
   if(storageBlocked)return false;
   try {
     // Wizard previews of new catalogs may change in-memory options but must

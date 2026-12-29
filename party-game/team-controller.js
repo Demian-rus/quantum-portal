@@ -9,6 +9,8 @@
  const E=QuipTeamsEngine;E.install();
  const old={persist,render,renderOptions,setScene,handleAction,backToMenu,backWithinKvip,commitReviewState,commitFeedbackClock,sfx,toast,renderMatch,showReady,showResults,reviewedRowDetailsMarkup,renderResultHistory,tick};
  const s={context:false,inSetup:false,busy:false,blocked:false,record:null,raw:null,status:'loading',duel:null,tx:null,profileIds:[null,null,null,null],idle:Promise.resolve(true),ready:Promise.resolve(true),store:null};
+ let tournamentSession=null;
+ const normalState=()=>tournamentSession?.normal||s;
  const clone=value=>JSON.parse(JSON.stringify(value)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const $q=selector=>document.querySelector(selector);
  const panel=document.createElement('section');panel.id='team-setup';panel.hidden=true;
@@ -39,14 +41,16 @@
  dialog.innerHTML='<section class="team-data-dialog" role="dialog" aria-modal="true" aria-labelledby="team-data-title"><h2 id="team-data-title">ПАРТИИ 2 НА 2</h2><div id="team-data-body" tabindex="0"></div><p id="team-data-status" role="status"></p><div class="team-data-actions"><button id="team-export" type="button" class="button button-secondary">СКАЧАТЬ ПАРТИИ 2 НА 2</button><button id="team-recover-before" type="button" class="button button-secondary" hidden>ВЕРНУТЬ ПРЕДЫДУЩЕЕ СОСТОЯНИЕ</button><button id="team-recover-after" type="button" class="button button-primary" hidden>ПРИНЯТЬ НОВОЕ СОСТОЯНИЕ</button><button id="team-clear-archive" type="button" class="button button-secondary" hidden>УДАЛИТЬ ТОЛЬКО АРХИВ 2 НА 2</button><button id="team-data-close" type="button" class="button button-primary">ЗАКРЫТЬ</button></div></section>';
  document.body.append(dialog);let dataFocus=null,pendingJournal=null,dataURL=null,dataInert=false,revealToken=0;
  function setBusy(value){s.busy=value;}
- function fault(e){s.blocked=true;error.hidden=false;$('team-save-message').textContent='Изменение не подтверждено. Игра остановлена; сохранённые данные защищены от дальнейшей записи. Откройте сохранение заново. '+String(e?.message||e).replace(/^TEAM_(?:GAME|FORMAT):\s*/,'');stopTicking();}
+ function fault(e){s.blocked=true;error.hidden=false;$('team-reload').textContent=tournamentSession?'ОТКРЫТЬ ТУРНИР ЗАНОВО':'ОТКРЫТЬ СОХРАНЕНИЕ 2 НА 2';$('team-save-message').textContent='Изменение не подтверждено. Игра остановлена; сохранённые данные защищены от дальнейшей записи. Откройте сохранение заново. '+String(e?.message||e).replace(/^TEAM_(?:GAME|FORMAT):\s*/,'');stopTicking();}
  function root(){const base=s.tx?.proposal||s.record;if(!base||!E.isGame(game))throw Error('Нет активной командной партии.');return {...base,teamFormat:game.teamFormat,game,taskMemory};}
  function snapshotDuel(){return {game,options,taskMemory,storageBlocked,storageProblem,loadedSaveRaw,profileResultProblem};}
  function useDuel(){
   flushSetupRangeWrite();
   stopTicking();revealToken++;for(const id of ['result-history-backdrop','report-backdrop'])$(id).hidden=true;const shell=$q('.site-shell');if(shell)shell.inert=false;reportView.item=null;reportView.focus=null;
   if(s.duel){({game,options,taskMemory,storageBlocked,storageProblem,loadedSaveRaw,profileResultProblem}=s.duel);}
-  s.context=false;s.inSetup=false;s.duel=null;document.body.classList.remove('teams-active');panel.hidden=true;$('wizard-players').hidden=false;$('wizard-award').hidden=false;error.hidden=true;
+  if(tournamentSession){const normal=tournamentSession.normal;tournamentSession=null;Object.assign(s,normal);}
+  if($('match-center-label'))$('match-center-label').removeAttribute('title');
+  s.context=false;s.inSetup=false;s.duel=null;document.body.classList.remove('teams-active','tournament-playing');panel.hidden=true;$('wizard-players').hidden=false;$('wizard-award').hidden=false;error.hidden=true;
   old.renderOptions();paintSetup();paintHome();
  }
  function useRecord(record,setup=false){
@@ -60,13 +64,13 @@
    if(!gpLastDraft()&&(s.duel.options.complications===false||record?.game?.complications===false))options.complications=false;
    gpReadDraft();
   }
-  loadTitles(record);
+  if(!tournamentSession)loadTitles(record);
   storageBlocked=false;storageProblem=null;loadedSaveRaw=null;profileResultProblem=null;
   document.body.classList.toggle('teams-active',!setup);paintSetup();
  }
  async function exclusive(fn){
   if(s.tx?.lock)return fn();
-  return navigator.locks.request(QuipTeamStorage.LOCK,{mode:'exclusive',ifAvailable:true},lock=>{if(!lock)throw Error('Партия 2 на 2 открыта для записи в другой вкладке. Повторите после её закрытия.');return fn();});
+  return navigator.locks.request(tournamentSession?'kvip:tournament-v1:game-write':QuipTeamStorage.LOCK,{mode:'exclusive',ifAvailable:true},lock=>{if(!lock)throw Error('Партия 2 на 2 открыта для записи в другой вкладке. Повторите после её закрытия.');return fn();});
  }
  function restoreDurable(before){
   s.inSetup=before.inSetup;
@@ -85,19 +89,25 @@
    try{
     await E.withRecordValidation(()=>exclusive(async()=>{
      tx={lock:true,executing:false,messages:[],sounds:[],dirty:false,leave:false};s.tx=tx;
-     const loaded=await s.store.load();if(!['empty','ok'].includes(loaded.status)||loaded.raw!==s.raw)throw Error('Сохранение изменилось в другой вкладке или требует восстановления. Откройте его заново.');
+     const loaded=await s.store.load();if(!['empty','ok'].includes(loaded.status)||loaded.raw!==s.raw||tournamentSession&&loaded.tournament?.revision!==tournamentSession.aggregate.revision)throw Error('Сохранение изменилось в другой вкладке или требует восстановления. Откройте его заново.');
      tx.executing=true;try{action();const modalClosed=before.report&&$('report-backdrop').hidden||before.history&&$('result-history-backdrop').hidden;tx.focus=modalClosed&&before.returnFocus?before.returnFocus:focusHint(document.activeElement);}finally{tx.executing=false;}if(tx.failure)throw tx.failure;
      if(s.context&&E.isGame(game)){
       const next=E.readOnlyRecordJSON(JSON.stringify(E.finalizeRecord(root())));E.validateRecord(next);
       if(!same(next,s.record)){
-       const saved=await s.store.commit({expectedRaw:s.raw,match:next,replaceMatchId:replace&&s.record?s.record.teamFormat.id:null});
-       s.record=E.readOnlyRecordJSON(saved.raw,true);s.raw=saved.raw;s.status='ok';
+       const saved=await s.store.commit({expectedRaw:s.raw,match:next,replaceMatchId:replace&&s.record?s.record.teamFormat.id:null,...(tournamentSession?{tournamentId:tournamentSession.aggregate.id,expectedRevision:tournamentSession.aggregate.revision,matchIndex:tournamentSession.aggregate.matchIndex}: {})});
+       s.record=E.readOnlyRecordJSON(saved.raw,!tournamentSession);s.raw=saved.raw;s.status='ok';
+       if(tournamentSession){tournamentSession.aggregate=saved.tournament;tx.tournamentSaved=saved.tournament;}
       }
      }
     }));
     s.tx=null;setBusy(false);s.blocked=false;error.hidden=true;
     // A standalone flush has no view transition. Keep the current DOM, focus
     // and timer interval. Errors still take the durable rollback path below.
+    if(tx.tournamentSaved)globalThis.QuipTournamentController?.onCommitted(tx.tournamentSaved);
+    if(tournamentSession&&['between','completed'].includes(tournamentSession.aggregate.phase)){
+     const aggregate=tournamentSession.aggregate;useDuel();globalThis.QuipTournamentController?.show(aggregate);
+     for(const sound of tx.sounds)old.sfx(sound);return true;
+    }
     if(saveOnly)return true;
     if(tx.leave){useDuel();old.setScene('home');}
     else if(s.context&&!s.inSetup){old.render();paintGame();if(before.pending&&game.phase==='review'&&(game.pendingReview.playerIndex??0)===before.pending.player){const list=$q('.pending-review-rows');if(list)list.scrollTop=before.pending.scroll;}if(!$('result-history-backdrop').hidden)old.renderResultHistory();}
@@ -143,8 +153,9 @@
  showResults=function(){if(s.context&&(s.tx||s.busy))return;old.showResults();if(s.context)paintResults();};
  reviewedRowDetailsMarkup=function(match,index,editable){
   let html=old.reviewedRowDetailsMarkup(match,index,editable);if(!s.context||!E.isGame(game))return html;
-  const row=match.history[index];if(row.mode==='approx')return html.replace('Отвечали оба: '+game.teams.map(escapeHTML).join(' · '),'Совместные ответы команд: '+game.teamFormat.teams.map(t=>escapeHTML(t.name)+' ('+t.members.map(escapeHTML).join(' + ')+')').join(' · '));
-  const r=E.roles(game,index),source='Загадывал: '+escapeHTML(game.teams[row.setterIndex])+' · Отгадывал: '+escapeHTML(game.teams[row.guesserIndex]);
+  const row=match.history[index];if(row.mode==='approx'&&tournamentSession)return html.replace('Отвечали оба: '+game.teams.map(escapeHTML).join(' · '),'Совместные ответы пар: '+[0,1].map(i=>escapeHTML(shownRoster(i))).join(' · '));
+  if(row.mode==='approx')return html.replace('Отвечали оба: '+game.teams.map(escapeHTML).join(' · '),'Совместные ответы команд: '+game.teamFormat.teams.map(t=>escapeHTML(t.name)+' ('+t.members.map(escapeHTML).join(' + ')+')').join(' · '));
+  const r=shownRoles(index),source='Загадывал: '+escapeHTML(game.teams[row.setterIndex])+' · Отгадывал: '+escapeHTML(game.teams[row.guesserIndex]);
   return html.replace(source,escapeHTML(r.teamName)+' · Загадывал: '+escapeHTML(r.setterName)+' · Отгадывал: '+escapeHTML(r.guesserName));
  };
  for(const name of ['roll','toggleWord','replaceWord','startTimer','beginAutomaticRound','pauseTimer','resumeTimer','finishTimer','advanceBlitz','recordAnswer','correctNow','wrongNow','judge','revealApprox','awardApprox','revealTiebreak','settleTiebreak','settleReviewedRound','confirmReviewedResults','settleReviewedTiebreak','openResultHistory','closeResultHistory','updateResultHistory','holdFeedbackTimer','releaseFeedbackTimer','openCardReport','openCurrentCardReport','closeReportPanel','saveReportPanel','approveCurrentCard']){
@@ -168,6 +179,7 @@
  handleAction=function(action){
   if(s.context&&!s.inSetup){
    if(action==='menu')return leave();
+   if(action==='again'&&tournamentSession)return;
    if(action==='again'){stopTicking();s.inSetup=true;document.body.classList.remove('teams-active');options=E.optionsFor(s.record.options);openSetup();paintSetup();return;}
    if(!s.tx?.executing)return run(()=>old.handleAction(action));
   }
@@ -196,12 +208,12 @@
   if(!store||b.storeId!==store.storeId||b.participants.flat().some(p=>!store.profiles.some(saved=>saved.id===p.id)))throw Error('Профили этой партии недоступны. Восстановите соответствующий архив профилей; командная партия сохранена.');
  }
  function resultLedger(){
-  if(['loading','blocked'].includes(s.status)||s.status==='unavailable'&&localStorage.getItem(QuipTeamStorage.KEY)!==null)throw Error('Командные результаты пока недоступны. Данные сохранены; откройте восстановление 2 НА 2.');
-  return QuipTeamStatistics.ledger(s.record?.profileResults||[]);
+  const n=normalState();if(['loading','blocked'].includes(n.status)||n.status==='unavailable'&&localStorage.getItem(QuipTeamStorage.KEY)!==null)throw Error('Командные результаты пока недоступны. Данные сохранены; откройте восстановление 2 НА 2.');
+  return QuipTeamStatistics.ledger(n.record?.profileResults||[]);
  }
  function validateProfileImport(store){
   const results=resultLedger();QuipTeamStatistics.forStore(QuipTeamStatistics.merge(results,store.teamStatistics?.results||[]),store);
-  if(s.record?.game.phase!=='results')checkBoundProfiles(s.record,store);
+  const n=normalState();if(n.record?.game.phase!=='results')checkBoundProfiles(n.record,store);
  }
  function isProfileTarget(target){return target?.format==='teams-2x2'&&Number.isInteger(target.slot)&&target.slot>=0&&target.slot<4;}
  function chooseTeamProfile(target,id){
@@ -213,6 +225,7 @@
   s.profileIds[target.slot]=null;old.renderOptions();paintSetup();return true;
  }
  function paintSetup(){
+  if(globalThis.QuipTournamentSetup?.active){panel.hidden=true;globalThis.QuipTournamentSetup.paint();return;}
   const team=s.context&&s.inSetup;panel.hidden=!team;
   $('wizard-format-duel').setAttribute('aria-pressed',String(!team));$('wizard-format-teams').setAttribute('aria-pressed',String(team));
   $('wizard-format-teams').disabled=s.status==='loading'||!s.store||s.busy;
@@ -234,24 +247,48 @@
   for(const copy of panel.ownerDocument.querySelectorAll('#wizard-rule-list .wizard-rule-copy p'))copy.textContent=copy.textContent.replace(/Соперник/g,'Партнёр').replace(/соперник/g,'партнёр');
  }
  function paintHome(){
-  home.hidden=!s.record&&s.status!=='blocked';if(home.hidden)home.remove();else if(!home.isConnected)$('continue-game').after(home);$('scene-home').classList.toggle('has-team-save',!home.hidden);
-  continueTeamsButton.textContent=s.status==='blocked'?'Восстановить 2 на 2':s.record?.game.phase==='results'?'Итоги 2 на 2':'Продолжить 2 на 2';
-  if(s.record&&s.status!=='blocked'){const score=document.createElement('small');score.textContent=homeScore(s.record.game.scores);if(score.textContent)continueTeamsButton.append(score);}
-  archiveTeamsButton.hidden=!s.record;paintSetup();
+  const n=normalState();home.hidden=!n.record&&n.status!=='blocked';if(home.hidden)home.remove();else if(!home.isConnected)$('continue-game').after(home);$('scene-home').classList.toggle('has-team-save',!home.hidden);
+  continueTeamsButton.textContent=n.status==='blocked'?'Восстановить 2 на 2':n.record?.game.phase==='results'?'Итоги 2 на 2':'Продолжить 2 на 2';
+  if(n.record&&n.status!=='blocked'){const score=document.createElement('small');score.textContent=homeScore(n.record.game.scores);if(score.textContent)continueTeamsButton.append(score);}
+  archiveTeamsButton.hidden=!n.record;paintSetup();globalThis.QuipTournamentSetup?.paintHome();
+ }
+ function tournamentName(profile){
+  if(!tournamentSession||!profile)return profile?.name||'';
+  const all=tournamentSession.aggregate.players,duplicate=all.filter(p=>profileNameKey(p.name)===profileNameKey(profile.name)).length>1;
+  return profile.name+(duplicate?' · №'+(all.findIndex(p=>p.id===profile.id)+1):'');
+ }
+ function shownRoster(side){return tournamentSession?game.teamFormat.profileBinding.participants[side].map(tournamentName).join(' + '):game.teamFormat.teams[side].members.join(' + ');}
+ function shownRoles(index=game.roundIndex){
+  const r=E.roles(game,index);if(!tournamentSession)return r;
+  const pair=game.teamFormat.profileBinding.participants[r.teamIndex];
+  return {...r,teamName:shownRoster(r.teamIndex),setterName:tournamentName(pair[r.setterPlayerIndex]),guesserName:tournamentName(pair[r.guesserPlayerIndex])};
  }
  function paintHeader(){
   if(!E.isGame(game))return;
+  if(tournamentSession){
+   const num=tournamentSession.aggregate.matchIndex+1;
+   $('match-center-label').textContent='ПАРТИЯ '+num+'/3';
+   if(game.phase==='tiebreak'||game.roundIndex>=game.rounds&&game.phase==='review'){
+    $('round-now').textContent=Math.min(game.roundIndex,game.rounds);
+    $('match-center-label').title=game.phase==='tiebreak'?'Партия '+num+' из 3 · Тай-брейк':'Партия '+num+' из 3 · Проверка результата';
+   }else if(game.roundIndex>=game.rounds){
+    $('round-slash').hidden=true;$('round-total').hidden=true;$('match-center-label').textContent='ПАРТИЯ '+num+'/3 · ДОП.';
+   }
+   $('match-progress').style.width=Math.min(100,game.roundIndex/game.rounds*100)+'%';
+  }
   for(const [i,id]of ['a','b'].entries()){
    const label=$('label-team-'+id),title=game.teams[i];
    label.title=title;
-   label.textContent=title==='Команда '+(i+1)&&innerWidth<360?'К'+(i+1):title;
+   label.textContent=tournamentSession?shownRoster(i):title==='Команда '+(i+1)&&innerWidth<360?'К'+(i+1):title;
    $('match-team-'+id).classList.toggle('team-turn',game.phase!=='results'&&game.phase!=='review'&&game.phase!=='tiebreak'&&game.current?.modeId!=='approx'&&E.roles(game).teamIndex===i);
-   const roster=game.teamFormat.teams[i].members.join(' + ');$('role-'+id).textContent=roster;$('role-'+id).title=roster;
-   $('match-team-'+id).setAttribute('aria-label',game.teams[i]+', '+roster+', '+ruPoints(game.scores[i])+' — история ходов');
+   const roster=shownRoster(i),r=shownRoles();const activeRole=r.teamIndex===i;
+   $('role-'+id).textContent=tournamentSession?(game.phase==='review'?'ПРОВЕРКА':game.phase==='tiebreak'||game.current?.modeId==='approx'?'ОБЩИЙ ВОПРОС':activeRole?'Ход: '+r.setterName:'ОЖИДАЮТ'):roster;
+   $('role-'+id).title=tournamentSession&&activeRole?r.setterName+' объясняет · '+r.guesserName+' отгадывает':roster;
+   $('match-team-'+id).setAttribute('aria-label',(tournamentSession?'':game.teams[i]+', ')+roster+', '+ruPoints(game.scores[i])+(tournamentSession&&activeRole?', '+r.setterName+' объясняет, '+r.guesserName+' отгадывает':'')+' — история ходов');
   }
  }
  function teamReady(){
-  const r=E.roles(game);$('play-content').className='play-inner is-ready';$('play-step').textContent='2 НА 2 · ПЕРЕДАЙТЕ ТЕЛЕФОН ЗАГАДЫВАЮЩЕМУ';
+  const r=shownRoles();$('play-content').className='play-inner is-ready';$('play-step').textContent=(tournamentSession?'ПАРТИЯ '+(tournamentSession.aggregate.matchIndex+1)+'/3':'2 НА 2')+' · ПЕРЕДАЙТЕ ТЕЛЕФОН ЗАГАДЫВАЮЩЕМУ';
   $('play-content').innerHTML='<div class="ready-content team-handoff" tabindex="0" role="region" aria-label="Передача телефона">'+
    '<span class="game-eyebrow">'+escapeHTML(r.teamName)+'</span>'+
    '<div class="pass-pair"><div><span>Телефон берёт</span><h2 class="play-title">'+escapeHTML(r.setterName)+'</h2><b>ЗАГАДЫВАЕТ</b></div>'+
@@ -260,6 +297,7 @@
    '<div class="ready-action-slot">'+makeButton(game.dice?'ВЫБРАТЬ РЕЖИМ':'ПОЛУЧИТЬ ЗАДАНИЕ','roll','button-primary button-big')+'</div>';
  }
  function paintResults(){
+  if(tournamentSession)return;
   if(!E.isGame(game)||$('team-result-roster'))return;
   const block=document.createElement('div');block.id='team-result-roster';block.innerHTML='<p class="profile-muted">'+(game.teamFormat.version===2?'2 НА 2: статистика четырёх профилей обновлена. Дуэльные показатели учитываются отдельно.':'2 НА 2. Историческая партия без привязки профилей; личная статистика не меняется.')+'</p>';
   const results=$('results-content'),heading=results.querySelector('.match-finished');
@@ -276,10 +314,10 @@
   // this exact header and handoff. Keep the durable success boundary intact.
   if(game.phase==='ready')return;
   paintHeader();if(game.phase==='results')paintResults();
-  else if(game.phase==='tiebreak'){$('play-step').textContent='2 НА 2 · РЕШАЮЩИЙ ОБЩИЙ ВОПРОС';const p=$q('.is-tiebreak .play-subtitle');if(p)p.textContent=game.tiebreak.stage==='question'?'Каждая команда совместно называет одно число.':'Сравните совместные ответы команд.';}
+  else if(game.phase==='tiebreak'){$('play-step').textContent=(tournamentSession?'ТАЙ-БРЕЙК':'2 НА 2')+' · РЕШАЮЩИЙ ОБЩИЙ ВОПРОС';const p=$q('.is-tiebreak .play-subtitle');if(p)p.textContent=game.tiebreak.stage==='question'?'Каждая команда совместно называет одно число.':'Сравните совместные ответы команд.';}
   else if(game.current?.modeId==='approx'){const p=$q('.is-approx .play-subtitle');if(p)p.textContent='Каждая команда совместно называет одно число.';}
-  else if(game.phase==='task'&&gpBriefPending(game.current)){$('play-step').textContent='2 НА 2 · УСЛОВИЕ ДО РАСКРЫТИЯ';$('play-step').removeAttribute('title');}
-  else if(!['review'].includes(game.phase)){const r=E.roles(game),text=r.teamName+' · '+r.setterName+' → '+r.guesserName;$('play-step').textContent=text;$('play-step').title=text;}
+  else if(game.phase==='task'&&gpBriefPending(game.current)){$('play-step').textContent=(tournamentSession?'ПАРТИЯ '+(tournamentSession.aggregate.matchIndex+1)+'/3':'2 НА 2')+' · УСЛОВИЕ ДО РАСКРЫТИЯ';$('play-step').removeAttribute('title');}
+  else if(!['review'].includes(game.phase)){const r=shownRoles(),text=r.teamName+' · '+r.setterName+' → '+r.guesserName;$('play-step').textContent=text;$('play-step').title=text;}
  }
  function normaliseRestored(){
   coverCurrentTask();
@@ -292,8 +330,8 @@
   setTimeout(()=>{if(token!==revealToken||!s.context||s.inSetup||game?.matchId!==id||game.phase!=='rolling')return;run(()=>{game.phase='task';persist();sfx('go');render();});},wait+ROLL_HOLD_MS);
  }
  async function readStore(){
-  const loaded=await s.store.load();s.status=loaded.status;s.raw=loaded.raw??null;
-  if(loaded.status==='ok')s.record=E.readOnlyRecordJSON(loaded.raw,true);else if(loaded.status==='empty')s.record=null;
+  const origin=normalState().store;const loaded=await origin.load();const n=normalState();if(n.store!==origin)return loaded;n.status=loaded.status;n.raw=loaded.raw??null;
+  if(loaded.status==='ok')n.record=E.readOnlyRecordJSON(loaded.raw,true);else if(loaded.status==='empty')n.record=null;
   paintHome();if(!$('scene-statistics').hidden&&typeof renderStatistics==='function')renderStatistics();return loaded;
  }
  function continueTeam(){
@@ -371,7 +409,7 @@
  $('wizard-format-duel').addEventListener('click',()=>{if(s.context){useDuel();old.renderOptions();}});
  panel.addEventListener('click',event=>{const button=event.target.closest('[data-team-profile]');if(button)openProfilePanel({format:'teams-2x2',slot:Number(button.dataset.teamProfile)});});
  continueTeamsButton.addEventListener('click',continueTeam);archiveTeamsButton.addEventListener('click',openData);
- $('team-reload').addEventListener('click',continueTeam);$('team-safe-menu').addEventListener('click',()=>{if(s.context)useDuel();error.hidden=true;old.setScene('home');});
+ $('team-reload').addEventListener('click',()=>{if(tournamentSession){useDuel();globalThis.QuipTournamentController?.resume();}else continueTeam();});$('team-safe-menu').addEventListener('click',()=>{if(s.context)useDuel();error.hidden=true;old.setScene('home');});
  $('team-data-close').addEventListener('click',closeData);dialog.addEventListener('click',event=>{if(event.target===dialog)closeData();});
  $('team-export').addEventListener('click',async()=>{try{const durable=await s.store.inspect().catch(e=>({unavailable:String(e.message||e)}));downloadProfileBackup(JSON.stringify({durable,format:'quip-teams-export',version:1,raw:localStorage.getItem(QuipTeamStorage.KEY),pending:localStorage.getItem(QuipTeamStorage.JOURNAL_KEY)},null,2),backupFileName('kvip-2x2'));}catch(e){$('team-data-status').textContent=e.message;}});
  $('team-recover-before').addEventListener('click',()=>recover('keep-before'));$('team-recover-after').addEventListener('click',()=>recover('keep-after'));
@@ -402,12 +440,21 @@
  },true);
  // The existing Android Back guard must close this separate data dialog first.
  window.addEventListener('storage',event=>{if(!s.context&&[QuipTeamStorage.KEY,QuipTeamStorage.JOURNAL_KEY].includes(event.key)&&s.store)readStore().catch(()=>{});});
- window.QuipTeams=Object.freeze({get busy(){return s.busy;},get active(){return s.context;},get blocked(){return s.blocked;},whenIdle:()=>s.idle,whenReady:()=>s.ready,continue:continueTeam,record:()=>s.record?clone(s.record):null,isProfileTarget,selectedProfileId:target=>isProfileTarget(target)?s.profileIds[target.slot]:null,profileUnavailable:(target,id)=>s.profileIds.some((p,i)=>i!==target.slot&&p===id),chooseProfile:chooseTeamProfile,clearProfile:clearTeamProfile,results:resultLedger,validateProfileImport,persistSetupRanges});
+ async function openTournamentMatch(store,aggregate){
+  if(s.busy)return false;
+  if(s.context)useDuel();
+  if(!aggregate?.record||!['playing','review','tiebreak'].includes(aggregate.phase))throw Error('Нет текущей встречи турнира.');
+  E.validateRecord(aggregate.record);if(aggregate.record.game.tournamentFinishVersion!==1||aggregate.record.game.matchId!==aggregate.plan[aggregate.matchIndex].matchId)throw Error('Состояние встречи не совпадает с планом.');
+  const normal={store:s.store,status:s.status,raw:s.raw,record:s.record,blocked:s.blocked};
+  tournamentSession={normal,aggregate};s.store=store;s.record=E.readOnlyRecordJSON(JSON.stringify(aggregate.record),false);s.raw=JSON.stringify(aggregate.record);s.status='ok';s.blocked=false;error.hidden=true;
+  useRecord(s.record);document.body.classList.add('tournament-playing');return await run(normaliseRestored);
+ }
+ window.QuipTeams=Object.freeze({get tournamentActive(){return !!tournamentSession;},openTournamentMatch,leaveSetup:()=>{if(s.context&&s.inSetup)useDuel();},get busy(){return s.busy;},get active(){return s.context;},get blocked(){return s.blocked;},whenIdle:()=>s.idle,whenReady:()=>s.ready,continue:continueTeam,record:()=>normalState().record?clone(normalState().record):null,isProfileTarget,selectedProfileId:target=>isProfileTarget(target)?s.profileIds[target.slot]:null,profileUnavailable:(target,id)=>s.profileIds.some((p,i)=>i!==target.slot&&p===id),chooseProfile:chooseTeamProfile,clearProfile:clearTeamProfile,results:resultLedger,validateProfileImport,persistSetupRanges});
  try{
   if(!navigator.locks?.request)throw Error('Этот браузер не поддерживает безопасное сохранение 2 на 2. Игра 1 на 1 остаётся доступной.');
   // Storage supplies the exact source it parsed. The engine parses those bytes
   // itself; a second serializer must not normalize overflowing numbers to null.
-  s.store=QuipTeamStorage.create({storage:localStorage,validateMatch:(record,raw,wrapped)=>E.validateRecordJSON(raw,wrapped),validateReplacement:(before,after,source)=>E.validateReplacement(E.readOnlyRecordJSON(source.before,true),E.readOnlyRecordJSON(source.after,source.wrappedAfter)),validateTransition:(before,after,source)=>E.validateTransition(E.readOnlyRecordJSON(source.before,true),E.readOnlyRecordJSON(source.after,source.wrappedAfter)),exclusive});
+  s.store=QuipTeamStorage.create({storage:localStorage,validateMatch:(record,raw,wrapped)=>E.validateOrdinaryRecordJSON(raw,wrapped),validateReplacement:(before,after,source)=>E.validateReplacement(E.readOnlyRecordJSON(source.before,true),E.readOnlyRecordJSON(source.after,source.wrappedAfter)),validateTransition:(before,after,source)=>E.validateTransition(E.readOnlyRecordJSON(source.before,true),E.readOnlyRecordJSON(source.after,source.wrappedAfter)),exclusive});
   s.ready=readStore().catch(e=>{s.status='blocked';paintHome();old.toast(e.message);});
  }catch(e){s.status='unavailable';$('wizard-format-teams').title=e.message;$('wizard-format-teams').setAttribute('aria-describedby',unavailable.id);unavailable.textContent=e.message;unavailable.hidden=false;paintHome();}
 })();

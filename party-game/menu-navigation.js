@@ -12,12 +12,13 @@ function updateContinue() {
   button.disabled=!possible;
   button.setAttribute('aria-disabled',String(!possible));
   const score=$('gp-duel-score');if(score)score.textContent=possible?['1 на 1',homeScore(game.scores)].filter(Boolean).join(' · '):'Нет начатой партии';
+  globalThis.QuipTournamentSetup?.paintHome();
 }
 function setScene(which) {
   if(which!=='game')closeModifierCard(false,false);
   activeScene=which;
-  for(const scene of ['home','other-games','preferences','statistics','game-type','themes','setup','advanced','game','results'])
-    $('scene-'+scene).hidden=scene!==which;
+  for(const scene of ['home','other-games','preferences','statistics','game-type','themes','setup','advanced','game','results','tournament'])
+    {const node=$('scene-'+scene);if(node)node.hidden=scene!==which;}
   document.body.dataset.screen=which;
   updateContinue();
 }
@@ -34,6 +35,7 @@ function armBrowserBackGuard(){
   }catch{backGuardArmed=false;}
 }
 function backWithinKvip(){
+  if(globalThis.QuipTournamentView?.closeDetails())return;
   if(!$('result-history-backdrop').hidden){closeResultHistory(false);return;}
   if(!$('backup-backdrop').hidden){closeBackupPanel();return;}
   if(!$('report-backdrop').hidden){closeReportPanel();return;}
@@ -46,6 +48,7 @@ function backWithinKvip(){
     case 'themes':openGameType();return;
     case 'statistics':case 'game-type':case 'preferences':case 'other-games':setScene('home');return;
     case 'game':case 'results':backToMenu();return;
+    case 'tournament':setScene('home');return;
   }
 }
 function onBrowserBack(){

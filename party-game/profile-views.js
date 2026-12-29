@@ -22,7 +22,9 @@ function openProfilePanel(target){
 }
 function closeProfilePanel(){
   $('profile-backdrop').hidden=true;document.querySelector('.site-shell').inert=false;
-  profilePanelFocus?.focus({preventScroll:true});profilePanelFocus=null;
+  const tour=globalThis.QuipTournamentSetup?.isProfileTarget(profilePanelTarget);
+  const target=profilePanelFocus?.isConnected?profilePanelFocus:tour?document.querySelector(profilePanelTarget.slot<0?'[data-tournament-create]':'[data-tournament-slot="'+profilePanelTarget.slot+'"]'):null;
+  target?.focus({preventScroll:true});profilePanelFocus=null;
 }
 function backProfilePanel(){
   if(profilePanelMode==='create'){profilePanelMode='list';renderProfilePanel();$('profile-panel-back').focus({preventScroll:true});}
@@ -36,15 +38,15 @@ function renderProfilePanel(){
   if(creating){
     $('profile-name').value='';profilePanelColor='coral';renderProfilePalette();$('profile-name').focus({preventScroll:true});return;
   }
-  const profiles=profileStore?.profiles||[],teamTarget=typeof QuipTeams!=='undefined'&&QuipTeams.isProfileTarget(profilePanelTarget),selected=profilePanelTarget==='statistics'?statisticsProfileId:teamTarget?QuipTeams.selectedProfileId(profilePanelTarget):selectedProfileIds[profilePanelTarget];
+  const profiles=profileStore?.profiles||[],tourney=globalThis.QuipTournamentSetup?.isProfileTarget(profilePanelTarget),teamTarget=typeof QuipTeams!=='undefined'&&QuipTeams.isProfileTarget(profilePanelTarget),selected=profilePanelTarget==='statistics'?statisticsProfileId:tourney?QuipTournamentSetup.selectedId(profilePanelTarget):teamTarget?QuipTeams.selectedProfileId(profilePanelTarget):selectedProfileIds[profilePanelTarget];
   $('profile-list').innerHTML=profiles.map(profile=>{
-    const unavailable=teamTarget?QuipTeams.profileUnavailable(profilePanelTarget,profile.id):profilePanelTarget!=='statistics'&&selectedProfileIds[1-profilePanelTarget]===profile.id;
+    const unavailable=tourney?QuipTournamentSetup.unavailable(profilePanelTarget,profile.id):teamTarget?QuipTeams.profileUnavailable(profilePanelTarget,profile.id):profilePanelTarget!=='statistics'&&selectedProfileIds[1-profilePanelTarget]===profile.id;
     return '<button type="button" class="profile-choice" data-profile-id="'+profile.id+'" aria-pressed="'+(profile.id===selected)+'"'+
-      (unavailable?' disabled':'')+'>'+profileLabel(profile)+(unavailable?'<small>Уже выбран</small>':profile.id===selected?'<span aria-hidden="true">✓</span>':'')+'</button>';
+      (unavailable?' disabled':'')+'>'+profileLabel(profile)+(tourney?QuipTournamentSetup.disambiguate(profile):'')+(unavailable?'<small>Уже выбран</small>':profile.id===selected?'<span aria-hidden="true">✓</span>':'')+'</button>';
   }).join('');
   $('profile-empty').hidden=profiles.length>0||!!profileStoreProblem;
   $('profile-create-open').disabled=!!profileStoreProblem;
-  $('profile-team-clear').hidden=!(teamTarget&&selected);
+  $('profile-team-clear').hidden=!((teamTarget||tourney)&&selected);
 }
 function renderProfilePalette(){
   $('profile-palette').innerHTML=Object.entries(QUIP_PROFILE_COLORS).map(([id,color])=>
@@ -53,6 +55,7 @@ function renderProfilePalette(){
 function chooseProfile(id){
   if(!profileStore?.profiles.some(p=>p.id===id))return;
   if(profilePanelTarget==='statistics'){statisticsProfileId=id;renderStatistics();}
+  else if(globalThis.QuipTournamentSetup?.isProfileTarget(profilePanelTarget)){if(!QuipTournamentSetup.select(profilePanelTarget,id))return;}
   else if(typeof QuipTeams!=='undefined'&&QuipTeams.isProfileTarget(profilePanelTarget)){if(!QuipTeams.chooseProfile(profilePanelTarget,id))return;}
   else{
     if(selectedProfileIds[1-profilePanelTarget]===id)return;
@@ -63,7 +66,7 @@ function chooseProfile(id){
 function submitProfile(event){
   event.preventDefault();if(profileCreating)return;
   profileCreating=true;$('profile-create-save').disabled=true;
-  try{const profile=createPlayerProfile($('profile-name').value,profilePanelColor);chooseProfile(profile.id);}
+  try{const profile=createPlayerProfile($('profile-name').value,profilePanelColor,{allowSameName:!!globalThis.QuipTournamentSetup?.isProfileTarget(profilePanelTarget)});chooseProfile(profile.id);}
   catch(error){$('profile-panel-error').textContent=profileStoreProblem||error.message;}
   finally{profileCreating=false;$('profile-create-save').disabled=false;}
 }
@@ -118,7 +121,7 @@ function registerProfileControls(){
   $('profile-close').addEventListener('click',closeProfilePanel);
   $('profile-backdrop').addEventListener('click',event=>{if(event.target.id==='profile-backdrop')closeProfilePanel();});
   $('profile-list').addEventListener('click',event=>{const button=event.target.closest('[data-profile-id]');if(button&&!button.disabled)chooseProfile(button.dataset.profileId);});
-  $('profile-team-clear').addEventListener('click',()=>{if(typeof QuipTeams!=='undefined'&&QuipTeams.clearProfile(profilePanelTarget))closeProfilePanel();});
+  $('profile-team-clear').addEventListener('click',()=>{if(globalThis.QuipTournamentSetup?.isProfileTarget(profilePanelTarget)){if(QuipTournamentSetup.clear(profilePanelTarget))closeProfilePanel();}else if(typeof QuipTeams!=='undefined'&&QuipTeams.clearProfile(profilePanelTarget))closeProfilePanel();});
   $('profile-create-open').addEventListener('click',()=>{profilePanelMode='create';renderProfilePanel();});
   $('profile-palette').addEventListener('click',event=>{
     const button=event.target.closest('[data-profile-color]');if(button){profilePanelColor=button.dataset.profileColor;renderProfilePalette();$('profile-palette').querySelector('[data-profile-color="'+profilePanelColor+'"]').focus({preventScroll:true});}

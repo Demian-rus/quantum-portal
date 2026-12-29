@@ -63,7 +63,7 @@
   '<nav class="wizard-steps" aria-label="Этапы создания партии">'+titles.map((t,i)=>'<button type="button" data-wizard-step="'+(i+1)+'" aria-label="Этап '+(i+1)+' из 4: '+t+'"><b aria-hidden="true">'+(i+1)+'</b><span>'+t+'</span></button>').join('')+'</nav>'+
   '<div id="wizard-scroll" class="wizard-scroll"><div class="wizard-page"><p id="wizard-kicker" class="section-kicker" hidden></p><h1 id="wizard-title" tabindex="-1"></h1>'+
   '<section data-wizard-page="1"><div id="wizard-catalog"></div><div id="wizard-themes" hidden><div id="wizard-theme-copy"></div><div id="wizard-theme-list"></div></div><p id="wizard-pack-current"></p><details id="wizard-categories" class="wizard-categories"><summary id="wizard-category-summary">КАТЕГОРИИ СЛОВАРЯ<span id="wizard-category-count" aria-live="polite"></span></summary><div class="wizard-category-body"><p id="wizard-category-definition">Уникальные задания всего набора, по всем режимам, типам и сложностям. Задание исключается, если выключен хотя бы один его тег. Категории берутся из актуальной редакции словаря.</p><button id="wizard-category-all" type="button" class="button button-secondary">ВКЛЮЧИТЬ ВСЕ</button><div id="wizard-category-list"></div><p id="wizard-category-status" role="status"></p></div></details></section>'+
-  '<section data-wizard-page="2"><div class="wizard-formats" role="group" aria-label="Формат партии"><button id="wizard-format-duel" type="button" aria-pressed="true">1 НА 1</button><button id="wizard-format-teams" type="button" aria-pressed="false" disabled>2 НА 2</button></div><div id="wizard-players"></div><div id="wizard-award"></div></section>'+
+  '<section data-wizard-page="2"><div class="wizard-formats" role="group" aria-label="Формат партии"><button id="wizard-format-duel" type="button" aria-pressed="true">1 НА 1</button><button id="wizard-format-teams" type="button" aria-pressed="false" disabled>2 НА 2</button><button id="wizard-format-tournament" type="button" aria-pressed="false" disabled>Турнир</button></div><div id="wizard-players"></div><div id="wizard-award"></div></section>'+
   '<section data-wizard-page="3"><div id="wizard-difficulty"></div><div id="wizard-finish"></div><div id="wizard-time"></div><div class="wizard-mode-heading"><button type="button" id="wizard-mode-settings">НАСТРОЙКИ РЕЖИМОВ ↗</button></div><h2>АКТИВНЫЕ РЕЖИМЫ</h2><div id="wizard-modes"></div><details id="wizard-extra"><summary>ДОПОЛНИТЕЛЬНЫЕ ПРАВИЛА<span class="gp-short-status" id="gp-mod-summary"></span></summary><div id="wizard-extra-rules"></div><h3>ЧТО ЗАГАДЫВАТЬ</h3><div id="wizard-content"></div></details></section>'+
   '<section data-wizard-page="4"><p>Проверьте настройки. Кнопка ниже начнёт настоящую партию.</p><dl id="wizard-summary"></dl><div id="wizard-start-notice"></div></section>'+
   '<section id="wizard-rules" hidden><p>Откройте правила нужного режима. Настройки под ними действуют для этой партии.</p><div id="wizard-rule-list"></div><button type="button" id="wizard-rules-done" class="button button-primary">ГОТОВО · ВЕРНУТЬСЯ</button></section>'+
@@ -166,6 +166,9 @@
  }
  function show(next=step,showThemes=false,showRules=false,restore=false){
   flushSetupRangeWrite();
+  if(next>2&&globalThis.QuipTournamentSetup?.active&&!QuipTournamentSetup.complete()){
+   next=2;showThemes=false;showRules=false;toast('Выберите четырёх разных игроков.');
+  }
   const enteringRules=showRules&&!ruleCenter;
   remember();attach();step=next;themes=showThemes;ruleCenter=showRules;
   scene.classList.toggle('wizard-mode-center',showRules);
@@ -182,6 +185,7 @@
   $('wizard-catalog').hidden=themes;$('wizard-themes').hidden=!themes;$('wizard-rules').hidden=!showRules;
   $('wizard-next').hidden=step===4||showRules;$('wizard-start').hidden=step!==4||showRules;
   $('wizard-footer-caption').hidden=showRules;
+  globalThis.QuipTournamentSetup?.paint();
   const previous=restore&&positions.get(showRules?'rules':step+':'+themes);
   $('wizard-scroll').scrollTop=previous?.scroll||0;
   (previous?.focus&&$(previous.focus)&&!$(previous.focus).closest('[hidden]')?$(previous.focus):$('wizard-title')).focus({preventScroll:true});
@@ -216,6 +220,7 @@
   if(['game-type','themes','setup','advanced'].includes(which)){
    show(which==='setup'?2:which==='advanced'?3:1,which==='themes');return;
   }
+  if(globalThis.QuipTournamentSetup?.active)QuipTournamentSetup.leave();
   remember();scene.hidden=true;document.body.classList.remove('wizard-screen');legacy.setScene(which);
  };
  renderOptions=function(){

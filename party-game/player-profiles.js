@@ -24,13 +24,13 @@ function validProfileId(id){return typeof id==='string'&&/^[a-f0-9]{32}$/.test(i
 function profileCount(value,signed=false){return Number.isSafeInteger(value)&&(signed||value>=0);}
 function validateProfileStore(data){
   const fail=()=>{throw Error('Данные профилей повреждены или имеют неизвестную версию. Исходные данные сохранены.');};
-  if(!data||![1,2].includes(data.version)||!validProfileId(data.storeId)||!profileCount(data.nextSequence)||data.nextSequence<1||
+  if(!data||![1,2,3].includes(data.version)||!validProfileId(data.storeId)||!profileCount(data.nextSequence)||data.nextSequence<1||
      !profileCount(data.settledThrough)||data.settledThrough>=data.nextSequence||!Array.isArray(data.profiles)||
      !data.totals||typeof data.totals!=='object'||Array.isArray(data.totals)||!Array.isArray(data.recent)||data.recent.length>QUIP_RECENT_MATCH_LIMIT||!Array.isArray(data.lastPair))fail();
   const ids=new Set(),names=new Set();
   for(const p of data.profiles){
     if(!p||!validProfileId(p.id)||ids.has(p.id)||typeof p.name!=='string'||p.name!==normalizeProfileName(p.name)||
-       !p.name||Array.from(p.name).length>24||names.has(profileNameKey(p.name))||!Object.hasOwn(QUIP_PROFILE_COLORS,p.color)||!profileCount(p.createdAt))fail();
+       !p.name||Array.from(p.name).length>24||(data.version<3&&names.has(profileNameKey(p.name)))||!Object.hasOwn(QUIP_PROFILE_COLORS,p.color)||!profileCount(p.createdAt))fail();
     ids.add(p.id);names.add(profileNameKey(p.name));
     const total=data.totals[p.id];
     if(!total||!['matches','wins','losses','draws','points','turns'].every(key=>profileCount(total[key],key==='points'))||
@@ -57,7 +57,7 @@ function validateProfileStore(data){
        !Array.isArray(row.scores)||row.scores.length!==2||row.scores.some(score=>!profileCount(score))||!profileCount(row.turns))fail();
     previous=row.sequence;
   }
-  if(data.version===2){
+  if(data.version>=2){
     if(!data.teamStatistics||data.teamStatistics.version!==1||Object.keys(data.teamStatistics).sort().join('|')!=='results|version')fail();
     const results=QuipTeamStatistics.ledger(data.teamStatistics.results);
     if(results.some(row=>row.storeId!==data.storeId||row.profileIds.some(id=>!ids.has(id))))fail();
@@ -85,14 +85,18 @@ function restoreProfiles(){
   try{readProfileStore();selectedProfileIds=profileStore?.lastPair.length===2?profileStore.lastPair.slice():[null,null];}
   catch{selectedProfileIds=[null,null];}
 }
-function createPlayerProfile(name,color){
+function createPlayerProfile(name,color,{allowSameName=false}={}){
   name=normalizeProfileName(name);
   if(!name)throw Error('Введите имя профиля.');
   if(Array.from(name).length>24)throw Error('Имя — не больше 24 символов.');
   if(!Object.hasOwn(QUIP_PROFILE_COLORS,color))throw Error('Выберите цвет из палитры.');
   const current=readProfileStore()||freshProfileStore();
-  if(current.profiles.some(p=>profileNameKey(p.name)===profileNameKey(name)))throw Error('Профиль с таким именем уже есть.');
+  const duplicate=current.profiles.some(p=>profileNameKey(p.name)===profileNameKey(name));
+  if(duplicate&&!allowSameName)throw Error('Профиль с таким именем уже есть.');
   const next=JSON.parse(JSON.stringify(current)),profile={id:profileUUID(),name,color,createdAt:Date.now()};
+  // Versions 1 and 2 retain their unique-display-name invariant; only
+  // explicit namesake creation opts the store into ID-based schema 3.
+  if(duplicate&&next.version<3){next.version=3;next.teamStatistics??={version:1,results:[]};}
   next.profiles.push(profile);next.totals[profile.id]=emptyProfileTotals();writeProfileStore(next);return profile;
 }
 function selectedPlayerProfiles(){
@@ -242,7 +246,7 @@ function profileTeamResults(store=profileStore){
 }
 function exportProfileStoreSnapshot(store){
   validateProfileStore(store);const next=JSON.parse(JSON.stringify(store)),results=profileTeamResults(store);
-  if(results.length||next.version===2){next.version=2;next.teamStatistics={version:1,results};}
+  if(results.length||next.version>=2){next.version=Math.max(next.version,2);next.teamStatistics={version:1,results};}
   validateProfileStore(next);return next;
 }
 function validateTeamProfileImport(store){

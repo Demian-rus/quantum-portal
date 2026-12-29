@@ -21,7 +21,7 @@ test('TASK032 exact delta preserves every inherited script, all game CSS, dictio
  assert.equal(g46.criteria.cardIds.filter(id=>id.startsWith('song-')).length,224,'Preserve all 224 song prompts');
  assert.match(read('sw.js'),/G46 2026-10-28: refresh the installed PWA catalog/);
  for(const h of hunks){assert(h.after);assert(normalizeTask033(read(h.file)).includes(h.after),'exact addition must still exist: '+h.file);}
- const current=[...read('index.html').matchAll(/<script src="\.\/([^?]+\.js)\?/g)].map(m=>m[1]);same(current.slice().sort(),[...scripts,'team-statistics.js','editorial-edition.js','editorial-runtime.js','prompt-revisions.js','device-dictionary.js','device-dictionary-runtime.js','device-dictionary-sync.js','device-dictionary-view.js','editorial-edition-v2.js','catalog-delta.js','editorial-release-v2.js','catalog-delta-v4.js','editorial-release-v4.js','catalog-persons-v5.js','editorial-release-v5.js','quality01-words.js','catalog-quality-v6.js','editorial-release-v6.js','catalog-expansion-v7.js','editorial-release-v7.js','collections-v8-ui.js','catalog-expansion-v8.js','editorial-release-v8.js','catalog-expansion-v9.js','editorial-release-v9.js','legacy-word-members-v8.js','neon-wizard.js','gameplay01-words.js','gameplay01-modes.js','gameplay-modifiers.js','modifier-cards-data.js','modifier-cards.js','modifier-cards-dialog.js'].sort());
+ const current=[...read('index.html').matchAll(/<script src="\.\/([^?]+\.js)\?/g)].map(m=>m[1]);same(current.slice().sort(),[...scripts,'team-statistics.js','editorial-edition.js','editorial-runtime.js','prompt-revisions.js','device-dictionary.js','device-dictionary-runtime.js','device-dictionary-sync.js','device-dictionary-view.js','editorial-edition-v2.js','catalog-delta.js','editorial-release-v2.js','catalog-delta-v4.js','editorial-release-v4.js','catalog-persons-v5.js','editorial-release-v5.js','quality01-words.js','catalog-quality-v6.js','editorial-release-v6.js','catalog-expansion-v7.js','editorial-release-v7.js','collections-v8-ui.js','catalog-expansion-v8.js','editorial-release-v8.js','catalog-expansion-v9.js','editorial-release-v9.js','legacy-word-members-v8.js','neon-wizard.js','gameplay01-words.js','gameplay01-modes.js','gameplay-modifiers.js','modifier-cards-data.js','modifier-cards.js','modifier-cards-dialog.js','tournament-engine.js','tournament-math.js','tournament-storage.js','tournament-view.js','tournament-controller.js','tournament-setup.js'].sort());
  assert.equal(require('../../diagnostics/task042/source-contract-b.cjs').normalizeTask042B(read('sw.js')).slice(require('../../diagnostics/task042/source-contract-b.cjs').normalizeTask042B(read('sw.js')).indexOf("self.addEventListener('install'")),before('sw.js').slice(before('sw.js').indexOf("self.addEventListener('install'")));
  assert.doesNotMatch(read('team-statistics.js'),/localStorage|indexedDB|Math\.random/);
  assert(!normalizeTask032(read('team-engine.js').replace("const VERSION=1,FORMAT='teams-2x2'","const VERSION=999,FORMAT='teams-2x2'")).includes("const VERSION=1,FORMAT='teams-2x2'"),'normalization cannot erase unrelated engine changes');
@@ -147,9 +147,11 @@ test('TASK033 profile-picker touch closes without a container rectangle and pres
  assert.match(globalCss,/\.team-input-wrap:focus-within,[\s\S]*?box-shadow:0 0 0 1px #6cddff75/);
  assert.match(css,/\.wizard-page \.team-input-wrap:focus-within\{box-shadow:none\}/);
  assert.match(globalCss,/button:focus-visible,input:focus-visible/);
- assert.match(profiles,/profilePanelFocus\?\.focus\(\{preventScroll:true\}\)/);
+ assert.match(require('./_contracts/tournament01/source-contract.cjs').undo(profiles),/profilePanelFocus\?\.focus\(\{preventScroll:true\}\)/);
+ assert.match(profiles,/profilePanelFocus\?\.isConnected\?profilePanelFocus/);
+ assert.match(profiles,/target\?\.focus\(\{preventScroll:true\}\)/);
  const html=read('index.html'),sw=read('sw.js');
  assert.match(html,/setup-wizard\.css\?v=11/);
  assert.match(sw,/setup-wizard\.css\?v=11/);
- assert.match(sw,/kvip-pwa-v131-20261229-content-expansion-03/);
+ assert.match(sw,/kvip-pwa-v132-20261229-tournament-01/);
 });

@@ -1,0 +1,112 @@
+[
+  {
+    "path": "party-game/index.html",
+    "before": "a4c7d1051cd3dde41d7e5a2cb8ac3091934b81e8ff4aaff73b636c32c620f192",
+    "after": "48d8224f66b915b4f320431e7f8ea336bee600911dbbf39324ca3f623ec8935c"
+  },
+  {
+    "path": "party-game/menu-navigation.js",
+    "before": "b63a3d3e6c69169731735835f9058bac383fe52a4f049f8a9191b9f289fb152a",
+    "after": "ba60baf86f8b02c54f541365f0da402aaf47577d6006194c53ded3dd89d5956b"
+  },
+  {
+    "path": "party-game/neon-wizard.css",
+    "before": "e0ec62e70acbaefaa5a10c3cd22d8b478df0bc6f149219902d266b3fd565460e",
+    "after": "838f47918228e21fa9ed469879b670ad05d625c73b8ecc38112710b0e81d990e"
+  },
+  {
+    "path": "party-game/neon-wizard.js",
+    "before": "3fe75657fccd9d7346a262d257ae929a32b579c38a954450be3d1f549c7c4011",
+    "after": "4b70285011101cbf32c4033124959c52a295b9b424c061f90bc60b80ef6fddff"
+  },
+  {
+    "path": "party-game/player-profiles.js",
+    "before": "55940c75b39baa8ae1862b9b48c3e160fcb5220c199700c10473ed8814076d77",
+    "after": "46b2e54e5681f4b193c626ddfdb466496517181218bf040b3ca599dcebda71a7"
+  },
+  {
+    "path": "party-game/precache-v132.json",
+    "before": null,
+    "after": "6b2c3bf5a5f2fa2dcb760f04c21fa6817d3ca0de118505375ec84eea0e2c083d"
+  },
+  {
+    "path": "party-game/profile-backup-view.js",
+    "before": "25e37978ef07827a50c49573b9ef4973b67f2a6b34185033394ef1a486269970",
+    "after": "034b62a82a58e197ede5e2b5c0f837a9ea92b69f298c285aff28700136fadc43"
+  },
+  {
+    "path": "party-game/profile-backup.js",
+    "before": "5ad7406c441cd00ce5570f7ea4897dd3917afaef43f5caccc21404af3709ba82",
+    "after": "4e714e4ddc0353f15fb60ba1904d5de5a4337908f82c166f087e8a4e3847f5f7"
+  },
+  {
+    "path": "party-game/profile-views.js",
+    "before": "0de392e8fcc06c5afa47ad28fc803beca1e359698a746ba81982ff5ec2f63f04",
+    "after": "057b8bac582dfe5d01ab0b4a2ab8868484253e7b210a7fb11a01a15b6293e66c"
+  },
+  {
+    "path": "party-game/setup-controls.js",
+    "before": "9b7c17e99cd5bde38c5a84877781159206ba287fda5bf5218ea82fe26b06d4b6",
+    "after": "9e1b2667df363c5ab7c868b114b0ec46cf561880f9e57e4548fe72e3598db42f"
+  },
+  {
+    "path": "party-game/setup-wizard.js",
+    "before": "0ab05cba2d90fb930494bf69dc31054e7c30affd60e50d4cd865a5774b6483d5",
+    "after": "601799679ea71b5b67c2f67030ff6f6bc2d5eed0e9cdbec0698492b9bd93d459"
+  },
+  {
+    "path": "party-game/storage-controller.js",
+    "before": "495069e8f488f85fa5ee95cb04c448d0ae2db8690ba81606e41033b965687455",
+    "after": "673f1246e1687c3679c01b2e5ad89dc76a0dbedc5f89fb79ab018356bd77f4d1"
+  },
+  {
+    "path": "party-game/sw.js",
+    "before": "e35c247b4d4ae658459516fd8f1c411e88f447e79e07dba1e6207919a275c8f6",
+    "after": "6e21db4352b1052012f8511738e82fecb31268aa7d1f01fb82e10418b1dd8203"
+  },
+  {
+    "path": "party-game/team-controller.js",
+    "before": "d9b34a1c64a74d325b8f9743bd559f5c3ea0a7de2f96a8c0778b890660d07d20",
+    "after": "9ce679a3aa5ce7553b813e9b45cbdb9dd7cdee9c9ef40fdbf3dd17cf74365880"
+  },
+  {
+    "path": "party-game/team-engine.js",
+    "before": "72ff3e1b24048adc0452fd59e96d03afa46183d472b22541605acbc21b3fdf40",
+    "after": "742908602d404b81d8b18a148edf2a64012dd68a4c4eaa33f3395c743b634bba"
+  },
+  {
+    "path": "party-game/tournament-controller.js",
+    "before": null,
+    "after": "bb9df58b5db5bd34932bb409d31db410e29d8f2eb848ba239a9adf04db5ea794"
+  },
+  {
+    "path": "party-game/tournament-engine.js",
+    "before": null,
+    "after": "a7f3ac0e70cca82b6eeebd0b36384b5f7a4de10ba96b0a0db94457004b917b41"
+  },
+  {
+    "path": "party-game/tournament-math.js",
+    "before": null,
+    "after": "249a903e3ce49a6fc1d126a113a19bd7dacb32d23221c467114d95dfa7cf5cd9"
+  },
+  {
+    "path": "party-game/tournament-setup.js",
+    "before": null,
+    "after": "672081219c02f641501e9df5baabcfbd2df3a246c8486c1b371908b0c1fbb87f"
+  },
+  {
+    "path": "party-game/tournament-storage.js",
+    "before": null,
+    "after": "52b3aba340ad1b20a9884dc2cf92b066b2aef4300f8e59a19114890096f2e6ba"
+  },
+  {
+    "path": "party-game/tournament-view.js",
+    "before": null,
+    "after": "550b8e67e26826ec2bdebb9a46966b4c76b6ea87ed665e5ac1a0ea4aa637032b"
+  },
+  {
+    "path": "party-game/tournament.css",
+    "before": null,
+    "after": "7dff355155f917a086654ed203c511e4aaedcf04bb672b2601f1f2290db8a127"
+  }
+]
