@@ -132,7 +132,7 @@ function rememberPackSettings(){
  options.packPreferences={...(options.packPreferences||{}),[key]:{modes:options.modes.slice(),promptTypes:options.promptTypes.slice()}};
 }
 function changeSetupPack(selection,from){
- const next=packSetupSettings(selection,options);
+ const next=filterSetupFormatModes(packSetupSettings(selection,options));
  rememberPackSettings();options={...options,...next,packPreferences:options.packPreferences};
  persist();openSetup(from);
 }
@@ -151,7 +151,7 @@ function selectTheme(id,version){
  const selection={id,version};
  try{
   const pack=getContentPack(selection);
-  const setup=packSetupSettings(selection,options);
+  const setup=filterSetupFormatModes(packSetupSettings(selection,options));
   if(pack.id==='general'||!pack.enabled||(!configurableEditorialTheme(pack)&&setup.modes.length&&!checkContentPack(selection,{...setup,...setupSongPolicy(setup)}).available)){toast('Эта тема пока недоступна.');return false;}
  }catch{toast('Эта тема пока недоступна.');return false;}
  changeSetupPack(selection,'themes');return true;

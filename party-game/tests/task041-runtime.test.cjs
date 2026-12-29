@@ -4,8 +4,10 @@ const plain=x=>JSON.parse(JSON.stringify(x));
 function start(mode,tier,teams=false){
  const h=createSimulation(794);h.context.mode=mode;h.context.tier=tier;
  h.eval(`writeTaskDifficultyPreference(mode,tier);options={...options,awardTo:'guesser',modes:[mode],difficulty:'medium',complications:false,riskRounds:false};`);
- if(teams)h.eval(`QuipTeamsEngine.install();var record=QuipTeamsEngine.createRecord({...options,awardTo:'setter'},[['А','Б'],['В','Г']],{id:'task041-runtime-match-0001'});game=record.game;taskMemory=record.taskMemory;options=record.options;`);
- else h.eval('newGame()');
+ if(teams){
+  h.context.legacyRecord=mode==='approx'?JSON.stringify(require('./team-modes-legacy.json')['task041-approx-'+tier]):null;
+  h.eval(`QuipTeamsEngine.install();var record=legacyRecord?JSON.parse(legacyRecord):QuipTeamsEngine.createRecord({...options,awardTo:'setter'},[['А','Б'],['В','Г']],{id:'task041-runtime-match-0001'});game=record.game;taskMemory=record.taskMemory;options=record.options;if(legacyRecord)QuipTeamsEngine.validateRecord(record);`);
+ }else h.eval('newGame()');
  assert(h.eval('!!game'),'START failed '+mode+'/'+tier);return h;
 }
 for(const teams of [false,true])for(const mode of ['talk','mime','draw','sing','yesno','blitz','approx'])for(const tier of ['easy','medium','hard'])test(`${teams?'2x2':'1x1'} ${mode}/${tier}: real selection, eligible exact tier, snapshot and replay`,()=>{

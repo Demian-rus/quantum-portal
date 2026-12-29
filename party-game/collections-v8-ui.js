@@ -124,7 +124,7 @@
 const note=$('collection-mode-note')||document.createElement('p');if(!note.id){note.id='collection-mode-note';note.className='collection-mode-note';$('wizard-modes').before(note);}note.hidden=!info;if(!info)return;
   const settings={...options,...setupEditorialPolicy(),...setupSongPolicy(options)},freq=[],levels=options.difficulty==='mixed'?['easy','medium','hard']:[options.difficulty];
   for(const mode of options.modes.filter(m=>['talk','mime','draw','blitz','secret'].includes(m))){let low=Infinity;for(const tier of levels)if(mode==='secret'){const methods=editorialSecretMethods(s,settings,tier);if(!methods.length)low=0;else for(const method of methods)low=Math.min(low,editorialAvailability(s,settings,mode,tier,method).count);}else low=Math.min(low,editorialAvailability(s,settings,mode,tier).count);if(low<50)freq.push(getModeConfig(mode).title+': '+low+' ('+(low<10?'очень мало':low<20?'мало':low<30?'небольшой запас':'ограниченный запас')+')');}
-  const msg='Только слова: «Напой», «Данетки» и «Примерно» недоступны.'+(freq.length?' Возможны повторы в длинной партии. Минимальный запас при этих настройках: '+freq.join('; ')+'.':'');if(note.textContent!==msg)note.textContent=msg;}
+  const msg=(setupFormatAllowsMode('approx')?'Только слова: «Напой», «Данетки» и «Примерно» недоступны.':'Только слова: «Напой» и «Данетки» недоступны.')+(freq.length?' Возможны повторы в длинной партии. Минимальный запас при этих настройках: '+freq.join('; ')+'.':'');if(note.textContent!==msg)note.textContent=msg;}
  // The team controller swaps durable format contexts. A *new wizard* source
  // was chosen before the format and must not be replaced by an old party's
  // source/settings. Keep old records and archives untouched; only repair the
@@ -134,7 +134,7 @@ const note=$('collection-mode-note')||document.createElement('p');if(!note.id){n
   b.addEventListener('click',()=>{ref=b.getAttribute('aria-pressed')==='false'&&activeScene==='wizard'?options.contentPack:null;},true);
   b.addEventListener('click',()=>{const source=ref;ref=null;if(!source||b.getAttribute('aria-pressed')!=='true'||activeScene!=='wizard')return;
    const now=options.contentPack;if(source.id===now.id&&source.version===now.version)return;
-   options=packSetupSettings(source,options);renderOptions();});
+   options=filterSetupFormatModes(packSetupSettings(source,options));renderOptions();});
  }
  $('scene-wizard').addEventListener('quip:setup-rendered',()=>queueMicrotask(details));renderGameTypeCounts();
 })();

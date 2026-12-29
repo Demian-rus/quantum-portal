@@ -198,7 +198,9 @@ function confirmReviewedResults(){
   if(next.phase==='ready'&&!scoreNeedsTiebreak(next))resumeReviewedRound(next);
   if(next.phase==='ready'&&scoreNeedsTiebreak(next)){
    const previous=game,previousMemory=taskMemory;
-   try{game=next;taskMemory=reviewCopy(taskMemory);beginTiebreak();tieMemory=taskMemory;}
+   try{game=next;taskMemory=reviewCopy(taskMemory);beginTiebreak();tieMemory=taskMemory;
+    if(next.phase==='ready'&&globalThis.quipAdditionalTurns?.(next))resumeReviewedRound(next);
+   }
    finally{game=previous;taskMemory=previousMemory;}
   }
   const memory=next.phase==='results'&&next.taskHistoryVersion===QUIP_TASK_HISTORY_VERSION&&taskMemory?archiveTaskHistory(taskMemory,next.taskHistory):tieMemory;

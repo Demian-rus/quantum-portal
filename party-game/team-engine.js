@@ -2,10 +2,15 @@
 // A versioned team projection over the existing task selector, reward math and
 // review replay. Duel functions and historical rule/catalog versions stay exact.
 const QuipTeamsEngine=(function teamEngine(){
- const VERSION=1,FORMAT='teams-2x2',copy=value=>JSON.parse(JSON.stringify(value));
+ const VERSION=1,MODE_POLICY_VERSION=1,FORMAT='teams-2x2',copy=value=>JSON.parse(JSON.stringify(value));
  const old={};let installed=false;
  const isGame=match=>match?.teamPolicyVersion===VERSION&&match.teamFormat?.format===FORMAT;
  const isSettings=value=>isGame(value)||value?.playFormat===FORMAT&&value.teamPolicyVersion===VERSION||value?.teamProjectionVersion===VERSION;
+ const newTeamPolicy=value=>isSettings(value)&&value.teamModePolicyVersion===MODE_POLICY_VERSION;
+ const commandFormat=format=>['teams',FORMAT,'tournament'].includes(format);
+ const modeAvailableForNewFormat=(id,format)=>DEFAULT_MODES.includes(id)&&(!commandFormat(format)||id!=='approx');
+ const filterNewModes=(modes,format)=>DEFAULT_MODES.filter(id=>(!Array.isArray(modes)||modes.includes(id))&&modeAvailableForNewFormat(id,format));
+ const additionalTurns=match=>newTeamPolicy(match)&&Number.isSafeInteger(match.additionalTurnsFrom);
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const catalogCache=new Map(),editorialCatalogCache=new WeakMap();
  function catalog(match,kind,level,mode=null,method=null){
@@ -51,12 +56,25 @@ const QuipTeamsEngine=(function teamEngine(){
   const canonical=replay(match);
   assert(equal(canonical.history,match.history)&&equal(canonical.scores,match.scores),'командный счёт не совпадает с пересчётом');
  }
- function optionsFor(raw){
+ function historicalOptionsFor(raw){
   const base=sanitizeOptions(raw),modes=Array.isArray(raw?.modes)?DEFAULT_MODES.filter(id=>raw.modes.includes(id)):DEFAULT_MODES.slice();
   return {...base,modes,awardTo:'setter',playFormat:FORMAT,teamPolicyVersion:VERSION,scoring:FORMAT,preset:null};
  }
+ function optionsFor(raw){
+  const legacy=historicalOptionsFor(raw);
+  return {...legacy,modes:filterNewModes(legacy.modes,FORMAT),
+   packPreferences:Object.fromEntries(Object.entries(legacy.packPreferences).map(([key,p])=>[key,{...p,modes:filterNewModes(p.modes,FORMAT)}])),
+   teamModePolicyVersion:MODE_POLICY_VERSION};
+ }
+ function validateSavedOptions(value){
+  const marked=Object.hasOwn(value||{},'teamModePolicyVersion');
+  assert(!marked||value.teamModePolicyVersion===MODE_POLICY_VERSION,'неизвестная политика командных режимов');
+  assert(equal(value,marked?optionsFor(value):historicalOptionsFor(value)),'неверные сохранённые настройки');
+  assert(value.modes.length>0,'Выберите хотя бы один режим');
+  return true;
+ }
  function validateRound(match,c,index){
-  assert(c&&DEFAULT_MODES.includes(c.modeId)&&match.modes.includes(c.modeId),'неверный режим хода');
+  assert(c&&DEFAULT_MODES.includes(c.modeId)&&match.modes.includes(c.modeId)&&(!newTeamPolicy(match)||modeAvailableForNewFormat(c.modeId,FORMAT)&&modeAvailableForNewFormat(c.methodId,FORMAT)),'неверный режим хода');
   QuipTeamFormat.validateTurnIdentity(match.teamFormat,index,c.teamRoles);
   const config=modeConfigForGame(match,c.modeId),method=modeConfigForGame(match,c.methodId);
   assert(c.modeId==='secret'?method.secretMethod:c.methodId===c.modeId,'неверный способ задания');
@@ -86,17 +104,23 @@ const QuipTeamsEngine=(function teamEngine(){
    if(method.kind==='songs')assert(filterSongLanguagePool([card],match,c.modeId).length===1,'неверный язык песни');
   }
  }
- const GAME_FIELDS=['taskDifficultyPolicy','matchId','teamFormat','teamPolicyVersion','teams','scores','roundIndex','startingTeamIndex','resultReviewVersion','reviewRevision','reviewConfirmed','songLanguagePolicyVersion','songLanguages','timerPolicyVersion','finishPolicyVersion','taskHistoryVersion','taskHistory','rounds','targetScore','finishType','riskPolicyVersion','riskPlannerState','riskRounds','scoringVersion','rulesVersion','modeConfigVersion','awardPolicyVersion','awardTo','modeCompatibilityVersion','modifierSettings','modifierCatalogVersion','modifierSelectionVersion','modifierChance','modifierRecent','plannerVersion','plannerState','modePlannerVersion','modePlannerState','duration','difficulty','contentPack','preset','modes','promptTypes','dice','complications','blitzCount','current','modeHistory','used','history','phase','pendingReview','resultEditor','reviewSuspendedRound','reviewTiebreakArchive','tiebreak'];
+ const GAME_FIELDS=['teamModePolicyVersion','additionalTurnsFrom','taskDifficultyPolicy','matchId','teamFormat','teamPolicyVersion','teams','scores','roundIndex','startingTeamIndex','resultReviewVersion','reviewRevision','reviewConfirmed','songLanguagePolicyVersion','songLanguages','timerPolicyVersion','finishPolicyVersion','taskHistoryVersion','taskHistory','rounds','targetScore','finishType','riskPolicyVersion','riskPlannerState','riskRounds','scoringVersion','rulesVersion','modeConfigVersion','awardPolicyVersion','awardTo','modeCompatibilityVersion','modifierSettings','modifierCatalogVersion','modifierSelectionVersion','modifierChance','modifierRecent','plannerVersion','plannerState','modePlannerVersion','modePlannerState','duration','difficulty','contentPack','preset','modes','promptTypes','dice','complications','blitzCount','current','modeHistory','used','history','phase','pendingReview','resultEditor','reviewSuspendedRound','reviewTiebreakArchive','tiebreak'];
  function validateGame(match,memory){
   assert(installed&&isGame(match),'неизвестная версия командной механики');QuipTeamFormat.validate(match.teamFormat);
   assert((!Object.hasOwn(match,'tournamentFinishVersion')||match.tournamentFinishVersion===1&&match.teamFormat.version===2&&match.finishType==='rounds'&&match.rounds%4===0)&&Object.keys(match).every(k=>GAME_FIELDS.includes(k)||k==='tournamentFinishVersion')&&!Object.hasOwn(match,'profileMatch')&&match.matchId===match.teamFormat.id,'неверная идентичность партии');
+  const marked=Object.hasOwn(match,'teamModePolicyVersion');
+  assert(marked?newTeamPolicy(match)&&Object.hasOwn(match,'additionalTurnsFrom'):!Object.hasOwn(match,'additionalTurnsFrom'),'неизвестная политика командных режимов');
+  if(marked){
+   assert(match.additionalTurnsFrom===null||additionalTurns(match)&&match.additionalTurnsFrom>=2&&match.additionalTurnsFrom%2===0&&match.additionalTurnsFrom<=match.roundIndex&&(match.tournamentFinishVersion===1?match.additionalTurnsFrom===match.rounds:match.finishType==='score'),'повреждено начало дополнительных ходов');
+   assert(match.tiebreak==null&&match.reviewTiebreakArchive==null&&match.resultEditor?.tiebreak==null&&match.phase!=='tiebreak','числовой тай-брейк запрещён в новой командной партии');
+  }
   assert(equal(match.teams,match.teamFormat.teams.map(t=>t.name))&&match.startingTeamIndex===match.teamFormat.opening.teamIndex,'изменены команды или старт');
   assert((match.rulesVersion===5&&match.modeConfigVersion===1)||(match.rulesVersion===6&&match.modeConfigVersion===2),'неизвестная версия начисления');
   for(const [key,value]of Object.entries({scoringVersion:2,awardPolicyVersion:1,awardTo:'setter',modeCompatibilityVersion:1,resultReviewVersion:1,taskHistoryVersion:1,timerPolicyVersion:1,finishPolicyVersion:1,riskPolicyVersion:1,plannerVersion:1,modePlannerVersion:1,blitzCount:3}))assert(match[key]===value,'неизвестная политика '+key);
   assert([2,3].includes(match.modifierSelectionVersion)&&match.modifierCatalogVersion===match.modifierSelectionVersion&&(Object.hasOwn(match,'modifierSettings')===(match.modifierSelectionVersion===3)),'неизвестная редакция усложнений');
   assert(Array.isArray(match.scores)&&match.scores.length===2&&match.scores.every(n=>Number.isSafeInteger(n)&&n>=0)&&Number.isSafeInteger(match.roundIndex)&&match.roundIndex>=0&&Array.isArray(match.history)&&match.history.length===match.roundIndex,'неверные суммы или число ходов');
   assert(['easy','medium','hard','mixed'].includes(match.difficulty)&&Number.isInteger(match.duration)&&match.duration>=30&&match.duration<=90&&match.duration%5===0&&['score','rounds'].includes(match.finishType)&&Number.isInteger(match.rounds)&&match.rounds>=2&&match.rounds<=100&&match.rounds%2===0&&Number.isInteger(match.targetScore)&&match.targetScore>=15&&match.targetScore<=100&&match.targetScore%5===0,'неверные настройки партии');
-  assert(Array.isArray(match.modes)&&match.modes.length>0&&new Set(match.modes).size===match.modes.length&&match.modes.every(id=>DEFAULT_MODES.includes(id))&&Array.isArray(match.promptTypes)&&match.promptTypes.every(t=>PROMPT_TYPES.includes(t)),'неверные режимы или типы');
+  assert(Array.isArray(match.modes)&&match.modes.length>0&&new Set(match.modes).size===match.modes.length&&match.modes.every(id=>DEFAULT_MODES.includes(id)&&(!marked||modeAvailableForNewFormat(id,FORMAT)))&&Array.isArray(match.promptTypes)&&match.promptTypes.every(t=>PROMPT_TYPES.includes(t)),'неверные режимы или типы');
   assert(typeof match.dice==='boolean'&&typeof match.complications==='boolean'&&typeof match.riskRounds==='boolean'&&sanitizeModifierChance(match.modifierChance)===match.modifierChance,'неверные опции');
   getContentPack(match.contentPack);validateEditorialGame(match);songLanguagePolicy(match);timerPolicy(match);modifierSelectionPolicy(match);validateTaskMemory(memory);validateGameTaskHistory(match,memory);
   validateRoundPlan(match.plannerVersion,match.plannerState);validatePlannedGame(reviewPlannerProjection(match));validateModePlan(match.modePlannerVersion,match.modePlannerState);validateFeedbackHold(match);validateTiebreakState(match);
@@ -120,7 +144,10 @@ const QuipTeamsEngine=(function teamEngine(){
  function validateEntry(value,parsed=false){
   const entryKey=recordValidationKey(value,false,parsed);if(entryKey!==null&&recordValidationScope.keys.has(entryKey))return true;
   exact(value,['version','teamFormat','game','options','taskMemory']);assert(value.version===1&&equal(value.teamFormat,value.game.teamFormat),'неверный конверт партии');
-  assert(equal(value.options,optionsFor(value.options)),'неверные сохранённые настройки');if(value.game.tournamentFinishVersion===1)QuipTournamentEngine.validateLegOptions(value.game,value.options);const valid=validateGame(value.game,value.taskMemory);rememberRecordValidation(entryKey);return valid;
+  validateSavedOptions(value.options);
+  assert(value.game.teamModePolicyVersion===value.options.teamModePolicyVersion,'редакция правил не совпадает с настройками');
+  if(newTeamPolicy(value.game))assert(equal(value.game.modes,value.options.modes),'изменён набор командных режимов');
+  if(value.game.tournamentFinishVersion===1)QuipTournamentEngine.validateLegOptions(value.game,value.options);const valid=validateGame(value.game,value.taskMemory);rememberRecordValidation(entryKey);return valid;
  }
  // Only one controller transaction may reuse a successful record check.
  // Cache the entire strict JSON value, never just an ID/checksum/role header.
@@ -308,18 +335,22 @@ const QuipTeamsEngine=(function teamEngine(){
   return after.archives.some(e=>equal(e,archived||entry(before)))&&before.archives.every(e=>after.archives.some(n=>equal(n,e)))&&preservesResults(before,after);
  }
  function createRecord(settings,names,args={}){return buildRecord(settings,names,args,null);}
- function createTournamentRecord({options,edition,players,match,taskMemory=null,storeId=players?.[0]?.storeId}){
+ function createTournamentRecord({options,edition,players,match,taskMemory=null,storeId=players?.[0]?.storeId,restoreFrozenLegacy=false}){
+  assert(newTeamPolicy(options)||restoreFrozenLegacy&&!Object.hasOwn(options,'teamModePolicyVersion'),'закрепите правила новой встречи');
   QuipTournamentEngine.validateSettings(options,edition);
   const header=QuipTournamentEngine.bind(players,match,storeId);
   return buildRecord(options,null,{}, {header,edition,memory:taskMemory});
  }
  function buildRecord(settings,names,{id,random=Math.random,previous=null,profileBinding=null,teamNames},tournament){
   assert(installed,'командный движок не подключён');if(previous)validateRecord(previous);
-  const o=optionsFor({...settings,modifierSettings:sanitizeModifierSettings(settings.modifierSettings)}),songPolicy=tournament?copy(tournament.edition.policy):setupSongPolicy(o),pack=tournament?copy(tournament.edition.contentPack):pinEditorialSelection(setupCategorySelection(latestContentPackSelection(getContentPack(o.contentPack).id))),available=checkContentPack(pack,{...o,...songPolicy});
+  const raw={...settings,modifierSettings:sanitizeModifierSettings(settings.modifierSettings)};
+  const o=tournament&&!Object.hasOwn(settings,'teamModePolicyVersion')?historicalOptionsFor(raw):optionsFor(raw);
+  assert(o.modes.length>0,'Выберите хотя бы один режим');
+  const songPolicy=tournament?copy(tournament.edition.policy):setupSongPolicy(o),pack=tournament?copy(tournament.edition.contentPack):pinEditorialSelection(setupCategorySelection(latestContentPackSelection(getContentPack(o.contentPack).id))),available=checkContentPack(pack,{...o,...songPolicy});
   assert(available.available,available.problems[0]||'набор недоступен');
   const header=tournament?tournament.header:profileBinding?QuipTeamFormat.createBound(profileBinding,{id,random,teamNames}):QuipTeamFormat.create(names,{id,random});let memory=tournament?.memory?copy(tournament.memory):previous?archiveTaskHistory(copy(previous.taskMemory),previous.game.taskHistory):freshTaskMemory();
   const started=startTaskHistory(memory);memory=started.memory;
-  const match={...(tournament?{tournamentFinishVersion:1}:{}),matchId:header.id,teamFormat:header,teamPolicyVersion:VERSION,teams:header.teams.map(t=>t.name),scores:[0,0],roundIndex:0,startingTeamIndex:header.opening.teamIndex,
+  const match={...(tournament?{tournamentFinishVersion:1}:{}),...(newTeamPolicy(o)?{teamModePolicyVersion:MODE_POLICY_VERSION,additionalTurnsFrom:null}:{}),matchId:header.id,teamFormat:header,teamPolicyVersion:VERSION,teams:header.teams.map(t=>t.name),scores:[0,0],roundIndex:0,startingTeamIndex:header.opening.teamIndex,
    resultReviewVersion:1,reviewRevision:0,reviewConfirmed:false,...songPolicy,timerPolicyVersion:1,finishPolicyVersion:1,taskHistoryVersion:1,taskHistory:started.history,
    rounds:o.rounds,targetScore:o.targetScore,finishType:o.finishType,riskPolicyVersion:1,riskPlannerState:freshRiskPlan(),riskRounds:o.riskRounds,scoringVersion:2,rulesVersion:QUIP_RULE_VERSION,modeConfigVersion:QUIP_MODE_CONFIG_VERSION,
    awardPolicyVersion:1,awardTo:'setter',modeCompatibilityVersion:1,modifierCatalogVersion:3,modifierSelectionVersion:3,modifierSettings:sanitizeModifierSettings(o.modifierSettings),modifierChance:o.modifierChance,modifierRecent:[],
@@ -347,14 +378,23 @@ const QuipTeamsEngine=(function teamEngine(){
   if(before.game.tournamentFinishVersion!==after.game.tournamentFinishVersion||!preservesResults(before,after))return false;
   if(before.game.tournamentFinishVersion&&(!QuipTournamentEngine.validMemoryTransition(before,after)||before.teamFormat.id!==after.teamFormat.id||!equal(before.options,after.options)||!equal(before.game.contentPack,after.game.contentPack)||!equal(before.game.taskDifficultyPolicy,after.game.taskDifficultyPolicy)||after.game.roundIndex<before.game.roundIndex||after.game.reviewRevision<before.game.reviewRevision||before.game.reviewConfirmed&&!equal(before,after)))return false;
   if(before.teamFormat.id!==after.teamFormat.id)return validateReplacement(before,after);
-  if(!equal(before.teamFormat,after.teamFormat))return false;
+  if(!equal(before.teamFormat,after.teamFormat)||before.game.teamModePolicyVersion!==after.game.teamModePolicyVersion)return false;
+  if(newTeamPolicy(before.game)){
+   if(!equal(before.options,after.options))return false;
+   const start=before.game.additionalTurnsFrom,next=after.game.additionalTurnsFrom;
+   if(start!==next&&!(start===null&&next===before.game.roundIndex&&before.game.phase==='review'&&!before.game.resultEditor&&scoreNeedsTiebreak(before.game)&&['ready','task','countdown','play','judge'].includes(after.game.phase)))return false;
+  }
   if(before.profileResults?.some(r=>r.id===before.teamFormat.id)&&after.game.phase!=='results')return false;
   return true;
  }
  function install(){
   if(installed)return;installed=true;
   Object.assign(old,{modeAwardAvailability,getV2ModifierPool,guessingTeamIndex,currentTeam,guessingTeam,reviewedRoundRow,replayResultHistory,validateResultReview,rollOutcome,roll,replaceWord});
-  modeAwardAvailability=function(id,settings){return isSettings(settings)?{available:DEFAULT_MODES.includes(id),reason:DEFAULT_MODES.includes(id)?'':'Неизвестный режим'}:old.modeAwardAvailability(id,settings);};
+  modeAwardAvailability=function(id,settings){
+   if(!isSettings(settings))return old.modeAwardAvailability(id,settings);
+   const available=newTeamPolicy(settings)?modeAvailableForNewFormat(id,FORMAT):DEFAULT_MODES.includes(id);
+   return {available,reason:available?'':id==='approx'?'Доступно только в дуэли':'Неизвестный режим'};
+  };
   getV2ModifierPool=function(method,difficulty,match,request={},registry=QUIP_MODIFIERS_V2){return old.getV2ModifierPool(method,difficulty,isSettings(match)?{...match,awardTo:'guesser'}:match,request,registry);};
   guessingTeamIndex=function(){return isGame(game)?currentTeamIndex():old.guessingTeamIndex();};
   currentTeam=function(){return isGame(game)?roles(game).setterName:old.currentTeam();};
@@ -365,7 +405,14 @@ const QuipTeamsEngine=(function teamEngine(){
   rollOutcome=function(){const c=old.rollOutcome();return isGame(game)?{...c,teamRoles:QuipTeamFormat.turnIdentity(game.teamFormat,game.roundIndex)}:c;};
   roll=function(){
    if(!isGame(game))return old.roll();if(game.phase!=='ready')return;
-   game.current=rollOutcome();game.phase=game.dice?'rolling':'task';persist();sfx(game.dice?'roll':'go');render();
+   if(newTeamPolicy(game)){
+    // Selection may throw if a future pinned catalog has no eligible tasks.
+    // Restore every cursor/role/history field and keep the save resumable.
+    const before=copy(game);
+    try{game.current=rollOutcome();}
+    catch(error){game=before;toast('Нет доступного задания. Состояние партии сохранено. '+error.message);return;}
+   }else game.current=rollOutcome();
+   game.phase=game.dice?'rolling':'task';persist();sfx(game.dice?'roll':'go');render();
    // The controller schedules the visual reveal only AFTER this selection is
    // durable. No unguarded legacy timeout may mutate an in-flight transaction.
   };
@@ -383,5 +430,9 @@ const QuipTeamsEngine=(function teamEngine(){
    c.word=card.text;c.cardId=card.id;c.visible=false;c.replaced=true;persist();sfx('button');render();
   };
  }
- return Object.freeze({VERSION,FORMAT,isGame,isSettings,roles,optionsFor,createRecord,createTournamentRecord,freezeTournamentSettings:raw=>QuipTournamentEngine.freezeSettings(raw),tournamentResult:(r,i)=>QuipTournamentEngine.result(r,i),validateGame,withRecordValidation,validateRecord,validateRecordJSON,validateOrdinaryRecordJSON:(raw,wrapped=false)=>validateRecordJSON(raw,wrapped,true),readOnlyRecordJSON,validateReplacement,validateTransition,finalizeRecord,entry,replay,install});
+ return Object.freeze({VERSION,FORMAT,MODE_POLICY_VERSION,newTeamPolicy,additionalTurns,modeAvailableForNewFormat,filterNewModes,isGame,isSettings,roles,optionsFor,validateSavedOptions,createRecord,createTournamentRecord,freezeTournamentSettings:raw=>QuipTournamentEngine.freezeSettings(raw),tournamentResult:(r,i)=>QuipTournamentEngine.result(r,i),validateGame,withRecordValidation,validateRecord,validateRecordJSON,validateOrdinaryRecordJSON:(raw,wrapped=false)=>validateRecordJSON(raw,wrapped,true),readOnlyRecordJSON,validateReplacement,validateTransition,finalizeRecord,entry,replay,install});
 })();
+// Expose pure policy queries to earlier-loaded classic script closures.
+globalThis.quipModeAvailableForNewFormat=QuipTeamsEngine.modeAvailableForNewFormat;
+globalThis.quipNewTeamPolicy=QuipTeamsEngine.newTeamPolicy;
+globalThis.quipAdditionalTurns=QuipTeamsEngine.additionalTurns;

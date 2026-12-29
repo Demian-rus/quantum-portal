@@ -27,14 +27,15 @@ test('TASK032 exact delta preserves every inherited script, all game CSS, dictio
  assert(!normalizeTask032(read('team-engine.js').replace("const VERSION=1,FORMAT='teams-2x2'","const VERSION=999,FORMAT='teams-2x2'")).includes("const VERSION=1,FORMAT='teams-2x2'"),'normalization cannot erase unrelated engine changes');
 });
 function game(settings={},bits=[0,0,0]){
- const h=createSimulation(320);h.context.TextEncoder=TextEncoder;h.context.errorMessages=[];h.eval('toast=message=>errorMessages.push(message)');
- h.eval("createPlayerProfile('Третий','violet');createPlayerProfile('Четвёртый','green');QuipTeamsEngine.install();");
+ const old=settings.modes?.length===1&&settings.modes[0]==='approx'?require('./team-modes-legacy.json')['task032-approx']:null;
+ const h=createSimulation(320,old?new Map(old.storage):new Map());h.context.legacyRecord=old?JSON.stringify(old.record):null;h.context.TextEncoder=TextEncoder;h.context.errorMessages=[];h.eval('toast=message=>errorMessages.push(message)');
+ h.eval("if(!legacyRecord){createPlayerProfile('Третий','violet');createPlayerProfile('Четвёртый','green');}QuipTeamsEngine.install();");
  h.context.settings=settings;h.context.bits=bits;
  h.eval(`var openingCalls=0;var binding={version:1,storeId:profileStore.storeId,participants:[profileStore.profiles.slice(0,2),profileStore.profiles.slice(2)].map(team=>team.map(({id,name,color})=>({id,name,color})))};
- var teamRecord=QuipTeamsEngine.createRecord({...options,finishType:'rounds',rounds:4,modes:['talk'],difficulty:'easy',complications:false,riskRounds:false,dice:false,...settings},null,{id:'task032-profile-match-0001',profileBinding:binding,random:()=>bits[openingCalls++]?0.75:0.25});
+ var teamRecord=legacyRecord?JSON.parse(legacyRecord):QuipTeamsEngine.createRecord({...options,finishType:'rounds',rounds:4,modes:['talk'],difficulty:'easy',complications:false,riskRounds:false,dice:false,...settings},null,{id:'task032-profile-match-0001',profileBinding:binding,random:()=>bits[openingCalls++]?0.75:0.25});
  game=teamRecord.game;game.dice=false;options=teamRecord.options;taskMemory=teamRecord.taskMemory;
  persist=()=>true;commitReviewState=(next,memory=taskMemory)=>{QuipTeamsEngine.validateRecord(QuipTeamsEngine.finalizeRecord({...teamRecord,game:next,taskMemory:memory}));game=next;taskMemory=memory;return true;};`);
- assert.equal(h.eval('openingCalls'),3);h.before=new Map(h.storage);h.profiles=plain(h.eval('profileStore'));return h;
+ assert.equal(h.eval('openingCalls'),old?0:3);if(old)assert.equal(h.eval('QuipTeamsEngine.validateRecord(teamRecord)'),true);h.before=new Map(h.storage);h.profiles=plain(h.eval('profileStore'));return h;
 }
 function turn(h,success=true,shared='both'){
  h.context.success=success;h.context.shared=shared;
@@ -153,5 +154,5 @@ test('TASK033 profile-picker touch closes without a container rectangle and pres
  const html=read('index.html'),sw=read('sw.js');
  assert.match(html,/setup-wizard\.css\?v=11/);
  assert.match(sw,/setup-wizard\.css\?v=11/);
- assert.match(sw,/kvip-pwa-v132-20261229-tournament-01/);
+ assert.match(sw,/kvip-pwa-v132-20261229-tournament-01-team-modes/);
 });

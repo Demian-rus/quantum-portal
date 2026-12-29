@@ -33,8 +33,8 @@ test('TASK038 custom mutable catalogs, multi-tag exclusions, empty pools, unique
 test('TASK038 real duel and team START/roll use the same filtered snapshot in all eight modes and all difficulties',()=>{
  const h=createSimulation(380);h.eval(`QuipTeamsEngine.install();writeGeneralCategoryPreferences(['everyday']);var selectedIds=[];`);
  for(const format of ['duel','teams'])for(const mode of ['talk','mime','draw','sing','yesno','secret','blitz','approx'])for(const difficulty of ['easy','medium','hard']){
-  h.context.mode=mode;h.context.level=difficulty;h.context.format=format;
-  const row=plain(h.eval(`(()=>{const settings={...options,modes:[mode],difficulty:level,awardTo:mode==='yesno'?'guesser':'setter',complications:true,riskRounds:false,rounds:100,finishType:'rounds',contentPack:latestGeneralPackSelection()};if(format==='duel'){Object.assign(options,settings);newGame();}else{const r=QuipTeamsEngine.createRecord(settings,[['А','Б'],['В','Г']],{id:'task038-match-'+mode+'-'+level,random:()=>.1});game=r.game;taskMemory=r.taskMemory;options=r.options;}roll();const c=game.current;return {modeId:c.modeId,difficulty:c.difficulty,policy:validateGeneralCategorySelection(game.contentPack),ids:c.blitzCardIds||[c.cardId],valid:(c.blitzCardIds||[c.cardId]).every(id=>{const extra=[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows,...QUIP_PERSONS_V5.rows,...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows,...QUIP_EXPANSION_V9.rows].find(row=>row[0]===id);
+  h.context.mode=mode;h.context.level=difficulty;h.context.format=format;h.context.legacyRecord=format==='teams'&&mode==='approx'?JSON.stringify(require('./team-modes-legacy.json')['task038-approx-'+difficulty]):null;
+  const row=plain(h.eval(`(()=>{const settings={...options,modes:[mode],difficulty:level,awardTo:mode==='yesno'?'guesser':'setter',complications:true,riskRounds:false,rounds:100,finishType:'rounds',contentPack:latestGeneralPackSelection()};if(format==='duel'){Object.assign(options,settings);newGame();}else{const r=legacyRecord?JSON.parse(legacyRecord):QuipTeamsEngine.createRecord(settings,[['А','Б'],['В','Г']],{id:'task038-match-'+mode+'-'+level,random:()=>.1});if(legacyRecord)QuipTeamsEngine.validateRecord(r);game=r.game;taskMemory=r.taskMemory;options=r.options;}roll();const c=game.current;return {modeId:c.modeId,difficulty:c.difficulty,policy:validateGeneralCategorySelection(game.contentPack),ids:c.blitzCardIds||[c.cardId],valid:(c.blitzCardIds||[c.cardId]).every(id=>{const extra=[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows,...QUIP_PERSONS_V5.rows,...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows,...QUIP_EXPANSION_V9.rows].find(row=>row[0]===id);
    if(extra){
     const tag=extra[2],record=editorialRecordForId(game,id);
     return game.contentPack.edition.version===9&&tag!=='everyday'&&record[1]===2**QUIP_EDITORIAL_EDITION_V2.categories.indexOf(tag);
@@ -70,7 +70,7 @@ test('TASK038 only the reviewed policy/setup/resource hunks change; all editoria
  for(const h of hunks)assert.equal(canonicalizeMetadata(normalizeTask039(fs.readFileSync('party-game/'+h.file,'utf8'))).split(h.after).length,2,'exact unique reviewed hunk '+h.file);
  const html=fs.readFileSync('party-game/index.html','utf8'),sw=fs.readFileSync('party-game/sw.js','utf8');
  for(const [,ref]of html.matchAll(/(?:src|href)="\.\/([^"?]+\.(?:css|js)\?v=\d+)"/g))assert(sw.includes("'./"+ref+"'"),ref);
- assert(sw.includes('kvip-pwa-v132-20261229-tournament-01'));assert(html.includes('content-packs.js?v=23'));
+ assert(sw.includes('kvip-pwa-v132-20261229-tournament-01-team-modes'));assert(html.includes('content-packs.js?v=23'));
 });
 test('TASK038 normalizer cannot hide catalog changes, unknown metadata, RNG, focus, worker lifecycle or validation bypasses',()=>{
  const {normalizeTask038}=require('../../diagnostics/task038/source-contract.cjs');
@@ -113,10 +113,10 @@ test('TASK038 report archive remains independent of the catalog/engine and proje
  context.match.contentPack.selectionPolicyVersion=999;assert.throws(()=>vm.runInContext('makeReportItem(match)',context));
 });
 test('TASK038 deciding questions use the pinned category filter; an empty numeric pool consumes no RNG and retains paired turns',()=>{
- const h=createSimulation(385);h.eval(`QuipTeamsEngine.install();`);
+ const h=createSimulation(385);const fixtures=require('./team-modes-legacy.json');h.context.legacyTie=JSON.stringify(fixtures['task038-tie']);h.context.legacyEmptyTie=JSON.stringify(fixtures['task038-empty-tie']);h.eval(`QuipTeamsEngine.install();`);
  for(const format of ['duel','teams']){
   h.context.format=format;
-  const result=plain(h.eval(`(()=>{writeGeneralCategoryPreferences(['science']);const settings={...options,modes:['talk'],difficulty:'easy',finishType:'score',contentPack:latestGeneralPackSelection()};if(format==='duel'){Object.assign(options,settings);newGame();}else{const r=QuipTeamsEngine.createRecord(settings,[['А','Б'],['В','Г']],{id:'task038-tie-'+format,random:()=>.1});game=r.game;taskMemory=r.taskMemory;options=r.options;}const q=nextTiebreakQuestion(),
+  const result=plain(h.eval(`(()=>{writeGeneralCategoryPreferences(['science']);const settings={...options,modes:['talk'],difficulty:'easy',finishType:'score',contentPack:latestGeneralPackSelection()};if(format==='duel'){Object.assign(options,settings);newGame();}else{const r=JSON.parse(legacyTie);QuipTeamsEngine.validateRecord(r);game=r.game;taskMemory=r.taskMemory;options=r.options;}const q=nextTiebreakQuestion(),
    source=QUIP_APPROX_QUESTIONS.find(row=>row.id===q?.id),
    extra=[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows,...QUIP_PERSONS_V5.rows,...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows,...QUIP_EXPANSION_V9.rows].find(row=>row[0]===q?.id&&row[0].startsWith('approx-')),
    valid=source?!source.categories.includes('science'):!!extra&&extra[2]!=='science'&&extra[1]===q.question&&extra[5]===q.answer;
@@ -124,7 +124,7 @@ test('TASK038 deciding questions use the pinned category filter; an empty numeri
    numericTags=[...new Set([
     ...QUIP_APPROX_QUESTIONS.filter(q=>numericIds.has(q.id)).flatMap(q=>q.categories),
     ...[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows,...QUIP_PERSONS_V5.rows].filter(row=>row[0].startsWith('approx-')).map(row=>row[2])
-   ])];writeGeneralCategoryPreferences(numericTags);const emptySelection=setupCategorySelection(latestGeneralPackSelection());if(!getPackCardPool(emptySelection,'words','easy',PROMPT_TYPES).length||PARTY_CARD_LEVELS.some(level=>getPackQuestionPool(emptySelection,level).length))throw Error('fixture must retain playable words and exclude every numeric tier');if(format==='duel')newGame();else{const r=QuipTeamsEngine.createRecord(settings,[['А','Б'],['В','Г']],{id:'task038-empty-tie-'+format,random:()=>.1});game=r.game;taskMemory=r.taskMemory;options=r.options;}
+   ])];writeGeneralCategoryPreferences(numericTags);const emptySelection=setupCategorySelection(latestGeneralPackSelection());if(!getPackCardPool(emptySelection,'words','easy',PROMPT_TYPES).length||PARTY_CARD_LEVELS.some(level=>getPackQuestionPool(emptySelection,level).length))throw Error('fixture must retain playable words and exclude every numeric tier');if(format==='duel')newGame();else{const r=JSON.parse(legacyEmptyTie);QuipTeamsEngine.validateRecord(r);game=r.game;taskMemory=r.taskMemory;options=r.options;}
    if(!editorialPool(game,'talk','easy').length||PARTY_CARD_LEVELS.some(level=>editorialPool(game,'approx',level).length))throw Error('current fixture must retain words and exclude every numeric tier');
    const before=JSON.stringify(game);const random=Math.random;Math.random=()=>{throw Error('empty tie consumed RNG')};let empty;try{empty=nextTiebreakQuestion()===null;}finally{Math.random=random;}return {valid,same,empty,unchanged:JSON.stringify(game)===before}})()`));
   assert.deepEqual(result,{valid:true,same:true,empty:true,unchanged:true},format);

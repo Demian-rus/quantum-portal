@@ -5,6 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const root=path.resolve(__dirname,'../../../..'),base='d225b82a219a13f985168b4b000c111baa27ad0c';
 const allowedSource=[
  'index.html','menu-navigation.js','neon-wizard.css','neon-wizard.js',
+ 'collections-v8-ui.js','presets.js','result-review.js','setup-view.js','tiebreak.js',
  'player-profiles.js','profile-backup-view.js','profile-backup.js','profile-views.js',
  'setup-controls.js','setup-wizard.js','storage-controller.js','sw.js','team-controller.js','team-engine.js',
  'precache-v132.json','tournament-controller.js','tournament-engine.js','tournament-math.js',
@@ -18,7 +19,10 @@ const allowedTests=[
  'task038.test.cjs','team-upgrade-browser.cjs','v78-upgrade-browser.cjs','v83-content-guard.test.cjs',
  'v83-upgrade-browser.cjs','v84-upgrade-browser.cjs','v85-upgrade-browser.cjs','v86-upgrade-browser.cjs',
  'v87-upgrade-browser.cjs','v88-upgrade-browser.cjs','tournament-engine.test.cjs','tournament-math.test.cjs',
- 'tournament-storage.test.cjs','tournament-source.test.cjs','silent-save.test.cjs','backup-reports-integration.test.cjs'
+ 'tournament-storage.test.cjs','tournament-source.test.cjs','silent-save.test.cjs','backup-reports-integration.test.cjs',
+ 'gameplay01-browser.cjs','ge01-long-browser.cjs','task041-runtime.test.cjs','team-engine.test.cjs','team-game-browser.cjs',
+ 'team-safety-browser.cjs','team-historical-browser.cjs','team-modes-legacy.json','team-modes-setup-browser.cjs',
+ 'team-modes-setup.test.cjs','team-modes.test.cjs','logic.test.cjs','expansion021.test.cjs'
 ].map(n=>'party-game/tests/'+n);
 const contractFiles=['source-contract.cjs','generate-review.cjs','reviewed-sources.json','reviewed-tests.json'].map(n=>'party-game/tests/_contracts/tournament01/'+n);
 const git=args=>cp.execFileSync('git',args,{cwd:root,maxBuffer:40e6});

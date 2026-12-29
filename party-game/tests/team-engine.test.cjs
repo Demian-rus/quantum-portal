@@ -2,17 +2,18 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {createSimulation,seededRandom}=require('../scripts/game-simulation.cjs');
 function install(h){for(const file of ['team-format.js','team-engine.js'])if(h.eval('typeof '+(file==='team-format.js'?'QuipTeamFormat':'QuipTeamsEngine'))==='undefined')vm.runInContext(fs.readFileSync('party-game/'+file,'utf8'),h.context);h.eval('QuipTeamsEngine.install()');return h;}
+const legacyFixtures=require('./team-modes-legacy.json');
 const plain=v=>JSON.parse(JSON.stringify(v));
-function start(settings={},bits=[0,0,0],seed=71){
- const h=install(createSimulation(seed)),legacy=new Map(h.storage);h.context.settings=settings;let draws=0;h.context.openingRandom=()=>bits[draws++] ? .75 : .25;
+function start(settings={},bits=[0,0,0],seed=71,legacyKey=null){
+ const h=install(createSimulation(seed)),legacy=new Map(h.storage);h.context.settings=settings;h.context.legacyFixture=legacyKey?JSON.stringify(legacyFixtures[legacyKey]):null;let draws=0;h.context.openingRandom=()=>bits[draws++] ? .75 : .25;
  h.eval(`function openFixtureRound(){const c=game.current;if(gpBriefPending(c)){if(c.conditions.some(x=>x.mechanic==='opponent-letter'&&!x.params.selected))gpBriefAction('gp-letter-0',c);gpBriefAction('gp-brief-done',c);if(gpBriefPending(c)||c.visible)throw Error('Briefing leaked or failed');}toggleWord();}
- var teamRecord=QuipTeamsEngine.createRecord({...options,finishType:'rounds',rounds:12,difficulty:'easy',modes:['talk'],complications:false,riskRounds:false,...settings},[['ДС','ПА'],['Мама','Папа']],{id:'engine-fixture-match-0001',random:openingRandom});
+ var teamRecord=legacyFixture?JSON.parse(legacyFixture):QuipTeamsEngine.createRecord({...options,finishType:'rounds',rounds:12,difficulty:'easy',modes:['talk'],complications:false,riskRounds:false,...settings},[['ДС','ПА'],['Мама','Папа']],{id:'engine-fixture-match-0001',random:openingRandom});
  game=teamRecord.game;options=teamRecord.options;taskMemory=teamRecord.taskMemory;game.dice=false;
  // The pure-engine suite injects a staging sink. Real durable actions are tested
  // separately through the browser controller and native HTTP/SW/localStorage.
  persist=()=>true;commitReviewState=(next,memory=taskMemory)=>{QuipTeamsEngine.validateRecord({...teamRecord,game:next,taskMemory:memory});game=next;taskMemory=memory;return true;};
  commitFeedbackClock=next=>{const before=game.current;game.current=next;try{QuipTeamsEngine.validateGame(game,taskMemory)}catch(e){game.current=before;throw e}};`);
- assert.equal(draws,3);h.legacy=legacy;return h;
+ assert.equal(draws,legacyKey?0:3);if(legacyKey)assert.equal(h.eval('QuipTeamsEngine.validateRecord(teamRecord)'),true);h.legacy=legacy;return h;
 }
 function check(h){assert.equal(h.eval('QuipTeamsEngine.validateRecord({...teamRecord,game,taskMemory})'),true);assert.deepEqual(h.storage,h.legacy,'team mechanics cannot write duel/profile/backup keys');}
 function answer(h,{success=true,modifier=true,shared='none'}={}){
@@ -32,7 +33,7 @@ test('real task selection and settlement: all eight starts, 4/8/12 turns, team/p
 });
 test('all eight real modes: native rewards, required modifiers, three-word Blitz and shared numeric outcomes',()=>{
  for(const mode of ['talk','mime','draw','sing','yesno','secret','blitz','approx'])for(const difficulty of ['easy','medium','hard']){
-  const h=start({modes:[mode],difficulty,complications:true,modifierChance:100,rounds:4,riskRounds:true},[1,1,0],82);
+  const h=start({modes:[mode],difficulty,complications:true,modifierChance:100,rounds:4,riskRounds:true},[1,1,0],82,mode==='approx'?'approx-'+difficulty:null);
   h.eval('roll()');check(h);assert.equal(h.eval('game.current.modeId'),mode);
   if(mode==='approx'){
    assert.equal(h.eval('game.current.usesTimer'),false);h.eval('revealApprox();awardApprox("both")');assert.deepEqual(plain(h.eval('game.scores')),[1,1]);
@@ -61,7 +62,7 @@ test('historical correction replays real team deltas and retains selected task/r
  assert.deepEqual(plain(h.eval('game.scores')),[1,2]);assert.equal(h.eval('JSON.stringify([game.current,game.riskPlannerState,game.modePlannerState,game.plannerState])'),selected);check(h);
 });
 test('score goal grants a reachable reply then uses the real shared tiebreak and one final team point',()=>{
- const h=start({finishType:'score',targetScore:15,rounds:100});for(let i=0;i<29;i++)answer(h);assert.deepEqual(plain(h.eval('game.scores')),[15,14]);assert.equal(h.eval('game.phase'),'ready');
+ const h=start({finishType:'score',targetScore:15,rounds:100},[0,0,0],71,'score');for(let i=0;i<29;i++)answer(h);assert.deepEqual(plain(h.eval('game.scores')),[15,14]);assert.equal(h.eval('game.phase'),'ready');
  answer(h);assert.equal(h.eval('game.phase'),'review');h.eval('confirmReviewedResults()');assert.equal(h.eval('game.phase'),'tiebreak');check(h);
  h.eval('revealTiebreak();settleTiebreak("a")');assert.deepEqual(plain(h.eval('game.scores')),[16,15]);assert.equal(h.eval('game.phase'),'review');h.eval('confirmReviewedResults()');assert.equal(h.eval('game.phase'),'results');check(h);
  h.eval('saveCompletedProfileResult();saveCompletedProfileResult()');assert.equal(h.eval('profileStore.recent.length'),0);
@@ -96,7 +97,7 @@ test('installing team hooks leaves real 1-on-1 state, writes, cards and RNG sequ
  }
 });
 test('mixed difficulty and all enabled modes retain paired planners and valid card replacement',()=>{
- const h=start({modes:['talk','mime','draw','sing','yesno','secret','blitz','approx'],difficulty:'mixed',rounds:24,complications:true,modifierChance:100,riskRounds:true},[1,0,1],912);
+ const h=start({modes:['talk','mime','draw','sing','yesno','secret','blitz','approx'],difficulty:'mixed',rounds:24,complications:true,modifierChance:100,riskRounds:true},[1,0,1],912,'mixed');
  for(let i=0;i<24;i++)answer(h,{success:i%3!==0,shared:i%2?'a':'both'});
  h.eval('confirmReviewedResults()');assert.equal(h.eval('game.phase'),'results');check(h);
  const replacement=start({modes:['talk'],complications:true,modifierChance:100});replacement.eval('roll()');const roles=replacement.eval('JSON.stringify(game.current.teamRoles)'),plans=replacement.eval('JSON.stringify([game.riskPlannerState,game.modePlannerState,game.plannerState])');

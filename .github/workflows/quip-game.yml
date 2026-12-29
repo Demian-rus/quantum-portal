@@ -46,7 +46,7 @@ jobs:
       - run: node party-game/scripts/expansion02-build.cjs --check
       - run: node party-game/scripts/expansion021-build.cjs --check
       - run: node --test party-game/tests/expansion021.test.cjs party-game/tests/expansion021-data.test.cjs party-game/tests/neon-contract.test.cjs
-      - run: node --test party-game/tests/tournament-*.test.cjs
+      - run: node --test party-game/tests/tournament-*.test.cjs party-game/tests/team-modes-*.test.cjs
       - run: node --test party-game/tests/gameplay01-*.test.cjs party-game/tests/modifier-cards.test.cjs party-game/tests/expansion03.test.cjs party-game/tests/ce031-editorial.test.cjs party-game/tests/card-difficulty.test.cjs
       - run: node --test party-game/tests/expansion02.test.cjs party-game/tests/content-expansion02-data.test.cjs
       - run: node --test party-game/tests/ge01-infra.test.cjs party-game/tests/ge01-engine.test.cjs party-game/tests/ge01-integration.test.cjs party-game/tests/ge01-core.test.cjs party-game/tests/ge01-history-cache.test.cjs party-game/tests/ge01-special.test.cjs party-game/tests/ge01-persons.test.cjs
@@ -138,9 +138,13 @@ jobs:
         run: |
           export CHROME_BIN="$(node -e "process.stdout.write(require('playwright-core').chromium.executablePath())")"
           node diagnostics/tournament01/storage.cjs
+          QA_EVIDENCE=artifacts/quip-team-modes node party-game/tests/team-modes-setup-browser.cjs
           node diagnostics/tournament01/browser.cjs
           node diagnostics/tournament01/pwa.cjs
-        timeout-minutes: 18
+          node diagnostics/tournament01/legacy-candidate.cjs
+          QA_EVIDENCE=artifacts/quip-team-modes node diagnostics/tournament01/team-modes.cjs
+          QA_ENGINES=chromium QA_EVIDENCE=artifacts/quip-team-modes-summary node diagnostics/team-modes/summary.cjs
+        timeout-minutes: 27
       - if: ${{ !cancelled() && matrix.suite == 'teams' }}
         run: node party-game/tests/team-foundation-browser.cjs
       - if: ${{ !cancelled() && matrix.suite == 'teams' }}
@@ -245,6 +249,8 @@ jobs:
             artifacts/quip-task021
             artifacts/quip-task027
             artifacts/quip-teams
+            artifacts/quip-team-modes
+            artifacts/quip-team-modes-summary
             artifacts/quip-task030
             artifacts/quip-task029
             artifacts/quip-task024

@@ -19,7 +19,7 @@
  let renderedStamp=viewStamp();
  const projectionCache=new Map();
  function refreshOptions(){
-  if(activeScene==='wizard')gpReadDraft();
+  if(activeScene==='wizard'){options=filterSetupFormatModes(options);gpReadDraft();}
   if(activeScene==='wizard'&&!setupCategoryProblem(options.contentPack)){
    // A restored party keeps its catalog. Only the next-party draft follows the installed edition.
    try{const requested=getContentPack(options.contentPack);if(requested.enabled)options.contentPack=setupCategorySelection(latestContentPackSelection(requested.id));}catch{/* The real renderer describes an unknown catalog without rewriting it. */}
@@ -64,13 +64,13 @@
   '<div id="wizard-scroll" class="wizard-scroll"><div class="wizard-page"><p id="wizard-kicker" class="section-kicker" hidden></p><h1 id="wizard-title" tabindex="-1"></h1>'+
   '<section data-wizard-page="1"><div id="wizard-catalog"></div><div id="wizard-themes" hidden><div id="wizard-theme-copy"></div><div id="wizard-theme-list"></div></div><p id="wizard-pack-current"></p><details id="wizard-categories" class="wizard-categories"><summary id="wizard-category-summary">КАТЕГОРИИ СЛОВАРЯ<span id="wizard-category-count" aria-live="polite"></span></summary><div class="wizard-category-body"><p id="wizard-category-definition">Уникальные задания всего набора, по всем режимам, типам и сложностям. Задание исключается, если выключен хотя бы один его тег. Категории берутся из актуальной редакции словаря.</p><button id="wizard-category-all" type="button" class="button button-secondary">ВКЛЮЧИТЬ ВСЕ</button><div id="wizard-category-list"></div><p id="wizard-category-status" role="status"></p></div></details></section>'+
   '<section data-wizard-page="2"><div class="wizard-formats" role="group" aria-label="Формат партии"><button id="wizard-format-duel" type="button" aria-pressed="true">1 НА 1</button><button id="wizard-format-teams" type="button" aria-pressed="false" disabled>2 НА 2</button><button id="wizard-format-tournament" type="button" aria-pressed="false" disabled>Турнир</button></div><div id="wizard-players"></div><div id="wizard-award"></div></section>'+
-  '<section data-wizard-page="3"><div id="wizard-difficulty"></div><div id="wizard-finish"></div><div id="wizard-time"></div><div class="wizard-mode-heading"><button type="button" id="wizard-mode-settings">НАСТРОЙКИ РЕЖИМОВ ↗</button></div><h2>АКТИВНЫЕ РЕЖИМЫ</h2><div id="wizard-modes"></div><details id="wizard-extra"><summary>ДОПОЛНИТЕЛЬНЫЕ ПРАВИЛА<span class="gp-short-status" id="gp-mod-summary"></span></summary><div id="wizard-extra-rules"></div><h3>ЧТО ЗАГАДЫВАТЬ</h3><div id="wizard-content"></div></details></section>'+
+  '<section data-wizard-page="3"><div id="wizard-difficulty"></div><div id="wizard-finish"></div><div id="wizard-time"></div><div class="wizard-mode-heading"><button type="button" id="wizard-mode-settings">НАСТРОЙКИ РЕЖИМОВ ↗</button></div><h2>АКТИВНЫЕ РЕЖИМЫ<span id="wizard-mode-count"></span></h2><p id="wizard-mode-empty" class="profile-muted" role="status" hidden>Выберите хотя бы один режим</p><div id="wizard-modes"></div><details id="wizard-extra"><summary>ДОПОЛНИТЕЛЬНЫЕ ПРАВИЛА<span class="gp-short-status" id="gp-mod-summary"></span></summary><div id="wizard-extra-rules"></div><h3>ЧТО ЗАГАДЫВАТЬ</h3><div id="wizard-content"></div></details></section>'+
   '<section data-wizard-page="4"><p>Проверьте настройки. Кнопка ниже начнёт настоящую партию.</p><dl id="wizard-summary"></dl><div id="wizard-start-notice"></div></section>'+
   '<section id="wizard-rules" hidden><p>Откройте правила нужного режима. Настройки под ними действуют для этой партии.</p><div id="wizard-rule-list"></div><button type="button" id="wizard-rules-done" class="button button-primary">ГОТОВО · ВЕРНУТЬСЯ</button></section>'+
   '</div></div><footer class="wizard-footer"><span id="wizard-footer-caption"></span><button type="button" id="wizard-next" class="button button-primary">ДАЛЕЕ →</button><div id="wizard-start"></div></footer>';
  $('app').append(scene);
  scene.addEventListener('click',event=>{
-  const button=event.target.closest('[data-task-mode][data-task-choice]');if(!button||button.disabled)return;
+  const button=event.target.closest('[data-task-mode][data-task-choice]');if(!button||button.disabled||!setupFormatAllowsMode(button.dataset.taskMode))return;
   try{writeTaskDifficultyPreference(button.dataset.taskMode,button.dataset.taskChoice);sfx('button');renderOptions();}catch(error){toast(error.message);renderTaskDifficultyControls();}
  });
  window.addEventListener('storage',event=>{if(event.key===QUIP_TASK_DIFFICULTY_KEY&&activeScene==='wizard')renderOptions();});
@@ -112,6 +112,7 @@
    const input=[...$('mode-toggles').querySelectorAll('input')].find(node=>node.value===mode.id);
    const availability=input?{available:!input.disabled&&input.dataset.categoryUnavailable!=='true',reason:input.closest('label').title}:
     packModeAvailability(options.contentPack,{...options,...setupSongPolicy(options)},mode.id);
+   if(!setupFormatAllowsMode(mode.id))continue;
    const missingSource=mode.id==='sing'&&!songAvailable;
    const active=options.modes.includes(mode.id)&&availability.available&&!missingSource;
    row.classList.toggle('wizard-rule--off',!active);
@@ -155,12 +156,15 @@
  function renderMeta(){
   if(!installed)return;
   renderGameTypeCounts();renderGeneralCategories();
+  $('wizard-mode-count').textContent=' · '+setupModeCount();
+  $('wizard-mode-empty').hidden=!!options.modes.length;
   let pack;try{pack=getContentPack(options.contentPack);}catch{}
   $('wizard-pack-current').textContent='Выбрано: '+(pack?.name||'Набор недоступен');
   const profiles=selectedPlayerProfiles();
-  const rows=[['Игра',pack?.name||'Набор недоступен'],['Игроки',profiles?profiles.map(p=>p.name).join(' · '):'Выберите два разных профиля'],['Очки получает',options.awardTo==='setter'?'Загадывающий':'Отгадывающий'],['Общие правила',{easy:'Легко',medium:'Средний',hard:'Сложный',mixed:'Микс'}[options.difficulty]],['Цель',options.finishType==='score'?ruPoints(options.targetScore):ruTurns(options.rounds)],['Базовое время',options.duration+' с'],['Режимы',options.modes.map(id=>getMode(id).title).join(', ')||'Выберите режим'],['Дополнительные правила','Риск '+(options.riskRounds?'вкл.':'выкл.')+' · '+gpModifierSummary(true)],['Сложности заданий',taskDifficultySummary(options.modes)],['Источники «Напой»',sanitizeModeSettings(options.modeSettings).sing.songLanguages.map(id=>id==='ru'?'Русские':'Иностранные').join(' + ')]];
+  const rows=[['Игра',pack?.name||'Набор недоступен'],['Игроки',profiles?profiles.map(p=>p.name).join(' · '):'Выберите два разных профиля'],['Очки получает',options.awardTo==='setter'?'Загадывающий':'Отгадывающий'],['Общие правила',{easy:'Легко',medium:'Средний',hard:'Сложный',mixed:'Микс'}[options.difficulty]],['Цель',options.finishType==='score'?ruPoints(options.targetScore):ruTurns(options.rounds)],['Базовое время',options.duration+' с'],['Режимы',setupActiveModeIds().map(id=>getMode(id).title).join(', ')||'Выберите хотя бы один режим'],['Дополнительные правила','Риск '+(options.riskRounds?'вкл.':'выкл.')+' · '+gpModifierSummary(true)],['Сложности заданий',taskDifficultySummary(setupActiveModeIds())],['Источники «Напой»',sanitizeModeSettings(options.modeSettings).sing.songLanguages.map(id=>id==='ru'?'Русские':'Иностранные').join(' + ')]];
   $('wizard-summary').innerHTML=rows.map(([title,value])=>'<div><dt>'+escapeHTML(title)+'</dt><dd>'+escapeHTML(value)+'</dd></div>').join('');
-  $('wizard-footer-caption').textContent=(options.finishType==='score'?ruPoints(options.targetScore):ruTurns(options.rounds))+' · '+ruCountText(options.modes.length,['режим','режима','режимов']);
+  $('wizard-footer-caption').textContent=(options.finishType==='score'?ruPoints(options.targetScore):ruTurns(options.rounds))+' · '+ruCountText(setupActiveModeIds().length,['режим','режима','режимов']);
+  const next=$('wizard-next');if(step!==2||!globalThis.QuipTournamentSetup?.active)next.disabled=step===3&&!options.modes.length;
   if(ruleCenter)modeRules();
   scene.dispatchEvent(new CustomEvent('quip:setup-rendered'));
  }
@@ -168,6 +172,9 @@
   flushSetupRangeWrite();
   if(next>2&&globalThis.QuipTournamentSetup?.active&&!QuipTournamentSetup.complete()){
    next=2;showThemes=false;showRules=false;toast('Выберите четырёх разных игроков.');
+  }
+  if(next===4&&!filterSetupFormatModes(options).modes.length){
+   next=3;showThemes=false;showRules=false;toast('Выберите хотя бы один режим');
   }
   const enteringRules=showRules&&!ruleCenter;
   remember();attach();step=next;themes=showThemes;ruleCenter=showRules;
@@ -213,7 +220,7 @@
    if(title==='Базовое время')copy.textContent=options.duration+' с';
    if(title==='Дополнительные правила')copy.textContent='Риск '+(options.riskRounds?'вкл.':'выкл.')+' · '+gpModifierSummary(true);
   }
-  $('wizard-footer-caption').textContent=goal+' · '+ruCountText(options.modes.length,['режим','режима','режимов']);
+  $('wizard-footer-caption').textContent=goal+' · '+ruCountText(setupActiveModeIds().length,['режим','режима','режимов']);
  });
  setScene=function(which){
   flushSetupRangeWrite();
@@ -229,7 +236,7 @@
   // correctly stays cached. Restore its live UI projection without revalidating
   // catalogs (last-mode and unavailable-mode guards belong to the controller).
   for(const input of $('mode-toggles').querySelectorAll('input'))
-   input.checked=options.modes.includes(input.value);
+   input.checked=setupFormatAllowsMode(input.value)&&options.modes.includes(input.value);
  };
  backWithinKvip=function(){
   const modal=['result-history-backdrop','backup-backdrop','report-backdrop','profile-backdrop','mode-options-backdrop','rules-backdrop'].some(id=>!$(id).hidden);

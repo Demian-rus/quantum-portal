@@ -56,7 +56,10 @@
  function useRecord(record,setup=false){
   flushSetupRangeWrite();
   if(!s.context)s.duel=snapshotDuel();s.context=true;s.inSetup=setup;stopTicking();
-  game=record?clone(record.game):null;taskMemory=record?clone(record.taskMemory):freshTaskMemory();options=E.optionsFor(record?.options||s.duel.options);
+  game=record?clone(record.game):null;taskMemory=record?clone(record.taskMemory):freshTaskMemory();
+  // Continue uses the exact saved rules (including historical numerical play).
+  // Entering a new format filters this wizard's current draft instead.
+  options=setup?E.optionsFor(s.duel.options):clone(record.options);
   if(setup){
    readSetupRanges();
    // An older team record may predate cross-format drafts. Do not resurrect
@@ -124,6 +127,7 @@
  }
  function stageError(e){if(s.tx)s.tx.failure=e;throw e;}
  persist=function(){
+  if(globalThis.QuipTournamentSetup?.active)return false;
   if(!s.context){
    const saved=old.persist();
    if(!saved&&activeScene==='game')old.toast('Не удалось сохранить партию. Проверьте свободное место и доступ к хранилищу.');
@@ -180,7 +184,14 @@
   if(s.context&&!s.inSetup){
    if(action==='menu')return leave();
    if(action==='again'&&tournamentSession)return;
-   if(action==='again'){stopTicking();s.inSetup=true;document.body.classList.remove('teams-active');options=E.optionsFor(s.record.options);openSetup();paintSetup();return;}
+   if(action==='again'){
+    stopTicking();s.inSetup=true;document.body.classList.remove('teams-active');options=E.optionsFor(s.record.options);
+    const b=s.record.teamFormat.profileBinding;
+    if(b?.storeId===profileStore?.storeId)s.profileIds=b.participants.flat().map(p=>p.id);
+    openSetup();
+    if(!options.modes.length)setScene('advanced');
+    paintSetup();return;
+   }
    if(!s.tx?.executing)return run(()=>old.handleAction(action));
   }
   return old.handleAction(action);
@@ -276,6 +287,13 @@
    }
    $('match-progress').style.width=Math.min(100,game.roundIndex/game.rounds*100)+'%';
   }
+  if(E.additionalTurns(game)){
+   const turn=Math.max(1,game.roundIndex-game.additionalTurnsFrom+(game.phase==='review'||game.phase==='results'?0:1));
+   $('round-now').textContent=turn;$('round-slash').hidden=true;$('round-total').hidden=true;
+   $('match-center-label').textContent='Дополнительные ходы';
+   $('match-center-label').title=(tournamentSession?'Партия '+(tournamentSession.aggregate.matchIndex+1)+' из 3 · ':'')+'Дополнительные ходы · '+turn;
+   $('match-progress').style.width='100%';
+  }
   for(const [i,id]of ['a','b'].entries()){
    const label=$('label-team-'+id),title=game.teams[i];
    label.title=title;
@@ -288,7 +306,7 @@
   }
  }
  function teamReady(){
-  const r=shownRoles();$('play-content').className='play-inner is-ready';$('play-step').textContent=(tournamentSession?'ПАРТИЯ '+(tournamentSession.aggregate.matchIndex+1)+'/3':'2 НА 2')+' · ПЕРЕДАЙТЕ ТЕЛЕФОН ЗАГАДЫВАЮЩЕМУ';
+  const r=shownRoles();$('play-content').className='play-inner is-ready';$('play-step').textContent=(E.additionalTurns(game)?'Дополнительные ходы':tournamentSession?'ПАРТИЯ '+(tournamentSession.aggregate.matchIndex+1)+'/3':'2 НА 2')+' · ПЕРЕДАЙТЕ ТЕЛЕФОН ЗАГАДЫВАЮЩЕМУ';
   $('play-content').innerHTML='<div class="ready-content team-handoff" tabindex="0" role="region" aria-label="Передача телефона">'+
    '<span class="game-eyebrow">'+escapeHTML(r.teamName)+'</span>'+
    '<div class="pass-pair"><div><span>Телефон берёт</span><h2 class="play-title">'+escapeHTML(r.setterName)+'</h2><b>ЗАГАДЫВАЕТ</b></div>'+
@@ -376,6 +394,7 @@
   flushSetupRangeWrite();
   const teamNames=readTitles();
   if(!teamNames||!selectedTeamProfiles()){paintSetup();return;}
+  if(!E.filterNewModes(options.modes,E.FORMAT).length){old.toast('Выберите хотя бы один режим');setScene('advanced');return;}
   if(s.record&&!window.confirm('Текущая партия 2 на 2 будет полностью сохранена в отдельном архиве на этом устройстве. Начать новую?'))return;
   run(()=>{
    const binding=profileBindingNow(),names=binding.participants.map(team=>team.map(p=>p.name));

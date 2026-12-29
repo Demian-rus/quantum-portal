@@ -1,15 +1,16 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const {createSimulation}=require('../scripts/game-simulation.cjs');
+const legacyFixture=require('./team-modes-legacy.json').tournament;
 const plain=v=>JSON.parse(JSON.stringify(v));
-function fixture(id=224,source){
- const h=createSimulation(id,new Map(),source);h.eval(`QuipTeamsEngine.install();
+function fixture(id=224,source,legacy=false){
+ const h=createSimulation(id,new Map(),source);h.context.oldTournament=legacy?JSON.stringify(legacyFixture):null;h.eval(`QuipTeamsEngine.install();
  const E=QuipTeamsEngine,store='a'.repeat(32),players=['Ирина','Вера','Лев','Саша'].map((name,i)=>({name,profileId:String(i+1).repeat(32),color:['green','cyan','blue','pink'][i],storeId:store}));
  const leg=(order,i,opening)=>({matchId:'tournament-leg-engine-000'+i,teams:[order.slice(0,2),order.slice(2)].map(pair=>pair.map(j=>players[j].profileId)),opening});
  const first=leg([0,2,1,3],0,{teamIndex:1,setterPlayerIndices:[1,0]});
  const second=leg([0,3,2,1],1,{teamIndex:0,setterPlayerIndices:[1,1]});
- const base=E.freezeTournamentSettings({...options,finishType:'rounds',rounds:4,modes:['talk'],difficulty:'easy',complications:false,riskRounds:false});
- let rec;function begin(frozen=base,match=first,memory=null,people=players){rec=E.createTournamentRecord({...frozen,match,players:people,taskMemory:memory});game=rec.game;taskMemory=rec.taskMemory;options=rec.options;}
+ const legacy=oldTournament?JSON.parse(oldTournament):null;const base=legacy?legacy.frozen:E.freezeTournamentSettings({...options,finishType:'rounds',rounds:4,modes:['talk'],difficulty:'easy',complications:false,riskRounds:false});
+ let rec;function begin(frozen=base,match=first,memory=null,people=players){rec=legacy&&match===first&&memory===null?reviewCopy(legacy.record):E.createTournamentRecord({...frozen,match,players:people,taskMemory:memory,restoreFrozenLegacy:!!legacy});if(legacy)E.validateRecord(rec);game=rec.game;taskMemory=rec.taskMemory;options=rec.options;}
  const snap=()=>({...rec,game,taskMemory});persist=()=>true;
  commitReviewState=(next,memory=taskMemory)=>{E.validateRecord({...rec,game:next,taskMemory:memory});game=next;taskMemory=memory;return true};
  render=()=>{};sfx=()=>{};toast=e=>{throw Error(e)};
@@ -36,7 +37,7 @@ test('pinned tournament factory reuses the planned IDs and opening, does not rer
  assert.throws(()=>h.eval("E.createTournamentRecord({...base,players,match:{...first,teams:[first.teams[0],first.teams[0]]}})"));
 });
 test('fixed legs use the actual shared tiebreak below target: repeated judging, replay, review, once-only decisive point',()=>{
- const h=fixture();h.eval('begin();for(let i=0;i<4;i++)play(true)');
+ const h=fixture(224,undefined,true);h.eval('begin();for(let i=0;i<4;i++)play(true)');
  assert.equal(h.eval('game.phase'),'review');assert.deepEqual(plain(h.eval('game.scores')),[2,2]);
  h.eval('confirmReviewedResults()');assert.equal(h.eval('game.phase'),'tiebreak');
  assert.equal(h.eval('E.validateRecord(JSON.parse(JSON.stringify(snap())))'),true);
@@ -48,7 +49,7 @@ test('fixed legs use the actual shared tiebreak below target: repeated judging, 
  assert.deepEqual(plain(h.eval('replayResultHistory(game).scores')),[3,2]);assert.deepEqual(plain(h.eval('game.history.length')),4);
 });
 test('when no numeric cards remain, both sides get an entire extra pair, no first-mover sudden death',()=>{
- const h=fixture();h.eval('begin();for(let i=0;i<4;i++)play(true);nextTiebreakQuestion=()=>null;confirmReviewedResults()');
+ const h=fixture(224,undefined,true);h.eval('begin();for(let i=0;i<4;i++)play(true);nextTiebreakQuestion=()=>null;confirmReviewedResults()');
  assert.equal(h.eval('game.phase'),'ready');
  h.eval('play(true)');assert.equal(h.eval('game.phase'),'ready');
  h.eval('play(false)');assert.equal(h.eval('game.phase'),'review');
@@ -79,7 +80,7 @@ test('the ordinary 2×2 slot rejects even a perfectly valid tournament, includin
  assert.equal(h.eval('scoreNeedsTiebreak({...ordinary.game,roundIndex:4,rounds:4,finishType:"rounds",scores:[2,2]})'),false);
 });
 test('result editing may invalidate a tie but never redraw roles, award a stale deciding point or reopen a confirmed native result',()=>{
- const h=fixture();h.eval("begin();const originalPlan=JSON.stringify(game.teamFormat);for(let i=0;i<4;i++)play(true);confirmReviewedResults();revealTiebreak();settleTiebreak('a');");
+ const h=fixture(224,undefined,true);h.eval("begin();const originalPlan=JSON.stringify(game.teamFormat);for(let i=0;i<4;i++)play(true);confirmReviewedResults();revealTiebreak();settleTiebreak('a');");
  h.eval("const de=reviewCopy(game);de.history[0]=changeReviewedOutcome(de.history[0],'failed');const updated=replayResultHistory(de);de.history=updated.history;de.scores=updated.scores;de.tiebreak=updated.tiebreak;de.reviewRevision++;commitReviewState(de);confirmReviewedResults();");
  assert.equal(h.eval('game.tiebreak'),null);assert.deepEqual(plain(h.eval('E.tournamentResult(snap(),0).scores')),[2,1]);
  assert.equal(h.eval('JSON.stringify(game.teamFormat)===originalPlan'),true);

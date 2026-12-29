@@ -76,7 +76,7 @@ test('Static worker has finite scope, bypasses non-bundle fetches and matches on
  for(const r of ['./unrelated.json','../index.html','./style.css?not-in-release=1','https://other.test/x'])assert.equal(request(r),undefined,r);
  assert.equal(request('./unrelated.html','navigate'),undefined);assert.equal(request('./index.html','navigate','no-store'),undefined);
  assert.match(await (await request('./?installed=1','navigate')).text(),/data-quip-bundle="132"/);assert.equal(await (await request('./editorial-release-v4.js?v=1')).text(),read('editorial-release-v4.js'));
- assert.equal(opened.length,2);assert(opened.every(key=>key==='kvip-pwa-v132-20261229-tournament-01'));assert.equal(calls.length,0);
+ assert.equal(opened.length,2);assert(opened.every(key=>key==='kvip-pwa-v132-20261229-tournament-01-team-modes'));assert.equal(calls.length,0);
  byURL.delete(new URL('./editorial-release-v4.js?v=1',baseURL).href);
  assert.equal((await request('./editorial-release-v4.js?v=1')).status,503);
  assert.match(await (await request('./?damaged=1','navigate')).text(),/Сохранения не изменены/);

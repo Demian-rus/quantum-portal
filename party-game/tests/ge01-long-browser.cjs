@@ -25,13 +25,13 @@ async function go(p,selector,team){
    if(team){await p.locator('#wizard-format-teams').click();await chooseTeamProfiles(p,names);}
    await p.evaluate(({team,modes})=>{Object.assign(options,{modes,difficulty:'easy',finishType:'rounds',rounds:100,awardTo:team?'setter':'guesser',complications:true,modifierChance:40,riskRounds:true});soundOn=false;renderOptions();}, {team,modes});
    await startFromSetup(p);if(team)await p.evaluate(()=>QuipTeams.whenIdle());
-   assert.equal(await p.evaluate(()=>game.rounds),100);assert.deepEqual((await p.evaluate(()=>game.modes)).sort(),modes.slice().sort());
+   assert.equal(await p.evaluate(()=>game.rounds),100);assert.deepEqual((await p.evaluate(()=>game.modes)).sort(),modes.filter(m=>!team||m!=='approx').sort());
    for(let i=0;i<100;i++){
     if(i%10===0)console.log((team?'2x2':'1x1')+' start turn '+(i+1));
     if(i===0||i===47)await p.evaluate(seed=>{let s=seed;Math.random=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};},10009+i*79);
     await go(p,'[data-action="roll"]',team);
     await p.waitForFunction(()=>game.phase==='task');
-    const mode=await p.evaluate(()=>game.current.modeId),success=i%5!==0;
+    const mode=await p.evaluate(()=>game.current.modeId),success=i%5!==0;if(team)assert.notEqual(mode,'approx');
     if(mode==='approx'){await go(p,'[data-action="reveal-approx"]',team);await go(p,'[data-action="award-'+['a','b','both','none'][i%4]+'"]',team);}
     else{
      if(team)await p.evaluate(()=>QuipTeams.whenIdle());await require('./team-game-browser.cjs').preparePrivateTask(p);await go(p,'[data-action="toggle-word"]',team);await go(p,'button[data-action="start-timer"]',team);
@@ -50,7 +50,7 @@ async function go(p,selector,team){
    }
    assert.equal(await p.evaluate(()=>game.phase),'review');await go(p,'[data-action="confirm-results"]',team);
    const report=await p.evaluate(team=>{const counts={},scorers=[0,0];for(const row of game.history){counts[row.mode]=(counts[row.mode]||0)+1;scorers[row.setterIndex]++;}const validated=team?QuipTeamsEngine.validateRecord(QuipTeams.record()):JSON.stringify(replayResultHistory(game).scores)===JSON.stringify(game.scores);return{format:team?'2x2':'1x1',turns:game.roundIndex,phase:game.phase,counts,scorers,scores:game.scores,risks:game.history.filter(r=>r.risk).length,validated};},team);
-   assert.equal(report.phase,'results');assert.deepEqual(Object.keys(report.counts).sort(),modes.slice().sort());assert.deepEqual(report.scorers,[50,50]);assert.equal(report.validated,true);assert.deepEqual(errors,[]);console.log(JSON.stringify(report));
+   assert.equal(report.phase,'results');assert.deepEqual(Object.keys(report.counts).sort(),modes.filter(m=>!team||m!=='approx').sort());assert.deepEqual(report.scorers,[50,50]);assert.equal(report.validated,true);assert.deepEqual(errors,[]);console.log(JSON.stringify(report));
   }finally{await context.close();}
  }}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

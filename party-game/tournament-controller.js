@@ -43,7 +43,7 @@
    const fresh=await refresh(),a=fresh.tournament;
    if(!currentSame(a,aggregate)||!['draw','between'].includes(a.phase))throw Error('Турнир изменился в другой вкладке. Откройте сохранение заново.');
    playersNow(a.players.map(p=>p.id),a.storeId);
-   const match=E.createTournamentRecord({options:a.options,edition:a.edition,players:a.players,match:a.plan[a.matchIndex],taskMemory:a.taskMemory,storeId:a.storeId});
+   const match=E.createTournamentRecord({options:a.options,edition:a.edition,players:a.players,match:a.plan[a.matchIndex],taskMemory:a.taskMemory,storeId:a.storeId,restoreFrozenLegacy:!Object.hasOwn(a.options,'teamModePolicyVersion')});
    const saved=await store.startMatch({tournamentId:a.id,expectedRevision:a.revision,matchIndex:a.matchIndex,match});
    remember(saved.tournament);view=null;
    return await QuipTeams.openTournamentMatch(store,saved.tournament);
@@ -81,8 +81,14 @@
    const loaded=await refresh();
    if(!currentSame(loaded.lastCompleted,aggregate))throw Error('Результат изменился. Откройте последний турнир заново.');
    const players=playersNow(aggregate.players.map(p=>p.id),aggregate.storeId);
+   const opts=E.optionsFor(copy(aggregate.options)),edition=copy(aggregate.edition);
+   try{QuipTournamentEngine.validateNewSettings(opts,edition);}
+   catch(error){
+    toast(opts.modes.length?error.message:'Выберите хотя бы один режим');
+    return globalThis.QuipTournamentSetup?.rematchDraft(players.map(p=>p.id),opts,aggregate.storeId)||false;
+   }
    if(!await replaceOccupied())return false;
-   return await create(players,copy(aggregate.options),copy(aggregate.edition),aggregate.storeId,aggregate.plan);
+   return await create(players,opts,edition,aggregate.storeId,aggregate.plan);
   });
  }
  async function resume(){

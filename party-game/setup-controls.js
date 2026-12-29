@@ -1,4 +1,19 @@
 'use strict';
+// The format policy is shared with the engine; it applies to next-party
+// drafts only, never to the options or rounds of a historical game.
+function setupNewFormat(settings=options){
+  return globalThis.QuipTournamentSetup?.active?'tournament':settings?.playFormat==='teams-2x2'?'teams-2x2':'duel';
+}
+function setupFormatAllowsMode(id,settings=options){
+  if(!DEFAULT_MODES.includes(id))return false;
+  const format=setupNewFormat(settings);
+  // App boot precedes the team engine script and can only render the duel.
+  return typeof globalThis.quipModeAvailableForNewFormat==='function'?globalThis.quipModeAvailableForNewFormat(id,format):format==='duel';
+}
+function filterSetupFormatModes(settings){
+  const modes=settings.modes.filter(id=>setupFormatAllowsMode(id,settings));
+  return modes.length===settings.modes.length?settings:{...settings,modes};
+}
 // Menu preferences are copied into the existing versioned song policy at START.
 function sanitizeModeSettings(raw){
   const requested=raw?.sing?.songLanguages;
@@ -20,7 +35,7 @@ function selectSongLanguage(language){
 }
 let modeSettingsReturnFocus=null;
 function openModeSettings(id){
-  if(!DEFAULT_MODES.includes(id)||activeScene!=='advanced')return;
+  if(!setupFormatAllowsMode(id)||activeScene!=='advanced')return;
   modeSettingsReturnFocus=document.activeElement;
   $('mode-options-backdrop').dataset.mode=id;
   $('mode-source-status').textContent='';renderModeSettings();
@@ -56,6 +71,7 @@ function flushSetupRangeWrite(){
  if(setupRangeWrite===null)return;
  clearTimeout(setupRangeWrite);setupRangeWrite=null;
  if(gpChanceDirty){gpChanceDirty=false;gpWriteDraft();}
+ if(globalThis.QuipTournamentSetup?.active)return;
  if(window.QuipTeams?.active)QuipTeams.persistSetupRanges();else persist();
 }
 function scheduleSetupRangeWrite(){
@@ -67,19 +83,19 @@ function selectAwardTo(value){
   if(!['setter','guesser'].includes(value)||value===options.awardTo)return;
   options.awardTo=value;
   const before=options.modes.length;
-  options.modes=compatibleAwardModes({...options,modeCompatibilityVersion:QUIP_MODE_COMPATIBILITY_VERSION});
+  options.modes=filterSetupFormatModes({...options,modes:compatibleAwardModes({...options,modeCompatibilityVersion:QUIP_MODE_COMPATIBILITY_VERSION})}).modes;
   if(options.modes.length!==before)toast(options.modes.length?'Несовместимые режимы отключены.':'Выберите подходящий режим в тонкой настройке.');
 }
 function selectSetupMode(id,enabled){
-  if(!DEFAULT_MODES.includes(id))return false;
+  if(!setupFormatAllowsMode(id))return false;
   if(enabled){
     const settings={...options,modes:[...new Set([...options.modes,id])],modeCompatibilityVersion:QUIP_MODE_COMPATIBILITY_VERSION};
     const status=packModeAvailability(options.contentPack,{...settings,...setupSongPolicy(settings)},id);
     if(!status.available){toast(status.reason);return false;}
   }
   const modes=enabled?[...new Set([...options.modes,id])]:options.modes.filter(mode=>mode!==id);
-  if(!modes.length){toast('Нужен хотя бы один режим');return false;}
-  options.modes=DEFAULT_MODES.filter(mode=>modes.includes(mode));return true;
+  if(!modes.length){toast('Выберите хотя бы один режим');return false;}
+  options.modes=DEFAULT_MODES.filter(mode=>modes.includes(mode)&&setupFormatAllowsMode(mode));return true;
 }
 const GP_DIFFICULTIES=Object.freeze({party:'Как в партии',easy:'Лёгкая',medium:'Средняя',hard:'Сложная',mixed:'Микс'});
 const GP_GROUPS=Object.freeze({letters:'Буквы',speech:'Речевые',story:'Сюжетные',gestures:'Жесты',draw:'Рисование',blitz:'Блиц',sing:'Напой',guesser:'Отгадывающий'});
@@ -108,7 +124,7 @@ function gpNotice(o,teamed){
  if(!o.complications)return '';
  if(!s.groups.length)return 'Усложнения выключены: не выбрана ни одна группа.';
  const modes=o.modes||[];
- if(modes.length&&modes.every(id=>id==='approx'))return 'В «Примерно» ход всегда без усложнений.';
+ if(!teamed&&modes.length&&modes.every(id=>id==='approx'))return 'В «Примерно» ход всегда без усложнений.';
  if(!teamed&&((o.awardTo==='guesser'&&!s.groups.includes('guesser'))||(o.awardTo!=='guesser'&&s.groups.every(id=>id==='guesser'))))return 'В дуэли условие получает участник, которому начисляются очки. Для него нет выбранной группы.';
  const eligibleMode=id=>id==='secret'||(['talk','yesno'].includes(id)?s.groups.some(g=>['letters','speech','story','guesser'].includes(g)):s.groups.includes(({mime:'gestures',draw:'draw',blitz:'blitz',sing:'sing'})[id]));
  return modes.length&&!modes.some(eligibleMode)?'Для выбранных режимов и групп нет совместимых условий. Режимы останутся включёнными.':'';
@@ -128,7 +144,7 @@ function gpRenderSettings(){
  const s=sanitizeModifierSettings(options.modifierSettings),off=!options.complications;
  const wrapper=$('gp-modifier-options');if(!wrapper)return;
  wrapper.hidden=off;
- $('gp-mod-enabled-help').textContent=off?'Отключены во всех режимах, включая Секретку.':'В Секретке — всегда, если есть подходящее условие. В Примерно — никогда.';
+ $('gp-mod-enabled-help').textContent=off?'Отключены во всех режимах, включая Секретку.':'В Секретке — всегда, если есть подходящее условие.'+(setupFormatAllowsMode('approx')?' В Примерно — никогда.':'');
  $('gp-mod-difficulty').value=s.difficulty;$('gp-mod-double').checked=s.doubleEnabled;$('gp-mod-share').value=String(s.doubleChance);
  $('gp-mod-share-row').hidden=!s.doubleEnabled;$('gp-mod-share').disabled=!s.doubleEnabled||off;
  $('gp-mod-opponent').checked=s.opponentChoice;$('gp-mod-opponent').disabled=off||!(window.QuipTeams?.active||globalThis.QuipTournamentSetup?.active)||!s.groups.includes('letters');

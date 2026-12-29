@@ -166,6 +166,7 @@
   function put(t,c){validateHeader(t,math());c.rows.put(t);c.metaStore.put(c.m,'slots');return wire(t,c.last);}
   function touch(t){return {...t,revision:t.revision+1,updatedAt:Math.max(t.updatedAt,clock())};}
   function createTournament(input){
+   if(typeof QuipTournamentEngine!=='undefined')QuipTournamentEngine.validateNewSettings(input.options,input.edition);
    const t=makeDraft(input,clock(),()=>root.crypto.randomUUID(),math());verify(t);
    return withProfileLock(()=>op('readwrite',c=>{
     if(c.active){if(c.active.id===t.id&&equal(c.active.plan,t.plan)&&equal(c.active.players,t.players)&&equal(c.active.edition,t.edition)&&equal(c.active.options,t.options))return wire(c.active,c.last);

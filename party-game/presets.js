@@ -53,6 +53,13 @@ function optionsForPartyPreset(id,version,overrides={},registry=QUIP_PARTY_PRESE
  settings.modeCompatibilityVersion=QUIP_MODE_COMPATIBILITY_VERSION;
  settings.awardTo=settings.awardTo??'setter';
  if(!['setter','guesser'].includes(settings.awardTo))throw Error('Invalid preset award recipient');
+ // Explicit new team presets pass through the same format constructor as
+ // the wizard and tournament. Classic duel and historical preset data remain
+ // unchanged. No hidden defaults replace an empty filtered list.
+ if(['teams-2x2','teams','tournament'].includes(settings.playFormat)){
+  if(typeof QuipTeamsEngine==='undefined')throw Error('Team formats are not available');
+  return QuipTeamsEngine.optionsFor(settings);
+ }
  settings.modes=compatibleAwardModes(settings);
  return settings;
 }

@@ -1,6 +1,6 @@
 'use strict';
-// Only a tournament leg opts in. An old fixed-turn match may still end in a
-// draw. The same native selection, review, tie UI and replay award its points.
+// Fixed tournament legs require a winner. Historical legs retain their shared
+// numerical tie-break; new command matches extend with ordinary paired turns.
 const QuipTournamentEngine=(()=>{
  const copy=x=>JSON.parse(JSON.stringify(x));
  const requireValue=(ok,message)=>{if(!ok)throw Error('TOURNAMENT_GAME: '+message);};
@@ -9,16 +9,23 @@ const QuipTournamentEngine=(()=>{
  const fixed=m=>m?.tournamentFinishVersion===1&&m.finishType==='rounds'&&
   (m.teamPolicyVersion===1&&m.teamFormat?.version===2||m[projectionKey]===true);
  const endOfPair=m=>m.roundIndex>=m.rounds&&m.roundIndex%2===0;
+ const endOfAdditionalPair=m=>m.roundIndex>=m.additionalTurnsFrom&&m.roundIndex%2===0;
  const ordinaryComplete=scoreMatchComplete,ordinaryNeeds=scoreNeedsTiebreak,ordinaryCheck=validateTiebreakState;
  scoreMatchComplete=function(m){
+  if(QuipTeamsEngine.additionalTurns(m))return endOfAdditionalPair(m)&&m.scores[0]!==m.scores[1];
   if(!fixed(m))return ordinaryComplete(m);
   return endOfPair(m)&&m.scores[0]!==m.scores[1];
  };
  scoreNeedsTiebreak=function(m){
+  if(QuipTeamsEngine.additionalTurns(m))return endOfAdditionalPair(m)&&m.scores[0]===m.scores[1];
   if(!fixed(m))return ordinaryNeeds(m);
   return endOfPair(m)&&m.scores[0]===m.scores[1];
  };
  validateTiebreakState=function(m){
+  if(QuipTeamsEngine.newTeamPolicy(m)){
+   requireValue(!m.tiebreak&&m.phase!=='tiebreak','Числовой тай-брейк недоступен для новых командных игр.');
+   return ordinaryCheck(m);
+  }
   if(!fixed(m)||!m.tiebreak)return ordinaryCheck(m);
   requireValue(endOfPair(m),'Тай-брейк до конца последней пары ходов.');
   // The legacy validator checks the complete numeric snapshot including parity,
@@ -30,17 +37,26 @@ const QuipTournamentEngine=(()=>{
   const n=raw?.rounds??12;
   requireValue(Number.isInteger(n)&&n>=4&&n<=100&&n%4===0,'Длина партии должна быть кратна четырём.');
   const options=QuipTeamsEngine.optionsFor({...raw,rounds:n,finishType:'rounds',modifierSettings:sanitizeModifierSettings(raw?.modifierSettings)});
+  requireValue(options.modes.length>0,'Выберите хотя бы один режим');
   const policy=setupSongPolicy(options),pack=pinEditorialSelection(setupCategorySelection(latestContentPackSelection(getContentPack(options.contentPack).id)));
   const frozen={options:copy(options),edition:{contentPack:copy(pack),policy:copy(policy)}};
-  validateSettings(frozen.options,frozen.edition);return frozen;
+  validateNewSettings(frozen.options,frozen.edition);return frozen;
  }
  function validateSettings(options,edition){
+  QuipTeamsEngine.validateSavedOptions(options);
   requireValue(options?.finishType==='rounds'&&Number.isInteger(options.rounds)&&options.rounds%4===0&&options.rounds>=4&&options.rounds<=100,'Некорректная длина встречи.');
   requireValue(edition&&editorialSelection(edition.contentPack)&&getContentPack(options.contentPack).id===getContentPack(edition.contentPack).id,'Источник не совпадает с закреплённой редакцией.');
   const policy=edition.policy,keys=Object.keys(policy||{}).sort(),song=options.modes.some(m=>m==='secret'||m==='sing');
   requireValue(keys.join('|')===(song?'songLanguagePolicyVersion|songLanguages|taskDifficultyPolicy':'taskDifficultyPolicy'),'Повреждены правила редакции турнира.');
   validateEditorialGame({...policy,contentPack:edition.contentPack});
   if(song){songLanguagePolicy(policy);requireValue(policy.songLanguagePolicyVersion===QUIP_SONG_LANGUAGE_POLICY_VERSION&&JSON.stringify(policy.songLanguages)===JSON.stringify(sanitizeModeSettings(options.modeSettings).sing.songLanguages),'Изменились языки песен.');}
+ }
+ function validateNewSettings(options,edition){
+  requireValue(QuipTeamsEngine.newTeamPolicy(options),'Новые турниры не допускают числовой режим.');
+  validateSettings(options,edition);
+  const available=checkContentPack(edition.contentPack,{...options,...edition.policy});
+  requireValue(available.available,available.problems[0]||'Набор недоступен.');
+  return true;
  }
  // Preserve full snapshots in profileBinding, even when the 24-character native
  // scoreboard label uses two shorter names. Never derive identity from a label.
@@ -85,5 +101,5 @@ const QuipTournamentEngine=(()=>{
   requireValue(Number.isInteger(matchIndex)&&matchIndex>=0&&matchIndex<=2&&fixed(g)&&g.phase==='results'&&g.reviewConfirmed===true&&g.scores[0]!==g.scores[1],'Партия ещё не подтверждена.');
   return {matchIndex,scores:g.scores.slice(),winnerSide:g.scores[0]>g.scores[1]?0:1};
  }
- return Object.freeze({freezeSettings,validateSettings,validateLegOptions,validMemoryTransition,bind,result,markProjection});
+ return Object.freeze({freezeSettings,validateSettings,validateNewSettings,validateLegOptions,validMemoryTransition,bind,result,markProjection});
 })();

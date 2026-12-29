@@ -91,16 +91,18 @@ if(require.main===module)(async()=>{fs.mkdirSync(folder,{recursive:true});const 
     console.log('TASK028 UI',viewport.width,'real 4/8/12 turns / roles / awards / correction / completion / profiles / format switch / Back / fixed card PASS');
    }catch(e){await p.screenshot({path:folder+'/'+viewport.width+'-failure.png'});throw e;}finally{await ctx.close();}
   }
-  // Each mode is selected through the real wizard; no mode is silently disabled.
+  // Every available new team mode is selected through the real wizard. The historical numeric
+  // scenario is created by the exact v131 UI, then restored under the new candidate.
   for(const mode of ['talk','mime','draw','sing','yesno','secret','blitz','approx']){
    const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'}),p=await ctx.newPage();
-   try{await p.goto(URL+'?setup=wizard');await start(p,{mode,rounds:4,complications:true,risk:true},[1,0,1]);const first=await answer(p,{base:mode==='yesno',blitzSkip:true});if(!['approx'].includes(mode))assert.ok(first.c.complication);if(mode==='approx')assert.deepEqual(first.after,[1,1]);
+   const old=mode==='approx'?await require('./team-historical-browser.cjs').historical():null;
+   try{await p.goto((old?.url||URL)+'?setup=wizard');await start(p,{mode,rounds:4,complications:true,risk:true},[1,0,1]);const first=await answer(p,{base:mode==='yesno',blitzSkip:true});if(!['approx'].includes(mode))assert.ok(first.c.complication);if(mode==='approx')assert.deepEqual(first.after,[1,1]);
     // Pause in a real active task, restore its exact snapshot cold and offline.
     await select(p);if(mode!=='approx'){await begin(p);await click(p,'.timer-ring[role="button"]');}
-    const before=await raw(p),snapshot=await p.evaluate(()=>JSON.stringify(game));await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);await ctx.setOffline(true);await p.reload();await click(p,'#continue-teams');assert.equal(await raw(p),before);assert.equal(await p.evaluate(()=>JSON.stringify(game)),snapshot,'offline full snapshot '+mode);
+    const before=await raw(p),snapshot=await p.evaluate(()=>JSON.stringify(game));await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);if(old)await old.update(p);await ctx.setOffline(true);await p.reload();await click(p,'#continue-teams');assert.equal(await raw(p),before);assert.equal(await p.evaluate(()=>JSON.stringify(game)),snapshot,'offline full snapshot '+mode);
     if(mode!=='approx'){await click(p,'.timer-ring[role="button"]');if(mode==='blitz'){for(let n=0;n<3;n++)await click(p,'[data-action="blitz-correct"]');await click(p,'[data-action="yes"]');}else await click(p,'[data-action="correct-now"]');}else{await click(p,'[data-action="reveal-approx"]');await click(p,'[data-action="award-a"]');}
     console.log('TASK028 mode',mode,'real actions / modifiers / isolated save / offline restart PASS');
-   }finally{await ctx.close();}
+   }finally{await ctx.close();if(old)await old.close();}
   }
   fs.writeFileSync(folder+'/measurements.json',JSON.stringify(measurements,null,2));
  }finally{await browser.close();}

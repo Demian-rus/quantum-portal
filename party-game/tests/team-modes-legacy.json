@@ -1,0 +1,4147 @@
+{
+  "base": "67cc63bd4e00d269895eec29dd19f24827b93468",
+  "approx-easy": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "engine-fixture-match-0001",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "ДС",
+            "ПА"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "Мама",
+            "Папа"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 1,
+        "setterPlayerIndices": [
+          1,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "engine-fixture-match-0001",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "engine-fixture-match-0001",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "ДС",
+              "ПА"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "Мама",
+              "Папа"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 1,
+          "setterPlayerIndices": [
+            1,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 1,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 4,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": true,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 100,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "easy",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": true,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "easy",
+      "duration": 60,
+      "rounds": 4,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskRounds": true,
+      "blitzCount": 3,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 100,
+      "packPreferences": {},
+      "dice": true,
+      "complications": true,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "approx-medium": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "engine-fixture-match-0001",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "ДС",
+            "ПА"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "Мама",
+            "Папа"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 1,
+        "setterPlayerIndices": [
+          1,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "engine-fixture-match-0001",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "engine-fixture-match-0001",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "ДС",
+              "ПА"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "Мама",
+              "Папа"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 1,
+          "setterPlayerIndices": [
+            1,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 1,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 4,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": true,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 100,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "medium",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": true,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "medium",
+      "duration": 60,
+      "rounds": 4,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskRounds": true,
+      "blitzCount": 3,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 100,
+      "packPreferences": {},
+      "dice": true,
+      "complications": true,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "approx-hard": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "engine-fixture-match-0001",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "ДС",
+            "ПА"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "Мама",
+            "Папа"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 1,
+        "setterPlayerIndices": [
+          1,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "engine-fixture-match-0001",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "engine-fixture-match-0001",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "ДС",
+              "ПА"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "Мама",
+              "Папа"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 1,
+          "setterPlayerIndices": [
+            1,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 1,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 4,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": true,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 100,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "hard",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": true,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "hard",
+      "duration": 60,
+      "rounds": 4,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskRounds": true,
+      "blitzCount": 3,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 100,
+      "packPreferences": {},
+      "dice": true,
+      "complications": true,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "score": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "engine-fixture-match-0001",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "ДС",
+            "ПА"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "Мама",
+            "Папа"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 0,
+        "setterPlayerIndices": [
+          0,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "engine-fixture-match-0001",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "engine-fixture-match-0001",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "ДС",
+              "ПА"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "Мама",
+              "Папа"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 0,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 0,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 100,
+      "targetScore": 15,
+      "finishType": "score",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": false,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "easy",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "talk"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": false,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "easy",
+      "duration": 60,
+      "rounds": 100,
+      "targetScore": 15,
+      "finishType": "score",
+      "riskRounds": false,
+      "blitzCount": 3,
+      "modes": [
+        "talk"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "packPreferences": {},
+      "dice": true,
+      "complications": false,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "mixed": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "engine-fixture-match-0001",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "ДС",
+            "ПА"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "Мама",
+            "Папа"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 1,
+        "setterPlayerIndices": [
+          0,
+          1
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "engine-fixture-match-0001",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "engine-fixture-match-0001",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "ДС",
+              "ПА"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "Мама",
+              "Папа"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 1,
+          "setterPlayerIndices": [
+            0,
+            1
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 1,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "songLanguagePolicyVersion": 2,
+      "songLanguages": [
+        "ru"
+      ],
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 24,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": true,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 100,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "mixed",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "talk",
+        "mime",
+        "draw",
+        "sing",
+        "yesno",
+        "secret",
+        "blitz",
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": true,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "mixed",
+      "duration": 60,
+      "rounds": 24,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskRounds": true,
+      "blitzCount": 3,
+      "modes": [
+        "talk",
+        "mime",
+        "draw",
+        "sing",
+        "yesno",
+        "secret",
+        "blitz",
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 100,
+      "packPreferences": {},
+      "dice": true,
+      "complications": true,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "tournament": {
+    "frozen": {
+      "options": {
+        "difficulty": "easy",
+        "duration": 60,
+        "rounds": 4,
+        "targetScore": 25,
+        "finishType": "rounds",
+        "riskRounds": false,
+        "blitzCount": 3,
+        "modes": [
+          "talk"
+        ],
+        "promptTypes": [
+          "word",
+          "phrase",
+          "idiom"
+        ],
+        "modeCompatibilityVersion": 1,
+        "awardTo": "setter",
+        "modeSettings": {
+          "sing": {
+            "songLanguages": [
+              "ru"
+            ]
+          }
+        },
+        "modifierSettings": {
+          "difficulty": "party",
+          "groups": [
+            "letters",
+            "speech",
+            "story",
+            "gestures",
+            "draw",
+            "blitz",
+            "sing",
+            "guesser"
+          ],
+          "doubleEnabled": false,
+          "doubleChance": 20,
+          "opponentChoice": false
+        },
+        "modifierChance": 20,
+        "packPreferences": {},
+        "dice": true,
+        "complications": false,
+        "scoring": "teams-2x2",
+        "contentPack": {
+          "id": "general",
+          "version": 69
+        },
+        "preset": null,
+        "playFormat": "teams-2x2",
+        "teamPolicyVersion": 1
+      },
+      "edition": {
+        "contentPack": {
+          "selectionPolicyVersion": 2,
+          "pack": {
+            "id": "general",
+            "version": 69
+          },
+          "excluded": [],
+          "edition": {
+            "id": "quip",
+            "version": 9,
+            "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+          },
+          "promptRevisionVersion": 1,
+          "deviceDictionary": {
+            "version": 1,
+            "revision": 0,
+            "cards": [],
+            "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+          }
+        },
+        "policy": {
+          "taskDifficultyPolicy": {
+            "version": 1,
+            "choices": {
+              "talk": "general",
+              "mime": "easy",
+              "draw": "easy",
+              "sing": "general",
+              "yesno": "general",
+              "secret": "method",
+              "blitz": "medium-hard",
+              "approx": "general"
+            }
+          }
+        }
+      }
+    },
+    "record": {
+      "version": 2,
+      "teamFormat": {
+        "version": 2,
+        "format": "teams-2x2",
+        "id": "tournament-leg-engine-0000",
+        "teams": [
+          {
+            "name": "Ирина + Лев",
+            "members": [
+              "Ирина",
+              "Лев"
+            ]
+          },
+          {
+            "name": "Вера + Саша",
+            "members": [
+              "Вера",
+              "Саша"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 1,
+          "setterPlayerIndices": [
+            1,
+            0
+          ]
+        },
+        "statsPolicy": "separate-team-profiles-v1",
+        "profileBinding": {
+          "version": 1,
+          "storeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "participants": [
+            [
+              {
+                "id": "11111111111111111111111111111111",
+                "name": "Ирина",
+                "color": "green"
+              },
+              {
+                "id": "33333333333333333333333333333333",
+                "name": "Лев",
+                "color": "blue"
+              }
+            ],
+            [
+              {
+                "id": "22222222222222222222222222222222",
+                "name": "Вера",
+                "color": "cyan"
+              },
+              {
+                "id": "44444444444444444444444444444444",
+                "name": "Саша",
+                "color": "pink"
+              }
+            ]
+          ]
+        }
+      },
+      "game": {
+        "tournamentFinishVersion": 1,
+        "matchId": "tournament-leg-engine-0000",
+        "teamFormat": {
+          "version": 2,
+          "format": "teams-2x2",
+          "id": "tournament-leg-engine-0000",
+          "teams": [
+            {
+              "name": "Ирина + Лев",
+              "members": [
+                "Ирина",
+                "Лев"
+              ]
+            },
+            {
+              "name": "Вера + Саша",
+              "members": [
+                "Вера",
+                "Саша"
+              ]
+            }
+          ],
+          "opening": {
+            "teamIndex": 1,
+            "setterPlayerIndices": [
+              1,
+              0
+            ]
+          },
+          "statsPolicy": "separate-team-profiles-v1",
+          "profileBinding": {
+            "version": 1,
+            "storeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "participants": [
+              [
+                {
+                  "id": "11111111111111111111111111111111",
+                  "name": "Ирина",
+                  "color": "green"
+                },
+                {
+                  "id": "33333333333333333333333333333333",
+                  "name": "Лев",
+                  "color": "blue"
+                }
+              ],
+              [
+                {
+                  "id": "22222222222222222222222222222222",
+                  "name": "Вера",
+                  "color": "cyan"
+                },
+                {
+                  "id": "44444444444444444444444444444444",
+                  "name": "Саша",
+                  "color": "pink"
+                }
+              ]
+            ]
+          }
+        },
+        "teamPolicyVersion": 1,
+        "teams": [
+          "Ирина + Лев",
+          "Вера + Саша"
+        ],
+        "scores": [
+          0,
+          0
+        ],
+        "roundIndex": 0,
+        "startingTeamIndex": 1,
+        "resultReviewVersion": 1,
+        "reviewRevision": 0,
+        "reviewConfirmed": false,
+        "taskDifficultyPolicy": {
+          "version": 1,
+          "choices": {
+            "talk": "general",
+            "mime": "easy",
+            "draw": "easy",
+            "sing": "general",
+            "yesno": "general",
+            "secret": "method",
+            "blitz": "medium-hard",
+            "approx": "general"
+          }
+        },
+        "timerPolicyVersion": 1,
+        "finishPolicyVersion": 1,
+        "taskHistoryVersion": 1,
+        "taskHistory": {
+          "partyId": 1,
+          "seen": []
+        },
+        "rounds": 4,
+        "targetScore": 25,
+        "finishType": "rounds",
+        "riskPolicyVersion": 1,
+        "riskPlannerState": {
+          "eligible": [
+            0,
+            0
+          ],
+          "risks": [
+            0,
+            0
+          ]
+        },
+        "riskRounds": false,
+        "scoringVersion": 2,
+        "rulesVersion": 6,
+        "modeConfigVersion": 2,
+        "awardPolicyVersion": 1,
+        "awardTo": "setter",
+        "modeCompatibilityVersion": 1,
+        "modifierCatalogVersion": 3,
+        "modifierSelectionVersion": 3,
+        "modifierSettings": {
+          "difficulty": "party",
+          "groups": [
+            "letters",
+            "speech",
+            "story",
+            "gestures",
+            "draw",
+            "blitz",
+            "sing",
+            "guesser"
+          ],
+          "doubleEnabled": false,
+          "doubleChance": 20,
+          "opponentChoice": false
+        },
+        "modifierChance": 20,
+        "modifierRecent": [],
+        "plannerVersion": 1,
+        "plannerState": {
+          "cycleIndex": -1,
+          "levels": []
+        },
+        "modePlannerVersion": 1,
+        "modePlannerState": {
+          "balance": {
+            "talk": 0,
+            "mime": 0,
+            "draw": 0,
+            "sing": 0,
+            "yesno": 0,
+            "secret": 0,
+            "blitz": 0,
+            "approx": 0
+          },
+          "recent": []
+        },
+        "duration": 60,
+        "difficulty": "easy",
+        "contentPack": {
+          "selectionPolicyVersion": 2,
+          "pack": {
+            "id": "general",
+            "version": 69
+          },
+          "excluded": [],
+          "edition": {
+            "id": "quip",
+            "version": 9,
+            "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+          },
+          "promptRevisionVersion": 1,
+          "deviceDictionary": {
+            "version": 1,
+            "revision": 0,
+            "cards": [],
+            "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+          }
+        },
+        "preset": null,
+        "modes": [
+          "talk"
+        ],
+        "promptTypes": [
+          "word",
+          "phrase",
+          "idiom"
+        ],
+        "dice": true,
+        "complications": false,
+        "blitzCount": 3,
+        "current": null,
+        "modeHistory": [],
+        "used": {},
+        "history": [],
+        "phase": "ready"
+      },
+      "options": {
+        "difficulty": "easy",
+        "duration": 60,
+        "rounds": 4,
+        "targetScore": 25,
+        "finishType": "rounds",
+        "riskRounds": false,
+        "blitzCount": 3,
+        "modes": [
+          "talk"
+        ],
+        "promptTypes": [
+          "word",
+          "phrase",
+          "idiom"
+        ],
+        "modeCompatibilityVersion": 1,
+        "awardTo": "setter",
+        "modeSettings": {
+          "sing": {
+            "songLanguages": [
+              "ru"
+            ]
+          }
+        },
+        "modifierSettings": {
+          "difficulty": "party",
+          "groups": [
+            "letters",
+            "speech",
+            "story",
+            "gestures",
+            "draw",
+            "blitz",
+            "sing",
+            "guesser"
+          ],
+          "doubleEnabled": false,
+          "doubleChance": 20,
+          "opponentChoice": false
+        },
+        "modifierChance": 20,
+        "packPreferences": {},
+        "dice": true,
+        "complications": false,
+        "scoring": "teams-2x2",
+        "contentPack": {
+          "id": "general",
+          "version": 69
+        },
+        "preset": null,
+        "playFormat": "teams-2x2",
+        "teamPolicyVersion": 1
+      },
+      "taskMemory": {
+        "version": 1,
+        "nextPartyId": 2,
+        "parties": [],
+        "seen": []
+      },
+      "archives": [],
+      "profileResults": []
+    }
+  },
+  "task041-approx-easy": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "task041-runtime-match-0001",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "А",
+            "Б"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "В",
+            "Г"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 1,
+        "setterPlayerIndices": [
+          0,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "task041-runtime-match-0001",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "task041-runtime-match-0001",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "А",
+              "Б"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "В",
+              "Г"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 1,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 1,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "easy"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": false,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "medium",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": false,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "medium",
+      "duration": 60,
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskRounds": false,
+      "blitzCount": 3,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "packPreferences": {},
+      "dice": true,
+      "complications": false,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "task041-approx-medium": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "task041-runtime-match-0001",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "А",
+            "Б"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "В",
+            "Г"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 1,
+        "setterPlayerIndices": [
+          0,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "task041-runtime-match-0001",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "task041-runtime-match-0001",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "А",
+              "Б"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "В",
+              "Г"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 1,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 1,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "medium"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": false,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "medium",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": false,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "medium",
+      "duration": 60,
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskRounds": false,
+      "blitzCount": 3,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "packPreferences": {},
+      "dice": true,
+      "complications": false,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "task041-approx-hard": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "task041-runtime-match-0001",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "А",
+            "Б"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "В",
+            "Г"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 1,
+        "setterPlayerIndices": [
+          0,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "task041-runtime-match-0001",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "task041-runtime-match-0001",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "А",
+              "Б"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "В",
+              "Г"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 1,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 1,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "hard"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": false,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "medium",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": false,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "medium",
+      "duration": 60,
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskRounds": false,
+      "blitzCount": 3,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "packPreferences": {},
+      "dice": true,
+      "complications": false,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "task038-approx-easy": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "task038-match-approx-easy",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "А",
+            "Б"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "В",
+            "Г"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 0,
+        "setterPlayerIndices": [
+          0,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "task038-match-approx-easy",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "task038-match-approx-easy",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "А",
+              "Б"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "В",
+              "Г"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 0,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 0,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 100,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": false,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "easy",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [
+          "everyday"
+        ],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": true,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "easy",
+      "duration": 60,
+      "rounds": 100,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskRounds": false,
+      "blitzCount": 3,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "packPreferences": {},
+      "dice": true,
+      "complications": true,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "task038-approx-medium": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "task038-match-approx-medium",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "А",
+            "Б"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "В",
+            "Г"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 0,
+        "setterPlayerIndices": [
+          0,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "task038-match-approx-medium",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "task038-match-approx-medium",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "А",
+              "Б"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "В",
+              "Г"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 0,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 0,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 100,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": false,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "medium",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [
+          "everyday"
+        ],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": true,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "medium",
+      "duration": 60,
+      "rounds": 100,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskRounds": false,
+      "blitzCount": 3,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "packPreferences": {},
+      "dice": true,
+      "complications": true,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "task038-approx-hard": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "task038-match-approx-hard",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "А",
+            "Б"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "В",
+            "Г"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 0,
+        "setterPlayerIndices": [
+          0,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "task038-match-approx-hard",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "task038-match-approx-hard",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "А",
+              "Б"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "В",
+              "Г"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 0,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 0,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 100,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": false,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "hard",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [
+          "everyday"
+        ],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": true,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "hard",
+      "duration": 60,
+      "rounds": 100,
+      "targetScore": 25,
+      "finishType": "rounds",
+      "riskRounds": false,
+      "blitzCount": 3,
+      "modes": [
+        "approx"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "packPreferences": {},
+      "dice": true,
+      "complications": true,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "task038-tie": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "task038-tie-teams",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "А",
+            "Б"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "В",
+            "Г"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 0,
+        "setterPlayerIndices": [
+          0,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "task038-tie-teams",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "task038-tie-teams",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "А",
+              "Б"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "В",
+              "Г"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 0,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 0,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": true,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "easy",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [
+          "science"
+        ],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "talk"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": true,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "easy",
+      "duration": 60,
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskRounds": true,
+      "blitzCount": 3,
+      "modes": [
+        "talk"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "packPreferences": {},
+      "dice": true,
+      "complications": true,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "task038-empty-tie": {
+    "version": 1,
+    "teamFormat": {
+      "version": 1,
+      "format": "teams-2x2",
+      "id": "task038-empty-tie-teams",
+      "teams": [
+        {
+          "name": "Команда 1",
+          "members": [
+            "А",
+            "Б"
+          ]
+        },
+        {
+          "name": "Команда 2",
+          "members": [
+            "В",
+            "Г"
+          ]
+        }
+      ],
+      "opening": {
+        "teamIndex": 0,
+        "setterPlayerIndices": [
+          0,
+          0
+        ]
+      },
+      "statsPolicy": "excluded-from-duel-profiles"
+    },
+    "game": {
+      "matchId": "task038-empty-tie-teams",
+      "teamFormat": {
+        "version": 1,
+        "format": "teams-2x2",
+        "id": "task038-empty-tie-teams",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "А",
+              "Б"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "В",
+              "Г"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 0,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "excluded-from-duel-profiles"
+      },
+      "teamPolicyVersion": 1,
+      "teams": [
+        "Команда 1",
+        "Команда 2"
+      ],
+      "scores": [
+        0,
+        0
+      ],
+      "roundIndex": 0,
+      "startingTeamIndex": 0,
+      "resultReviewVersion": 1,
+      "reviewRevision": 0,
+      "reviewConfirmed": false,
+      "taskDifficultyPolicy": {
+        "version": 1,
+        "choices": {
+          "talk": "general",
+          "mime": "easy",
+          "draw": "easy",
+          "sing": "general",
+          "yesno": "general",
+          "secret": "method",
+          "blitz": "medium-hard",
+          "approx": "general"
+        }
+      },
+      "timerPolicyVersion": 1,
+      "finishPolicyVersion": 1,
+      "taskHistoryVersion": 1,
+      "taskHistory": {
+        "partyId": 1,
+        "seen": []
+      },
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskPolicyVersion": 1,
+      "riskPlannerState": {
+        "eligible": [
+          0,
+          0
+        ],
+        "risks": [
+          0,
+          0
+        ]
+      },
+      "riskRounds": true,
+      "scoringVersion": 2,
+      "rulesVersion": 6,
+      "modeConfigVersion": 2,
+      "awardPolicyVersion": 1,
+      "awardTo": "setter",
+      "modeCompatibilityVersion": 1,
+      "modifierCatalogVersion": 3,
+      "modifierSelectionVersion": 3,
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "modifierRecent": [],
+      "plannerVersion": 1,
+      "plannerState": {
+        "cycleIndex": -1,
+        "levels": []
+      },
+      "modePlannerVersion": 1,
+      "modePlannerState": {
+        "balance": {
+          "talk": 0,
+          "mime": 0,
+          "draw": 0,
+          "sing": 0,
+          "yesno": 0,
+          "secret": 0,
+          "blitz": 0,
+          "approx": 0
+        },
+        "recent": []
+      },
+      "duration": 60,
+      "difficulty": "easy",
+      "contentPack": {
+        "selectionPolicyVersion": 2,
+        "pack": {
+          "id": "general",
+          "version": 69
+        },
+        "excluded": [
+          "animals",
+          "arts",
+          "biology",
+          "cinema",
+          "culture",
+          "everyday",
+          "food",
+          "general",
+          "geography",
+          "history",
+          "language",
+          "literature",
+          "marine",
+          "music",
+          "nature",
+          "science",
+          "space",
+          "sport",
+          "technology",
+          "transport",
+          "videogames"
+        ],
+        "edition": {
+          "id": "quip",
+          "version": 9,
+          "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+        },
+        "promptRevisionVersion": 1,
+        "deviceDictionary": {
+          "version": 1,
+          "revision": 0,
+          "cards": [],
+          "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+        }
+      },
+      "preset": null,
+      "modes": [
+        "talk"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "dice": true,
+      "complications": true,
+      "blitzCount": 3,
+      "current": null,
+      "modeHistory": [],
+      "used": {},
+      "history": [],
+      "phase": "ready"
+    },
+    "options": {
+      "difficulty": "easy",
+      "duration": 60,
+      "rounds": 12,
+      "targetScore": 25,
+      "finishType": "score",
+      "riskRounds": true,
+      "blitzCount": 3,
+      "modes": [
+        "talk"
+      ],
+      "promptTypes": [
+        "word",
+        "phrase",
+        "idiom"
+      ],
+      "modeCompatibilityVersion": 1,
+      "awardTo": "setter",
+      "modeSettings": {
+        "sing": {
+          "songLanguages": [
+            "ru"
+          ]
+        }
+      },
+      "modifierSettings": {
+        "difficulty": "party",
+        "groups": [
+          "letters",
+          "speech",
+          "story",
+          "gestures",
+          "draw",
+          "blitz",
+          "sing",
+          "guesser"
+        ],
+        "doubleEnabled": false,
+        "doubleChance": 20,
+        "opponentChoice": false
+      },
+      "modifierChance": 20,
+      "packPreferences": {},
+      "dice": true,
+      "complications": true,
+      "scoring": "teams-2x2",
+      "contentPack": {
+        "id": "general",
+        "version": 69
+      },
+      "preset": null,
+      "playFormat": "teams-2x2",
+      "teamPolicyVersion": 1
+    },
+    "taskMemory": {
+      "version": 1,
+      "nextPartyId": 2,
+      "parties": [],
+      "seen": []
+    },
+    "archives": []
+  },
+  "task032-approx": {
+    "record": {
+      "version": 2,
+      "teamFormat": {
+        "version": 2,
+        "format": "teams-2x2",
+        "id": "task032-profile-match-0001",
+        "teams": [
+          {
+            "name": "Команда 1",
+            "members": [
+              "Молнии",
+              "Кометы"
+            ]
+          },
+          {
+            "name": "Команда 2",
+            "members": [
+              "Третий",
+              "Четвёртый"
+            ]
+          }
+        ],
+        "opening": {
+          "teamIndex": 0,
+          "setterPlayerIndices": [
+            0,
+            0
+          ]
+        },
+        "statsPolicy": "separate-team-profiles-v1",
+        "profileBinding": {
+          "version": 1,
+          "storeId": "822fa9002008fa82a5868a7374153a90",
+          "participants": [
+            [
+              {
+                "id": "1e28d7764f1bdc75a8ca562faf14436f",
+                "name": "Молнии",
+                "color": "coral"
+              },
+              {
+                "id": "56ad52e21d329df62cd57ed32ce88b41",
+                "name": "Кометы",
+                "color": "cyan"
+              }
+            ],
+            [
+              {
+                "id": "d7ea60593f3d15c522038462946f64a5",
+                "name": "Третий",
+                "color": "violet"
+              },
+              {
+                "id": "e231527507bc52f12f3e34337dbb4134",
+                "name": "Четвёртый",
+                "color": "green"
+              }
+            ]
+          ]
+        }
+      },
+      "game": {
+        "matchId": "task032-profile-match-0001",
+        "teamFormat": {
+          "version": 2,
+          "format": "teams-2x2",
+          "id": "task032-profile-match-0001",
+          "teams": [
+            {
+              "name": "Команда 1",
+              "members": [
+                "Молнии",
+                "Кометы"
+              ]
+            },
+            {
+              "name": "Команда 2",
+              "members": [
+                "Третий",
+                "Четвёртый"
+              ]
+            }
+          ],
+          "opening": {
+            "teamIndex": 0,
+            "setterPlayerIndices": [
+              0,
+              0
+            ]
+          },
+          "statsPolicy": "separate-team-profiles-v1",
+          "profileBinding": {
+            "version": 1,
+            "storeId": "822fa9002008fa82a5868a7374153a90",
+            "participants": [
+              [
+                {
+                  "id": "1e28d7764f1bdc75a8ca562faf14436f",
+                  "name": "Молнии",
+                  "color": "coral"
+                },
+                {
+                  "id": "56ad52e21d329df62cd57ed32ce88b41",
+                  "name": "Кометы",
+                  "color": "cyan"
+                }
+              ],
+              [
+                {
+                  "id": "d7ea60593f3d15c522038462946f64a5",
+                  "name": "Третий",
+                  "color": "violet"
+                },
+                {
+                  "id": "e231527507bc52f12f3e34337dbb4134",
+                  "name": "Четвёртый",
+                  "color": "green"
+                }
+              ]
+            ]
+          }
+        },
+        "teamPolicyVersion": 1,
+        "teams": [
+          "Команда 1",
+          "Команда 2"
+        ],
+        "scores": [
+          0,
+          0
+        ],
+        "roundIndex": 0,
+        "startingTeamIndex": 0,
+        "resultReviewVersion": 1,
+        "reviewRevision": 0,
+        "reviewConfirmed": false,
+        "taskDifficultyPolicy": {
+          "version": 1,
+          "choices": {
+            "talk": "general",
+            "mime": "easy",
+            "draw": "easy",
+            "sing": "general",
+            "yesno": "general",
+            "secret": "method",
+            "blitz": "medium-hard",
+            "approx": "general"
+          }
+        },
+        "timerPolicyVersion": 1,
+        "finishPolicyVersion": 1,
+        "taskHistoryVersion": 1,
+        "taskHistory": {
+          "partyId": 1,
+          "seen": []
+        },
+        "rounds": 4,
+        "targetScore": 25,
+        "finishType": "rounds",
+        "riskPolicyVersion": 1,
+        "riskPlannerState": {
+          "eligible": [
+            0,
+            0
+          ],
+          "risks": [
+            0,
+            0
+          ]
+        },
+        "riskRounds": false,
+        "scoringVersion": 2,
+        "rulesVersion": 6,
+        "modeConfigVersion": 2,
+        "awardPolicyVersion": 1,
+        "awardTo": "setter",
+        "modeCompatibilityVersion": 1,
+        "modifierCatalogVersion": 3,
+        "modifierSelectionVersion": 3,
+        "modifierSettings": {
+          "difficulty": "party",
+          "groups": [
+            "letters",
+            "speech",
+            "story",
+            "gestures",
+            "draw",
+            "blitz",
+            "sing",
+            "guesser"
+          ],
+          "doubleEnabled": false,
+          "doubleChance": 20,
+          "opponentChoice": false
+        },
+        "modifierChance": 20,
+        "modifierRecent": [],
+        "plannerVersion": 1,
+        "plannerState": {
+          "cycleIndex": -1,
+          "levels": []
+        },
+        "modePlannerVersion": 1,
+        "modePlannerState": {
+          "balance": {
+            "talk": 0,
+            "mime": 0,
+            "draw": 0,
+            "sing": 0,
+            "yesno": 0,
+            "secret": 0,
+            "blitz": 0,
+            "approx": 0
+          },
+          "recent": []
+        },
+        "duration": 60,
+        "difficulty": "easy",
+        "contentPack": {
+          "selectionPolicyVersion": 2,
+          "pack": {
+            "id": "general",
+            "version": 69
+          },
+          "excluded": [],
+          "edition": {
+            "id": "quip",
+            "version": 9,
+            "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+          },
+          "promptRevisionVersion": 1,
+          "deviceDictionary": {
+            "version": 1,
+            "revision": 0,
+            "cards": [],
+            "digest": "daca02e6f607d58ca4819b018a47d2bf82ba28f6af8bb776ee48673fe696cc62"
+          }
+        },
+        "preset": null,
+        "modes": [
+          "approx"
+        ],
+        "promptTypes": [
+          "word",
+          "phrase",
+          "idiom"
+        ],
+        "dice": true,
+        "complications": false,
+        "blitzCount": 3,
+        "current": null,
+        "modeHistory": [],
+        "used": {},
+        "history": [],
+        "phase": "ready"
+      },
+      "options": {
+        "difficulty": "easy",
+        "duration": 60,
+        "rounds": 4,
+        "targetScore": 25,
+        "finishType": "rounds",
+        "riskRounds": false,
+        "blitzCount": 3,
+        "modes": [
+          "approx"
+        ],
+        "promptTypes": [
+          "word",
+          "phrase",
+          "idiom"
+        ],
+        "modeCompatibilityVersion": 1,
+        "awardTo": "setter",
+        "modeSettings": {
+          "sing": {
+            "songLanguages": [
+              "ru"
+            ]
+          }
+        },
+        "modifierSettings": {
+          "difficulty": "party",
+          "groups": [
+            "letters",
+            "speech",
+            "story",
+            "gestures",
+            "draw",
+            "blitz",
+            "sing",
+            "guesser"
+          ],
+          "doubleEnabled": false,
+          "doubleChance": 20,
+          "opponentChoice": false
+        },
+        "modifierChance": 20,
+        "packPreferences": {},
+        "dice": true,
+        "complications": false,
+        "scoring": "teams-2x2",
+        "contentPack": {
+          "id": "general",
+          "version": 69
+        },
+        "preset": null,
+        "playFormat": "teams-2x2",
+        "teamPolicyVersion": 1
+      },
+      "taskMemory": {
+        "version": 1,
+        "nextPartyId": 2,
+        "parties": [],
+        "seen": []
+      },
+      "archives": [],
+      "profileResults": []
+    },
+    "storage": [
+      [
+        "kvip-player-profiles:v1",
+        "{\"version\":1,\"storeId\":\"822fa9002008fa82a5868a7374153a90\",\"nextSequence\":1,\"settledThrough\":0,\"profiles\":[{\"id\":\"1e28d7764f1bdc75a8ca562faf14436f\",\"name\":\"Молнии\",\"color\":\"coral\",\"createdAt\":1798562092612},{\"id\":\"56ad52e21d329df62cd57ed32ce88b41\",\"name\":\"Кометы\",\"color\":\"cyan\",\"createdAt\":1798562092613},{\"id\":\"d7ea60593f3d15c522038462946f64a5\",\"name\":\"Третий\",\"color\":\"violet\",\"createdAt\":1798562092613},{\"id\":\"e231527507bc52f12f3e34337dbb4134\",\"name\":\"Четвёртый\",\"color\":\"green\",\"createdAt\":1798562092613}],\"totals\":{\"1e28d7764f1bdc75a8ca562faf14436f\":{\"matches\":0,\"wins\":0,\"losses\":0,\"draws\":0,\"points\":0,\"turns\":0,\"tiebreaks\":0,\"tiebreakWins\":0,\"modes\":{}},\"56ad52e21d329df62cd57ed32ce88b41\":{\"matches\":0,\"wins\":0,\"losses\":0,\"draws\":0,\"points\":0,\"turns\":0,\"tiebreaks\":0,\"tiebreakWins\":0,\"modes\":{}},\"d7ea60593f3d15c522038462946f64a5\":{\"matches\":0,\"wins\":0,\"losses\":0,\"draws\":0,\"points\":0,\"turns\":0,\"tiebreaks\":0,\"tiebreakWins\":0,\"modes\":{}},\"e231527507bc52f12f3e34337dbb4134\":{\"matches\":0,\"wins\":0,\"losses\":0,\"draws\":0,\"points\":0,\"turns\":0,\"tiebreaks\":0,\"tiebreakWins\":0,\"modes\":{}}},\"recent\":[],\"lastPair\":[]}"
+      ]
+    ]
+  }
+}

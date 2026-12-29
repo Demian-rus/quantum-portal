@@ -60,7 +60,7 @@ function games({rejectedIds=[],sourceRoot}={}){
    assert.equal(h.eval('game.roundIndex'),i+1);
    if(i===46){const snap=h.eval('JSON.stringify([game.matchId,game.scores,game.roundIndex,game.history,game.taskHistory])');if(team)h.eval('var restored=JSON.parse(JSON.stringify({...record,game,taskMemory}));QuipTeamsEngine.validateRecord(restored);game=restored.game;taskMemory=restored.taskMemory');else h.eval('restoreSession();game.dice=false');assert.equal(h.eval('JSON.stringify([game.matchId,game.scores,game.roundIndex,game.history,game.taskHistory])'),snap);}
   }
-  h.eval("handleAction('confirm-results')");assert.equal(h.eval('game.phase'),'results');assert.equal(Object.keys(modes).length,8);assert.equal(repeatIds,0);assert.equal(repeatTexts,0);
+  h.eval("handleAction('confirm-results')");assert.equal(h.eval('game.phase'),'results');const expected=['talk','mime','draw','sing','yesno','secret','blitz','approx'].filter(id=>!(team&&h.eval('game.teamModePolicyVersion===1')&&id==='approx'));assert.deepEqual(Object.keys(modes).sort(),expected.sort());assert.equal(repeatIds,0);assert.equal(repeatTexts,0);
   out.push({format:team?'2x2':'1x1',edition:h.eval('game.contentPack.edition.version'),turns:100,draws,replacementDraws,ordinaryDrawsChecked:edition===6?shortDraws:0,uniqueIDs:ids.size,repeatIds,repeatTexts,modes,round47Restored:true});
  }return out;
 }

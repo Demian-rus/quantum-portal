@@ -13,7 +13,7 @@
  panel.innerHTML='<p class="qt-intro">4 игрока · 3 партии · Каждый сыграет с каждым в паре.</p><div id="qt-roster"></div><p class="qt-places-note"><svg class="qn-icon" aria-hidden="true"><use href="./assets/neon/icons.svg?v=1#ui-info"></use></svg>Выше тот, у кого больше побед. При равенстве решает разница очков.</p><p id="qt-roster-error" role="status" hidden></p>';
  playerPage.append(panel);
  const length=document.createElement('fieldset');length.id='tournament-length';length.hidden=true;
- length.innerHTML='<legend>Длина турнира</legend><div class="qt-length-choices" role="group" aria-label="Ходов в каждой из трёх партий">'+[[8,'Короткий'],[12,'Обычный'],[20,'Длинный']].map(([n,name])=>'<button type="button" data-tournament-rounds="'+n+'" aria-pressed="false">'+name+'<small>'+ruTurns(n)+'</small></button>').join('')+'</div><p id="qt-length-total"></p><small>Без учёта тай-брейков. Правила общие для всех трёх партий.</small><p id="qt-pool-notice" hidden></p>';
+ length.innerHTML='<legend>Длина турнира</legend><div class="qt-length-choices" role="group" aria-label="Ходов в каждой из трёх партий">'+[[8,'Короткий'],[12,'Обычный'],[20,'Длинный']].map(([n,name])=>'<button type="button" data-tournament-rounds="'+n+'" aria-pressed="false">'+name+'<small>'+ruTurns(n)+'</small></button>').join('')+'</div><p id="qt-length-total"></p><small>Без учёта дополнительных ходов. Правила общие для всех трёх партий.</small><p id="qt-pool-notice" hidden></p>';
  $('wizard-finish').after(length);
  const startButton=$('start-game'),normalStart=startButton.textContent,slot=i=>profileStore?.profiles.find(p=>p.id===ids[i])||null;
  function slots(){return ids.map((_,i)=>slot(i));}
@@ -36,14 +36,14 @@
   $('qt-length-total').textContent=goal();
   const poolNote=$('qt-pool-notice'),limited=baseContentPackSelection(options.contentPack)?.id!=='general'||!!validateGeneralCategorySelection(options.contentPack)?.excluded.length;
   poolNote.hidden=!limited;if(limited)poolNote.textContent='В узкой подборке задания выбранного режима и сложности могут закончиться. Тогда возможны повторы.';
-  const next=$('wizard-next');next.disabled=step===2&&!full;
+  const next=$('wizard-next');next.disabled=step===2&&!full||step===3&&!options.modes.length;
   const caption=$('wizard-footer-caption');caption.textContent=step===2?(full?'Общие правила для трёх партий':'Выберите четырёх разных игроков'):goal();
   const rs=Array.from($('wizard-summary').children);for(const row of rs){
    const key=row.dataset.qnKey||row.querySelector('dt')?.textContent,dd=row.querySelector('dd');
    if(key==='Цель'&&dd)dd.textContent=goal();
    else if(key==='Очки получает'&&dd)dd.textContent='Пара в партии; личные места по итогам трёх встреч.';
   }
-  startButton.textContent='Начать турнир';startButton.disabled=state.starting||!full||!$('setup-mode-notice').hidden||!!setupCategoryProblem(options.contentPack);
+  startButton.textContent='Начать турнир';startButton.disabled=state.starting||!full||!options.modes.length||!$('setup-mode-notice').hidden||!!setupCategoryProblem(options.contentPack);
  }
  function leave(){
   if(!state.active)return;
@@ -55,11 +55,33 @@
  function enter(){
   if(state.active)return;
   if(!controller()||!globalThis.QuipTournamentView){toast('Турнир недоступен. Обновите игру, когда появится сеть.');return;}
-  flushSetupRangeWrite();if(globalThis.QuipTeams?.active)QuipTeams.leaveSetup();
+  flushSetupRangeWrite();
+  // Preserve the actual wizard choices as the source for the tournament,
+  // but preserve the exact duel draft separately for returning to 1x1.
+  const source=copy(options);
+  if(globalThis.QuipTeams?.active)QuipTeams.leaveSetup();
   try{readProfileStore();}catch{}if(state.storeId&&profileStore?.storeId!==state.storeId)ids.fill(null);
-  state.storeId=profileStore?.storeId??null;state.base=options;options=QuipTeamsEngine.optionsFor(copy(options));
+  state.storeId=profileStore?.storeId??null;state.base=options;options=QuipTeamsEngine.optionsFor(source);
   options.finishType='rounds';options.rounds=state.length;state.active=true;
   renderOptions();paint();
+ }
+ // The repeat button may refer to a legacy tournament whose only active
+ // mode was the now unavailable numerical mode. Route to the native wizard
+ // with its participant selection intact instead of inventing new modes.
+ function rematchDraft(profileIds,raw,storeId){
+  if(state.active)leave();
+  setScene('setup');
+  enter();
+  if(!state.active)return false;
+  try{readProfileStore();}catch{}
+  if(!profileStore||profileStoreProblem||profileStore.storeId!==storeId||!Array.isArray(profileIds)||profileIds.length!==4||new Set(profileIds).size!==4||profileIds.some(id=>!profileStore.profiles.some(p=>p.id===id))){
+   toast('Выберите четырёх разных доступных игроков.');return false;
+  }
+  state.storeId=storeId;ids.splice(0,ids.length,...profileIds);
+  state.length=raw.rounds;
+  options=QuipTeamsEngine.optionsFor(copy(raw));options.finishType='rounds';options.rounds=state.length;
+  renderOptions();setScene('advanced');paint();
+  return true;
  }
  function target(t){return state.active&&t?.format==='tournament'&&Number.isInteger(t.slot)&&t.slot>=-1&&t.slot<4;}
  function unavailable(t,id){return !target(t)||ids.some((v,i)=>i!==t.slot&&v===id);}
@@ -92,7 +114,7 @@
    readProfileStore();if(!complete()){paint();toast('Выберите четырёх разных доступных игроков.');return;}
    if(!scene.querySelector('[data-wizard-step="4"][aria-current=step]'))return;
    flushSetupRangeWrite();
-   if(!$('setup-mode-notice').hidden||setupCategoryProblem(options.contentPack)){paint();return;}
+   if(!options.modes.length||!$('setup-mode-notice').hidden||setupCategoryProblem(options.contentPack)){paint();return;}
    const draft=payload();state.starting=true;paint();
    // Keep the draft and its controls until the controller succeeds. setScene
    // then leaves this setup exactly once, restoring the ordinary options.
@@ -145,6 +167,6 @@
  window.addEventListener('popstate',e=>{if(modal.hidden)return;e.stopImmediatePropagation();closeModal();backGuardArmed=false;armBrowserBackGuard();},true);
  function refreshHome(){if(activeScene==='home')updateContinue();}
  window.addEventListener('quip:tournament-updated',refreshHome);document.addEventListener('quip:tournament-updated',refreshHome);
- globalThis.QuipTournamentSetup=Object.freeze({get active(){return state.active;},complete,selected,payload,paint,paintHome,leave,enter,isProfileTarget:target,selectedId:t=>ids[t?.slot]??null,unavailable,select,clear,disambiguate});
+ globalThis.QuipTournamentSetup=Object.freeze({get active(){return state.active;},complete,selected,payload,paint,paintHome,leave,enter,rematchDraft,isProfileTarget:target,selectedId:t=>ids[t?.slot]??null,unavailable,select,clear,disambiguate});
  button.disabled=!controller();paintHome();
 })();

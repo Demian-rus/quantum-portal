@@ -1965,7 +1965,10 @@ test('advanced folds reset on entry while selected settings and custom values st
  const stored=h.storage.get('iskra-party:v1'),before=h.eval('JSON.stringify(options)');
  h.eval('$("mode-settings").open=true;$("content-settings").open=true;openAdvanced()');
  assert.equal(h.elements.get('mode-settings').open,false);assert.equal(h.elements.get('content-settings').open,false);
- assert.equal(h.elements.get('mode-selection-count').textContent,'2 ИЗ 8');
+ // The master now reports actually available modes: with setter as the
+ // recipient Данетки is incompatible, but both selected modes remain valid.
+ assert.equal(h.eval("modeAwardAvailability('yesno',options).available"),false);
+ assert.equal(h.elements.get('mode-selection-count').textContent,'2 ИЗ 7');
  assert.equal(h.elements.get('content-selection-count').textContent,'1 ИЗ 3');
  h.eval('$("mode-settings").open=true;closeAdvanced();openAdvanced()');
  assert.equal(h.elements.get('mode-settings').open,false);assert.equal(h.eval('JSON.stringify(options)'),before);

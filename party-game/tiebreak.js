@@ -23,6 +23,7 @@ function validateTiebreakState(match){
     Math.max(...match.scores)<match.targetScore)throw Error('Invalid saved QUIP tiebreak');
 }
 function nextTiebreakQuestion(attempted=[]){
+ if(globalThis.quipNewTeamPolicy?.(game))return null;
  if(attempted.length>=120)return null;
  const levels=game.difficulty==='mixed'?['medium','easy','hard']:editorialSelection(game.contentPack)?[game.difficulty]:
   [game.difficulty,...['medium','easy','hard'].filter(level=>level!==game.difficulty)];
@@ -38,6 +39,11 @@ function nextTiebreakQuestion(attempted=[]){
 }
 function beginTiebreak(){
  if(!scoreNeedsTiebreak(game))return false;
+ // New command rules never consult the numeric pool, even as a fallback.
+ if(globalThis.quipNewTeamPolicy?.(game)){
+  game.additionalTurnsFrom??=game.roundIndex;
+  return false;
+ }
  const question=nextTiebreakQuestion();
  if(!question)return false; // No numeric cards in the pinned theme: continue paired turns.
  game.tiebreak={version:QUIP_TIEBREAK_VERSION,stage:'question',question,
