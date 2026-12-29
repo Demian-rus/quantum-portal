@@ -1,0 +1,32 @@
+[
+  {
+    "path": "party-game/tests/_contracts/expansion03/source-contract.cjs",
+    "before": "9d183b0eb34e35838f947e100e46713b97bab15b86ca57b9d408fe035498f0dd",
+    "after": "8f05adab91ea2aacec7001837353a79c1586e4cfe589b0ec50703750096c7ee5"
+  },
+  {
+    "path": "party-game/tests/expansion03.test.cjs",
+    "before": "81452389682d547e5c24e89556c3ee7d63136a5ba4b3dd56b6976650c7a16b73",
+    "after": "86569f8b65f10d22e005b4cec62e8108d27f9bc487bcb31cf50a4c86f59daeac"
+  },
+  {
+    "path": "party-game/tests/gameplay01-source.test.cjs",
+    "before": "acf0309423865d128063bf1e402ba1fc8b55c35f17c0000ecb71c8f29f1d022f",
+    "after": "6c28fb73b486e82cc8191903d6045847312129a6afec33d3456146346b89adef"
+  },
+  {
+    "path": "party-game/tests/gameplay01-ui.cjs",
+    "before": "5540d97933e4d7af72a43c2df0e7266d4b6b47ff040eaac63de4ca9bf1bf8843",
+    "after": "45d02ee99086570f2d858c79beef2b3227bd10bc59fa50d30614211163f3a324"
+  },
+  {
+    "path": "party-game/tests/mobile-privacy-feedback-browser.cjs",
+    "before": "2b3b0dbe565d2ec13e2fa36939b11759ea3785d548d3ae1b9983354fab4b8171",
+    "after": "eda463fcd5d2c2aff8be4d75111afa7c134b658040b508a4d7dbc298c95d579e"
+  },
+  {
+    "path": "party-game/tests/modifier-cards.test.cjs",
+    "before": "8628983a0a908e734e2c6c3527d9114c0e4ed9be2dbf00165a08ead7c59d68a5",
+    "after": "58acd8d7e22ddd5b544f07cd212cf55e5c93b78eea072c53a71586da587a923f"
+  }
+]

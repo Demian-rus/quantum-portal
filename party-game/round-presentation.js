@@ -263,15 +263,67 @@ function taskCardHasKeyboardFocus(){
 function focusTaskCard(){
   $('play-content').querySelector('.challenge-card[data-action="toggle-word"]')?.focus({preventScroll:true});
 }
+// Display the actual selected card's level, never the round's scoring tier.
+const TASK_LEVEL_LABELS=Object.freeze({easy:'Легко',medium:'Средне',hard:'Сложно'});
+function taskCardDifficulty(match,c){
+  const selection=match?.contentPack;
+  if(!c||!editorialSelection(selection)||typeof c.cardId!=='string'||!c.word)return null;
+  const actual=c.modeId==='secret'?c.methodId:c.modeId;
+  const pos=QuipEditorialSelection.STORED_MODES.indexOf(actual);
+  if(pos<0||actual==='approx')return null;
+  try{
+    validateEditorialReference(selection.edition);
+    const record=editorialRecordForId(match,c.cardId);
+    if(!record)return null;
+    // The historical corrected idiom has a separate reviewed overlay. Its
+    // metadata is in the pinned pool, not necessarily in the original tuple.
+    if(selection.promptRevisionVersion!=null&&Object.hasOwn(QUIP_PROMPT_REVISIONS[selection.promptRevisionVersion]||{},c.cardId)){
+      const choices={...QuipEditorialSelection.DEFAULT_CHOICES,[actual]:'general',secret:'method'};
+      const settings={...match,taskDifficultyPolicy:QuipEditorialSelection.preferences({version:1,choices})};
+      const tiers=QuipEditorialSelection.TIERS.filter(t=>editorialPoolFor(selection,settings,c.modeId,t,c.modeId==='secret'?actual:null).some(r=>r.id===c.cardId&&r.text===c.word));
+      return tiers.length===1?tiers[0]:null;
+    }
+    const code=record[3]?.[pos];
+    return /^[123]$/.test(code??'')?QuipEditorialSelection.TIERS[Number(code)-1]:null;
+  }catch{return null;} // Unpinned, missing or unsupported metadata must not be guessed.
+}
+// View-only compact/large-text safety: reject overlap before paint. Neither
+// observer moves the word, writes a save, nor changes the card's accessible name.
+function installTaskDifficultyLayout(){
+  if(typeof MutationObserver!=='function'||typeof ResizeObserver!=='function')return;
+  const root=$('play-content');if(!root)return;
+  let card=null,label=null,word=null;
+  const fit=()=>{
+    if(!label||!word||!card.isConnected)return;
+    // Both elements are in the same rotated card plane. Compare their
+    // unrotated layout boxes rather than overlapping screen-space AABBs.
+    const shared=label.offsetParent===card&&word.offsetParent===card;
+    const a=label.getBoundingClientRect(),b=word.getBoundingClientRect();
+    const crowded=shared?label.offsetTop+label.offsetHeight+2>word.offsetTop:a.bottom+2>b.top;
+    label.classList.toggle('is-crowded',crowded);
+  };
+  const resize=new ResizeObserver(fit);
+  const connect=()=>{
+    const next=root.querySelector('.challenge-card:has(.challenge-difficulty)');
+    if(next===card)return;
+    resize.disconnect();card=next;
+    label=card?.querySelector('.challenge-difficulty');word=card?.querySelector('.challenge-word');
+    if(label&&word){fit();resize.observe(card);resize.observe(word);resize.observe(label);}
+  };
+  new MutationObserver(connect).observe(root,{childList:true,subtree:true});connect();
+}
+if(typeof MutationObserver==='function')document.addEventListener('DOMContentLoaded',installTaskDifficultyLayout,{once:true});
 function taskMarkup(hidden) {
   hidden=hidden||gpBriefPending(game.current)||taskIsCovered()||document.hidden===true;
   const word=displayPrompt(game.current.word);
   const wordLength=game.current.word.length;
   const lengthStyle=wordLength>45?' challenge-word--very-long':wordLength>23?' challenge-word--long':'';
-  const label=hidden?'Открыть задание':'Задание: '+game.current.word+'. Нажмите, чтобы скрыть';
+  const tier=hidden?null:taskCardDifficulty(game,game.current),difficulty=TASK_LEVEL_LABELS[tier];
+  const label=hidden?'Открыть задание':'Задание: '+game.current.word+(difficulty?'. '+difficulty:'')+'. Нажмите, чтобы скрыть';
   return '<button type="button" class="challenge-card '+(hidden?'is-hidden':'')+'" data-action="toggle-word" aria-pressed="'+!hidden+'" aria-label="'+escapeHTML(label)+'">'+
     '<span class="challenge-word '+(hidden?'challenge-word--hidden':lengthStyle)+'">'+
-    (hidden?'НАЖМИ, ЧТОБЫ ОТКРЫТЬ':word)+'</span></button>';
+    (hidden?'НАЖМИ, ЧТОБЫ ОТКРЫТЬ':word)+'</span>'+
+    (difficulty?'<span class="challenge-difficulty challenge-difficulty--'+tier+'" aria-hidden="true">'+difficulty+'</span>':'')+'</button>';
 }
 
 function approxUnitMarkup(q){

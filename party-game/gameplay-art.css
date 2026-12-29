@@ -130,3 +130,22 @@ body[data-screen="home"]::after{background:none}
    grid-template-rows:58px minmax(0,1fr) calc(var(--decision-size) + var(--decision-label) + var(--decision-bottom) + 5px);
  }
 }
+
+/* Card level, approved variant A. The existing card transform creates the
+   containing block; absolute positioning preserves all original geometry. */
+#scene-game .challenge-difficulty{
+ position:absolute;top:12px;left:50%;transform:translateX(-50%);
+ display:inline-flex;align-items:center;white-space:nowrap;
+ font:700 14px/1.2 "Quip Manrope",system-ui,sans-serif;
+ letter-spacing:0;text-transform:none;text-shadow:none;pointer-events:none;z-index:1;
+}
+#scene-game .challenge-difficulty--easy{color:#A5F3B1}
+#scene-game .challenge-difficulty--medium{color:#FFD77D}
+#scene-game .challenge-difficulty--hard{color:#FF9AA7}
+#scene-game .challenge-difficulty.is-crowded{visibility:hidden}
+@media (max-height:600px){
+ #scene-game .challenge-difficulty{top:7px;font-size:12px}
+}
+@media (max-height:480px) and (orientation:landscape){
+ #scene-game .challenge-difficulty{top:2px;font-size:11px}
+}

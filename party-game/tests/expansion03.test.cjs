@@ -17,9 +17,10 @@ test('CE03 runtime exact historical edition and actual v9 single words: all mode
 });
 test('CE03 byte-exact historical manifest and deliberate mutation rejection',()=>{
  const c=require('./_contracts/expansion03/source-contract.cjs'),{root,base,reviewed,reviewedTests,sha,undo}=c,git=(...a)=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8',maxBuffer:40e6});
+ const next=require('./_contracts/card-difficulty/source-contract.cjs');
  const paths=[...new Set([...git('diff','--name-only',base,'--','party-game').trim().split('\n'),...git('ls-files','--others','--exclude-standard','party-game').trim().split('\n')])].filter(s=>s.startsWith('party-game/')&&!/^party-game\/(?:tests|docs|scripts)\//.test(s)&&/\.(?:js|css|html|json|webmanifest|svg|woff2?|png|webp)$/.test(s)).sort();
- assert.deepEqual(paths,reviewed.map(r=>r.path).sort());
- for(const row of [...reviewed,...reviewedTests]){const data=fs.readFileSync(path.join(root,row.path));assert.equal(sha(data),row.after,row.path);if(row.before){assert.equal(sha(undo(data.toString('utf8'))),row.before,row.path);assert.notEqual(sha(undo(data.toString('utf8')+'/* extra */')),row.before,row.path);}}
+ assert.deepEqual(paths,[...new Set([...reviewed,...next.reviewed].map(r=>r.path))].sort());
+ for(const row of [...reviewed,...reviewedTests]){const original=fs.readFileSync(path.join(root,row.path));const data=Buffer.from(next.undo(original.toString('utf8')));assert.equal(sha(data),row.after,row.path);if(row.before){assert.equal(sha(undo(data.toString('utf8'))),row.before,row.path);assert.notEqual(sha(undo(data.toString('utf8')+'/* extra */')),row.before,row.path);}}
  for(const f of git('ls-tree','-r','--name-only',base,'party-game/content','party-game/assets/neon').trim().split('\n'))assert.equal(sha(fs.readFileSync(path.join(root,f))),sha(cp.execFileSync('git',['show',base+':'+f],{cwd:root,maxBuffer:40e6})),f);
  for(const name of ['gameplay-modifiers.js','gameplay01-words.js','gameplay01-modes.js','modifiers.js','modifiers-v2.js','round-selection.js','round-settlement.js','timer-controller.js','team-engine.js','storage-controller.js','precache-v130.json','manifest.webmanifest','catalog-expansion-v8.js','editorial-release-v8.js','modifier-cards.js','modifier-cards-data.js','modifier-cards-dialog.js','modifier-cards.css'])assert.equal(sha(fs.readFileSync(path.join(root,'party-game',name))),sha(cp.execFileSync('git',['show',base+':party-game/'+name],{cwd:root,maxBuffer:40e6})),name);
 });

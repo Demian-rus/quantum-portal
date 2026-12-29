@@ -47,7 +47,7 @@ async function run(){
   await click('[data-action="gp-brief-done"]');const card=p.locator('.challenge-card');await settled();
   assert.match(await card.textContent(),/ОТКРЫТЬ/);assert(!(await card.getAttribute('aria-label')).includes(word));
   await snap('task-hidden');const pos=await card.boundingBox();
-  await click('[data-action="toggle-word"]');assert.equal((await card.textContent()).toLocaleLowerCase('ru'),word.toLocaleLowerCase('ru'));assert.deepEqual(await card.boundingBox(),pos);
+  await click('[data-action="toggle-word"]');assert.equal((await card.locator('.challenge-word').textContent()).toLocaleLowerCase('ru'),word.toLocaleLowerCase('ru'));assert.deepEqual(await card.boundingBox(),pos);
   await click('button[data-action="start-timer"]');assert.deepEqual(await card.boundingBox(),pos);await snap('timer');
   const base=await p.evaluate(()=>game.current.basePoints);
   await click('[data-action="base-now"]');assert.equal(await p.evaluate(()=>game.history.at(-1).awarded),base);

@@ -28,7 +28,7 @@ async function privacy(page,team){
  await freeze();
  const before=await raw(),deadline=await page.evaluate(()=>game.current.deadline);
  await t.click(page,'.challenge-card');
- check('Intentional reveal failed',((await card.textContent()).replace(/\u00ad/g,''))===word&&await card.getAttribute('aria-pressed')==='true');
+ check('Intentional reveal failed',((await card.locator('.challenge-word').textContent()).replace(/\u00ad/g,''))===word&&await card.getAttribute('aria-pressed')==='true');
  check('Privacy reveal wrote the game',await raw()===before);
  check('Privacy reveal changed the clock',await page.evaluate(()=>game.current.deadline)===deadline);
 }

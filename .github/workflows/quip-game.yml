@@ -13,6 +13,7 @@ on:
       - 'codex/quip-modifier-cards-01'
       - 'codex/quip-content-expansion-03'
       - 'codex/quip-content-expansion-03-1'
+      - 'codex/quip-card-difficulty-01'
     paths:
       - 'party-game/**'
       - 'diagnostics/task034/**'
@@ -44,7 +45,7 @@ jobs:
       - run: node party-game/scripts/expansion02-build.cjs --check
       - run: node party-game/scripts/expansion021-build.cjs --check
       - run: node --test party-game/tests/expansion021.test.cjs party-game/tests/expansion021-data.test.cjs party-game/tests/neon-contract.test.cjs
-      - run: node --test party-game/tests/gameplay01-*.test.cjs party-game/tests/modifier-cards.test.cjs party-game/tests/expansion03.test.cjs party-game/tests/ce031-editorial.test.cjs
+      - run: node --test party-game/tests/gameplay01-*.test.cjs party-game/tests/modifier-cards.test.cjs party-game/tests/expansion03.test.cjs party-game/tests/ce031-editorial.test.cjs party-game/tests/card-difficulty.test.cjs
       - run: node --test party-game/tests/expansion02.test.cjs party-game/tests/content-expansion02-data.test.cjs
       - run: node --test party-game/tests/ge01-infra.test.cjs party-game/tests/ge01-engine.test.cjs party-game/tests/ge01-integration.test.cjs party-game/tests/ge01-core.test.cjs party-game/tests/ge01-history-cache.test.cjs party-game/tests/ge01-special.test.cjs party-game/tests/ge01-persons.test.cjs
       - run: node party-game/tests/ge01-engine-soak.cjs
@@ -114,6 +115,8 @@ jobs:
           node party-game/tests/expansion021-perf.cjs
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
         run: node party-game/tests/modifier-cards-browser.cjs
+      - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
+        run: node party-game/tests/card-difficulty-browser.cjs
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
         run: node party-game/tests/gameplay01-ui.cjs
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}

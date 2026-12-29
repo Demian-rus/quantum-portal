@@ -1,0 +1,27 @@
+[
+  {
+    "path": "party-game/gameplay-art.css",
+    "before": "f9b5e3570c75a0ddaf0167e00382a16fd4958d6019b323aabbf33d6611246f7c",
+    "after": "018747b7248be936e8226fc7b83ea93385ad197a8ae542f3cba0c416b041537c"
+  },
+  {
+    "path": "party-game/index.html",
+    "before": "1247fcac1fa8cffd8e96848e3f1fb8f9f8851e9f391fc21d38843e6ae8873546",
+    "after": "a4c7d1051cd3dde41d7e5a2cb8ac3091934b81e8ff4aaff73b636c32c620f192"
+  },
+  {
+    "path": "party-game/precache-v131.json",
+    "before": "dfaf91de8fb95d1a9622fa2d3e3d7e0e768209e3180175a44562dbcec4bb479a",
+    "after": "2a568ef9b205e7ada0859d5f200d945ddad1e490bd0c16213e0385ec048eb148"
+  },
+  {
+    "path": "party-game/round-presentation.js",
+    "before": "2cb12c11d23c032028704aefd28c326ff8945ed0c59403ce6a968b62b5ab612a",
+    "after": "a7c1c7845271d00b9eb260f3ac7d828db2a449fb2e3ead1e02a52a302358b92e"
+  },
+  {
+    "path": "party-game/sw.js",
+    "before": "661ab187573683ff5babf46f19a1edb9d275f31f4d64cba0b646cca17c86733b",
+    "after": "e35c247b4d4ae658459516fd8f1c411e88f447e79e07dba1e6207919a275c8f6"
+  }
+]

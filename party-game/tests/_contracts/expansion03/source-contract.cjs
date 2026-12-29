@@ -5,5 +5,5 @@ const root=path.resolve(__dirname,'../../../..'),base='c8a8dad6b02e34df7174971cb
 const reviewed=require('./reviewed-sources.json'),reviewedTests=require('./reviewed-tests.json');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const rows=new Map([...reviewed,...reviewedTests].filter(x=>x.before).map(x=>[x.after,x]));
-function undo(s){const row=rows.get(sha(s));if(!row)return s;const previous=cp.execFileSync('git',['show',base+':'+row.path],{cwd:root,encoding:'utf8',maxBuffer:40e6});if(sha(previous)!==row.before)throw Error('Historical source mismatch: '+row.path);return previous;}
+function undo(s){s=require('../card-difficulty/source-contract.cjs').undo(s);const row=rows.get(sha(s));if(!row)return s;const previous=cp.execFileSync('git',['show',base+':'+row.path],{cwd:root,encoding:'utf8',maxBuffer:40e6});if(sha(previous)!==row.before)throw Error('Historical source mismatch: '+row.path);return previous;}
 module.exports={root,base,reviewed,reviewedTests,sha,undo};
