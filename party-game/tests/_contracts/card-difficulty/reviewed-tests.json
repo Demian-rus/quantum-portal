@@ -5,6 +5,11 @@
     "after": "8f05adab91ea2aacec7001837353a79c1586e4cfe589b0ec50703750096c7ee5"
   },
   {
+    "path": "party-game/tests/card-visibility-browser.cjs",
+    "before": "93395fb41178cd3263952ead8b13257453ed230c78e6ba9c6458876039da02f2",
+    "after": "f7e9e52ea52483f437fc99f8d0a3b70d29cd673ce0a6fe1c9da0214e4baad164"
+  },
+  {
     "path": "party-game/tests/expansion03.test.cjs",
     "before": "81452389682d547e5c24e89556c3ee7d63136a5ba4b3dd56b6976650c7a16b73",
     "after": "86569f8b65f10d22e005b4cec62e8108d27f9bc487bcb31cf50a4c86f59daeac"

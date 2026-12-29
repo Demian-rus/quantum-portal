@@ -10,9 +10,13 @@ async function state(page,visible){
  assert.equal(await card(page).count(),1);assert.equal(await card(page).evaluate(el=>el.tagName),'BUTTON');
  assert.equal(await card(page).getAttribute('aria-pressed'),String(visible));
  assert.equal(await page.locator('.round-action[data-action="toggle-word"],.task-open button').count(),0);
- const word=await page.evaluate(()=>game.current.word),text=await card(page).textContent();
- if(visible)assert.equal(text.replace(/\u00ad/g,''),word);
- else{assert.equal(text,'НАЖМИ, ЧТОБЫ ОТКРЫТЬ');assert.ok(!(await card(page).getAttribute('aria-label')).includes(word));}
+ const word=await page.evaluate(()=>game.current.word),text=await card(page).locator('.challenge-word').textContent();
+ if(visible){
+  assert.equal(text.replace(/\u00ad/g,''),word);
+  const expected=await page.evaluate(()=>({easy:'Легко',medium:'Средне',hard:'Сложно'})[taskCardDifficulty(game,game.current)]||null);
+  const labels=card(page).locator('.challenge-difficulty');assert.equal(await labels.count(),expected?1:0);
+  if(expected){assert.equal(await labels.textContent(),expected);assert((await card(page).getAttribute('aria-label')).includes(expected));}
+ }else{assert.equal(await card(page).textContent(),'НАЖМИ, ЧТОБЫ ОТКРЫТЬ');assert.equal(await card(page).locator('.challenge-difficulty').count(),0);assert.equal(await card(page).getAttribute('aria-label'),'Открыть задание');assert.ok(!(await card(page).getAttribute('aria-label')).includes(word));}
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
 }
 (async()=>{
