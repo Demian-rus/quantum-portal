@@ -80,7 +80,8 @@ const QuipExpansion10=(()=>{
     for(const r of idRows.values())if(accept(r,info||p.pack.id==='general'||r.categories.includes(p.pack.id)))base.push(r);
     rows=Object.freeze(base);}keep(cache,key,rows,112);
   }
-  if(singing||info||!snap?.cards.length)return installed(rows);let c=personalCache.get(snap);if(!c)personalCache.set(snap,c=new Map());if(!c.has(key)){const own=old.pool({...p,deviceDictionary:snap},settings,mode,level,method).filter(r=>r.id.startsWith('user-')&&!ownKeys.has(clean(r.text)));keep(c,key,Object.freeze([...rows,...own]),32);}return installed(c.get(key));
+  // RU admissions extend the shipped catalogue; both language-filtered device song pools and ordinary device pools still belong to the pinned snapshot.
+  if(info||!snap?.cards.length)return installed(rows);let c=personalCache.get(snap);if(!c)personalCache.set(snap,c=new Map());if(!c.has(key)){const reserved=singing?new Set(rows.map(r=>clean(r.text))):ownKeys;const own=old.pool({...p,deviceDictionary:snap},settings,mode,level,method).filter(r=>r.id.startsWith('user-')&&!reserved.has(clean(r.text)));keep(c,key,Object.freeze([...rows,...own]),32);}return installed(c.get(key));
  };
  editorialRecordForId=function(match,id){const s=match?.contentPack;if(!pin(s))return old.record(match,id);validateGeneralCategorySelection(s);const i=selectionInfo(s);if(i&&!i.union.has(id))return undefined;return record(id,parent(s));};
  filterSongLanguagePool=function(rows,match,m='sing'){if(!pin(match?.contentPack))return old.songs(rows,match,m);const langs=songLanguagePolicy(match);if(!langs||(m!=='sing'&&match.songLanguagePolicyVersion!==2))return rows;return rows.filter(r=>langs.includes(editorialRecordForId(match,r.id)?.[4]));};

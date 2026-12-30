@@ -6,12 +6,16 @@ on:
       - 'editorial/quip/**'
       - 'party-game/content/**'
       - 'party-game/scripts/content.cjs'
+      - 'party-game/scripts/quality01-validate.cjs'
+      - 'party-game/editorial-release-v10.js'
       - '.github/workflows/quip-editorial.yml'
   pull_request:
     paths:
       - 'editorial/quip/**'
       - 'party-game/content/**'
       - 'party-game/scripts/content.cjs'
+      - 'party-game/scripts/quality01-validate.cjs'
+      - 'party-game/editorial-release-v10.js'
       - '.github/workflows/quip-editorial.yml'
 permissions:
   contents: read

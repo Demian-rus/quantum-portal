@@ -2,6 +2,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process'),{chromium}=require('playwright-core');
 const {historicalRuntimeFiles}=require('./profile-fixtures.cjs'),{URL,idle,click,start,select,begin,answer,raw,seedDuel,config,names}=require('./team-game-browser.cjs');
 const root=path.resolve(__dirname,'../..'),git=args=>execFileSync('git',args,{cwd:root,maxBuffer:15e6});
+// The v134 baseline is immutable; v135 introduces exactly two additional
+// scripts. Check the actual names rather than accepting a matching count.
+const published134='34c3306554dccb751d3cb0880fd3cf386bdd6457',scripts134=historicalRuntimeFiles(git,published134,[]).filter(f=>f.endsWith('.js')).sort();
+assert.equal(scripts134.length,96);const expectedScripts=[...scripts134,'catalog-expansion-v10.js','editorial-release-v10.js'].sort();assert.equal(expectedScripts.length,98);
 async function run(base,label){
 const oldNames=historicalRuntimeFiles(git,base,['index.html','style.css','sw.js']),newNames=[...new Set([...historicalRuntimeFiles(args=>args[0]==='show'&&args[1]==='WORKTREE:party-game/index.html'?fs.readFileSync(path.join(root,'party-game/index.html')):git(args),'WORKTREE',['index.html','style.css','sw.js']),'setup-wizard.js','setup-wizard.css','team-format.js','team-storage.js','team-engine.js','team-controller.js','team-game.css'])];
 const before=new Map(oldNames.map(f=>[f,git(['show',base+':party-game/'+f])])),current=new Map([...newNames,'responsive-layout.css'].map(f=>[f,fs.readFileSync(path.join(root,'party-game',f))]));
@@ -32,7 +36,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
    else{await start(p,{mode:'secret',rounds:8,complications:true},[1,1,0]);await answer(p);await select(p);await begin(p);await click(p,'.timer-ring[role="button"]');}
    const protectedDuel=await p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)})),teamRaw=await raw(p),teamGame=await p.evaluate(()=>JSON.stringify(game)),receiptRaw=await receipt(p);assert.equal(typeof receiptRaw,'string');
    await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-   const cached=await p.evaluate(async()=>{const cache=await caches.open('kvip-pwa-v135-20261230-content-expansion-04');return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>!!await cache.match(s.src)));});assert.equal(cached.length,96);assert.ok(cached.every(Boolean));
+   const cached=await p.evaluate(async()=>{const cache=await caches.open('kvip-pwa-v135-20261230-content-expansion-04');return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>({file:new globalThis.URL(s.src).pathname.split('/').pop(),cached:!!await cache.match(s.src)})));});assert.equal(cached.length,98);assert.deepEqual(cached.map(s=>s.file).sort(),expectedScripts,'exact v134 scripts plus the two v135 additions');assert.ok(cached.every(s=>s.cached));
    await ctx.setOffline(true);await p.reload();await click(p,'#continue-teams');assert.equal(await raw(p),teamRaw);assert.equal(await p.evaluate(()=>JSON.stringify(game)),teamGame);await click(p,'#exit-game');
    // Serve the exact published v89 bytes; its worker and old code know nothing
    // about team sessions. Both slots must survive a real cold offline rollback.
@@ -47,7 +51,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
    }
    // Returning to the new code resumes the same team task, roster and history.
    write(current);await ctx.setOffline(false);await update(p,'kvip-pwa-v135-20261230-content-expansion-04');await ctx.setOffline(true);await p.goto(URL+'?setup=wizard');await click(p,'#continue-teams');assert.equal(await raw(p),teamRaw);assert.equal(await p.evaluate(()=>JSON.stringify(game)),teamGame);
-   assert.deepEqual(await p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)})),protectedDuel);assert.equal(await receipt(p),receiptRaw,'upgrade back preserves the exact transactional receipt');assert.deepEqual(errors,[]);console.log(label,'TASK028 real SW PASS: 54 scripts offline / active team cold restore / exact v89 rollback resumes old duel / team RAW retained / upgrade back resumes exact team');
+   assert.deepEqual(await p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)})),protectedDuel);assert.equal(await receipt(p),receiptRaw,'upgrade back preserves the exact transactional receipt');assert.deepEqual(errors,[]);console.log(label,'TASK028 real SW PASS: 98 scripts offline / active team cold restore / exact v89 rollback resumes old duel / team RAW retained / upgrade back resumes exact team');
   }finally{write(current);await ctx.close();}
  }finally{write(current);await browser.close();}
 }

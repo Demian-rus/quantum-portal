@@ -37,6 +37,11 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
   'party-game/content/ge01/ux-extra-rows.json',
  ])allowed.add(f);
  for(const f of require('./_contracts/quality01/approved-content.cjs'))allowed.add(f);
+ // CE04 is append-only. Authorize the exact eight reviewed source/evidence
+ // files and check their bytes; do not broaden the historical source whitelist.
+ const ce04=require('./_contracts/expansion04/reviewed.json').filter(r=>r.path.startsWith('party-game/content/expansion04/'));
+ assert.equal(ce04.length,8);for(const r of ce04){assert.equal(r.before,null,r.path);assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,r.path))).digest('hex'),r.after,r.path);allowed.add(r.path);}
+
  for(const file of changed)assert.ok(allowed.has(file),'Unapproved content change: '+file);
  // Authorize only the reviewed new v8 source bytes, not arbitrary future edits.
  assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'party-game/content/expansion021/reviewed-source.json'))).digest('hex'),'9a14ad914c2db1dc5d5b71702dfc6516a7ffb6552d5841a326ae356db9e1e076','Exact reviewed CE02.1 source bytes');
@@ -49,10 +54,10 @@ test('original v85 runtime untouched; content-only additions are explicitly vers
   const file='party-game/'+name;assert.equal((name==='round-selection.js'?withoutRiskDispatch(fs.readFileSync(path.join(root,file),'utf8')):normalizeTask032(fs.readFileSync(path.join(root,file),'utf8'))),git(['show',base+':'+file]));
  }
 });
-test('78 scripts match service-worker precache and inherited content URLs',()=>{
+test('98 scripts match service-worker precache and inherited content URLs',()=>{
  const html=fs.readFileSync(path.join(root,'party-game/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'party-game/sw.js'),'utf8');
  const scripts=[...html.matchAll(/<script src="\.\/([^?"/]+\.js)\?v=(\d+)"/g)].map(x=>'./'+x[1]+'?v='+x[2]);
- assert.equal(scripts.length,96);for(const s of scripts)assert.ok(sw.includes("'"+s+"'"),s);
+ assert.equal(scripts.length,98);for(const s of scripts)assert.ok(sw.includes("'"+s+"'"),s);
  assert.match(sw,/const CACHE=\x27kvip-pwa-v135-20261230-content-expansion-04\x27;/);
  for(const x of ['cards.js?v=12','content-packs.js?v=23']){assert.ok(html.includes(x));assert.ok(sw.includes(x));}
 });
