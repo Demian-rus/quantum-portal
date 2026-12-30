@@ -1,0 +1,9 @@
+.quip-achievement-celebration{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:6px 0 16px;border:1px solid #6cbea7;background:linear-gradient(115deg,#183c3c,#262944);border-radius:14px;color:#dcfff5;text-align:left;animation:quip-achievement-glint .55s ease-out}
+.quip-achievement-celebration-copy{min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.quip-achievement-celebration-copy strong{font:700 .95rem/1.35 "Quip Manrope",system-ui,sans-serif}
+.quip-achievement-celebration-copy span{font:400 .77rem/1.4 "Quip Manrope",system-ui,sans-serif;color:#b8d5cf}
+.quip-achievement-celebration button{flex:0 0 auto;min-height:44px;min-width:44px;padding:8px 10px;border:0;border-radius:10px;background:#95e7d3;color:#123234;font:700 .85rem/1.2 "Quip Manrope",system-ui,sans-serif;cursor:pointer}
+.quip-achievement-celebration button:focus-visible{outline:2px solid #d5fff2;outline-offset:3px}
+@keyframes quip-achievement-glint{from{opacity:.65;box-shadow:0 0 14px #9aefde54}to{opacity:1;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.quip-achievement-celebration{animation:none}}
+@media(max-width:360px){.quip-achievement-celebration{flex-wrap:wrap}}

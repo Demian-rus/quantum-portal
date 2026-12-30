@@ -16,6 +16,7 @@ on:
       - 'codex/quip-card-difficulty-01'
       - 'codex/quip-tournament-01-neon'
       - 'codex/quip-tournament-layout-01'
+      - 'codex/quip-player-cards-02-implementation'
     paths:
       - 'party-game/**'
       - 'diagnostics/task034/**'
@@ -50,6 +51,7 @@ jobs:
       - run: node party-game/scripts/expansion021-build.cjs --check
       - run: node --test party-game/tests/expansion021.test.cjs party-game/tests/expansion021-data.test.cjs party-game/tests/neon-contract.test.cjs
       - run: node --test party-game/tests/tournament-*.test.cjs party-game/tests/team-modes-*.test.cjs
+      - run: node --test party-game/tests/achievement-engine.test.cjs party-game/tests/profile-achievements-store.test.cjs party-game/tests/team-achievement-facts.test.cjs party-game/tests/tournament-achievement-history.test.cjs party-game/tests/achievement-celebration.test.cjs
       - run: node --test party-game/tests/gameplay01-*.test.cjs party-game/tests/modifier-cards.test.cjs party-game/tests/expansion03.test.cjs party-game/tests/ce031-editorial.test.cjs party-game/tests/card-difficulty.test.cjs
       - run: node --test party-game/tests/expansion02.test.cjs party-game/tests/content-expansion02-data.test.cjs
       - run: node --test party-game/tests/ge01-infra.test.cjs party-game/tests/ge01-engine.test.cjs party-game/tests/ge01-integration.test.cjs party-game/tests/ge01-core.test.cjs party-game/tests/ge01-history-cache.test.cjs party-game/tests/ge01-special.test.cjs party-game/tests/ge01-persons.test.cjs
@@ -82,7 +84,7 @@ jobs:
       fail-fast: false
       max-parallel: 7
       matrix:
-        suite: [teams, catalog, android, raster, pwa, profiles, layout, ge01, tournament]
+        suite: [teams, catalog, android, raster, pwa, profiles, layout, ge01, tournament, achievements]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,6 +97,9 @@ jobs:
       - if: matrix.suite == 'raster' || matrix.suite == 'tournament'
         run: npx playwright-core install chromium
         timeout-minutes: 4
+      - if: matrix.suite == 'achievements'
+        run: npx playwright-core install --with-deps chromium webkit
+        timeout-minutes: 8
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/quip-http.log 2>&1 &
       - if: ${{ !cancelled() && matrix.suite == 'pwa' }}
@@ -112,6 +117,7 @@ jobs:
           node party-game/tests/gameplay01-pwa-browser.cjs --from-v130
           node party-game/tests/gameplay01-pwa-browser.cjs --from-v131
           node party-game/tests/gameplay01-pwa-browser.cjs --from-v132
+          node party-game/tests/gameplay01-pwa-browser.cjs --from-v133
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
         run: |
           git archive 8d583808dc5601b326a13478006db14ef52ab4a8 party-game | tar -x -C /tmp
@@ -137,6 +143,12 @@ jobs:
         run: node party-game/tests/ge01-long-browser.cjs
         timeout-minutes: 20
         env: {GE01_INPUT: pointer}
+      - if: ${{ !cancelled() && matrix.suite == 'achievements' }}
+        name: Confirmed achievements, isolated v133 upgrade and profile UI
+        run: |
+          export CHROME_BIN="$(node -e "process.stdout.write(require('playwright-core').chromium.executablePath())")"
+          QA_EVIDENCE=artifacts/quip-achievements node party-game/tests/achievement-acceptance-browser.cjs
+        timeout-minutes: 12
       - if: ${{ !cancelled() && matrix.suite == 'tournament' }}
         name: Tournament durable storage, three real matches and v131 update
         run: |
@@ -288,6 +300,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - run: npm install --no-save playwright-core@1.55.0 pngjs@7.0.0
+      - if: matrix.suite == 'achievements'
+        run: npx playwright-core install --with-deps chromium webkit
+        timeout-minutes: 8
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/quip-task031-http.log 2>&1 &
       - run: node party-game/tests/task031-browser.cjs
@@ -313,6 +328,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - run: npm install --no-save playwright-core@1.55.0
+      - if: matrix.suite == 'achievements'
+        run: npx playwright-core install --with-deps chromium webkit
+        timeout-minutes: 8
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/quip-task032-http.log 2>&1 &
       - run: node party-game/tests/task032-browser.cjs

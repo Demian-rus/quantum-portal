@@ -323,7 +323,8 @@ const QuipTeamsEngine=(function teamEngine(){
    assert(record.version===2&&!results.length&&Array.isArray(record.archives)&&!record.archives.length,'турнир хранит статистику вне обычного журнала');
   }else assert(!record.archives.some(e=>e.game?.tournamentFinishVersion),'турнир в обычном архиве');
   for(const value of [record,...record.archives])if(!value.game.tournamentFinishVersion&&value.teamFormat.version===2&&value.game.phase==='results'){
-   const expected=QuipTeamStatistics.result(value.game),saved=results.find(r=>r.id===value.teamFormat.id);assert(saved&&QuipTeamStatistics.same(saved,expected),'нет единственного подтверждённого результата профилей');
+   const saved=results.find(r=>r.id===value.teamFormat.id);
+   assert(saved&&QuipTeamStatistics.same(saved,QuipTeamStatistics.result(value.game,{achievementFacts:saved.version===3})),'нет единственного подтверждённого результата профилей');
   }
   assert(Array.isArray(record.archives)&&record.archives.length<=100,'неверный архив командных партий');record.archives.forEach(value=>validateEntry(value,parsed));
   assert(new Set([record.teamFormat.id,...record.archives.map(e=>e.teamFormat.id)]).size===record.archives.length+1,'повторная партия в архиве');
@@ -365,13 +366,18 @@ const QuipTeamsEngine=(function teamEngine(){
   if(record.teamFormat.version===2&&record.game.phase==='results'){
    // Full replay validation precedes any statistics projection. Both are then
    // committed as ONE team RAW by the existing journal + IndexedDB receipt.
-   validateEntry(entry(record));return {...record,profileResults:QuipTeamStatistics.merge(results,[QuipTeamStatistics.result(record.game)])};
+   validateEntry(entry(record));
+   const prior=results.find(row=>row.id===record.teamFormat.id);
+   // Exactly one immutable receipt per match. A replay of an old final must
+   // reproduce its original v1/v2 shape rather than backfill speculative facts.
+   const expected=QuipTeamStatistics.result(record.game,{achievementFacts:prior?prior.version===3:true});
+   return {...record,profileResults:QuipTeamStatistics.merge(results,[expected])};
   }
   return record;
  }
  function preservesResults(before,after){
   const prior=before.profileResults||[],next=after.profileResults||[];
-  return !(before.version===2&&after.version!==2)&&prior.every(r=>next.some(n=>QuipTeamStatistics.same(r,n)))&&next.every(r=>prior.some(n=>QuipTeamStatistics.same(r,n))||r.id===after.teamFormat.id&&after.teamFormat.version===2&&after.game.phase==='results'&&QuipTeamStatistics.same(r,QuipTeamStatistics.result(after.game)));
+  return !(before.version===2&&after.version!==2)&&prior.every(r=>next.some(n=>QuipTeamStatistics.same(r,n)))&&next.every(r=>prior.some(n=>QuipTeamStatistics.same(r,n))||r.id===after.teamFormat.id&&after.teamFormat.version===2&&!after.game.tournamentFinishVersion&&after.game.phase==='results'&&QuipTeamStatistics.same(r,QuipTeamStatistics.result(after.game,{achievementFacts:r.version===3})));
  }
  function validateTransition(before,after){
   validateRecord(before);validateRecord(after);

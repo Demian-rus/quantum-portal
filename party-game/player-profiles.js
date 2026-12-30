@@ -9,7 +9,9 @@ function validProfileModeId(id){
   return typeof id==='string'&&/^[a-z][a-z0-9_-]{0,63}$/.test(id)&&id!=='constructor'&&id!=='prototype';
 }
 const QUIP_RECENT_MATCH_LIMIT=100;
-let profileStore=null,profileStoreProblem=null;
+// v4 keeps the compact final receipts with the same atomic profile aggregate.
+// Legacy stores are never upgraded merely because they were opened.
+let profileStore=null,profileStoreProblem=null,profileStoreRaw=null;
 let selectedProfileIds=[null,null],statisticsProfileId=null;
 function profileUUID(){
   if(!globalThis.crypto?.getRandomValues)throw Error('На устройстве недоступно создание безопасного ID.');
@@ -22,11 +24,79 @@ function emptyProfileTotals(){return {matches:0,wins:0,losses:0,draws:0,points:0
 function freshProfileStore(){return {version:1,storeId:profileUUID(),nextSequence:1,settledThrough:0,profiles:[],totals:{},recent:[],lastPair:[]};}
 function validProfileId(id){return typeof id==='string'&&/^[a-f0-9]{32}$/.test(id);}
 function profileCount(value,signed=false){return Number.isSafeInteger(value)&&(signed||value>=0);}
+const profilePlain=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
+function profileExact(value,keys){return profilePlain(value)&&Object.keys(value).sort().join('|')===keys.slice().sort().join('|');}
+function profileRecentFields(row){return {sequence:row.sequence,completedAt:row.completedAt,profileIds:row.profileIds.slice(),scores:row.scores.slice(),turns:row.turns};}
+function validProfileRecentRow(row,ids,settled,previous=0){
+  return !!row&&profileCount(row.sequence)&&row.sequence>previous&&row.sequence<=settled&&profileCount(row.completedAt)&&
+    Array.isArray(row.profileIds)&&row.profileIds.length===2&&row.profileIds[0]!==row.profileIds[1]&&row.profileIds.every(id=>ids.has(id))&&
+    Array.isArray(row.scores)&&row.scores.length===2&&row.scores.every(score=>profileCount(score))&&profileCount(row.turns);
+}
+function profileFactIdentity(row){return JSON.stringify([row.profileIds,row.scores]);}
+function validateProfileAchievements(data,ids,fail){
+  const a=data.achievements;
+  if(typeof QuipAchievements==='undefined'||!profileExact(a,['version','duels','legacyDuels','preferences','tournaments'])||a.version!==1||
+     !Array.isArray(a.duels)||a.duels.length>data.settledThrough||!Array.isArray(a.legacyDuels)||a.legacyDuels.length>QUIP_RECENT_MATCH_LIMIT||
+     !profilePlain(a.preferences)||!Array.isArray(a.tournaments))fail();
+  const known=new Map(),history=new Map();let previous=0;
+  for(const row of a.legacyDuels){
+    if(!profileExact(row,['sequence','completedAt','profileIds','scores','turns'])||!validProfileRecentRow(row,ids,data.settledThrough,previous))fail();
+    previous=row.sequence;known.set(row.sequence,row);history.set(row.sequence,row);
+  }
+  for(const row of data.recent){
+    const old=known.get(row.sequence);
+    // Both arrays may contain the same pre-v4 row; the snapshots must agree.
+    if(old&&JSON.stringify(profileRecentFields(old))!==JSON.stringify(profileRecentFields(row)))fail();
+    known.set(row.sequence,row);history.set(row.sequence,row);
+  }
+  previous=0;
+  for(const input of a.duels){
+    let row;try{row=QuipAchievements.validateDuelFact(input,ids);}catch{fail();}
+    if(!row||!profileCount(row.sequence)||row.sequence<=previous||row.sequence>data.settledThrough||
+       (a.legacyDuels.at(-1)?.sequence??0)>=row.sequence)fail();
+    previous=row.sequence;
+    const old=known.get(row.sequence);
+    if(old&&(profileFactIdentity(old)!==profileFactIdentity(row)||row.assigned.some(n=>n>old.turns)))fail();
+    history.set(row.sequence,row);
+  }
+  // Facts are independent proof of a subset of completed matches, not a
+  // second aggregate. They cannot contradict lifetime counts or outcomes.
+  const witnessed=new Map();
+  for(const row of history.values())row.profileIds.forEach((id,i)=>{
+    const w=witnessed.get(id)||{matches:0,wins:0,losses:0,draws:0,turns:0,success:0};
+    w.matches++;w[row.scores[i]===row.scores[1-i]?'draws':row.scores[i]>row.scores[1-i]?'wins':'losses']++;
+    if(row.assigned){w.turns+=row.assigned[i];w.success+=row.success[i];}witnessed.set(id,w);
+  });
+  for(const [id,w] of witnessed){
+    const totals=data.totals[id],lifetimeSuccess=Object.values(totals.modes).reduce((sum,m)=>sum+m.success,0);
+    if(Object.keys(w).some(k=>w[k]>(k==='success'?lifetimeSuccess:totals[k])))fail();
+  }
+  const awards=new Set(QuipAchievements.awards.map(row=>row.id));
+  for(const [id,p] of Object.entries(a.preferences))if(!ids.has(id)||!profileExact(p,['pins','title'])||!Array.isArray(p.pins)||p.pins.length>3||
+    new Set(p.pins).size!==p.pins.length||Array.from(p.pins).some(pin=>!awards.has(pin))||(p.title!==null&&!awards.has(p.title)))fail();
+  if(a.tournaments.length){
+    if(typeof QuipTournamentStorage==='undefined'||typeof QuipTournamentStorage.validateCompletedHistory!=='function')fail();
+    try{
+      const rows=QuipTournamentStorage.validateCompletedHistory(a.tournaments);
+      if(rows.some(row=>row.storeId!==data.storeId||row.players.some(p=>!ids.has(p.id))))fail();
+    }catch{fail();}
+  }
+}
+function upgradeProfileAchievements(next){
+  if(next.version<4){
+    next.version=4;next.teamStatistics??={version:1,results:[]};
+    // Only the extant bounded recent history is copied. It contains no false
+    // dates or newly synthesized event fields, and survives later pruning.
+    next.achievements={version:1,duels:[],legacyDuels:next.recent.map(profileRecentFields),preferences:{},tournaments:[]};
+  }
+  return next;
+}
 function validateProfileStore(data){
   const fail=()=>{throw Error('Данные профилей повреждены или имеют неизвестную версию. Исходные данные сохранены.');};
-  if(!data||![1,2,3].includes(data.version)||!validProfileId(data.storeId)||!profileCount(data.nextSequence)||data.nextSequence<1||
+  if(!data||![1,2,3,4].includes(data.version)||!validProfileId(data.storeId)||!profileCount(data.nextSequence)||data.nextSequence<1||
      !profileCount(data.settledThrough)||data.settledThrough>=data.nextSequence||!Array.isArray(data.profiles)||
      !data.totals||typeof data.totals!=='object'||Array.isArray(data.totals)||!Array.isArray(data.recent)||data.recent.length>QUIP_RECENT_MATCH_LIMIT||!Array.isArray(data.lastPair))fail();
+  if(data.version===4&&!profileExact(data,['version','storeId','nextSequence','settledThrough','profiles','totals','recent','lastPair','teamStatistics','achievements']))fail();
   const ids=new Set(),names=new Set();
   for(const p of data.profiles){
     if(!p||!validProfileId(p.id)||ids.has(p.id)||typeof p.name!=='string'||p.name!==normalizeProfileName(p.name)||
@@ -52,16 +122,16 @@ function validateProfileStore(data){
      (data.lastPair.length!==2||data.lastPair[0]===data.lastPair[1]||data.lastPair.some(id=>!ids.has(id))))fail();
   let previous=0;
   for(const row of data.recent){
-    if(!row||!profileCount(row.sequence)||row.sequence<=previous||row.sequence>data.settledThrough||!profileCount(row.completedAt)||
-       !Array.isArray(row.profileIds)||row.profileIds.length!==2||row.profileIds[0]===row.profileIds[1]||row.profileIds.some(id=>!ids.has(id))||
-       !Array.isArray(row.scores)||row.scores.length!==2||row.scores.some(score=>!profileCount(score))||!profileCount(row.turns))fail();
+    if(!validProfileRecentRow(row,ids,data.settledThrough,previous))fail();
     previous=row.sequence;
   }
   if(data.version>=2){
     if(!data.teamStatistics||data.teamStatistics.version!==1||Object.keys(data.teamStatistics).sort().join('|')!=='results|version')fail();
     const results=QuipTeamStatistics.ledger(data.teamStatistics.results);
-    if(results.some(row=>row.storeId!==data.storeId||row.profileIds.some(id=>!ids.has(id))))fail();
+    if(results.some(row=>row.storeId!==data.storeId||row.profileIds.some(id=>!ids.has(id))||(data.version<4&&row.version===3)))fail();
   }else if(Object.hasOwn(data,'teamStatistics'))fail();
+  if(data.version===4)validateProfileAchievements(data,ids,fail);
+  else if(Object.hasOwn(data,'achievements'))fail();
   return data;
 }
 function readProfileStore(){
@@ -69,17 +139,18 @@ function readProfileStore(){
     if(typeof assertProfileBackupWritable==='function')assertProfileBackupWritable();
     const raw=localStorage.getItem(QUIP_PROFILES_KEY);
     const validated=raw===null?null:validateProfileStore(JSON.parse(raw));
-    profileStore=profileStore&&JSON.stringify(profileStore)===raw?profileStore:validated;profileStoreProblem=null;
+    profileStore=profileStore&&JSON.stringify(profileStore)===raw?profileStore:validated;profileStoreRaw=raw;profileStoreProblem=null;
     return profileStore;
-  }catch(error){profileStore=null;profileStoreProblem='Не удалось открыть профили. Данные сохранены; проверьте доступ к памяти и версию приложения.';throw error;}
+  }catch(error){profileStore=null;profileStoreRaw=null;profileStoreProblem='Не удалось открыть профили. Данные сохранены; проверьте доступ к памяти и версию приложения.';throw error;}
 }
-function writeProfileStore(next){
+function writeProfileStore(next,{expectedRaw}={}){
   if(typeof assertProfileBackupWritable==='function')assertProfileBackupWritable();
   validateProfileStore(next);
   const raw=JSON.stringify(next);
+  if(expectedRaw!==undefined&&localStorage.getItem(QUIP_PROFILES_KEY)!==expectedRaw)throw Error('Профили изменились в другой вкладке. Повторите операцию.');
   localStorage.setItem(QUIP_PROFILES_KEY,raw);
   if(localStorage.getItem(QUIP_PROFILES_KEY)!==raw)throw Error('Не удалось подтвердить сохранение.');
-  profileStore=next;profileStoreProblem=null;
+  profileStore=next;profileStoreRaw=raw;profileStoreProblem=null;
 }
 function restoreProfiles(){
   try{readProfileStore();selectedProfileIds=profileStore?.lastPair.length===2?profileStore.lastPair.slice():[null,null];}
@@ -97,7 +168,7 @@ function createPlayerProfile(name,color,{allowSameName=false}={}){
   // Versions 1 and 2 retain their unique-display-name invariant; only
   // explicit namesake creation opts the store into ID-based schema 3.
   if(duplicate&&next.version<3){next.version=3;next.teamStatistics??={version:1,results:[]};}
-  next.profiles.push(profile);next.totals[profile.id]=emptyProfileTotals();writeProfileStore(next);return profile;
+  next.profiles.push(profile);next.totals[profile.id]=emptyProfileTotals();writeProfileStore(next,{expectedRaw:profileStoreRaw});return profile;
 }
 function selectedPlayerProfiles(){
   const profiles=selectedProfileIds.map(id=>profileStore?.profiles.find(p=>p.id===id));
@@ -108,7 +179,7 @@ function reserveProfileMatch(){
   const profiles=selectedPlayerProfiles();
   if(!profiles)throw Error('Выберите два разных профиля.');
   const next=JSON.parse(JSON.stringify(profileStore)),sequence=next.nextSequence++;
-  next.lastPair=profiles.map(p=>p.id);writeProfileStore(next);
+  next.lastPair=profiles.map(p=>p.id);writeProfileStore(next,{expectedRaw:profileStoreRaw});
   return {version:1,storeId:next.storeId,sequence,participants:profiles.map(({id,name,color})=>({id,name,color}))};
 }
 function validateProfileMatch(match){
@@ -194,14 +265,41 @@ function completedProfileSummary(match){
 }
 // One active local match: reserving a later sequence supersedes abandoned older
 // sessions. A lifetime watermark also rejects replays after recent[] is pruned.
-function commitProfileResult(match){
+function commitProfileResult(match,{announce=false}={}){
   if(!match?.profileMatch)return true;
-  const current=readProfileStore(),identity=match.profileMatch;
+  const current=readProfileStore(),expectedRaw=profileStoreRaw,identity=match.profileMatch;
   validateProfileMatch(match);
   if(!current||current.storeId!==identity.storeId||identity.sequence>=current.nextSequence||
      identity.participants.some(p=>!current.profiles.some(saved=>saved.id===p.id)))throw Error('Профили этой партии недоступны.');
-  if(identity.sequence<=current.settledThrough)return true;
+  if(identity.sequence<=current.settledThrough){
+    // The historic watermark still ignores abandoned/pruned matches. A v4
+    // receipt, however, proves the exact final we already counted. A stale
+    // tab cannot acknowledge a different final as if it were the same game.
+    const saved=current.achievements?.duels.find(r=>r.sequence===identity.sequence);
+    if(saved){
+      completedProfileSummary(match);
+      const repeated=QuipAchievements.duelFact(match);
+      if(JSON.stringify(QuipAchievements.validateDuelFact(saved))!==JSON.stringify(repeated))
+        throw Error('Эта партия уже подтверждена с другим результатом. Данные не изменены.');
+    }else if(current.version===4){
+      const historic=current.achievements.legacyDuels.find(r=>r.sequence===identity.sequence)||current.recent.find(r=>r.sequence===identity.sequence);
+      if(historic&&profileFactIdentity(historic)!==JSON.stringify([identity.participants.map(p=>p.id),match.scores]))
+        throw Error('Эта партия уже подтверждена с другим результатом. Данные не изменены.');
+    }
+    return true;
+  }
   const summaries=completedProfileSummary(match),next=JSON.parse(JSON.stringify(current));
+  // The new fact and old totals share one localStorage write and watermark.
+  // Historical script-only validators may not load the achievement module;
+  // the live v134 entry point always does. Never fabricate a missing receipt.
+  if(typeof QuipAchievements!=='undefined'){
+    const receipt=QuipAchievements.duelFact(match);
+    if(receipt){
+      if(receipt.sequence!==identity.sequence||profileFactIdentity(receipt)!==JSON.stringify([identity.participants.map(p=>p.id),match.scores]))
+        throw Error('Факт достижения не совпадает с завершённой партией.');
+      upgradeProfileAchievements(next).achievements.duels.push(receipt);
+    }
+  }
   summaries.forEach((summary,i)=>{
     const total=next.totals[identity.participants[i].id];
     for(const key of ['matches','wins','losses','draws','points','turns'])total[key]+=summary[key];
@@ -221,10 +319,14 @@ function commitProfileResult(match){
   });
   next.settledThrough=identity.sequence;
   next.recent.push({sequence:identity.sequence,completedAt:Date.now(),profileIds:identity.participants.map(p=>p.id),scores:match.scores.slice(),turns:match.roundIndex});
-  next.recent=next.recent.slice(-QUIP_RECENT_MATCH_LIMIT);writeProfileStore(next);return true;
+  next.recent=next.recent.slice(-QUIP_RECENT_MATCH_LIMIT);writeProfileStore(next,{expectedRaw});
+  // Presentation never controls durability; a crash/retry cannot re-announce
+  // the same sequence after its atomic watermark has advanced.
+  if(announce)try{globalThis.QuipAchievementCelebration?.duelCommitted?.(current,next,identity.participants.map(p=>p.id));}catch{}
+  return true;
 }
 let profileResultProblem=null;
-function saveCompletedProfileResult(){
+function saveCompletedProfileResult({announce=false}={}){
   if(!game?.profileMatch||game.phase!=='results')return true;
   try{
     // Preserve a durable retry source before committing the atomic aggregate.
@@ -232,7 +334,7 @@ function saveCompletedProfileResult(){
        JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')?.game?.phase!=='results'){
       if(!persist())throw Error('Не удалось сохранить завершённую партию.');
     }
-    commitProfileResult(game);profileResultProblem=null;return true;
+    commitProfileResult(game,{announce});profileResultProblem=null;return true;
   }catch{profileResultProblem='Результат пока не сохранён в статистику. Освободите память и нажмите «Повторить запись». Результат остаётся на экране для повторной попытки.';return false;}
 }
 
@@ -246,9 +348,85 @@ function profileTeamResults(store=profileStore){
 }
 function exportProfileStoreSnapshot(store){
   validateProfileStore(store);const next=JSON.parse(JSON.stringify(store)),results=profileTeamResults(store);
+  if(results.some(row=>row.version===3))upgradeProfileAchievements(next);
   if(results.length||next.version>=2){next.version=Math.max(next.version,2);next.teamStatistics={version:1,results};}
   validateProfileStore(next);return next;
 }
 function validateTeamProfileImport(store){
   if(typeof QuipTeams!=='undefined')QuipTeams.validateProfileImport(store);
 }
+
+// Completed tournament facts travel in the same profile backup envelope. The
+// native game slots remain authoritative and are never overwritten by import.
+// Other profile registries are not joined, even when display names coincide.
+function profileTournamentHistory(store,live=[]){
+  if(!store)return [];
+  const imported=store.achievements?.tournaments||[];
+  const local=live.filter(row=>row.storeId===store.storeId);
+  if(!imported.length&&!local.length)return [];
+  const history=QuipTournamentStorage.mergeCompletedHistory(imported,local),ids=new Set(store.profiles.map(p=>p.id));
+  if(history.some(row=>row.storeId!==store.storeId||row.players.some(p=>!ids.has(p.id))))
+    throw Error('Архив завершённых турниров содержит неизвестные профили. Данные не изменены.');
+  return history;
+}
+async function readProfileTournamentHistory(store){
+  if(typeof QuipTournamentStorage==='undefined')return profileTournamentHistory(store);
+  // Use the explicitly supplied registry, also during backup's pending-marker
+  // guard where calling readProfileStore() itself is intentionally prohibited.
+  const native=QuipTournamentStorage.create({readProfiles:()=>store});
+  const rows=typeof native.completedHistory==='function'?await native.completedHistory():[];
+  return profileTournamentHistory(store,rows);
+}
+async function validateProfileTournamentImport(store){await readProfileTournamentHistory(store);}
+async function exportProfileAchievementsSnapshot(store){
+  const next=exportProfileStoreSnapshot(store),history=await readProfileTournamentHistory(next);
+  if(history.length){upgradeProfileAchievements(next).achievements.tournaments=history;}
+  validateProfileStore(next);return next;
+}
+function projectProfileAchievements(store,profileId,tournaments){
+  const profile=store?.profiles.find(p=>p.id===profileId);
+  if(!profile)throw Error('Профиль больше не доступен.');
+  // Old ordinary ledger rows genuinely prove wins, roles and mode counters.
+  // Compact event evidence starts with v3; deleted historical game archives
+  // must not revoke a previously shown achievement, so no ephemeral backfill.
+  const data=QuipAchievements.evaluate({store,profileId,teamResults:profileTeamResults(store),teamGames:[],tournaments});
+  const stored=store.achievements?.preferences[profileId]||{pins:[],title:null};
+  const unlocked=id=>!!data.achievements[id]?.unlocked;
+  const preferences={pins:stored.pins.filter(unlocked),title:unlocked(stored.title)?stored.title:null};
+  return {...data,profile:{...profile},storeId:store.storeId,profileId,preferences};
+}
+async function getProfileAchievementData(profileId){
+  if(typeof QuipTeams!=='undefined'&&QuipTeams.whenReady)await QuipTeams.whenReady();
+  const snapshot=readProfileStore();
+  if(!snapshot?.profiles.some(p=>p.id===profileId))throw Error('Профиль больше не доступен.');
+  const expectedRaw=profileStoreRaw,tournaments=await readProfileTournamentHistory(snapshot),latest=readProfileStore();
+  // A concurrent import/new duel cannot mix a former registry with the new
+  // snapshot. The caller can safely retry the read.
+  if(!latest||profileStoreRaw!==expectedRaw)throw Error('Профили обновились. Откройте карточку повторно.');
+  return projectProfileAchievements(latest,profileId,tournaments);
+}
+async function setProfileAchievementPreferences(profileId,pins,title,expectedPreferences){
+  const apply=async()=>{
+    if(typeof QuipTeams!=='undefined'&&QuipTeams.whenReady)await QuipTeams.whenReady();
+    const snapshot=readProfileStore(),expectedRaw=profileStoreRaw;
+    if(!snapshot?.profiles.some(p=>p.id===profileId))throw Error('Профиль больше не доступен.');
+    const tournaments=await readProfileTournamentHistory(snapshot),latest=readProfileStore();
+    if(!latest||profileStoreRaw!==expectedRaw)throw Error('Профили обновились. Повторите изменение витрины.');
+    const projection=projectProfileAchievements(latest,profileId,tournaments),before=projection.preferences;
+    if(expectedPreferences!==undefined&&(!profileExact(expectedPreferences,['pins','title'])||
+       JSON.stringify(expectedPreferences.pins)!==JSON.stringify(before.pins)||expectedPreferences.title!==before.title))
+      throw Error('Витрина уже изменена. Откройте карточку повторно.');
+    const unlocked=id=>Object.hasOwn(projection.achievements,id)&&projection.achievements[id].unlocked===true;
+    if(!Array.isArray(pins)||pins.length>3||new Set(pins).size!==pins.length||Array.from(pins).some(id=>!unlocked(id))||(title!==null&&!unlocked(title)))
+      throw Error('Можно выбирать только полученные достижения; на витрине не больше трёх значков.');
+    const preferences={pins:pins.slice(),title};
+    if(JSON.stringify(preferences)===JSON.stringify(before))return projection;
+    const next=upgradeProfileAchievements(JSON.parse(JSON.stringify(latest)));
+    next.achievements.preferences[profileId]=preferences;
+    // Nothing is awaited between the final compare and verified write.
+    writeProfileStore(next,{expectedRaw});
+    return {...projection,preferences};
+  };
+  return typeof QuipTournamentStorage!=='undefined'?QuipTournamentStorage.withProfileLock(apply):apply();
+}
+globalThis.QuipProfileAchievements=Object.freeze({getProfileData:getProfileAchievementData,setPreferences:setProfileAchievementPreferences});

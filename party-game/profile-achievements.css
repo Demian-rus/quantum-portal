@@ -1,0 +1,205 @@
+/* Approved PC02 collection variant C and A contour artwork; isolated to statistics. */
+.pa-scope{
+ --pa-bg:#111023;--ink:#f3eefb;--muted:#c0b7d1;--dim:#a49ab9;--lav:#c8b3fb;--mint:#9aefde;--line:#4e435f;--paper:#211c35;--soft:#29213f;--blue:#8dcdf5;--focus:#bcffeb;--accent:#8be3cf;
+ color-scheme:dark;font-family:"Quip Manrope",system-ui,sans-serif;color:var(--ink);font-size:1rem;line-height:1.45;overflow-wrap:anywhere
+}
+.pa-scope *,.pa-scope *::before,.pa-scope *::after{box-sizing:border-box;min-width:0}
+.pa-scope button,.pa-scope select{font:inherit;color:inherit;min-height:44px;min-width:44px;cursor:pointer;touch-action:manipulation}
+.pa-scope button{border:0;background:none;padding:8px 11px;text-align:left;overflow-wrap:anywhere;white-space:normal;box-shadow:none;text-transform:none;letter-spacing:normal}
+.pa-scope button:disabled{opacity:.55;cursor:default}
+.pa-scope button:focus-visible,.pa-scope select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pa-scope h1,.pa-scope h2,.pa-scope h3,.pa-scope p{margin:0;text-transform:none;letter-spacing:normal;text-shadow:none}
+.pa-scope h1,.pa-scope h2,.pa-scope h3,.pa-scope strong{font-weight:700}
+.pa-scope button svg{pointer-events:none}
+.pa-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;padding:0;margin:-1px;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pa-scope .kicker{text-transform:uppercase;letter-spacing:.11em;font-size:.68rem;font-weight:700;color:var(--mint)}
+.pa-scope .muted{color:var(--muted);font-size:.82rem}
+.pa-scope .dim{color:var(--dim);font-size:.73rem}
+.pa-scope .caption{font-size:.71rem;color:var(--dim);letter-spacing:.04em}
+.pa-scope .hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:13px 0 16px}
+.pa-scope .hero-a{min-height:112px;padding:13px 16px 15px;isolation:isolate;background:linear-gradient(112deg,#302948d8,#29223d90 58%,#17142730);border-left:2px solid var(--accent)}
+.pa-scope .hero-a:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 96% 0%,var(--accent) 0%,transparent 62%);opacity:.11}
+.pa-scope .identity{flex:1;min-width:0}
+.pa-scope .identity h2{font-size:clamp(2rem,8vw,2.55rem);line-height:1.1;letter-spacing:-.05em;overflow-wrap:anywhere;color:var(--ink)}
+.pa-scope .identity h2.long{font-size:1.45rem;letter-spacing:-.04em}
+.pa-scope .identity .profile-number{display:inline-block;font-size:.73rem;color:var(--dim);letter-spacing:.04em;font-weight:400}
+.pa-scope .identity .profile-label{display:block;color:var(--accent);font-size:.71rem;text-transform:uppercase;font-weight:700;letter-spacing:.12em;margin-bottom:5px}
+.pa-scope .title-btn{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:4px 0;color:var(--lav);font-size:.8rem;max-width:100%}
+.pa-scope .title-btn svg{width:14px;height:14px;flex-shrink:0}
+.pa-scope .profile-dot{display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent)}
+.pa-scope .hero-number{font-variant-numeric:tabular-nums;font-size:1.13rem;font-weight:700;color:#e0d1fc;text-align:right}
+.pa-scope .hero-number small{display:block;font-size:.67rem;font-weight:400;color:var(--dim)}
+.pa-scope .record-count{align-self:flex-end;margin-left:auto}
+.pa-scope .formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0;border-bottom:1px solid var(--line);gap:3px}
+.pa-scope .formats button{text-align:center;line-height:1.2;font-size:.79rem;color:var(--muted);padding:9px 5px 11px;border-bottom:2px solid transparent}
+.pa-scope .formats button[aria-selected=true]{color:var(--mint);border-bottom-color:var(--mint);font-weight:700}
+.pa-scope .stats{padding:9px 0 0}
+.pa-scope .stat-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:6px 0}
+.pa-scope .stat-values.tourney{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pa-scope .stat-value{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px;padding:7px 5px 7px 0}
+.pa-scope .stat-value+.stat-value{border-left:1px solid #40364f;padding-left:9px}
+.pa-scope .stat-value strong{font-size:1.86rem;line-height:1.2;letter-spacing:-.06em;color:var(--ink);font-variant-numeric:tabular-nums}
+.pa-scope .stat-value span{font-size:.72rem;line-height:1.3;color:var(--muted)}
+.pa-scope .stat-value:last-child strong{color:var(--mint)}
+.pa-scope .strong-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0 9px;width:100%;border-bottom:1px solid var(--line)}
+.pa-scope .strong-row span{font-size:.74rem;color:var(--muted)}
+.pa-scope .strong-row strong{font-size:.81rem;text-align:right;color:var(--lav);font-weight:700}
+.pa-scope section.block{margin-top:17px}
+.pa-scope .section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.pa-scope .section-head h2{font-size:1.07rem;letter-spacing:-.03em}
+.pa-scope .section-head button,.pa-scope .inline-link{color:var(--lav);font-size:.78rem;padding:4px 0;text-align:right}
+.pa-scope .section-head.small h2{font-size:.92rem}
+.pa-scope .badge-group{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr));padding:1px 0 9px}
+.pa-scope .badge{--badge:#b9efe1;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:2px;padding:3px 2px 6px;text-align:center;max-width:100%;border-radius:12px}
+.pa-scope .badge:hover,.pa-scope .badge:focus-visible{background:#ffffff09}
+.pa-scope .badge svg{display:block;max-width:100%;height:auto;width:72px;aspect-ratio:1/1;filter:drop-shadow(0 3px 6px #0005)}
+.pa-scope .badge .mark{display:flex;width:72px;max-width:100%;height:72px;align-items:center;justify-content:center;position:relative}
+.pa-scope .badge .badge-name{font-size:.72rem;line-height:1.28;font-weight:700;color:var(--ink);min-height:2.55em;display:flex;align-items:center;justify-content:center}
+.pa-scope .badge .unlock-state{font-size:.68rem;color:var(--mint);font-weight:700;line-height:1.2}
+.pa-scope .badge .unlock-state.locked{color:var(--muted);font-weight:400}
+.pa-scope .icon-rank{position:absolute;right:2px;bottom:2px;border-radius:50%;border:1px solid #b5f8e1;background:#193b35;color:var(--mint);font-size:.60rem;width:16px;height:16px;display:grid;place-items:center;line-height:1;box-shadow:0 0 5px #111}
+.pa-scope .pin-mark{position:absolute;right:1px;top:3px;display:grid;place-items:center;width:16px;height:16px;border:1px solid #706185;border-radius:50%;color:#e2c7ff;background:#2c2442;line-height:1}
+.pa-scope .pin-mark svg{width:10px!important;height:10px!important;filter:none}
+.pa-scope .locked-icon svg:not(.pin-glyph){opacity:.58;filter:grayscale(.52) saturate(.62) brightness(.92)}
+.pa-scope .r-common{--rarity:#a1e9d8}
+.pa-scope .r-rare{--rarity:#8dcef7}
+.pa-scope .r-epic{--rarity:#c6a9fb}
+.pa-scope .r-legendary{--rarity:#fbd183}
+.pa-scope .goal-card{display:flex;align-items:center;gap:10px;padding:10px 0;width:100%;border-top:1px solid var(--line)}
+.pa-scope .goal-card .mark{display:flex;flex:0 0 60px;align-items:center;justify-content:center;height:60px;width:60px;position:relative}
+.pa-scope .goal-card svg{width:58px;height:58px}
+.pa-scope .goal-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pa-scope .goal-top{display:flex;justify-content:space-between;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
+.pa-scope .goal-top strong{font-size:.85rem;color:var(--ink)}
+.pa-scope .goal-note{font-size:.7rem;line-height:1.35;color:var(--muted)}
+.pa-scope .progress{height:5px;border-radius:999px;background:#423650;width:100%;overflow:hidden}
+.pa-scope .progress>span{display:block;height:100%;background:var(--rarity,var(--mint));border-radius:999px}
+.pa-scope .main-btn{width:100%;min-height:52px;padding:12px 14px;background:linear-gradient(112deg,#97e9d5,#a9c7ff);border-radius:13px;color:#0c2930;text-align:center;font-size:.87rem;font-weight:700;border:0;margin-top:8px}
+.pa-scope .main-btn[disabled]{opacity:.5}
+.pa-scope .secondary-btn{width:100%;min-height:46px;padding:9px 12px;border:1px solid #5b4b73;border-radius:11px;color:#decbff;background:#ffffff06;text-align:center;font-size:.83rem}
+.pa-scope .text-btn{color:var(--lav);text-align:center;display:block;width:100%;font-size:.78rem}
+.pa-scope .empty-state{color:var(--muted);font-size:.84rem;padding:12px 0}
+.pa-scope .collection-hero{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+.pa-scope .collection-hero .identity h2{font-size:1.84rem}
+.pa-scope .collection-hero .identity .title-btn{padding-top:2px}
+.pa-scope .collection-hero .hero-number{margin-top:8px}
+.pa-scope .collection-shortcuts{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 0}
+.pa-scope .collection-shortcuts button{color:var(--lav);font-size:.8rem;padding-inline:0;text-align:left}
+.pa-scope .collection-shortcuts button:last-child{text-align:right}
+.pa-scope .collection-hero .collection-note{font-size:.73rem;color:var(--muted)}
+.pa-scope .collection-faves{padding-bottom:3px}
+.pa-scope .collection-faves .badge-group{margin-bottom:0}
+.pa-scope .collection-faves .badge .mark{width:60px;height:60px}
+.pa-scope .collection-faves .badge svg{width:60px;height:60px}
+.pa-scope .collection-faves .badge .badge-name{min-height:0}
+.pa-scope .gallery-header{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:12px}
+.pa-scope .gallery-header h2{font-size:1.53rem;letter-spacing:-.04em}
+.pa-scope .gallery-header .hero-number{font-size:1.15rem;white-space:normal}
+.pa-scope .gallery-filters{display:grid;gap:5px 8px;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:9px;border-bottom:1px solid var(--line)}
+.pa-scope .gallery-filters label{display:flex;flex-direction:column;gap:3px;color:var(--dim);font-size:.67rem}
+.pa-scope .gallery-filters label:first-child{grid-column:1/-1}
+.pa-scope .gallery-filters select{display:block;width:100%;max-width:100%;font-size:.75rem;line-height:1.3;background:#242039;border:1px solid #514364;border-radius:8px;padding:7px;color:var(--ink)}
+.pa-scope .gallery-list{margin-top:7px}
+.pa-scope .group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px}
+.pa-scope .group-head strong{font-size:.87rem;color:var(--ink)}
+.pa-scope .group-head span{font-size:.65rem;color:var(--dim)}
+.pa-scope .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 7px}
+.pa-scope .gallery-grid .badge .mark{height:64px;width:64px}
+.pa-scope .gallery-grid .badge .mark svg{height:64px;width:64px}
+.pa-scope .gallery-grid .badge-name{min-height:2.55em}
+.pa-scope .stats-page{padding-top:10px}
+.pa-scope .stat-summary{display:grid;gap:10px;margin-top:15px;padding:10px 12px;background:#221d35;border-left:2px solid var(--mint)}
+.pa-scope .stat-summary h2{font-size:1rem}
+.pa-scope .stat-summary .record-row{display:flex;gap:6px;justify-content:space-between;color:var(--muted);font-size:.86rem}
+.pa-scope .stat-summary .record-row b{color:var(--ink)}
+.pa-scope .pa-backdrop{position:absolute;inset:0;z-index:10;background:#080713c9;display:grid;place-items:center;padding:12px;overflow:hidden}
+.pa-scope .pa-dialog{width:min(340px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#766189 transparent;position:relative;padding:16px 18px 17px;border-radius:19px;background:radial-gradient(ellipse at 100% 0%,#47335d80,transparent 56%),#241d37;border:1px solid #6f5c8c;box-shadow:0 10px 40px #0008}
+.pa-scope .pa-dialog .close{display:flex;align-items:center;justify-content:center;min-height:44px;width:44px;margin:-7px -9px -5px auto;padding:0;font-size:1.3rem;color:#cbbde1}
+.pa-scope .dialog-title{font-size:1.4rem;line-height:1.2;letter-spacing:-.04em;text-align:center;margin-top:0}
+.pa-scope .pa-dialog .rarity{text-align:center;text-transform:uppercase;font-size:.69rem;color:var(--rarity,var(--lav));letter-spacing:.12em;font-weight:700;margin-top:6px}
+.pa-scope .pa-dialog .detail-icon{height:136px;width:136px;margin:7px auto;display:grid;place-items:center;position:relative}
+.pa-scope .pa-dialog .detail-icon svg{width:136px;height:136px;max-width:100%;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--rarity) 32%,transparent))}
+.pa-scope .pa-dialog .condition{font-size:.94rem;text-align:center;line-height:1.45;margin:4px 0 12px}
+.pa-scope .detail-progress{padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:9px 0}
+.pa-scope .detail-progress .row{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:.74rem;margin-bottom:5px}
+.pa-scope .detail-progress .row b{font-size:.88rem;color:var(--rarity,var(--mint))}
+.pa-scope .detail-copy{color:var(--ink);font-size:.8rem;text-align:center;margin:8px 0;line-height:1.48}
+.pa-scope .detail-copy strong{color:var(--mint)}
+.pa-scope .source-btn{font-size:.74rem;color:var(--dim);width:100%;display:block;text-align:center}
+.pa-scope .source-info{font-size:.77rem;color:var(--muted);padding:9px;border-top:1px solid var(--line)}
+.pa-scope .replacement-list{display:grid;gap:6px;margin:8px 0}
+.pa-scope .replacement-list .replace-option,.pa-scope .player-list button,.pa-scope .title-list button,.pa-scope .pin-edit-list>div{display:flex;align-items:center;gap:9px;padding:8px 2px;border-bottom:1px solid var(--line);width:100%;font-size:.87rem}
+.pa-scope .replacement-list .replace-option .mark,.pa-scope .title-list .mark,.pa-scope .pin-edit-list .mark{width:42px;height:42px;flex:0 0 42px;position:relative}
+.pa-scope .replacement-list .mark svg,.pa-scope .title-list .mark svg,.pa-scope .pin-edit-list .mark svg{width:42px;height:42px}
+.pa-scope .replacement-list .replace-option b,.pa-scope .title-list b,.pa-scope .pin-edit-list b{flex:1;text-align:left;font-size:.82rem}
+.pa-scope .replacement-list .replace-option span{font-size:.7rem;color:var(--muted)}
+.pa-scope .player-list button[aria-current=true],.pa-scope .title-list button[aria-current=true]{color:var(--mint)}
+.pa-scope .player-list button .profile-dot{width:12px;height:12px;flex-shrink:0}
+.pa-scope .player-list button small,.pa-scope .title-list button small{color:var(--dim);font-size:.73rem;margin-left:auto}
+.pa-scope .pin-edit-list .pin-order{display:flex;align-items:center;flex-wrap:wrap;gap:1px}
+.pa-scope .pin-edit-list .pin-order button{min-width:44px;min-height:44px;text-align:center;color:var(--lav);padding:4px}
+.pa-scope .pa-dialog .main-btn,.pa-scope .pa-dialog .secondary-btn{margin:7px 0 0}
+.pa-scope .pa-dialog .detail-illustration{display:grid;place-items:center}
+.pa-scope .pa-dialog .detail-illustration .mark{position:relative;display:grid;place-items:center;width:136px;height:136px}
+.pa-scope .pa-dialog .detail-illustration .mark svg{width:136px;height:136px}
+.pa-scope .detail-heading{margin:0;text-align:center}
+.pa-scope .pa-dialog .condition b{color:var(--ink)}
+.pa-scope .goal-card.event-goal{padding:5px 0;min-height:52px}
+.pa-scope .goal-card.event-goal .mark{width:44px;height:44px;flex-basis:44px}
+.pa-scope .goal-card.event-goal svg{width:44px;height:44px}
+.pa-scope .event-goal .goal-note{display:none}
+/* Fixed native scene, original picker/back buttons, independent inner scrolling. */
+#scene-statistics:has(.pa-header){background:radial-gradient(ellipse at 92% -12%,#33234d 0%,transparent 42%),#111023;display:flex;flex-direction:column;inset:0;overflow:hidden}
+#scene-statistics[hidden]{display:none!important}
+#scene-statistics .pa-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;padding:max(6px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));border-bottom:1px solid #3c3250;flex:0 0 auto;min-height:64px;width:100%;font-family:"Quip Manrope",system-ui,sans-serif}
+#scene-statistics .pa-header .scene-back,#scene-statistics .pa-header .profile-selector{position:static;display:inline-flex;inset:auto;transform:none;width:auto;height:auto;min-width:44px;min-height:44px;align-items:center;justify-content:flex-start;gap:5px;margin:0;padding:4px 0;border:0;background:none;box-shadow:none;color:#c8b3fb;line-height:1.2;font-family:inherit;font-weight:400;font-size:.81rem;white-space:normal}
+#scene-statistics .pa-header .scene-back span{font:inherit;letter-spacing:normal}
+#scene-statistics .pa-header .profile-selector[hidden]{display:none!important}
+#scene-statistics .pa-header .preferences-title{font:400 .72rem/1.35 "Quip Manrope",system-ui,sans-serif;letter-spacing:.105em;text-align:right;color:#cbbce8;text-shadow:none;margin:0;flex:1 1 auto;min-width:0}
+#scene-statistics .pa-header .profile-selector{flex:0 1 auto;text-align:right}
+#scene-statistics:has(.pa-header) .settings-scroller{position:relative;inset:auto;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;width:100%;padding:0 0 max(12px,env(safe-area-inset-bottom))}
+#scene-statistics:has(.pa-header) .statistics-panel{width:min(100%,560px);margin:0 auto;padding:10px 20px 24px}
+#scene-statistics .pa-scope .identity h2{color:var(--ink);font-size:1.84rem;line-height:1.1;letter-spacing:-.05em;overflow-wrap:anywhere}
+#scene-statistics .pa-scope .identity h2.long{font-size:1.45rem}
+.pa-scope .formats button[aria-pressed=true]{color:var(--mint);border-bottom-color:var(--mint);font-weight:700}
+#statistics-details[data-pa-format=duel] #statistics-teams{display:none!important}
+#statistics-details[data-pa-format=team]>:not(#statistics-teams){display:none!important}
+#statistics-details[data-pa-format=team] #statistics-teams{margin-top:16px;padding-top:12px}
+#statistics-details[hidden],#profile-achievements-content[hidden],#statistics-notice[hidden]{display:none!important}
+.pa-backdrop{position:fixed;inset:0;z-index:25;background:#080713c9;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden}
+.pa-backdrop[hidden]{display:none!important}
+.pa-scope .pa-dialog{width:min(340px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#766189 transparent;position:relative;padding:16px 18px 17px;border-radius:19px;background:radial-gradient(ellipse at 100% 0%,#47335d80,transparent 56%),#241d37;border:1px solid #6f5c8c;box-shadow:0 10px 40px #0008}
+.pa-scope .pa-dialog .close{display:flex;align-items:center;justify-content:center;min-height:44px;width:44px;margin:-7px -9px -5px auto;padding:0;font-size:1.3rem;color:#cbbde1}
+.pa-scope .pa-dialog .detail-illustration{display:grid;place-items:center}
+.pa-scope .pa-dialog .detail-illustration .mark{position:relative;display:grid;place-items:center;width:136px;height:136px}
+.pa-scope .pa-dialog .detail-illustration .mark svg{width:136px;height:136px}
+.pa-scope .pa-dialog .icon-rank,.pa-scope .pa-dialog .pin-mark{position:absolute}
+.pa-error{color:#ffc7c6;font-size:.85rem}
+@media(max-width:600px){#scene-statistics:has(.pa-header) .statistics-panel{padding-inline:15px}.pa-scope .gallery-grid{gap:4px 5px}.pa-scope .gallery-grid .badge-name{font-size:.7rem}}
+@media(max-height:500px){.pa-scope .pa-dialog{padding:10px 12px}.pa-scope .pa-dialog .detail-illustration .mark,.pa-scope .pa-dialog .detail-illustration .mark svg{width:116px;height:116px}}
+@media(prefers-reduced-motion:reduce){.pa-scope *,.pa-scope *::before,.pa-scope *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Historical detailed statistics remain available as quiet, flat facts, not a
+   second dashboard. Existing DOM IDs and full metric text remain intact. */
+#scene-statistics #statistics-details{margin-top:24px;padding-top:14px;border-top:1px solid #443751;color:#ebdef8}
+#scene-statistics #statistics-details h2,#scene-statistics #statistics-details h3{margin:0 0 8px;padding:0;color:#ebdef8;text-shadow:none;letter-spacing:0;font:700 .95rem/1.35 "Quip Manrope",system-ui,sans-serif}
+#scene-statistics #statistics-details .profile-muted{margin:8px 0;color:#bcafcc;font-size:.81rem;line-height:1.55;text-align:left}
+#scene-statistics #statistics-details .statistics-metrics{display:flex;flex-direction:column;gap:0;margin:0 0 20px}
+#scene-statistics #statistics-details .stat-metric{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;padding:9px 0;background:none;border:0;border-bottom:1px solid #443751;border-radius:0;box-shadow:none}
+#scene-statistics #statistics-details .stat-metric span{font-size:.82rem;color:#c5b7d3;text-align:left;overflow-wrap:anywhere}
+#scene-statistics #statistics-details .stat-metric b{font-size:.94rem;color:#9cf4e4;font-weight:700;word-break:normal;overflow-wrap:anywhere;text-align:right}
+#scene-statistics #statistics-metrics .stat-metric:nth-child(2),#scene-statistics #statistics-metrics .stat-metric:nth-child(3),#scene-statistics #statistics-metrics .stat-metric:nth-child(6),#scene-statistics #statistics-teams-metrics .stat-metric:nth-child(1),#scene-statistics #statistics-teams-metrics .stat-metric:nth-child(2){display:none}
+#scene-statistics #statistics-details .stat-mode{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;width:100%;margin:0;padding:9px 0;background:none;border:0;border-bottom:1px solid #443751;border-radius:0;box-shadow:none}
+#scene-statistics #statistics-details .stat-mode strong{font-size:.82rem;color:#ebdef8}
+#scene-statistics #statistics-details .stat-mode span{flex:1 1 50%;font-size:.76rem;color:#bcafcc;overflow-wrap:anywhere;text-align:left}
+#scene-statistics #statistics-details .stat-mode b{font-size:.82rem;color:#9cf4e4}
+#scene-statistics #statistics-details[data-pa-format=team] #statistics-teams{border:0;margin:0;padding:0}
+#scene-statistics .pa-detail-fold{margin-top:24px;border-top:1px solid #443751}
+#scene-statistics .pa-detail-fold[hidden]{display:none!important}
+#scene-statistics .pa-detail-fold summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0;color:#cbbce8;font:700 .88rem/1.35 var(--font-body);cursor:pointer;list-style:none}
+#scene-statistics .pa-detail-fold summary::-webkit-details-marker{display:none}
+#scene-statistics .pa-detail-fold summary::after{content:"▾";flex-shrink:0}
+#scene-statistics .pa-detail-fold[open] summary::after{content:"▴"}
+#scene-statistics .pa-detail-fold summary:focus-visible{outline:2px solid #a7eee5;outline-offset:3px}
+#scene-statistics #statistics-details{margin-top:0;padding-top:0;border-top:0}
+#scene-statistics #statistics-details h2,#scene-statistics #statistics-details h3{font-family:var(--font-body)}
+#scene-statistics #statistics-details .pa-redundant-title{display:none}

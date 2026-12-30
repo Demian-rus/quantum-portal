@@ -9,20 +9,22 @@ const allowedSource=[
  'player-profiles.js','profile-backup-view.js','profile-backup.js','profile-views.js',
  'setup-controls.js','setup-wizard.js','storage-controller.js','sw.js','team-controller.js','team-engine.js',
  'precache-v132.json','precache-v133.json','result-review-view.js','tournament-review.css','tournament-controller.js','tournament-engine.js','tournament-math.js',
- 'tournament-setup.js','tournament-storage.js','tournament-view.js','tournament.css'
+ 'tournament-setup.js','tournament-storage.js','tournament-view.js','tournament.css',
+ 'team-statistics.js','achievement-engine.js','profile-achievements-icons.js','profile-achievements-view.js','profile-achievements.css','achievement-celebration.js','achievement-celebration.css','precache-v134.json'
 ].map(n=>'party-game/'+n);
 const allowedTests=[
  '_contracts/card-difficulty/source-contract.cjs','card-difficulty.test.cjs','expansion021-pwa-browser.cjs',
  'expansion03.test.cjs','gameplay01-pwa-browser.cjs','gameplay01-source.test.cjs','ge01-infra.test.cjs',
  'ge01-pwa-browser.cjs','modifier-cards.test.cjs','neon-contract.test.cjs','profile-backup-browser.cjs',
  'profile-upgrade.cjs','task024.test.cjs','task027-upgrade-browser.cjs','task032.test.cjs',
- 'task038.test.cjs','team-upgrade-browser.cjs','v78-upgrade-browser.cjs','v83-content-guard.test.cjs',
+ 'task038.test.cjs','task032-browser.cjs','team-upgrade-browser.cjs','v78-upgrade-browser.cjs','v83-content-guard.test.cjs',
  'v83-upgrade-browser.cjs','v84-upgrade-browser.cjs','v85-upgrade-browser.cjs','v86-upgrade-browser.cjs',
  'v87-upgrade-browser.cjs','v88-upgrade-browser.cjs','tournament-engine.test.cjs','tournament-math.test.cjs',
  'tournament-storage.test.cjs','tournament-source.test.cjs','silent-save.test.cjs','backup-reports-integration.test.cjs',
  'gameplay01-browser.cjs','ge01-long-browser.cjs','task041-runtime.test.cjs','team-engine.test.cjs','team-game-browser.cjs',
  'team-safety-browser.cjs','team-historical-browser.cjs','team-modes-legacy.json','team-modes-setup-browser.cjs',
- 'team-modes-setup.test.cjs','team-modes.test.cjs','logic.test.cjs','expansion021.test.cjs','ge01-engine-soak.cjs','task031-browser.cjs','compact-history-browser.cjs'
+ 'team-modes-setup.test.cjs','team-modes.test.cjs','logic.test.cjs','expansion021.test.cjs','ge01-engine-soak.cjs','task031-browser.cjs','compact-history-browser.cjs',
+ 'achievement-engine.test.cjs','profile-achievements-store.test.cjs','team-achievement-facts.test.cjs','tournament-achievement-history.test.cjs','achievement-acceptance-browser.cjs','achievement-celebration.test.cjs'
 ].map(n=>'party-game/tests/'+n);
 const contractFiles=['source-contract.cjs','generate-review.cjs','reviewed-sources.json','reviewed-tests.json'].map(n=>'party-game/tests/_contracts/tournament01/'+n);
 const git=args=>cp.execFileSync('git',args,{cwd:root,maxBuffer:40e6});

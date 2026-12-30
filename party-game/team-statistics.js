@@ -13,6 +13,12 @@
  function exact(x,keys){if(!plain(x)||Object.keys(x).sort().join('|')!==keys.slice().sort().join('|'))fail();}
  function canonical(x){if(Array.isArray(x))return x.map(canonical);if(plain(x))return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]));return x;}
  const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+ // The achievement projection depends on authenticated, confirmed match history.
+ // Resolve lazily: old rows (including v1/v2 imported backups) need no new module.
+ function achievements(){
+  const a=typeof module==='object'&&module.exports?require('./achievement-engine.js'):globalThis.QuipAchievements;
+  if(!a||typeof a.teamFact!=='function'||typeof a.validateTeamFact!=='function')fail();return a;
+ }
  function binding(value){
   exact(value,['version','storeId','participants']);
   if(value.version!==1||!id(value.storeId)||!Array.isArray(value.participants)||value.participants.length!==2)fail();
@@ -24,13 +30,23 @@
   if(new Set(ids).size!==4)fail();return copy(value);
  }
  function validateResult(value){
-  const named=value?.version===2;
-  exact(value,['version','id','storeId','profileIds','scores','turns','sharedTurns','tiebreak','roles','modes',...(named?['teamNames']:[])]);
+  const withFacts=value?.version===3,named=withFacts||value?.version===2;
+  exact(value,['version','id','storeId','profileIds','scores','turns','sharedTurns','tiebreak','roles','modes',...(named?['teamNames']:[]),...(withFacts?['achievementFacts']:[])]);
+  if(withFacts){
+   // Fail closed on unknown or malformed receipt fields. Numeric historical
+   // tie-breaks cannot be reclassified as ordinary additional turns.
+   const facts=achievements().validateTeamFact(value.achievementFacts);
+   if(!same(facts,value.achievementFacts))fail();
+   // Extra play is always a completed pair after at least two ordinary
+   // turns. The new team policy excludes shared numeric cards, and a
+   // still-tied score cannot be confirmed after a pair.
+   if(facts.extra&&(value.tiebreak||value.sharedTurns!==0||!count(value.turns)||value.turns<4||value.turns%2!==0||!Array.isArray(value.scores)||value.scores.length!==2||value.scores[0]===value.scores[1]))fail();
+  }
   if(named){
    const format=typeof module==='object'&&module.exports?require('./team-format.js'):globalThis.QuipTeamFormat;
    if(!same(format.titles(value.teamNames),value.teamNames))fail();
   }
-  if(![1,2].includes(value.version)||!matchId(value.id)||!id(value.storeId)||!Array.isArray(value.profileIds)||value.profileIds.length!==4||value.profileIds.some(p=>!id(p))||new Set(value.profileIds).size!==4||!Array.isArray(value.scores)||value.scores.length!==2||!value.scores.every(count)||!count(value.turns)||!count(value.sharedTurns)||value.sharedTurns>value.turns||typeof value.tiebreak!=='boolean'||!Array.isArray(value.roles)||value.roles.length!==4||!Array.isArray(value.modes)||value.modes.length!==4)fail();
+  if(![1,2,3].includes(value.version)||!matchId(value.id)||!id(value.storeId)||!Array.isArray(value.profileIds)||value.profileIds.length!==4||value.profileIds.some(p=>!id(p))||new Set(value.profileIds).size!==4||!Array.isArray(value.scores)||value.scores.length!==2||!value.scores.every(count)||!count(value.turns)||!count(value.sharedTurns)||value.sharedTurns>value.turns||typeof value.tiebreak!=='boolean'||!Array.isArray(value.roles)||value.roles.length!==4||!Array.isArray(value.modes)||value.modes.length!==4)fail();
   value.roles.forEach((role,i)=>{
    exact(role,['setter','guesser','shared']);if(!Object.values(role).every(count)||role.shared!==value.sharedTurns||!plain(value.modes[i]))fail();
    let setters=0,guessers=0,shared=0;
@@ -50,7 +66,7 @@
    const prior=seen.get(row.id);if(prior){if(!same(prior,row))fail();}else{seen.set(row.id,row);out.push(row);}
   }return ledger(out);
  }
- function result(match){
+ function result(match,{achievementFacts=false}={}){
   const b=binding(match.teamFormat?.profileBinding);
   if(match.phase!=='results'||match.reviewConfirmed!==true||!Array.isArray(match.history)||match.history.length!==match.roundIndex)fail();
   const roles=Array.from({length:4},()=>({setter:0,guesser:0,shared:0})),modes=Array.from({length:4},()=>({}));let sharedTurns=0;
@@ -64,7 +80,11 @@
    }
   }
   const teamNames=match.teamFormat.teams.map(t=>t.name);
-  const labelFields=teamNames.some((n,i)=>n!=='Команда '+(i+1))?{version:2,teamNames}:{version:1};
+  // New ordinary commits carry compact event facts. Historical validation
+  // explicitly requests the saved row's version: do not upgrade old receipts.
+  // Tournament legs are never ordinary achievement-ledger contributions.
+  if(achievementFacts&&match.tournamentFinishVersion)fail();
+  const labelFields=achievementFacts?{version:3,teamNames,achievementFacts:achievements().teamFact(match)}:teamNames.some((n,i)=>n!=='Команда '+(i+1))?{version:2,teamNames}:{version:1};
   return validateResult({...labelFields,id:match.matchId,storeId:b.storeId,profileIds:b.participants.flat().map(p=>p.id),scores:match.scores.slice(),turns:match.roundIndex,sharedTurns,tiebreak:match.tiebreak?.stage==='decided',roles,modes});
  }
  function forStore(results,store){const rows=ledger(results).filter(row=>row.storeId===store.storeId);if(rows.some(row=>row.profileIds.some(id=>!store.profiles.some(p=>p.id===id))))fail();return rows;}

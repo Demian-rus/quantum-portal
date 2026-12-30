@@ -206,7 +206,7 @@ function confirmReviewedResults(){
   const memory=next.phase==='results'&&next.taskHistoryVersion===QUIP_TASK_HISTORY_VERSION&&taskMemory?archiveTaskHistory(taskMemory,next.taskHistory):tieMemory;
   commitReviewState(next,memory);
   // Only an explicit confirmation makes the durable result eligible for totals.
-  if(game.phase==='results')saveCompletedProfileResult();
+  if(game.phase==='results')saveCompletedProfileResult({announce:true});
   render();
  }catch(error){toast(error.message);}
 }

@@ -1,5 +1,20 @@
 [
   {
+    "path": "party-game/achievement-celebration.css",
+    "before": null,
+    "after": "2dba1f4b1193adcdadbc6e4e36366979999b845c2eca079d4bfb90f6f1a1d9a1"
+  },
+  {
+    "path": "party-game/achievement-celebration.js",
+    "before": null,
+    "after": "6efd58e5f1f51eb6f9ced69011144fa9b0faa483253ba75eaff9428bdc119d48"
+  },
+  {
+    "path": "party-game/achievement-engine.js",
+    "before": null,
+    "after": "5a14ec1884879a16aa6e69186c845ec60935cc1f947f2eb077321d8792bbdff3"
+  },
+  {
     "path": "party-game/collections-v8-ui.js",
     "before": "552052d6d14db6c59201f6a3cef87ffdf186119ffb4d099add67548827bb3bfb",
     "after": "55c110684f0c93ca70b115d4e90dc298a05ac2263b1e1aba1b8390eb11258feb"
@@ -7,12 +22,12 @@
   {
     "path": "party-game/index.html",
     "before": "a4c7d1051cd3dde41d7e5a2cb8ac3091934b81e8ff4aaff73b636c32c620f192",
-    "after": "cbc5b99829dd352bde3ffeb22c310b0ae81e6fa48a5fc4a6af1359fb49ea3697"
+    "after": "41a1cbd2551a606292ce6a0221cb62b9f8566a59fa3460cf74d1e1a7617f89b1"
   },
   {
     "path": "party-game/menu-navigation.js",
     "before": "b63a3d3e6c69169731735835f9058bac383fe52a4f049f8a9191b9f289fb152a",
-    "after": "89a32e4c4e23f0024eb8515844eebe5974e68d1efdcd289b616f5925b54ecbd9"
+    "after": "ce8a0a0c466b40fb67709f0bb29fbd208a144471792bfcbebade31d2df7e7371"
   },
   {
     "path": "party-game/neon-wizard.css",
@@ -27,7 +42,7 @@
   {
     "path": "party-game/player-profiles.js",
     "before": "55940c75b39baa8ae1862b9b48c3e160fcb5220c199700c10473ed8814076d77",
-    "after": "46b2e54e5681f4b193c626ddfdb466496517181218bf040b3ca599dcebda71a7"
+    "after": "aae155939021db1f4d308e338465b2388fc7bb5ce4c638fad6d1841bc1c8efdf"
   },
   {
     "path": "party-game/precache-v132.json",
@@ -40,24 +55,44 @@
     "after": "4c766149a5544978fc02c768875bca8e09c91e817e9f4e0d9071c9f755210f1e"
   },
   {
+    "path": "party-game/precache-v134.json",
+    "before": null,
+    "after": "29aced6deb7f024003d79f8718bc8e0f68a37e0fb394b5b41f12fc1e71ea88ad"
+  },
+  {
     "path": "party-game/presets.js",
     "before": "86978acfed6a9a3b57b3088bfb81fe59aaa2649675261191fb85a591937711e3",
     "after": "21dd1e828b7eb68ff42c8670d4c373973b84f957673ed7829abc1d91f66ce47c"
   },
   {
+    "path": "party-game/profile-achievements-icons.js",
+    "before": null,
+    "after": "c8b112a2f4771b73e6dca714d1e4a54b6fa69a915c41ab66e554effd529a28da"
+  },
+  {
+    "path": "party-game/profile-achievements-view.js",
+    "before": null,
+    "after": "8b3492ef75d3c62b7e8172ab4018b51b0c62db975551f461bb01c544196d25ce"
+  },
+  {
+    "path": "party-game/profile-achievements.css",
+    "before": null,
+    "after": "07195b0d351fa35a44a3692bc2e66103dd38beba34c8fe23972e93bb2211a880"
+  },
+  {
     "path": "party-game/profile-backup-view.js",
     "before": "25e37978ef07827a50c49573b9ef4973b67f2a6b34185033394ef1a486269970",
-    "after": "034b62a82a58e197ede5e2b5c0f837a9ea92b69f298c285aff28700136fadc43"
+    "after": "61563e36eacffe605192500bd1420d20dd303cfa59493cfdecc84c51ae30b259"
   },
   {
     "path": "party-game/profile-backup.js",
     "before": "5ad7406c441cd00ce5570f7ea4897dd3917afaef43f5caccc21404af3709ba82",
-    "after": "4e714e4ddc0353f15fb60ba1904d5de5a4337908f82c166f087e8a4e3847f5f7"
+    "after": "0c40faa02f5f12195ee1ba58043bb1593ed3a6c6231409d8fe5785930cdf6042"
   },
   {
     "path": "party-game/profile-views.js",
     "before": "0de392e8fcc06c5afa47ad28fc803beca1e359698a746ba81982ff5ec2f63f04",
-    "after": "057b8bac582dfe5d01ab0b4a2ab8868484253e7b210a7fb11a01a15b6293e66c"
+    "after": "bbb8c9cc347103370847bd9c26d41c026894ca6ba7e406b867fc66979df945ff"
   },
   {
     "path": "party-game/result-review-view.js",
@@ -67,7 +102,7 @@
   {
     "path": "party-game/result-review.js",
     "before": "6a523af429d6ffdb5fc06a2f4037c4facfa57e0cc037419a96d9159434c3439b",
-    "after": "097891ff97336fe2154779d396ebb01632e1ae3cb6583670c5e2c1b1b4df70bd"
+    "after": "7f45c8bd74e6226c5ed1ef8861c296ed26bd26352b2d952948044ea48b0c7706"
   },
   {
     "path": "party-game/setup-controls.js",
@@ -92,17 +127,22 @@
   {
     "path": "party-game/sw.js",
     "before": "e35c247b4d4ae658459516fd8f1c411e88f447e79e07dba1e6207919a275c8f6",
-    "after": "67bbae76d2a45a8bec7c0078df97e988e948a39f0f817e3eed216856a3bc7157"
+    "after": "82e75731e56349bc5deaa31f54599ead2d297f62933ae9728ff9e7e65446c57a"
   },
   {
     "path": "party-game/team-controller.js",
     "before": "d9b34a1c64a74d325b8f9743bd559f5c3ea0a7de2f96a8c0778b890660d07d20",
-    "after": "9ce51689f5566a0e03cb7600759e628ed4f64d0b7db35b2936cd66a249de7788"
+    "after": "2c4f1fd89dec6f541684866512f3aa8cba096ea94315c38043dad53d6cb848d9"
   },
   {
     "path": "party-game/team-engine.js",
     "before": "72ff3e1b24048adc0452fd59e96d03afa46183d472b22541605acbc21b3fdf40",
-    "after": "a26dc2f5944cfa7dc7552b1d3b5353a7f2a545c599637fb1ad4630c40e628c70"
+    "after": "9807fc7a958373c356ea75fce4ba9ea6da114ad600d54c442352d13f96d39ddd"
+  },
+  {
+    "path": "party-game/team-statistics.js",
+    "before": "1bf70f5204d5f0194bca047b3474e31f8922d3607dd39bca493476f81941ce8f",
+    "after": "23ec9405851e7f5969927066eb469b361785ebebf02096ef4b51677f8220f985"
   },
   {
     "path": "party-game/tiebreak.js",
@@ -137,7 +177,7 @@
   {
     "path": "party-game/tournament-storage.js",
     "before": null,
-    "after": "7a42d8de69492959e19cb679c02b24a772c0460eb6d769b28af571d601f7343b"
+    "after": "87c29491a6591220f84157ce04f2c4c98c9a2f2bc8d7f96c3f3f40d804109a07"
   },
   {
     "path": "party-game/tournament-view.js",

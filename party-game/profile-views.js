@@ -42,7 +42,7 @@ function renderProfilePanel(){
   $('profile-list').innerHTML=profiles.map(profile=>{
     const unavailable=tourney?QuipTournamentSetup.unavailable(profilePanelTarget,profile.id):teamTarget?QuipTeams.profileUnavailable(profilePanelTarget,profile.id):profilePanelTarget!=='statistics'&&selectedProfileIds[1-profilePanelTarget]===profile.id;
     return '<button type="button" class="profile-choice" data-profile-id="'+profile.id+'" aria-pressed="'+(profile.id===selected)+'"'+
-      (unavailable?' disabled':'')+'>'+profileLabel(profile)+(tourney?QuipTournamentSetup.disambiguate(profile):'')+(unavailable?'<small>Уже выбран</small>':profile.id===selected?'<span aria-hidden="true">✓</span>':'')+'</button>';
+      (unavailable?' disabled':'')+'>'+profileLabel(profile)+(tourney?QuipTournamentSetup.disambiguate(profile):profilePanelTarget==='statistics'&&profiles.filter(p=>profileNameKey(p.name)===profileNameKey(profile.name)).length>1?'<small>№'+(profiles.findIndex(p=>p.id===profile.id)+1)+'</small>':'')+(unavailable?'<small>Уже выбран</small>':profile.id===selected?'<span aria-hidden="true">✓</span>':'')+'</button>';
   }).join('');
   $('profile-empty').hidden=profiles.length>0||!!profileStoreProblem;
   $('profile-create-open').disabled=!!profileStoreProblem;
@@ -80,10 +80,11 @@ function renderStatistics(){
   $('statistics-profile').innerHTML=profileLabel(profile)+'<span aria-hidden="true">⌄</span>';
   $('statistics-empty').hidden=!!profile;$('statistics-details').hidden=!profile;
   $('statistics-notice').textContent=profileStoreProblem||'Учитываются только завершённые партии. Данные сохраняются на этом устройстве.';
+  globalThis.QuipProfileAchievementsView?.open(profile);
   if(!profile)return;
   renderTeamProfileStatistics(profile);
   const percent=(success,count)=>count?Math.round(success/count*100)+'%':'0%';
-  const metrics=[['Заданий',total.turns],['Игр',total.matches],['Побед',total.wins],['Поражений',total.losses],['Ничьих',total.draws],['Побед',percent(total.wins,total.matches)],['Всего очков',total.points],['Тай-брейков',total.tiebreaks??0],['Побед в тай-брейке',total.tiebreakWins??0]];
+  const metrics=[['Заданий',total.turns],['Игр',total.matches],['Побед',total.wins],['Поражений',total.losses],['Ничьих',total.draws],['Доля побед',total.matches?percent(total.wins,total.matches):'—'],['Всего очков',total.points],['Тай-брейков',total.tiebreaks??0],['Побед в тай-брейке',total.tiebreakWins??0]];
   $('statistics-metrics').innerHTML=metrics.map(([title,value])=>'<div class="stat-metric"><b>'+value+'</b><span>'+title+'</span></div>').join('');
   $('statistics-modes').innerHTML=Object.entries(total.modes).map(([id,stats])=>'<div class="stat-mode"><strong>'+escapeHTML(getMode(id)?.title||id)+'</strong><span>'+'Заданий: '+stats.rounds+' · '+(id==='approx'?'Верно: ':'Отгадано: ')+stats.success+' · '+(id==='approx'?'Неверно: ':'Не отгадано: ')+(stats.rounds-stats.success)+'</span><b>'+ruPoints(stats.points)+'</b></div>').join('')||'<p class="profile-muted">Пока нет данных</p>';
 }
@@ -114,7 +115,7 @@ function registerProfileControls(){
   $('profile-backdrop').hidden=true;
   $('team-a').addEventListener('click',()=>openProfilePanel(0));$('team-b').addEventListener('click',()=>openProfilePanel(1));
   $('statistics-menu').addEventListener('click',openStatistics);
-  $('statistics-back').addEventListener('click',()=>setScene('home'));
+  $('statistics-back').addEventListener('click',()=>{if(!globalThis.QuipProfileAchievementsView?.back())setScene('home');});
   $('statistics-profile').addEventListener('click',()=>openProfilePanel('statistics'));
   $('statistics-create').addEventListener('click',()=>{openProfilePanel('statistics');profilePanelMode='create';renderProfilePanel();});
   $('profile-panel-back').addEventListener('click',backProfilePanel);

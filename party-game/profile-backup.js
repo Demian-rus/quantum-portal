@@ -1,8 +1,9 @@
 'use strict';
 // Local profile archives: read-only inspection, explicit replacement, verified rollback.
-// No gameplay state, RNG, or storage is touched during export / inspection.
+// Archive payloads exclude active games; a validated legacy tournament final
+// may be migrated by its native history service during the export preflight.
 const QUIP_PROFILE_BACKUP_KIND='kvip-profile-backup';
-const QUIP_PROFILE_BACKUP_VERSION=1;
+const QUIP_PROFILE_BACKUP_VERSION=4;
 const QUIP_PROFILE_BACKUP_MAX_CHARS=4*1024*1024;
 const QUIP_PROFILE_BACKUP_RECOVERY_KEY='kvip-player-profiles:import-recovery:v1';
 const QUIP_PROFILE_BACKUP_GAME_KEY='iskra-party:v1';
@@ -45,14 +46,17 @@ function backupPayloadSummary(store){
       wins:store.totals[p.id].wins,
       losses:store.totals[p.id].losses,
       draws:store.totals[p.id].draws,
-      ...(store.version>=2?{teamGames:QuipTeamStatistics.forProfile(store.teamStatistics.results,store.storeId,p.id).matches}:{})
+      ...(store.version>=2?{teamGames:QuipTeamStatistics.forProfile(store.teamStatistics.results,store.storeId,p.id).matches}:{}),
+      ...(store.version===4?{tournaments:store.achievements.tournaments.filter(t=>t.players.some(q=>q.id===p.id)).length}:{})
     }))
   };
 }
 async function createProfileBackupText(store,exportedAt=Date.now(),{includeTeams=true}={}){
   if(includeTeams&&typeof QuipTeams!=='undefined'&&QuipTeams.whenReady)await QuipTeams.whenReady();
   if(!Number.isSafeInteger(exportedAt)||exportedAt<0)throw backupError('некорректная дата экспорта.');
-  const snapshot=includeTeams?exportProfileStoreSnapshot(store):store,raw=backupCanonicalStore(snapshot);
+  // Recovery exports keep their exact previous payload, without merging any
+  // current results. Regular exports include immutable verified history.
+  const snapshot=includeTeams?await exportProfileAchievementsSnapshot(store):store,raw=backupCanonicalStore(snapshot);
   const sha256=await backupDigest(raw);
   const text=JSON.stringify({
     kind:QUIP_PROFILE_BACKUP_KIND,
@@ -81,7 +85,7 @@ async function inspectProfileBackupText(text,currentRaw=null){
   if(!backupPlainObject(doc)||Object.keys(doc).sort().join('|')!==
      'exportedAt|kind|payload|sha256|version'||
      doc.kind!==QUIP_PROFILE_BACKUP_KIND||
-     ![QUIP_PROFILE_BACKUP_VERSION,2,3].includes(doc.version)||
+     ![1,2,3,QUIP_PROFILE_BACKUP_VERSION].includes(doc.version)||
      !Number.isSafeInteger(doc.exportedAt)||doc.exportedAt<0||
      typeof doc.sha256!=='string'||!/^[0-9a-f]{64}$/.test(doc.sha256))
     throw backupError('неизвестный формат или версия.');
@@ -144,6 +148,10 @@ async function restoreProfileBackupLocked(storage,text,options){
     const incoming=JSON.parse(preview.sourceRaw);
     validateTeamProfileImport(incoming);
     if(typeof QuipTournamentStorage!=='undefined')await QuipTournamentStorage.create().assertProfileReplacement(incoming);
+    // Fail closed on conflicting immutable tournament IDs before touching the
+    // profile payload, recovery copy or pending marker. No import overwrites
+    // native active/last slots or deletes the native completion journal.
+    await validateProfileTournamentImport(incoming);
     const checkOriginal=()=>{
       if(storage.getItem(QUIP_PROFILES_KEY)!==originalRaw||
          storage.getItem(QUIP_PROFILE_BACKUP_GAME_KEY)!==originalGameRaw)

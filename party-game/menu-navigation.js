@@ -16,6 +16,8 @@ function updateContinue() {
 }
 function setScene(which) {
   if(which!=='game')closeModifierCard(false,false);
+  if(which!=='statistics'&&activeScene==='statistics')globalThis.QuipProfileAchievementsView?.close?.();
+  if(!['results','tournament'].includes(which))globalThis.QuipAchievementCelebration?.reset?.();
   activeScene=which;
   for(const scene of ['home','other-games','preferences','statistics','game-type','themes','setup','advanced','game','results','tournament'])
     {const node=$('scene-'+scene);if(node)node.hidden=scene!==which;}
@@ -42,6 +44,7 @@ function backWithinKvip(){
   if(!$('profile-backdrop').hidden){backProfilePanel();return;}
   if(!$('mode-options-backdrop').hidden){closeModeSettings();return;}
   if(!$('rules-backdrop').hidden){closeRules();return;}
+  if(activeScene==='statistics'&&globalThis.QuipProfileAchievementsView?.back?.())return;
   switch(activeScene){
     case 'advanced':closeAdvanced();return;
     case 'setup':setupReturn==='themes'?openThemes():openGameType();return;

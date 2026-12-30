@@ -26,7 +26,7 @@ async function exportProfileBackup(recovery=false){
     const text=await createProfileBackupText(store,Date.now(),{includeTeams:!recovery});
     // After asynchronous hashing the download uses the immutable checked snapshot.
     downloadProfileBackup(text,backupFileName(recovery?'kvip-profiles-previous':'kvip-profiles'));
-    backupMessage(recovery?'Файл подготовлен. Это точная защитная копия прежних профилей и сохранённых в ней показателей.':'Файл подготовлен к сохранению. В нём профили и записанная статистика 1 НА 1 и 2 НА 2; текущие партии, турниры и их таблицы не входят.');
+    backupMessage(recovery?'Файл подготовлен. Это точная защитная копия прежних профилей и сохранённых в ней показателей.':'Файл подготовлен. В нём профили, подтверждённая статистика, факты достижений, витрина и история завершённых турниров. Текущие партии и незавершённый турнир не входят.');
     if(recovery){$('backup-recovery-saved-label').hidden=false;$('backup-recovery-saved').checked=false;$('backup-recovery-clear').disabled=true;}
   }catch(error){backupMessage(error.message);}
   finally{button.disabled=false;}
@@ -36,7 +36,7 @@ function renderBackupPreferences(){
   $('backup-recovery-clear').disabled=true;backupView.recoveryRaw=null;
   try{
     $('backup-recovery').hidden=localStorage.getItem(QUIP_PROFILE_BACKUP_RECOVERY_KEY)===null;
-    assertProfileBackupWritable();backupMessage('Экспорт включает профили и статистику 1 на 1 и 2 на 2. Турниры и их таблицы остаются на устройстве.');
+    assertProfileBackupWritable();backupMessage('Экспорт включает профили, подтверждённые результаты, достижения и витрину. Текущие партии и незавершённый турнир остаются на устройстве.');
   }catch(error){backupMessage(error.message);}
 }
 function openBackupPanel(){
@@ -52,7 +52,7 @@ function closeBackupPanel(){
 function backupSummaryMarkup(summary){
   if(!summary)return '<p class="profile-muted">Профилей пока нет</p>';
   return '<p class="profile-muted">Профилей: '+summary.profiles.length+'</p><ul class="backup-profiles">'+summary.profiles.map(p=>
-    '<li><strong>'+profileDot(p.color)+escapeHTML(p.name)+'</strong><span>Игр: '+p.games+' · Побед: '+p.wins+' · Поражений: '+p.losses+' · Ничьих: '+p.draws+(p.teamGames!=null?' · Игр 2 НА 2: '+p.teamGames:'')+'</span></li>').join('')+'</ul>';
+    '<li><strong>'+profileDot(p.color)+escapeHTML(p.name)+'</strong><span>Игр: '+p.games+' · Побед: '+p.wins+' · Поражений: '+p.losses+' · Ничьих: '+p.draws+(p.teamGames!=null?' · Игр 2 НА 2: '+p.teamGames:'')+(p.tournaments!=null?' · Завершённых турниров: '+p.tournaments:'')+'</span></li>').join('')+'</ul>';
 }
 function backupGameNotice(raw){
   if(storageBlocked)return 'Основное сохранение повреждено или недоступно. Восстановление профилей заблокировано; исходные данные сохранены.';
@@ -76,6 +76,7 @@ async function previewProfileBackup(file){
     const incoming=JSON.parse(preview.sourceRaw);
     validateTeamProfileImport(incoming);
     if(typeof QuipTournamentStorage!=='undefined')await QuipTournamentStorage.create().assertProfileReplacement(incoming);
+    await validateProfileTournamentImport(incoming);
     if(token!==backupView.token)return;
     backupView={...backupView,text,preview,expectedRaw,expectedGameRaw};
     $('backup-title').textContent='АРХИВ НАЙДЕН';

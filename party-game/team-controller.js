@@ -83,7 +83,7 @@
   document.body.classList.toggle('teams-active',!s.inSetup);
  }
  function focusHint(node){if(node?.matches?.('.timer-ring[role="button"]'))return '.timer-ring[role="button"]';if(node?.dataset?.reportHistory!=null)return '[data-report-history="'+node.dataset.reportHistory+'"]'+(node.dataset.reportBlitz!=null?'[data-report-blitz="'+node.dataset.reportBlitz+'"]':'');return reviewFocusSelector(node)||(node?.id?'#'+CSS.escape(node.id):node?.dataset?.action?'[data-action="'+node.dataset.action+'"]':node?.dataset?.feedback?'[data-feedback="'+node.dataset.feedback+'"]':null);}
- function run(action,{replace=false,saveOnly=false}={}){
+ function run(action,{replace=false,saveOnly=false,announceAchievement=false}={}){
   if(s.tx?.executing)return action();
   if(s.busy||s.blocked)return Promise.resolve(false);
   const focused=document.activeElement,focusSelector=focusHint(focused);
@@ -98,6 +98,19 @@
      if(s.context&&E.isGame(game)){
       const next=E.readOnlyRecordJSON(JSON.stringify(E.finalizeRecord(root())));E.validateRecord(next);
       if(!same(next,s.record)){
+       // Only an explicit confirmation of a new final can announce achievements.
+       // Snapshot earlier durable facts before the commit, never interrupt play.
+       const finishing=announceAchievement&&s.record?.game?.phase!=='results'&&next.game.phase==='results'&&next.game.reviewConfirmed===true;
+       if(finishing&&globalThis.QuipAchievementCelebration){
+        try{
+         const registry=readProfileStore();
+         if(tournamentSession&&tournamentSession.aggregate.matchIndex===2&&registry?.storeId===tournamentSession.aggregate.storeId){
+          tx.achievementBefore={kind:'tournament',store:clone(registry),ids:tournamentSession.aggregate.players.map(p=>p.id),rows:await QuipTournamentStorage.create().completedHistory()};
+         }else if(!tournamentSession&&next.teamFormat.profileBinding?.storeId===registry?.storeId){
+          tx.achievementBefore={kind:'team',store:clone(registry),ids:next.teamFormat.profileBinding.participants.flat().map(p=>p.id),rows:clone(s.record?.profileResults||[])};
+         }
+        }catch{/* UI acknowledgements never block the game commit. */}
+       }
        const saved=await s.store.commit({expectedRaw:s.raw,match:next,replaceMatchId:replace&&s.record?s.record.teamFormat.id:null,...(tournamentSession?{tournamentId:tournamentSession.aggregate.id,expectedRevision:tournamentSession.aggregate.revision,matchIndex:tournamentSession.aggregate.matchIndex}: {})});
        s.record=E.readOnlyRecordJSON(saved.raw,!tournamentSession);s.raw=saved.raw;s.status='ok';
        if(tournamentSession){tournamentSession.aggregate=saved.tournament;tx.tournamentSaved=saved.tournament;}
@@ -108,8 +121,12 @@
     // A standalone flush has no view transition. Keep the current DOM, focus
     // and timer interval. Errors still take the durable rollback path below.
     if(tx.tournamentSaved)globalThis.QuipTournamentController?.onCommitted(tx.tournamentSaved);
+    if(tx.achievementBefore?.kind==='team')globalThis.QuipAchievementCelebration?.teamCommitted(tx.achievementBefore.store,tx.achievementBefore.rows,s.record?.profileResults||[],tx.achievementBefore.ids);
     if(tournamentSession&&['between','completed'].includes(tournamentSession.aggregate.phase)){
      const aggregate=tournamentSession.aggregate;useDuel();globalThis.QuipTournamentController?.show(aggregate);
+     if(aggregate.phase==='completed'&&tx.achievementBefore?.kind==='tournament'){
+      const a=tx.achievementBefore;QuipTournamentStorage.create().completedHistory().then(rows=>{if(activeScene==='tournament'&&globalThis.QuipTournamentController?.displayed?.id===aggregate.id)globalThis.QuipAchievementCelebration?.tournamentCommitted(a.store,a.rows,rows,a.ids);}).catch(()=>{});
+     }
      for(const sound of tx.sounds)old.sfx(sound);return true;
     }
     if(saveOnly)return true;
@@ -164,7 +181,7 @@
   return html.replace(source,escapeHTML(r.teamName)+' · Загадывал: '+escapeHTML(r.setterName)+' · Отгадывал: '+escapeHTML(r.guesserName));
  };
  for(const name of ['roll','toggleWord','replaceWord','startTimer','beginAutomaticRound','pauseTimer','resumeTimer','finishTimer','advanceBlitz','recordAnswer','correctNow','wrongNow','judge','revealApprox','awardApprox','revealTiebreak','settleTiebreak','settleReviewedRound','confirmReviewedResults','settleReviewedTiebreak','openResultHistory','closeResultHistory','updateResultHistory','holdFeedbackTimer','releaseFeedbackTimer','openCardReport','openCurrentCardReport','closeReportPanel','saveReportPanel','approveCurrentCard']){
-  const original=globalThis[name];globalThis[name]=function(...args){if(!s.context||s.inSetup)return original(...args);if(s.tx?.executing)return original(...args);return run(()=>original(...args));};
+  const original=globalThis[name];globalThis[name]=function(...args){if(!s.context||s.inSetup)return original(...args);if(s.tx?.executing)return original(...args);return run(()=>original(...args),{announceAchievement:name==='confirmReviewedResults'});};
  }
  tick=function(){
   if(!s.context)return old.tick();if(s.inSetup||s.busy||s.blocked)return;
@@ -193,7 +210,7 @@
     if(!options.modes.length)setScene('advanced');
     paintSetup();return;
    }
-   if(!s.tx?.executing)return run(()=>old.handleAction(action));
+   if(!s.tx?.executing)return run(()=>old.handleAction(action),{announceAchievement:action==='confirm-results'});
   }
   return old.handleAction(action);
  };
