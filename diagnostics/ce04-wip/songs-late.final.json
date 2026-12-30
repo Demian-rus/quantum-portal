@@ -2657,10 +2657,10 @@
     "word": "солнце",
     "artist": "Валерий Меладзе и Вахтанг",
     "title": "Свет уходящего солнца",
-    "year": 2013,
+    "year": 2012,
     "language": "ru",
-    "releaseSource": "https://music.apple.com/us/song/924929306",
-    "releaseEvidence": "Год конкретной записи указан в источнике; не датировано по позднему сборнику.",
+    "releaseSource": "https://www.km.ru/muzyka/2012/09/10/muzyka-v-rossii/691867-valerii-meladze-feat-vakhtang-svet-ukhodyashchego-solntsa",
+    "releaseEvidence": "Публичная премьера песни и клипа документирована 10 сентября 2012; 2013 — более позднее альбомное издание. Год исправлен независимым QA.",
     "popularitySource": "https://ru.wikipedia.org/wiki/Список_лауреатов_премии_Золотой_Граммофон_разных_лет#2013",
     "popularityEvidence": "«Золотой граммофон» за эту песню: 2013.",
     "blindToken": "L021",
@@ -2678,7 +2678,9 @@
     "sourceTopic": "солнце",
     "previousSource": false,
     "blindEvidence": "https://music.apple.com/us/album/%D1%81%D0%BE%D0%BB%D0%BD%D1%86%D0%B5/1668241306",
-    "recallRationale": "По слову названа другая проверенная песня: Ани Лорак — Солнце."
+    "recallRationale": "По слову названа другая проверенная песня: Ани Лорак — Солнце.",
+    "albumEditionSource": "https://music.apple.com/us/song/924929306",
+    "releaseCorroboration": "https://v-meladze.ru/press/prodolzhu-borotsya-s-zheltoj-pressoj"
   },
   {
     "word": "одиночество",
