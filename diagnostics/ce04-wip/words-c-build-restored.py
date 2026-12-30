@@ -2,12 +2,17 @@ from pathlib import Path
 import csv,gzip,json,sys,re,unicodedata,hashlib,io
 w=Path(__file__).parent
 n=lambda s:''.join(ch for ch in unicodedata.normalize('NFKC',s).casefold().replace('ё','е') if ch.isalnum())
-ban={r['key'] for r in json.load(gzip.open(w/'qa.history.json.gz'))}
+archive={r['key'] for r in json.load(gzip.open(w/'qa.history.json.gz'))};ban=set(archive)
+# Once frozen for independent review, keep the author's row even if another wave later proposes the same term.
+# The final single canonical ID is chosen by the parent only after both reviews.
+masked={n(row['word']) for mf in w.glob('blind-words-c-recovery-*.tsv') for row in csv.DictReader(open(mf),delimiter='\t')}
 for p in [w/'qa.semantic-deny.tsv',*sorted(w.glob('words-b-restored-*.tsv')),w/'words-a.tsv',w/'words-b.tsv',w/'words-d.tsv']:
  if p.exists():
   for r in csv.DictReader(open(p),delimiter='\t'):
    wd=r.get('word') or r.get('слово') or r.get('Слово')
-   if wd:ban.add(n(wd))
+   if wd:
+    k=n(wd)
+    if p.name=='qa.semantic-deny.tsv' or k not in masked:ban.add(k)
 # Filter out obvious rare specialist terms, inappropriate concepts and doublets before independent QA.
 narrow='апофема эксикатор флексия генезис бериллий ниобий аппроксимация кинетика термопара обтачка галун пригонка рондат фал рангоут реторта бюретка слоевище клекотать чехлить ограждение рифмоваться хрипеть водоснабжение адресат бельведер диагональный налево'.split()
 ban.update(map(n,narrow))
