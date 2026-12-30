@@ -4,8 +4,14 @@
 const assert=require('node:assert/strict');
 const dims=[[320,568],[360,740],[390,844],[430,932],[844,390],[1120,760]];
 async function scale(page,factor){
+ await page.evaluate(()=>{
+  document.getElementById('qa-tournament-text-size')?.remove();
+  document.querySelectorAll('[data-qa-font-id]').forEach(n=>n.removeAttribute('data-qa-font-id'));
+ });
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ if(factor===1)return;
  await page.evaluate(f=>{
-  document.getElementById('qa-tournament-text-size')?.remove();const style=document.createElement('style');style.id='qa-tournament-text-size';document.head.append(style);if(f===1)return;
+  const style=document.createElement('style');style.id='qa-tournament-text-size';document.head.append(style);
   // Playwright's WebKit GTK doesn't expose an OS text-zoom preference; inflate
   // only authored font-size after recording each element's unscaled computed value.
   const nodes=Array.from(document.querySelectorAll('body *')).filter(n=>n instanceof HTMLElement&&n.getClientRects().length);
