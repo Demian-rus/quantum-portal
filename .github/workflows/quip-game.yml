@@ -15,9 +15,12 @@ on:
       - 'codex/quip-content-expansion-03-1'
       - 'codex/quip-card-difficulty-01'
       - 'codex/quip-tournament-01-neon'
+      - 'codex/quip-tournament-layout-01'
     paths:
       - 'party-game/**'
       - 'diagnostics/task034/**'
+      - 'diagnostics/tournament-layout01/**'
+      - 'diagnostics/tournament01/**'
       - '.github/workflows/quip-game.yml'
   pull_request:
     paths:

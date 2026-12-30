@@ -3,11 +3,15 @@ on:
   push:
     paths:
       - 'party-game/**'
+      - 'diagnostics/tournament-layout01/**'
+      - 'diagnostics/tournament01/**'
       - 'editorial/quip/**'
       - '.github/workflows/quip-content-quality.yml'
   pull_request:
     paths:
       - 'party-game/**'
+      - 'diagnostics/tournament-layout01/**'
+      - 'diagnostics/tournament01/**'
       - 'editorial/quip/**'
       - '.github/workflows/quip-content-quality.yml'
   workflow_dispatch:
