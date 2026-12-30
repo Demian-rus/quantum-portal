@@ -15,7 +15,8 @@ rows={};partmap={};blocked=[]
 for src in sorted(w.glob('words-c-recovered-*.part')):
  for line in src.read_text().splitlines():
   if not line:continue
-  if line.startswith('# '):cat,theme=line[2:].split();continue
+  if line.startswith('# '):
+   cat,theme=line[2:].split();cat='everyday' if cat=='society' else cat;continue
   for x in line.split('|'):
    if ':' not in x:continue
    tok,clue=x.split(':',1);word,levels=tok.strip().split('~');word=word.upper();k=n(word)
@@ -29,5 +30,7 @@ save(w/'words-c.tsv',['word','category','talk','mime','draw','blitz','themes','r
 save(w/'blind-words-c.tsv',['token','word'],[blind(v[0]) for v in rows.values()])
 for i in range(1,20):
  group=[blind(v[0]) for k,v in rows.items() if partmap[k]==f'words-c-recovered-{i:02}']
- if group:save(w/f'blind-words-c-recovery-{i:02}.tsv',['token','word'],group)
+ mask=w/f'blind-words-c-recovery-{i:02}.tsv'
+ if group and not mask.exists():save(mask,['token','word'],group)
 print('proposed after exclusion',len(rows),'removed',len(blocked),'per file',{f:sum(v==f for v in partmap.values()) for f in set(partmap.values())})
+
