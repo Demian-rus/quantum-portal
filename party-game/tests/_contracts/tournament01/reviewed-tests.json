@@ -117,7 +117,7 @@
   {
     "path": "party-game/tests/silent-save.test.cjs",
     "before": "1b8fbee944da3d896fc05f3ebac61491c9486d5291c95c05c2bdeca53b705254",
-    "after": "80f9828e10e8d499483726a4cf1f071509fc71064db6b1b7ba3196a1d2358f75"
+    "after": "9c7cd17d4329e4c1137527b33fd4126160d825f9d04b6380a484886cfc9caa41"
   },
   {
     "path": "party-game/tests/task024.test.cjs",
