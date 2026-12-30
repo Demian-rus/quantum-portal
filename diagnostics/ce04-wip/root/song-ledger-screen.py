@@ -4,7 +4,7 @@ norm=lambda s:''.join(c for c in unicodedata.normalize('NFKC',str(s)).casefold()
 reach=json.load(gzip.open(r/'qa.v134.reachable.json.gz','rt'));single=set(json.load(gzip.open(r/'qa.v134.single.json.gz','rt')));sing=json.load(gzip.open(r/'qa.v134.sing.json.gz','rt'));ru=set(sing['sing//ru']);en=set(sing['sing//en']);ids={q['id']:q for q in reach};by=collections.defaultdict(list)
 for q in reach:
  if q.get('text'):by[norm(q['text'])].append(q['id'])
-paths=list(r.glob('songs-early.restore-validated*.json'))+list(r.glob('songs-early.restore-extra*.json'))+[r/'songs-late.json'];entries=[];rem=[];tracks=set()
+paths=list(r.glob('songs-early.restore-validated*.json'))+list(r.glob('songs-early.restore-extra*.json'))+[r/'songs-late.final.json'];entries=[];rem=[];tracks=set()
 for p in paths:
  if not p.exists():continue
  for q in json.load(open(p)):
