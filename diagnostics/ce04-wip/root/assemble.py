@@ -11,8 +11,12 @@ old=load('qa.history.json.gz');oldKeys={x['key'] for x in old};oldVisual={x['vis
 byText=collections.defaultdict(list)
 for q in reach:
  if q.get('text'):byText[norm(q['text'])].append(q)
-levels=['talk','mime','draw','blitz'];fmap={'a':['review-a-by-b.tsv','review-a01-by-b-restored.tsv','review-a02-by-b-restored.tsv'],'b':['review-b-by-a.tsv'],'c':['review-c-by-qa.tsv','review-c-by-early.tsv','review-c-by-late.tsv','review-c-by-a.tsv','review-c-by-b.tsv','review-c-by-root-04.tsv','review-c-by-root-05.tsv','review-c-recovery01-by-qa.tsv','review-c-recovery02-by-qa.tsv','review-c-by-early-restored.tsv'],'d':['review-d-by-qa.tsv'],'song':['review-song-words.tsv','review-ordinary-early-recovery1.tsv']};accept=[];reject=[];missing=[];seen=set();vor=set();themeNames={x['id'] for x in json.load(open(APP/'content/expansion03/reviewed-source.json'))['collections']};catNames=set('transport arts language marine general geography science biology animals history culture nature cinema music literature sport technology space mythology food videogames professions everyday memes'.split());blinds={(norm(r['word']),r['mode']):r for r in read(R/'blind-final.tsv') if r.get('exact','').casefold() in ('true','yes','1','да')}; deny={norm(x['word']):x for x in read(R/'qa.semantic-deny.tsv')};pairs={r['pair_id']:r for r in read(R/A.pairs)};flags=read(R/A.flags);flagWord=collections.defaultdict(list)
+levels=['talk','mime','draw','blitz'];fmap={'a':['review-a-by-b.tsv'],'b':['review-b-by-a.tsv'],'c':['review-c-by-qa.tsv','review-c-by-early.tsv','review-c-by-late.tsv','review-c-by-a.tsv','review-c-by-b.tsv','review-c-by-root-04.tsv','review-c-by-root-05.tsv','review-c-recovery01-by-qa.tsv','review-c-recovery02-by-qa.tsv','review-c-by-early-restored.tsv','review-c-recovery06-by-early.tsv','review-c-recovery07-by-late.tsv','review-c-by-root-08.tsv'],'d':['review-d-by-qa.tsv'],'song':['review-song-words.tsv','review-ordinary-early-recovery1.tsv','review-ordinary-late-recovery.tsv'],'e':['review-e-by-integration.tsv'],'f':['review-f-by-qa.tsv']};accept=[];reject=[];missing=[];seen=set();vor=set();themeNames={x['id'] for x in json.load(open(APP/'content/expansion03/reviewed-source.json'))['collections']};catNames=set('transport arts language marine general geography science biology animals history culture nature cinema music literature sport technology space mythology food videogames professions everyday memes'.split());blinds={(norm(r['word']),r['mode']):r for r in read(R/'blind-final.tsv') if r.get('exact','').casefold() in ('true','yes','1','да')}; deny={norm(x['word']):x for x in read(R/'qa.semantic-deny.tsv')};pairs={r['pair_id']:r for r in read(R/A.pairs)};flags=read(R/A.flags);flagWord=collections.defaultdict(list)
 for f in flags:flagWord[norm(f['word'])].append(f)
+globalReject=collections.defaultdict(list)
+for filename in {f for files in fmap.values() for f in files}|{'qa.borderline-a.tsv','qa.borderline-b.tsv','qa.borderline-c.tsv','qa.borderline-d.tsv'}:
+ for x in read(R/filename):
+  if x.get('decision')=='reject':globalReject[norm(x['word'])].append(x.get('reason','независимый отказ'))
 for wave,files in fmap.items():
  auth=read(R/f'words-{wave}.tsv');reviews=collections.defaultdict(list);authKeys={norm(x['word']) for x in auth}
  for file in files:
@@ -23,6 +27,7 @@ for wave,files in fmap.items():
  for r in auth:
   word=r['word'].strip().upper();k=norm(word);v=visual(word);rr=reviews[k];reason=''
   if not re.fullmatch(r'[А-ЯЁ]+(?:-[А-ЯЁ]+)*',word) or k in oldKeys or v in oldVisual:reason='Историческое совпадение / некорректная форма'
+  elif k in globalReject:reason='Независимый отказ в любой волне: '+' | '.join(dict.fromkeys(globalReject[k]))
   elif k in deny:reason='Смысловое совпадение: '+deny[k].get('other','')+'; '+deny[k].get('reason','')
   elif k in seen or v in vor:reason='Межволновое совпадение'
   elif not rr:missing.append((wave,word));continue
