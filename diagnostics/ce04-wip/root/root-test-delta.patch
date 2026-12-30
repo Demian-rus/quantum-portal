@@ -1,0 +1,637 @@
+diff --git a/.github/workflows/quip-game.yml b/.github/workflows/quip-game.yml
+index daa94b3..b2f489c 100644
+--- a/.github/workflows/quip-game.yml
++++ b/.github/workflows/quip-game.yml
+@@ -17,6 +17,7 @@ on:
+       - 'codex/quip-tournament-01-neon'
+       - 'codex/quip-tournament-layout-01'
+       - 'codex/quip-player-cards-02-implementation'
++      - 'codex/quip-content-expansion-04-30000'
+     paths:
+       - 'party-game/**'
+       - 'diagnostics/task034/**'
+@@ -49,6 +50,8 @@ jobs:
+       - run: node party-game/scripts/ge01-precache-integrity.cjs
+       - run: node party-game/scripts/expansion02-build.cjs --check
+       - run: node party-game/scripts/expansion021-build.cjs --check
++      - run: node party-game/scripts/expansion04-build.cjs --check
++      - run: node --test party-game/tests/expansion04.test.cjs party-game/tests/expansion04-source.test.cjs
+       - run: node --test party-game/tests/expansion021.test.cjs party-game/tests/expansion021-data.test.cjs party-game/tests/neon-contract.test.cjs
+       - run: node --test party-game/tests/tournament-*.test.cjs party-game/tests/team-modes-*.test.cjs
+       - run: node --test party-game/tests/achievement-engine.test.cjs party-game/tests/profile-achievements-store.test.cjs party-game/tests/team-achievement-facts.test.cjs party-game/tests/tournament-achievement-history.test.cjs party-game/tests/achievement-celebration.test.cjs
+@@ -118,6 +121,8 @@ jobs:
+           node party-game/tests/gameplay01-pwa-browser.cjs --from-v131
+           node party-game/tests/gameplay01-pwa-browser.cjs --from-v132
+           node party-game/tests/gameplay01-pwa-browser.cjs --from-v133
++          node party-game/tests/gameplay01-pwa-browser.cjs --from-v134
++          CHROME_BIN=/usr/bin/google-chrome node party-game/tests/expansion04-tournament-pwa.cjs
+       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
+         run: |
+           git archive 8d583808dc5601b326a13478006db14ef52ab4a8 party-game | tar -x -C /tmp
+diff --git a/.github/workflows/quip-mobile034.yml b/.github/workflows/quip-mobile034.yml
+index 487a323..ba4118f 100644
+--- a/.github/workflows/quip-mobile034.yml
++++ b/.github/workflows/quip-mobile034.yml
+@@ -1,7 +1,7 @@
+ name: КВИП TASK034 mobile baseline and acceptance
+ on:
+   push:
+-    branches: ['feat/quip-task034-mobile-*', main, 'codex/quip-global-evolution-01', 'codex/quip-gameplay-01-neon', 'codex/quip-modifier-cards-01', 'codex/quip-content-expansion-03', 'codex/quip-content-expansion-03-1', 'codex/quip-card-difficulty-01', 'codex/quip-tournament-01-neon', 'codex/quip-tournament-layout-01', 'codex/quip-player-cards-02-implementation']
++    branches: ['feat/quip-task034-mobile-*', main, 'codex/quip-global-evolution-01', 'codex/quip-gameplay-01-neon', 'codex/quip-modifier-cards-01', 'codex/quip-content-expansion-03', 'codex/quip-content-expansion-03-1', 'codex/quip-card-difficulty-01', 'codex/quip-tournament-01-neon', 'codex/quip-tournament-layout-01', 'codex/quip-player-cards-02-implementation', 'codex/quip-content-expansion-04-30000']
+     paths: ['diagnostics/task034/**', 'diagnostics/tournament-layout01/**', 'diagnostics/tournament01/**', 'party-game/**', '.github/workflows/quip-mobile034.yml']
+   pull_request:
+     paths: ['diagnostics/task034/**', 'diagnostics/tournament-layout01/**', 'diagnostics/tournament01/**', 'party-game/**', '.github/workflows/quip-mobile034.yml']
+diff --git a/diagnostics/tournament01/pwa.cjs b/diagnostics/tournament01/pwa.cjs
+index bb10a52..5a1e354 100644
+--- a/diagnostics/tournament01/pwa.cjs
++++ b/diagnostics/tournament01/pwa.cjs
+@@ -16,8 +16,8 @@ try{
+  await p.goto(url);await p.evaluate(()=>QuipTeams.whenReady());await p.waitForFunction(()=>navigator.serviceWorker.controller);await p.reload();await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'131');
+  await teams.seedDuel(p);await teams.start(p,{mode:'blitz',rounds:4});await teams.select(p);await teams.begin(p);await teams.click(p,'#timer-pause-control');await teams.click(p,'#exit-game');const before=await snapshot(p);assert(before['iskra-party:v1']&&before['kvip:teams-2x2:v1']);
+  serving='candidate';missing='tournament-storage.js';assert.equal(await update(p),'redundant');await ctx.setOffline(true);await p.goto(url+'?cutoff');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'131');assert.deepEqual(await snapshot(p),before);result.partialInstallRetained=true;
+- await ctx.setOffline(false);missing=null;assert.equal(await update(p),'activated');await ctx.setOffline(true);await p.goto(url+'?updated');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'134');assert.deepEqual(await snapshot(p),before);result.unmodifiedStorageKeys=Object.keys(before);
+- const inv=JSON.parse(bytes('candidate','precache-v134.json')),cached=await p.evaluate(async()=>{const cacheName=(await caches.keys()).find(k=>k.startsWith('kvip-pwa-v134-'));const c=await caches.open(cacheName),out={};for(const req of await c.keys()){const resp=await c.match(req);out[req.url]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await resp.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');}return out;});for(const [rel,checksum]of Object.entries(inv))assert.equal(cached[new URL(rel,url).href],checksum,rel);assert.equal(cached[new URL('precache-v134.json',url).href],sha(bytes('candidate','precache-v134.json')));assert.equal(Object.keys(cached).length,Object.keys(inv).length+1);result.exactCachedResponses=Object.keys(cached).length;
++ await ctx.setOffline(false);missing=null;assert.equal(await update(p),'activated');await ctx.setOffline(true);await p.goto(url+'?updated');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'135');assert.deepEqual(await snapshot(p),before);result.unmodifiedStorageKeys=Object.keys(before);
++ const inv=JSON.parse(bytes('candidate','precache-v135.json')),cached=await p.evaluate(async()=>{const cacheName=(await caches.keys()).find(k=>k.startsWith('kvip-pwa-v135-'));const c=await caches.open(cacheName),out={};for(const req of await c.keys()){const resp=await c.match(req);out[req.url]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await resp.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');}return out;});for(const [rel,checksum]of Object.entries(inv))assert.equal(cached[new URL(rel,url).href],checksum,rel);assert.equal(cached[new URL('precache-v135.json',url).href],sha(bytes('candidate','precache-v135.json')));assert.equal(Object.keys(cached).length,Object.keys(inv).length+1);result.exactCachedResponses=Object.keys(cached).length;
+  await teams.click(p,'#continue-teams');const ti=await p.evaluate(()=>game.roundIndex);assert(await p.evaluate(()=>game.current.paused&&game.current.modeId==='blitz'));await teams.click(p,'#timer-pause-control');for(let i=0;i<3;i++)await teams.click(p,'[data-action="blitz-correct"]');await teams.click(p,'[data-action="yes"]');assert.equal(await p.evaluate(()=>game.roundIndex),ti+1);await teams.click(p,'#exit-game');assert.equal((await snapshot(p))['iskra-party:v1'],before['iskra-party:v1']);result.teamOffline=true;
+  await teams.click(p,'#continue-game');const di=await p.evaluate(()=>game.roundIndex);assert(await p.evaluate(()=>game.current.paused));await teams.click(p,'#timer-pause-control');await teams.click(p,'[data-action="correct-now"]');assert.equal(await p.evaluate(()=>game.roundIndex),di+1);result.duelOffline=true;
+  assert.deepEqual(errors,[]);result.ok=true;console.log(JSON.stringify(result));
+diff --git a/party-game/tests/_contracts/tournament01/source-contract.cjs b/party-game/tests/_contracts/tournament01/source-contract.cjs
+index 0658084..0a36870 100644
+--- a/party-game/tests/_contracts/tournament01/source-contract.cjs
++++ b/party-game/tests/_contracts/tournament01/source-contract.cjs
+@@ -7,6 +7,7 @@ const reviewed=require('./reviewed-sources.json'),reviewedTests=require('./revie
+ const sha=value=>crypto.createHash('sha256').update(value).digest('hex');
+ const rows=new Map([...reviewed,...reviewedTests].filter(r=>r.before!==null).map(r=>[r.after,r]));
+ function undo(s){
++ s=require('../expansion04/source-contract.cjs').undo(s);
+  const row=rows.get(sha(s));if(!row)return s;
+  const previous=cp.execFileSync('git',['show',base+':'+row.path],{cwd:root,maxBuffer:40e6});
+  if(sha(previous)!==row.before)throw Error('Historical source mismatch '+row.path);
+diff --git a/party-game/tests/card-difficulty.test.cjs b/party-game/tests/card-difficulty.test.cjs
+index d36a23b..f6ac4c2 100644
+--- a/party-game/tests/card-difficulty.test.cjs
++++ b/party-game/tests/card-difficulty.test.cjs
+@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),test=require('node:test');
+ const {createSimulation}=require('../scripts/game-simulation.cjs');
+ test('card difficulty is the exact quip@9 per-method level, independent of round difficulty and RNG',()=>{
+  const h=createSimulation(10);
+- const r=h.eval(`newGame();(()=>{const levels=['easy','medium','hard'],modes=['talk','mime','draw','blitz'],bad=[],examples=[];let total=0;
++ const r=h.eval(`newGame();game.contentPack={...game.contentPack,edition:{id:'quip',version:9,digest:QUIP_EXPANSION_V9.digest}};(()=>{const levels=['easy','medium','hard'],modes=['talk','mime','draw','blitz'],bad=[],examples=[];let total=0;
+  Math.random=()=>{throw Error('presentation RNG')};
+  for(const [id,word,,codes,secret]of QUIP_EXPANSION_V9.rows)for(const mode of modes){const expected=levels[Number(codes[QuipEditorialSelection.STORED_MODES.indexOf(mode)])-1]??null;
+  const c={cardId:id,word,modeId:mode,methodId:mode,difficulty:'hard'},actual=taskCardDifficulty(game,c);total++;if(expected!==actual)bad.push([id,mode,expected,actual]);
+@@ -34,7 +34,7 @@ test('exact approved display-only delta: all other runtime bytes remain CE03.1;
+  const {root,base,reviewed,reviewedTests,sha,undo}=require('./_contracts/card-difficulty/source-contract.cjs'),git=(...a)=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8',maxBuffer:40e6});
+  const next=require('./_contracts/tournament01/source-contract.cjs');
+  const paths=[...new Set([...git('diff','--name-only',base,'--','party-game').trim().split('\n'),...git('ls-files','--others','--exclude-standard','party-game').trim().split('\n')])].filter(p=>p&&!/^party-game\/(?:tests|docs|scripts)\//.test(p)).sort();
+- assert.deepEqual(paths,[...new Set([...reviewed,...next.reviewed].map(r=>r.path))].sort());
++ assert.deepEqual(paths,[...new Set([...reviewed,...next.reviewed,...require('./_contracts/expansion04/source-contract.cjs').runtime].map(r=>r.path))].sort());
+  for(const row of [...reviewed,...reviewedTests]){const data=next.undo(fs.readFileSync(path.join(root,row.path)));assert.equal(sha(data),row.after,row.path);assert.equal(sha(undo(data.toString('utf8'))),row.before,row.path);assert.notEqual(sha(undo(data.toString('utf8')+'/* extra */')),row.before,row.path);}
+  const old=git('show',base+':party-game/content/expansion03/reviewed-source.json');assert.equal(fs.readFileSync(path.join(root,'party-game/content/expansion03/reviewed-source.json'),'utf8'),old);assert.equal(JSON.parse(old).rows.length,2234);
+ });
+diff --git a/party-game/tests/catalog-counts-browser.cjs b/party-game/tests/catalog-counts-browser.cjs
+index 96f83c1..33d7fa3 100644
+--- a/party-game/tests/catalog-counts-browser.cjs
++++ b/party-game/tests/catalog-counts-browser.cjs
+@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{chromium,devic
+ const {installProbe,summary}=require('../../diagnostics/task029/mobile-perf.cjs');
+ const URL=process.env.QUIP_TEST_URL||'http://127.0.0.1:8765/party-game/',folder='artifacts/quip-teams/catalog-counts';
+ const expectedCounts=require('./_contracts/quality01/catalog-counts.cjs');
+-async function expected(p){return p.evaluate(counts=>({general:counts.general+QUIP_EXPANSION_V7.rows.length+QUIP_EXPANSION_V8.rows.length+QUIP_EXPANSION_V9.rows.length-32,collections:QUIP_EXPANSION_V9.collections.length,themes:listThematicPacks({...options,...setupSongPolicy(options)}).map(e=>({id:e.pack.id,name:e.pack.name,substituted:!e.pack.enabled&&QUIP_EXPANSION_V9.collections.some(c=>c.name.toLowerCase()===e.pack.name.toLowerCase()),available:e.available&&e.pack.enabled,configurable:configurableEditorialTheme(e.pack),count:counts[e.pack.id]+QUIP_EXPANSION_V7.rows.filter(r=>r[2]===e.pack.id).length+QUIP_EXPANSION_V8.rows.filter(r=>r[2]===e.pack.id).length+QUIP_EXPANSION_V9.rows.filter(r=>r[2]===e.pack.id).length-(e.pack.id==='science'?8:0)}))}),expectedCounts);}
++async function expected(p){return p.evaluate(counts=>({general:counts.general+QUIP_EXPANSION_V7.rows.length+QUIP_EXPANSION_V8.rows.length+QUIP_EXPANSION_V9.rows.length+QUIP_EXPANSION_V10.rows.length-32,collections:QUIP_EXPANSION_V9.collections.length,themes:listThematicPacks({...options,...setupSongPolicy(options)}).map(e=>({id:e.pack.id,name:e.pack.name,substituted:!e.pack.enabled&&QUIP_EXPANSION_V9.collections.some(c=>c.name.toLowerCase()===e.pack.name.toLowerCase()),available:e.available&&e.pack.enabled,configurable:configurableEditorialTheme(e.pack),count:counts[e.pack.id]+QUIP_EXPANSION_V7.rows.filter(r=>r[2]===e.pack.id).length+QUIP_EXPANSION_V8.rows.filter(r=>r[2]===e.pack.id).length+QUIP_EXPANSION_V9.rows.filter(r=>r[2]===e.pack.id).length+QUIP_EXPANSION_V10.rows.filter(r=>r[2]===e.pack.id).length-(e.pack.id==='science'?8:0)}))}),expectedCounts);}
+ async function visibleText(p,selector,parent){
+  assert.equal(await p.locator(selector).count(),1,'unique counter '+selector);await p.locator(selector).waitFor({state:'visible'});
+  const g=await p.locator(selector).evaluate((node,parent)=>{
+diff --git a/party-game/tests/catalog-counts.test.cjs b/party-game/tests/catalog-counts.test.cjs
+index 519f34c..9436b02 100644
+--- a/party-game/tests/catalog-counts.test.cjs
++++ b/party-game/tests/catalog-counts.test.cjs
+@@ -8,7 +8,7 @@ test('installed counts follow the latest editorial general pack and each availab
+  const base=source(),inputs=loadInputs(),removals=new Set(inputs.decisions.filter(d=>['exclude','dispute'].includes(d.action)).map(d=>d.id)),replacements=new Set(inputs.replacements.map(x=>x.id));
+  assert.equal(base.rows.filter(r=>r.catalogs.includes('general')).length,new Set(latest.get('general').criteria.cardIds).size+delta.length);
+  const surviving=base.rows.filter(r=>!(ordinary.has(r.type)&&words.count(r.text)>2)&&!removals.has(r.id)||replacements.has(r.id));
+- const additions=JSON.parse(h.eval('JSON.stringify([...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows,...QUIP_EXPANSION_V9.rows])'));
++ const additions=JSON.parse(h.eval('JSON.stringify([...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows,...QUIP_EXPANSION_V9.rows,...QUIP_EXPANSION_V10.rows])'));
+  const volume=key=>surviving.filter(r=>r.catalogs.includes(key)&&r.levels!=='0000000').length+additions.filter(r=>key==='general'||r[2]===key).length;
+  assert.equal(counts.general,volume('general'));
+  let sum=0;for(const entry of counts.themes){const expected=latest.get(entry.pack.id);assert.equal(entry.pack.version,expected.version);assert.equal(new Set(entry.pack.criteria.cardIds).size,new Set(expected.criteria.cardIds).size);if((entry.available||h.eval('configurableEditorialTheme(getContentPack('+JSON.stringify({id:entry.pack.id,version:entry.pack.version})+'))'))&&entry.pack.enabled)sum+=volume(entry.pack.id);}
+diff --git a/party-game/tests/expansion021-browser.cjs b/party-game/tests/expansion021-browser.cjs
+index b18fded..e21441a 100644
+--- a/party-game/tests/expansion021-browser.cjs
++++ b/party-game/tests/expansion021-browser.cjs
+@@ -21,7 +21,7 @@ const sizes=[[320,568],[360,800],[390,844],[412,915],[430,932],[844,390]];
+    await shoot('02-library');const search=p.locator('#collection-search');
+    await search.fill('неттакогослованавсейземле');assert(await p.locator('#collection-empty').isVisible());await shoot('02a-empty-search');
+    await search.fill('Новый год');await p.locator('[data-theme="cx-new-year"]').click();await search.fill('Кухня');await p.locator('[data-theme="cx-kitchen"]').click();
+-   await shoot('02b-selected-search');await search.fill('');const expected=await p.evaluate(()=>QuipExpansion09.selectionInfo(QuipExpansion09.compose(['cx-new-year','cx-kitchen'])).union.size);assert((await p.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(expected)));
++   await shoot('02b-selected-search');await search.fill('');const expected=await p.evaluate(()=>QuipExpansion10.selectionInfo(QuipExpansion10.compose(['cx-new-year','cx-kitchen'])).union.size);assert((await p.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(expected)));
+    // Only the visible UI is driven. Android/browser Back dismisses the top layer,
+    // not the picker. Hiding every row with a filter must never lose membership.
+    if(width===390){
+diff --git a/party-game/tests/expansion021-pwa-browser.cjs b/party-game/tests/expansion021-pwa-browser.cjs
+index 49cce5e..bd68c50 100644
+--- a/party-game/tests/expansion021-pwa-browser.cjs
++++ b/party-game/tests/expansion021-pwa-browser.cjs
+@@ -4,7 +4,7 @@
+ const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),{chromium}=require('playwright-core');
+ const public125=process.argv.includes('--from-public'),from127=process.argv.includes('--from-v127'),oldEdition=public125?6:from127?8:7,oldBundle=public125?'125':from127?'127':'126';
+ const root=path.resolve(__dirname,'../..'),base=public125?'7eb089f66ef2e234868d7bd0cd96fe7f89cfe868':from127?'77b7157484a5bc156f6c75e4d095037d1defd297':'8d583808dc5601b326a13478006db14ef52ab4a8',prefix='/quantum-portal/party-game/';
+-const oldCache=public125?'kvip-pwa-v125-20261226-content-quality-01':from127?'kvip-pwa-v127-20261227-content-expansion-02-1':'kvip-pwa-v126-20261227-content-expansion-02',newCache='kvip-pwa-v134-20261230-player-cards-02',oldFiles=new Map(),types={'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'};
++const oldCache=public125?'kvip-pwa-v125-20261226-content-quality-01':from127?'kvip-pwa-v127-20261227-content-expansion-02-1':'kvip-pwa-v126-20261227-content-expansion-02',newCache='kvip-pwa-v135-20261230-content-expansion-04',oldFiles=new Map(),types={'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'};
+ let generation='old',unavailable='';
+ function bytes(gen,rel){if(gen==='new')return fs.readFileSync(path.join(root,'party-game',rel));if(!oldFiles.has(rel))oldFiles.set(rel,cp.execFileSync('git',['show',base+':party-game/'+rel],{cwd:root,maxBuffer:40e6}));return oldFiles.get(rel);}
+ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+@@ -19,15 +19,15 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+   const teams=require('./team-game-browser.cjs');await teams.seedDuel(p);await teams.start(p,{mode:'blitz',rounds:4});await teams.select(p);await teams.begin(p);await teams.click(p,'#timer-pause-control');await teams.click(p,'#exit-game');const before=await storage(),oldTeam=await teams.raw(p);assert.equal(JSON.parse(before['iskra-party:v1']).game.contentPack.edition.version,oldEdition);
+   const update=()=>p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();const w=r.installing||r.waiting;if(!w)throw Error('Fresh worker not observable');return new Promise((resolve,reject)=>{const tm=setTimeout(()=>reject(Error('SW timeout '+w.state)),25000);const done=()=>{if(['redundant','activated'].includes(w.state)){clearTimeout(tm);resolve(w.state);}};w.addEventListener('statechange',done);done();});});
+   generation='new';unavailable='assets/neon/icons.svg';assert.equal(await update(),'redundant');await ctx.setOffline(true);await p.goto(entry+'?incomplete');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),oldBundle);assert.deepEqual(await storage(),before);
+-  await ctx.setOffline(false);unavailable='';assert.equal(await update(),'activated');await p.waitForFunction(name=>caches.has(name),newCache);await ctx.setOffline(true);await p.goto(entry+'?installed');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'134');assert.deepEqual(await storage(),before);
++  await ctx.setOffline(false);unavailable='';assert.equal(await update(),'activated');await p.waitForFunction(name=>caches.has(name),newCache);await ctx.setOffline(true);await p.goto(entry+'?installed');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'135');assert.deepEqual(await storage(),before);
+   await teams.click(p,'#continue-teams');assert.deepEqual(await p.evaluate(()=>[game.current.paused,game.contentPack.edition.version]),[true,oldEdition]);assert.equal(await teams.raw(p),oldTeam);await teams.click(p,'#exit-game');await teams.click(p,'#continue-game');assert.equal(await p.evaluate(()=>game.contentPack.edition.version),oldEdition);assert.equal(await p.evaluate(()=>game.current.paused),true);await teams.click(p,'#exit-game');
+   const cache=await p.evaluate(async(name)=>{const c=await caches.open(name),out=[];for(const req of await c.keys()){const r=await c.match(req);out.push([req.url,Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('')]);}return out;},newCache);
+   for(const [url,digest]of cache){const rel=new URL(url).pathname.slice(prefix.length)||'index.html';assert.equal(digest,sha(bytes('new',rel)),rel);}
+   for(const name of ['catalog-expansion-v8.js','editorial-release-v8.js','collections-v8-ui.js','collections-v8.css','legacy-word-members-v8.js','neon-wizard.js','neon-wizard.css','neon-layout.css','neon-sheets.css','neon-font.css','assets/neon/icons.svg','assets/neon/fonts/manrope-regular.woff','assets/neon/fonts/manrope-bold.woff'])assert(cache.some(([url])=>new URL(url).pathname===prefix+name));
+-  assert.equal(await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version),9);assert.deepEqual(errors,[]);
++  assert.equal(await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version),10);assert.deepEqual(errors,[]);
+   // The new content must be playable offline, not just present in the cache.
+   await p.locator('#new-game-menu').click();await p.locator('#thematic-game').click();await p.locator('#collection-search').fill('Новый год');await p.locator('[data-theme="cx-new-year"]').click();await p.locator('#collection-search').fill('Кухня');await p.locator('[data-theme="cx-kitchen"]').click();await p.locator('#wizard-next').click();assert.match(await p.evaluate(()=>options.contentPack.id),/^mix:/,'draft applied');await p.locator('#wizard-format-teams').click();assert.match(await p.evaluate(()=>options.contentPack.id),/^mix:/,'format preserved');await require('./team-profile-fixtures.cjs').chooseTeamProfiles(p,teams.names);await teams.config(p,{mode:'blitz',rounds:4,difficulty:'easy',complications:false,risk:false});assert.match(await p.evaluate(()=>options.contentPack.id),/^mix:/,'options configured');p.once('dialog',d=>d.accept());await teams.click(p,'#start-game');
+-  await p.waitForFunction(()=>activeScene==='game');assert.match(await p.evaluate(()=>game.contentPack.pack.id),/^mix:/,'offline start retained mix');await teams.select(p);const frozen=await p.evaluate(()=>JSON.stringify([game.contentPack,game.current.blitzCardIds,game.taskHistory]));assert(await p.evaluate(()=>game.contentPack.edition.version===9&&game.current.blitzCardIds.every(id=>QuipExpansion09.selectionInfo(game.contentPack).union.has(id))));await teams.click(p,'#exit-game');await p.reload();await teams.click(p,'#continue-teams');assert.equal(await p.evaluate(()=>JSON.stringify([game.contentPack,game.current.blitzCardIds,game.taskHistory])),frozen);assert.deepEqual(errors,[]);
+-  console.log(JSON.stringify({success:true,base,release:newCache,exactCachedResponses:cache.length,oldEdition,newEdition:9,duelAndTeamsByteExact:true,incompleteUpdate:'old release remains offline',unchangedLauncher:true,newMixOffline:true}));
++  await p.waitForFunction(()=>activeScene==='game');assert.match(await p.evaluate(()=>game.contentPack.pack.id),/^mix:/,'offline start retained mix');await teams.select(p);const frozen=await p.evaluate(()=>JSON.stringify([game.contentPack,game.current.blitzCardIds,game.taskHistory]));assert(await p.evaluate(()=>game.contentPack.edition.version===10&&game.current.blitzCardIds.every(id=>QuipExpansion10.selectionInfo(game.contentPack).union.has(id))));await teams.click(p,'#exit-game');await p.reload();await teams.click(p,'#continue-teams');assert.equal(await p.evaluate(()=>JSON.stringify([game.contentPack,game.current.blitzCardIds,game.taskHistory])),frozen);assert.deepEqual(errors,[]);
++  console.log(JSON.stringify({success:true,base,release:newCache,exactCachedResponses:cache.length,oldEdition,newEdition:10,duelAndTeamsByteExact:true,incompleteUpdate:'old release remains offline',unchangedLauncher:true,newMixOffline:true}));
+  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
+ })().catch(err=>{console.error(err);process.exitCode=1;});
+diff --git a/party-game/tests/expansion021.test.cjs b/party-game/tests/expansion021.test.cjs
+index 9c6f088..69ee204 100644
+--- a/party-game/tests/expansion021.test.cjs
++++ b/party-game/tests/expansion021.test.cjs
+@@ -24,7 +24,7 @@ test('archive/old-party/global freshness, strict tier + key exclusions, weighted
+  const ordinary={id:'w-test',text:'ОРЛОВ',type:'word'},person={id:'p-test',text:'ОРЛОВ',type:'person'},other={id:'w-else',text:'УДОД',type:'word'};const past=rememberTaskKeys(st.history,taskRecordKeys(person));check(api.select([ordinary,other],game.contentPack,past,st.memory).record.id===other.id,'typed legacy homograph repeated');
+  const labels=[a,b,c].map(r=>r.text);let rejected=false;try{api.select([a,b,c],sel,h0,st.memory,labels);}catch{rejected=true}check(rejected,'all excluded incorrectly allowed');
+  const soft=api.partition(source,api.selectionInfo(sel));check([...soft.parts.values()].reduce((n,a)=>n+a.length,0)===source.length,'overlap duplicates');`);});
+-test('standard two complete 100-turn games: risk/score/restoration and every permitted mode',()=>{const out=games();for(const g of out){assert.equal(g.edition,9);assert.equal(g.turns,100);assert.equal(g.repeatTexts,0);assert.equal(g.uniqueIDs,g.draws);assert.equal(g.round47Restored,true);assert.deepEqual(Object.keys(g.modes).sort(),['talk','mime','draw','sing','yesno','secret','blitz','approx'].filter(m=>g.format!=='2x2'||m!=='approx').sort());}console.log('standard',JSON.stringify(out));});
++test('standard two complete 100-turn games: risk/score/restoration and every permitted mode',()=>{const out=games();for(const g of out){assert.equal(g.edition,10);assert.equal(g.turns,100);assert.equal(g.repeatTexts,0);assert.equal(g.uniqueIDs,g.draws);assert.equal(g.round47Restored,true);assert.deepEqual(Object.keys(g.modes).sort(),['talk','mime','draw','sing','yesno','secret','blitz','approx'].filter(m=>g.format!=='2x2'||m!=='approx').sort());}console.log('standard',JSON.stringify(out));});
+ test('New Year 2x2 and duel: 100 turns, all five modes, Blitz, task memory, risk and restore; no silent change of source',()=>{
+  for(const team of [false,true])for(const selected of [null,'cx-kitchen']){
+   const h=sim(team?777:888);h.context.second=selected;h.context.team=team;h.context.check=(a,msg)=>assert(a,msg);
+diff --git a/party-game/tests/expansion03.test.cjs b/party-game/tests/expansion03.test.cjs
+index cc1d968..42904e4 100644
+--- a/party-game/tests/expansion03.test.cjs
++++ b/party-game/tests/expansion03.test.cjs
+@@ -12,14 +12,14 @@ test('CE03 append-only new words and thematic links: independently exclude every
+ });
+ test('CE03 runtime exact historical edition and actual v9 single words: all modes and 38 themes preserve old cards',()=>{
+  const h=createSimulation(10);h.context.check=(a,s)=>assert(a,s);
+- const out=JSON.parse(h.eval(`newGame();(()=>{const a=QuipExpansion08,b=QuipExpansion09,old={...game.contentPack,edition:{id:'quip',version:8,digest:QUIP_EXPANSION_V8.digest}},candidate=game.contentPack,settings={...game,awardTo:'guesser',promptTypes:['word','phrase','idiom'],songLanguages:['ru','en'],taskDifficultyPolicy:QuipEditorialSelection.preferences({version:1,choices:Object.fromEntries(QuipEditorialSelection.MODES.map(m=>[m,m==='secret'?'method':'general']))})},tests=[['general',old,candidate],...a.packs.map(p=>[p.id,pinEditorialSelection(a.compose([p.id])),pinEditorialSelection(b.compose([p.id]))]),...a.legacy.map(id=>[id,{...old,pack:a.compose([id])},{...candidate,pack:b.compose([id])}])],modes=[['talk',null],['mime',null],['draw',null],['blitz',null],['sing',null],['yesno',null],['approx',null],['secret','talk'],['secret','mime'],['secret','draw'],['secret','sing'],['secret','yesno']],counts=[],u8=new Set,u9=new Set,ordinary8=new Set,ordinary9=new Set,created=new Set(QUIP_EXPANSION_V9.rows.map(r=>r[0])),visible=new Set,methodCounts={};for(const [id,x,y]of tests){const oldIds=new Set,newIds=new Set;for(const [m,method] of modes)for(const tier of ['easy','medium','hard']){const l=editorialPoolFor(x,settings,m,tier,method),r=editorialPoolFor(y,settings,m,tier,method),ls=new Map(l.map(k=>[k.id,k])),rs=new Map(r.map(k=>[k.id,k]));for(const [k,v]of ls)check(JSON.stringify(rs.get(k))===JSON.stringify(v),'lost/changed old '+id+'/'+m+'/'+tier+'/'+k);l.forEach(k=>{oldIds.add(k.id);if(id==='general'&&k.type==='word')ordinary8.add(k.id)});r.forEach(k=>{newIds.add(k.id);if(id==='general'&&k.type==='word')ordinary9.add(k.id)});if(id==='general'){const single=editorialPoolFor(y,{...settings,promptTypes:['word']},m,tier,method);for(const k of single)if(created.has(k.id))visible.add(k.id);methodCounts[[m,method||'',tier].join('/')]=[ls.size,rs.size];}}check(oldIds.size===contentPackCount(x),'old counter '+id);check(newIds.size===contentPackCount(y),'new counter '+id);counts.push({id,before:oldIds.size,after:newIds.size});if(id!=='general'){for(const k of oldIds)u8.add(k);for(const k of newIds)u9.add(k);}}check(visible.size===created.size,'new IDs inaccessible in single-word filter '+visible.size+'/'+created.size);return JSON.stringify({counts,ordinary8:ordinary8.size,ordinary9:ordinary9.size,themeUnion8:u8.size,themeUnion9:u9.size,visible:visible.size,methodCounts})})()`));
++ const out=JSON.parse(h.eval(`newGame();(()=>{const a=QuipExpansion08,b=QuipExpansion09,old={...game.contentPack,edition:{id:'quip',version:8,digest:QUIP_EXPANSION_V8.digest}},candidate={...game.contentPack,edition:{id:'quip',version:9,digest:QUIP_EXPANSION_V9.digest}},settings={...game,awardTo:'guesser',promptTypes:['word','phrase','idiom'],songLanguages:['ru','en'],taskDifficultyPolicy:QuipEditorialSelection.preferences({version:1,choices:Object.fromEntries(QuipEditorialSelection.MODES.map(m=>[m,m==='secret'?'method':'general']))})},tests=[['general',old,candidate],...a.packs.map(p=>[p.id,pinEditorialSelection(a.compose([p.id])),pinEditorialSelection(b.compose([p.id]))]),...a.legacy.map(id=>[id,{...old,pack:a.compose([id])},{...candidate,pack:b.compose([id])}])],modes=[['talk',null],['mime',null],['draw',null],['blitz',null],['sing',null],['yesno',null],['approx',null],['secret','talk'],['secret','mime'],['secret','draw'],['secret','sing'],['secret','yesno']],counts=[],u8=new Set,u9=new Set,ordinary8=new Set,ordinary9=new Set,created=new Set(QUIP_EXPANSION_V9.rows.map(r=>r[0])),visible=new Set,methodCounts={};for(const [id,x,y]of tests){const oldIds=new Set,newIds=new Set;for(const [m,method] of modes)for(const tier of ['easy','medium','hard']){const l=editorialPoolFor(x,settings,m,tier,method),r=editorialPoolFor(y,settings,m,tier,method),ls=new Map(l.map(k=>[k.id,k])),rs=new Map(r.map(k=>[k.id,k]));for(const [k,v]of ls)check(JSON.stringify(rs.get(k))===JSON.stringify(v),'lost/changed old '+id+'/'+m+'/'+tier+'/'+k);l.forEach(k=>{oldIds.add(k.id);if(id==='general'&&k.type==='word')ordinary8.add(k.id)});r.forEach(k=>{newIds.add(k.id);if(id==='general'&&k.type==='word')ordinary9.add(k.id)});if(id==='general'){const single=editorialPoolFor(y,{...settings,promptTypes:['word']},m,tier,method);for(const k of single)if(created.has(k.id))visible.add(k.id);methodCounts[[m,method||'',tier].join('/')]=[ls.size,rs.size];}}check(oldIds.size===contentPackCount(x),'old counter '+id);check(newIds.size===contentPackCount(y),'new counter '+id);counts.push({id,before:oldIds.size,after:newIds.size});if(id!=='general'){for(const k of oldIds)u8.add(k);for(const k of newIds)u9.add(k);}}check(visible.size===created.size,'new IDs inaccessible in single-word filter '+visible.size+'/'+created.size);return JSON.stringify({counts,ordinary8:ordinary8.size,ordinary9:ordinary9.size,themeUnion8:u8.size,themeUnion9:u9.size,visible:visible.size,methodCounts})})()`));
+  assert.equal(out.counts[0].before,24036);assert.equal(out.counts[0].after,24036+data.rows.length);assert.equal(out.ordinary8,14115);assert.equal(out.ordinary9,14115+data.rows.length);assert.equal(out.themeUnion8,11926);assert.equal(out.visible,data.rows.length);assert.deepEqual(out.counts.map(r=>[r.id,r.before]),before.counts.map(r=>[r.id,r.count]));console.log('CE03 RUNTIME',JSON.stringify(out));
+ });
+ test('CE03 byte-exact historical manifest and deliberate mutation rejection',()=>{
+  const c=require('./_contracts/expansion03/source-contract.cjs'),{root,base,reviewed,reviewedTests,sha,undo}=c,git=(...a)=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8',maxBuffer:40e6});
+  const next=require('./_contracts/card-difficulty/source-contract.cjs');
+  const paths=[...new Set([...git('diff','--name-only',base,'--','party-game').trim().split('\n'),...git('ls-files','--others','--exclude-standard','party-game').trim().split('\n')])].filter(s=>s.startsWith('party-game/')&&!/^party-game\/(?:tests|docs|scripts)\//.test(s)&&/\.(?:js|css|html|json|webmanifest|svg|woff2?|png|webp)$/.test(s)).sort();
+- assert.deepEqual(paths,[...new Set([...reviewed,...next.reviewed,...require('./_contracts/tournament01/source-contract.cjs').reviewed].map(r=>r.path))].sort());
++ assert.deepEqual(paths,[...new Set([...reviewed,...next.reviewed,...require('./_contracts/tournament01/source-contract.cjs').reviewed,...require('./_contracts/expansion04/source-contract.cjs').runtime.filter(x=>/\.(?:js|css|html|json|webmanifest|svg|woff2?|png|webp)$/.test(x.path))].map(r=>r.path))].sort());
+  for(const row of [...reviewed,...reviewedTests]){const original=fs.readFileSync(path.join(root,row.path));const data=Buffer.from(next.undo(original.toString('utf8')));assert.equal(sha(data),row.after,row.path);if(row.before){assert.equal(sha(undo(data.toString('utf8'))),row.before,row.path);assert.notEqual(sha(undo(data.toString('utf8')+'/* extra */')),row.before,row.path);}}
+  for(const f of git('ls-tree','-r','--name-only',base,'party-game/content','party-game/assets/neon').trim().split('\n'))assert.equal(sha(fs.readFileSync(path.join(root,f))),sha(cp.execFileSync('git',['show',base+':'+f],{cwd:root,maxBuffer:40e6})),f);
+  for(const name of ['gameplay-modifiers.js','gameplay01-words.js','gameplay01-modes.js','modifiers.js','modifiers-v2.js','round-selection.js','round-settlement.js','timer-controller.js','team-engine.js','storage-controller.js','precache-v130.json','manifest.webmanifest','catalog-expansion-v8.js','editorial-release-v8.js','modifier-cards.js','modifier-cards-data.js','modifier-cards-dialog.js','modifier-cards.css'])assert.equal(sha(require('./_contracts/tournament01/source-contract.cjs').undo(fs.readFileSync(path.join(root,'party-game',name)))),sha(cp.execFileSync('git',['show',base+':party-game/'+name],{cwd:root,maxBuffer:40e6})),name);
+diff --git a/party-game/tests/gameplay01-pwa-browser.cjs b/party-game/tests/gameplay01-pwa-browser.cjs
+index 29e987b..2a6141c 100644
+--- a/party-game/tests/gameplay01-pwa-browser.cjs
++++ b/party-game/tests/gameplay01-pwa-browser.cjs
+@@ -1,9 +1,9 @@
+ 'use strict';
+-// Installed v128/v129/v130/v131/v132/v133 -> candidate v134 on one origin (real workers, two old save formats).
++// Installed v128/v129/v130/v131/v132/v133/v134 -> candidate v135 on one origin (real workers, two old save formats).
+ // The legacy release is read from the exact preceding candidate commit, not a reconstruction.
+ const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),{chromium}=require('playwright-core');
+-const root=path.resolve(__dirname,'../..'),base=process.argv.includes('--from-v133')?'8f40cbecc8fef422d62279c1faf6659abc91deb4':process.argv.includes('--from-v132')?'3d6b69dea55dce7fcae65300ae6ed1f96fe666e3':process.argv.includes('--from-v131')?'d225b82a219a13f985168b4b000c111baa27ad0c':process.argv.includes('--from-v130')?'c8a8dad6b02e34df7174971cbe18dc34dc1fa453':process.argv.includes('--from-v129')?'c29fb97c70b7a842199e60563cf61a6290c452a6':'f1a94af12b62ec299a9465ddf684f99840443508',prefix='/quantum-portal/party-game/',oldBundle=process.argv.includes('--from-v133')?'133':process.argv.includes('--from-v132')?'132':process.argv.includes('--from-v131')?'131':process.argv.includes('--from-v130')?'130':process.argv.includes('--from-v129')?'129':'128',oldEdition=['131','132','133'].includes(oldBundle)?9:8;
+-const oldCache=oldBundle==='133'?'kvip-pwa-v133-20261230-tournament-layout-01':oldBundle==='132'?'kvip-pwa-v132-20261229-tournament-01-team-modes':oldBundle==='131'?'kvip-pwa-v131-20261229-content-expansion-03':oldBundle==='130'?'kvip-pwa-v130-20261228-modifier-cards-01':oldBundle==='129'?'kvip-pwa-v129-20261228-gameplay-01-neon':'kvip-pwa-v128-20261227-design-01-neon',newCache='kvip-pwa-v134-20261230-player-cards-02',oldFiles=new Map(),types={'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2'};
++const root=path.resolve(__dirname,'../..'),base=process.argv.includes('--from-v134')?'34c3306554dccb751d3cb0880fd3cf386bdd6457':process.argv.includes('--from-v133')?'8f40cbecc8fef422d62279c1faf6659abc91deb4':process.argv.includes('--from-v132')?'3d6b69dea55dce7fcae65300ae6ed1f96fe666e3':process.argv.includes('--from-v131')?'d225b82a219a13f985168b4b000c111baa27ad0c':process.argv.includes('--from-v130')?'c8a8dad6b02e34df7174971cbe18dc34dc1fa453':process.argv.includes('--from-v129')?'c29fb97c70b7a842199e60563cf61a6290c452a6':'f1a94af12b62ec299a9465ddf684f99840443508',prefix='/quantum-portal/party-game/',oldBundle=process.argv.includes('--from-v134')?'134':process.argv.includes('--from-v133')?'133':process.argv.includes('--from-v132')?'132':process.argv.includes('--from-v131')?'131':process.argv.includes('--from-v130')?'130':process.argv.includes('--from-v129')?'129':'128',oldEdition=['131','132','133','134'].includes(oldBundle)?9:8;
++const oldCache=oldBundle==='134'?'kvip-pwa-v134-20261230-player-cards-02':oldBundle==='133'?'kvip-pwa-v133-20261230-tournament-layout-01':oldBundle==='132'?'kvip-pwa-v132-20261229-tournament-01-team-modes':oldBundle==='131'?'kvip-pwa-v131-20261229-content-expansion-03':oldBundle==='130'?'kvip-pwa-v130-20261228-modifier-cards-01':oldBundle==='129'?'kvip-pwa-v129-20261228-gameplay-01-neon':'kvip-pwa-v128-20261227-design-01-neon',newCache='kvip-pwa-v135-20261230-content-expansion-04',oldFiles=new Map(),types={'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2'};
+ let generation='old',unavailable='';
+ function bytes(gen,rel){if(gen==='new')return fs.readFileSync(path.join(root,'party-game',rel));if(!oldFiles.has(rel))oldFiles.set(rel,cp.execFileSync('git',['show',base+':party-game/'+rel],{cwd:root,maxBuffer:40e6}));return oldFiles.get(rel);}
+ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+@@ -17,16 +17,16 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+   await p.goto(entry);await p.evaluate(()=>QuipTeams.whenReady());await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert(await p.evaluate(name=>caches.has(name),oldCache));
+   const teams=require('./team-game-browser.cjs');await teams.seedDuel(p);await teams.start(p,{mode:'blitz',rounds:4});await teams.select(p);await teams.begin(p);await teams.click(p,'#timer-pause-control');await teams.click(p,'#exit-game');const before=await storage(),oldTeam=await teams.raw(p),oldDuel=JSON.parse(before['iskra-party:v1']).game;assert.equal(JSON.parse(before['iskra-party:v1']).game.contentPack.edition.version,oldEdition);
+   const update=()=>p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();const w=r.installing||r.waiting;if(!w)throw Error('Fresh worker not observable');return new Promise((resolve,reject)=>{const tm=setTimeout(()=>reject(Error('SW timeout '+w.state)),25000);const done=()=>{if(['redundant','activated'].includes(w.state)){clearTimeout(tm);resolve(w.state);}};w.addEventListener('statechange',done);done();});});
+-  generation='new';unavailable=oldBundle==='133'?'achievement-engine.js':oldBundle==='132'?'tournament-review.css':oldBundle==='131'?'tournament-engine.js':'catalog-expansion-v9.js';assert.equal(await update(),'redundant');await ctx.setOffline(true);await p.goto(entry+'?incomplete');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),oldBundle);assert.deepEqual(await storage(),before);
+-  await ctx.setOffline(false);unavailable='';assert.equal(await update(),'activated');await p.waitForFunction(name=>caches.has(name),newCache);await ctx.setOffline(true);await p.goto(entry+'?installed');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'134');assert.deepEqual(await storage(),before);
++  generation='new';unavailable=oldBundle==='134'?'catalog-expansion-v10.js':oldBundle==='133'?'achievement-engine.js':oldBundle==='132'?'tournament-review.css':oldBundle==='131'?'tournament-engine.js':'catalog-expansion-v9.js';assert.equal(await update(),'redundant');await ctx.setOffline(true);await p.goto(entry+'?incomplete');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),oldBundle);assert.deepEqual(await storage(),before);
++  await ctx.setOffline(false);unavailable='';assert.equal(await update(),'activated');await p.waitForFunction(name=>caches.has(name),newCache);await ctx.setOffline(true);await p.goto(entry+'?installed');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'135');assert.deepEqual(await storage(),before);
+   await teams.click(p,'#continue-teams');assert.deepEqual(await p.evaluate(()=>[game.current.paused,game.contentPack.edition.version,game.modifierSelectionVersion]),[true,oldEdition,oldBundle==='128'?2:3]);assert.equal(await teams.raw(p),oldTeam);const oldTeamIndex=await p.evaluate(()=>game.roundIndex);await teams.click(p,'#timer-pause-control');for(let n=0;n<3;n++)await teams.click(p,'[data-action="blitz-correct"]');await teams.click(p,'[data-action="yes"]');assert.equal(await p.evaluate(()=>game.roundIndex),oldTeamIndex+1);await teams.click(p,'#exit-game');await teams.click(p,'#continue-game');assert.equal(await p.evaluate(()=>game.contentPack.edition.version),oldEdition);assert.equal(await p.evaluate(()=>game.current.paused),true);assert.equal(await p.evaluate(()=>game.modifierSelectionVersion),oldDuel.modifierSelectionVersion);await teams.click(p,'#timer-pause-control');await teams.click(p,'[data-action="correct-now"]');assert.equal(await p.evaluate(()=>game.roundIndex),oldDuel.roundIndex+1);await teams.click(p,'#exit-game');
+   const cache=await p.evaluate(async(name)=>{const c=await caches.open(name),out=[];for(const req of await c.keys()){const r=await c.match(req);out.push([req.url,Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('')]);}return out;},newCache);
+   for(const [url,digest]of cache){const rel=new URL(url).pathname.slice(prefix.length)||'index.html';assert.equal(digest,sha(bytes('new',rel)),rel);}
+-  const inventory=JSON.parse(bytes('new','precache-v134.json'));assert.equal(cache.length,Object.keys(inventory).length+1,'every record, including index alias and inventory itself');for(const name of ['catalog-expansion-v9.js','editorial-release-v9.js','modifier-cards-data.js','modifier-cards.js','modifier-cards-dialog.js','modifier-cards.css','gameplay-modifiers.js','legacy-fonts.css','catalog-expansion-v8.js','editorial-release-v8.js','collections-v8-ui.js','collections-v8.css','legacy-word-members-v8.js','neon-wizard.js','neon-wizard.css','neon-layout.css','neon-sheets.css','neon-font.css','assets/neon/icons.svg','assets/neon/home-deck.svg','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-192.png','assets/icon-maskable-512.png','assets/neon/fonts/manrope-regular.woff','assets/neon/fonts/manrope-bold.woff','tournament.css','tournament-review.css','tournament-engine.js','tournament-math.js','tournament-storage.js','tournament-view.js','tournament-controller.js','tournament-setup.js','achievement-engine.js','profile-achievements-icons.js','profile-achievements-view.js','profile-achievements.css','achievement-celebration.js','achievement-celebration.css'])assert(cache.some(([url])=>new URL(url).pathname===prefix+name));
+-  assert.equal(await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version),9);assert.deepEqual(errors,[]);
++  const inventory=JSON.parse(bytes('new','precache-v135.json'));assert.equal(cache.length,Object.keys(inventory).length+1,'every record, including index alias and inventory itself');for(const name of ['catalog-expansion-v10.js','editorial-release-v10.js','catalog-expansion-v9.js','editorial-release-v9.js','modifier-cards-data.js','modifier-cards.js','modifier-cards-dialog.js','modifier-cards.css','gameplay-modifiers.js','legacy-fonts.css','catalog-expansion-v8.js','editorial-release-v8.js','collections-v8-ui.js','collections-v8.css','legacy-word-members-v8.js','neon-wizard.js','neon-wizard.css','neon-layout.css','neon-sheets.css','neon-font.css','assets/neon/icons.svg','assets/neon/home-deck.svg','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-192.png','assets/icon-maskable-512.png','assets/neon/fonts/manrope-regular.woff','assets/neon/fonts/manrope-bold.woff','tournament.css','tournament-review.css','tournament-engine.js','tournament-math.js','tournament-storage.js','tournament-view.js','tournament-controller.js','tournament-setup.js','achievement-engine.js','profile-achievements-icons.js','profile-achievements-view.js','profile-achievements.css','achievement-celebration.js','achievement-celebration.css'])assert(cache.some(([url])=>new URL(url).pathname===prefix+name));
++  assert.equal(await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version),10);assert.deepEqual(errors,[]);
+   // The new content must be playable offline, not just present in the cache.
+   await p.locator('#new-game-menu').click();await p.locator('#thematic-game').click();await p.locator('#collection-search').fill('Новый год');await p.locator('[data-theme="cx-new-year"]').click();await p.locator('#collection-search').fill('Кухня');await p.locator('[data-theme="cx-kitchen"]').click();await p.locator('#mix-manage').click();await p.locator('[data-priority="cx-new-year"]').click();await p.locator('.qux-done').click();await p.locator('#wizard-next').click();assert.match(await p.evaluate(()=>options.contentPack.id),/^mix:/,'draft applied');await p.locator('#wizard-format-teams').click();assert.match(await p.evaluate(()=>options.contentPack.id),/^mix:/,'format preserved');await require('./team-profile-fixtures.cjs').chooseTeamProfiles(p,teams.names);await teams.config(p,{mode:'blitz',rounds:4,difficulty:'easy',complications:false,risk:false});assert.match(await p.evaluate(()=>options.contentPack.id),/^mix:/,'options configured');p.once('dialog',d=>d.accept());await teams.click(p,'#start-game');
+-  await p.waitForFunction(()=>activeScene==='game');assert.equal(await p.evaluate(()=>game.modifierSelectionVersion),3);assert.equal(await p.evaluate(()=>QuipExpansion09.selectionInfo(game.contentPack).priority),'cx-new-year');assert.match(await p.evaluate(()=>game.contentPack.pack.id),/^mix:/,'offline start retained mix');await teams.select(p);const frozen=await p.evaluate(()=>JSON.stringify([game.contentPack,game.current.blitzCardIds,game.taskHistory]));assert(await p.evaluate(()=>game.contentPack.edition.version===9&&game.current.blitzCardIds.every(id=>QuipExpansion09.selectionInfo(game.contentPack).union.has(id))));await teams.click(p,'#exit-game');await p.reload();await teams.click(p,'#continue-teams');assert.equal(await p.evaluate(()=>JSON.stringify([game.contentPack,game.current.blitzCardIds,game.taskHistory])),frozen);assert.deepEqual(errors,[]);
+-  console.log(JSON.stringify({success:true,base,release:newCache,exactCachedResponses:cache.length,oldEdition,newEdition:9,duelAndTeamsByteExact:true,incompleteUpdate:'old release remains offline',unchangedLauncher:true,oldDuelAndTeamContinuedOffline:true,newMixPriorityOffline:true,oldSelector:oldBundle==='128'?2:3,newSelector:3,scope:prefix,inventorySHA256:sha(bytes('new','precache-v134.json')),workerSHA256:sha(bytes('new','sw.js')),browser:browser.version()}));
++  await p.waitForFunction(()=>activeScene==='game');assert.equal(await p.evaluate(()=>game.modifierSelectionVersion),3);assert.equal(await p.evaluate(()=>QuipExpansion10.selectionInfo(game.contentPack).priority),'cx-new-year');assert.match(await p.evaluate(()=>game.contentPack.pack.id),/^mix:/,'offline start retained mix');await teams.select(p);const frozen=await p.evaluate(()=>JSON.stringify([game.contentPack,game.current.blitzCardIds,game.taskHistory]));assert(await p.evaluate(()=>game.contentPack.edition.version===10&&game.current.blitzCardIds.every(id=>QuipExpansion10.selectionInfo(game.contentPack).union.has(id))));await teams.click(p,'#exit-game');await p.reload();await teams.click(p,'#continue-teams');assert.equal(await p.evaluate(()=>JSON.stringify([game.contentPack,game.current.blitzCardIds,game.taskHistory])),frozen);assert.deepEqual(errors,[]);
++  console.log(JSON.stringify({success:true,base,release:newCache,exactCachedResponses:cache.length,oldEdition,newEdition:10,duelAndTeamsByteExact:true,incompleteUpdate:'old release remains offline',unchangedLauncher:true,oldDuelAndTeamContinuedOffline:true,newMixPriorityOffline:true,oldSelector:oldBundle==='128'?2:3,newSelector:3,scope:prefix,inventorySHA256:sha(bytes('new','precache-v135.json')),workerSHA256:sha(bytes('new','sw.js')),browser:browser.version()}));
+  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
+ })().catch(err=>{console.error(err);process.exitCode=1;});
+diff --git a/party-game/tests/gameplay01-source.test.cjs b/party-game/tests/gameplay01-source.test.cjs
+index ea3963a..0800945 100644
+--- a/party-game/tests/gameplay01-source.test.cjs
++++ b/party-game/tests/gameplay01-source.test.cjs
+@@ -7,7 +7,7 @@ const read=f=>fs.readFileSync(path.join(root,f));
+ test('GAMEPLAY01 exact reviewed runtime delta preserves historical data and rejects unreviewed changes',()=>{
+  const runtime=f=>f.startsWith('party-game/')&&!/^party-game\/(?:tests|docs|scripts)\//.test(f)&&/\.(?:js|css|html|json|webmanifest|svg|woff2?|png|webp)$/.test(f);
+  const current=[...new Set([...git('diff','--name-only',base,'--','party-game').trim().split('\n'),...git('ls-files','--others','--exclude-standard','party-game').trim().split('\n')])].filter(runtime).sort();
+- assert.deepEqual(current,[...new Set([...reviewed.map(x=>x.path),...mc.reviewed.map(x=>x.path),...ce03.reviewed.map(x=>x.path),...require('./_contracts/card-difficulty/source-contract.cjs').reviewed.map(x=>x.path),...require('./_contracts/tournament01/source-contract.cjs').reviewed.map(x=>x.path)])].sort(),'Unreviewed runtime changes');
++ assert.deepEqual(current,[...new Set([...reviewed.map(x=>x.path),...mc.reviewed.map(x=>x.path),...ce03.reviewed.map(x=>x.path),...require('./_contracts/card-difficulty/source-contract.cjs').reviewed.map(x=>x.path),...require('./_contracts/tournament01/source-contract.cjs').reviewed.map(x=>x.path),...require('./_contracts/expansion04/source-contract.cjs').runtime.filter(x=>runtime(x.path)).map(x=>x.path)])].sort(),'Unreviewed runtime changes');
+  for(const row of [...reviewed,...reviewedTests]){const original=read(row.path),norm=mc.undo(original.toString('utf8')),bytes=norm===original.toString('utf8')?original:Buffer.from(norm);assert.equal(sha(bytes),row.after,row.path);if(row.before){const s=bytes.toString('utf8');assert.equal(sha(undo(s)),row.before,row.path);assert.notEqual(sha(undo(s+'/* mutation */')),row.before,row.path);}}
+  for(const f of git('ls-tree','-r','--name-only',base,'party-game/content','party-game/assets/neon').trim().split('\n'))assert.equal(sha(read(f)),sha(cp.execFileSync('git',['show',base+':'+f],{cwd:root,maxBuffer:40e6})),f);
+  for(const f of ['precache-v128.json','manifest.webmanifest','catalog-expansion-v8.js','editorial-release-v8.js','legacy-word-members-v8.js'])assert.equal(sha(read('party-game/'+f)),sha(cp.execFileSync('git',['show',base+':party-game/'+f],{cwd:root,maxBuffer:40e6})),f);
+diff --git a/party-game/tests/ge01-infra.test.cjs b/party-game/tests/ge01-infra.test.cjs
+index c4041ec..72ec9b6 100644
+--- a/party-game/tests/ge01-infra.test.cjs
++++ b/party-game/tests/ge01-infra.test.cjs
+@@ -5,7 +5,7 @@ const {createSimulation}=require('../scripts/game-simulation.cjs'),read=f=>fs.re
+ const old=f=>cp.execFileSync('git',['show',base+':party-game/'+f],{cwd:repo,maxBuffer:30e6});
+ function fixture(t,gen,rows){
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'quip-ge01-edition-'));t.after(()=>fs.rmSync(dir,{force:true,recursive:true}));
+- const html=gen==='old'?old('index.html').toString():read('index.html').replace(/^\s*<script src="\.\/(?:catalog-persons-v5|editorial-release-v5|quality01-words|catalog-quality-v6|editorial-release-v6|catalog-expansion-v7|editorial-release-v7|collections-ui|legacy-word-members-v8|catalog-expansion-v8|editorial-release-v8|catalog-expansion-v9|editorial-release-v9|collections-v8-ui|neon-wizard)\.js\?v=[1234]" defer><\/script>\s*$/gm,'');fs.writeFileSync(path.join(dir,'index.html'),html);
++ const html=gen==='old'?old('index.html').toString():read('index.html').replace(/^\s*<script src="\.\/(?:catalog-persons-v5|editorial-release-v5|quality01-words|catalog-quality-v6|editorial-release-v6|catalog-expansion-v7|editorial-release-v7|collections-ui|legacy-word-members-v8|catalog-expansion-v8|editorial-release-v8|catalog-expansion-v9|editorial-release-v9|catalog-expansion-v10|editorial-release-v10|collections-v8-ui|neon-wizard)\.js\?v=[123456]" defer><\/script>\s*$/gm,'');fs.writeFileSync(path.join(dir,'index.html'),html);
+  for(const [,name] of html.matchAll(/<script src="\.\/([^?"]+)\?/g)){
+   if(gen==='old')fs.writeFileSync(path.join(dir,name),old(name));else if(!rows||name!=='catalog-delta-v4.js')fs.symlinkSync(path.join(root,name),path.join(dir,name));
+  }
+@@ -62,9 +62,9 @@ test('All QUIP Playwright jobs pin supported Ubuntu and preserve historical brow
+ });
+ test('Static worker has finite scope, bypasses non-bundle fetches and matches only its installed generation',async()=>{
+  const baseURL='https://local.test/portal/party-game/sw.js',events={},opened=[],calls=[];
+- const hasher=crypto.webcrypto,inventory=fs.readFileSync(path.join(root,'precache-v134.json'));
++ const hasher=crypto.webcrypto,inventory=fs.readFileSync(path.join(root,'precache-v135.json'));
+  cp.execFileSync(process.execPath,[path.join(root,'scripts/ge01-precache-integrity.cjs')]); // closure includes every source byte
+- const byURL=new Map(),table=JSON.parse(inventory),inventoryURL=new URL('./precache-v134.json',baseURL).href;
++ const byURL=new Map(),table=JSON.parse(inventory),inventoryURL=new URL('./precache-v135.json',baseURL).href;
+  byURL.set(inventoryURL,()=>new Response(inventory));
+  for(const [rel,digest] of Object.entries(table)){
+   const filename=rel.split('?')[0];byURL.set(new URL(rel,baseURL).href,()=>new Response(fs.readFileSync(path.join(root,filename==='./'?'index.html':filename)),{headers:{'X-Quip-Verified-SHA256':digest}}));
+@@ -75,8 +75,8 @@ test('Static worker has finite scope, bypasses non-bundle fetches and matches on
+  function request(url,mode='cors',cache='default'){let result;events.fetch({request:{url:new URL(url,baseURL).href,method:'GET',mode,cache},waitUntil:()=>{},respondWith:p=>result=p});return result;}
+  for(const r of ['./unrelated.json','../index.html','./style.css?not-in-release=1','https://other.test/x'])assert.equal(request(r),undefined,r);
+  assert.equal(request('./unrelated.html','navigate'),undefined);assert.equal(request('./index.html','navigate','no-store'),undefined);
+- assert.match(await (await request('./?installed=1','navigate')).text(),/data-quip-bundle="134"/);assert.equal(await (await request('./editorial-release-v4.js?v=1')).text(),read('editorial-release-v4.js'));
+- assert.equal(opened.length,2);assert(opened.every(key=>key==='kvip-pwa-v134-20261230-player-cards-02'));assert.equal(calls.length,0);
++ assert.match(await (await request('./?installed=1','navigate')).text(),/data-quip-bundle="135"/);assert.equal(await (await request('./editorial-release-v4.js?v=1')).text(),read('editorial-release-v4.js'));
++ assert.equal(opened.length,2);assert(opened.every(key=>key==='kvip-pwa-v135-20261230-content-expansion-04'));assert.equal(calls.length,0);
+  byURL.delete(new URL('./editorial-release-v4.js?v=1',baseURL).href);
+  assert.equal((await request('./editorial-release-v4.js?v=1')).status,503);
+  assert.match(await (await request('./?damaged=1','navigate')).text(),/Сохранения не изменены/);
+diff --git a/party-game/tests/ge01-pwa-browser.cjs b/party-game/tests/ge01-pwa-browser.cjs
+index b08919d..237e18e 100644
+--- a/party-game/tests/ge01-pwa-browser.cjs
++++ b/party-game/tests/ge01-pwa-browser.cjs
+@@ -101,7 +101,7 @@ async function run(){
+   const state=await p.evaluate(()=>({game:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)}));
+   assert.deepEqual(state,old,'update/reopen preserves paused duel and profiles byte for byte');
+   assert.deepEqual(await localSnapshot(),allBefore,'cold upgrade preserves every existing storage key verbatim');
+-  assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'134');
++  assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'135');
+   assert.equal(await p.evaluate(()=>Array.isArray(QUIP_PERSONS_V5.rows)&&QUIP_PERSONS_V5.rows.length>0),true);
+   await teams.click(p,'#continue-teams');
+   assert.deepEqual(await p.evaluate(()=>[game.current.paused,game.current.modeId,game.contentPack.edition.version]),[true,'blitz',3]);
+@@ -117,11 +117,11 @@ async function run(){
+   for(const [url,digest]of items){const rel=new URL(url).pathname.slice(prefix.length)||'index.html';assert.equal(digest,sha(bytes('new',rel)),rel);}
+   const loaded=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet],link[rel=manifest]')].map(e=>e.src||e.href));
+   for(const url of loaded)assert(items.some(([u])=>u===url),url);
+-  for(const rel of ['catalog-persons-v5.js?v=1','editorial-release-v5.js?v=1','quality01-words.js?v=1','catalog-quality-v6.js?v=1','editorial-release-v6.js?v=1','catalog-expansion-v7.js?v=1','editorial-release-v7.js?v=1','collections-v8-ui.js?v=4','collections.css?v=1','collections-v8.css?v=1','legacy-word-members-v8.js?v=1','catalog-expansion-v8.js?v=1','editorial-release-v8.js?v=1','catalog-expansion-v9.js?v=1','editorial-release-v9.js?v=1'])assert(loaded.includes(new URL(rel,entry).href),rel);
++  for(const rel of ['catalog-persons-v5.js?v=1','editorial-release-v5.js?v=1','quality01-words.js?v=1','catalog-quality-v6.js?v=1','editorial-release-v6.js?v=1','catalog-expansion-v7.js?v=1','editorial-release-v7.js?v=1','collections-v8-ui.js?v=5','collections.css?v=1','collections-v8.css?v=1','legacy-word-members-v8.js?v=1','catalog-expansion-v8.js?v=1','editorial-release-v8.js?v=1','catalog-expansion-v9.js?v=1','editorial-release-v9.js?v=1'])assert(loaded.includes(new URL(rel,entry).href),rel);
+   await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
+   assert.equal(await p.evaluate(()=>game.contentPack.edition.version),3,'historical party does not advance edition on resume');
+   await p.locator('#exit-game').click();await p.locator('#new-game-menu').click();await p.locator('#standard-game').click();
+-  const pin=await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version);assert.equal(pin,9);
++  const pin=await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version);assert.equal(pin,10);
+   // Ordinary navigation while an already active v124 has lost a named entry.
+   // The host ignores ?v (as Pages does), so a successful but different 200 must
+   // be rejected before stamping HTML or executing any part of either app.
+@@ -139,7 +139,7 @@ async function run(){
+     assert.deepEqual(await p.evaluate(()=>({game:typeof game,probe:typeof window.otherQuipEditionLoaded,raw:localStorage.getItem('iskra-party:v1'),scripts:document.scripts.length})),{game:'undefined',probe:'undefined',raw:old.game,scripts:0});
+     await ctx.setOffline(true);assert.equal((await p.goto(entry+'?retry-still-offline=1')).status(),503);await ctx.setOffline(false);
+     otherRelease='';const [retry]=await Promise.all([p.waitForNavigation({waitUntil:'load'}),p.getByRole('link',{name:'Повторить'}).click()]);assert.equal(retry.status(),200,await p.locator('body').innerText());await p.waitForFunction(()=>typeof QuipTeams==='object');await p.evaluate(()=>QuipTeams.whenReady());
+-    assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'134');assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);
++    assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'135');assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);
+     const repaired=await p.evaluate(async ({currentCache,assetURL})=>{const r=await(await caches.open(currentCache)).match(assetURL);return [r.headers.get('X-Quip-Verified-SHA256'),await r.text()];},{currentCache,assetURL});
+     assert.equal(repaired[0],sha(bytes('new','audio.js')));assert.equal(sha(repaired[1]),repaired[0]);
+   }
+@@ -147,7 +147,7 @@ async function run(){
+   generation='old';await ctx.setOffline(false);assert.equal(await update(),'activated');await ctx.setOffline(true);
+   await p.goto(entry);await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
+   assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);assert.deepEqual(errors,[]);
+-  console.log(JSON.stringify({success:true,base,release:sel('new'),exactCachedResponses:items.length,dependencies:loaded.length,oldEdition:3,newEdition:9,onlineAndOfflineMixedLaunches:8,teamSavePreserved:true,launcherIdentityPreserved:true,damagedPriorCache:"fail-closed",mixed200Install:"rejected",damagedActiveCache:"2 rejected then precisely repaired",incompleteUpdate:'old app resumed offline',rollback:true}));
++  console.log(JSON.stringify({success:true,base,release:sel('new'),exactCachedResponses:items.length,dependencies:loaded.length,oldEdition:3,newEdition:10,onlineAndOfflineMixedLaunches:8,teamSavePreserved:true,launcherIdentityPreserved:true,damagedPriorCache:"fail-closed",mixed200Install:"rejected",damagedActiveCache:"2 rejected then precisely repaired",incompleteUpdate:'old app resumed offline',rollback:true}));
+  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
+ }
+ run().catch(e=>{console.error(e);process.exitCode=1;});
+diff --git a/party-game/tests/mobile-layout.cjs b/party-game/tests/mobile-layout.cjs
+index 166873b..3df59aa 100644
+--- a/party-game/tests/mobile-layout.cjs
++++ b/party-game/tests/mobile-layout.cjs
+@@ -118,7 +118,7 @@ function fitsViewport(g,device,stage) {
+       await ny.click();assert.equal(await ny.getAttribute('aria-pressed'),'true');
+       await kitchen.click();assert.equal(await kitchen.getAttribute('aria-pressed'),'true');
+       assert.equal(await page.locator('#theme-list [aria-pressed="true"]').count(),2,'One shared deck supports several selected themes');
+-      const union=await page.evaluate(()=>QuipExpansion09.selectionInfo(QuipExpansion09.compose(['cx-new-year','cx-kitchen'])).union.size);
++      const union=await page.evaluate(()=>QuipExpansion10.selectionInfo(QuipExpansion10.compose(['cx-new-year','cx-kitchen'])).union.size);
+       assert((await page.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(union)),'Visible total is a unique union');
+       assert.equal(await next.isEnabled(),true,'A nonempty draft can advance');
+       await ny.click();assert.equal(await ny.getAttribute('aria-pressed'),'false','Repeat tap removes only the tapped theme');
+diff --git a/party-game/tests/modifier-cards.test.cjs b/party-game/tests/modifier-cards.test.cjs
+index d1a2ca8..026ee1f 100644
+--- a/party-game/tests/modifier-cards.test.cjs
++++ b/party-game/tests/modifier-cards.test.cjs
+@@ -28,7 +28,7 @@ test('all five permitted pairs expose two independent cards and examples without
+ test('exact v130 runtime manifest; original v129 engine, content, and saved data formats unchanged',()=>{
+  const e=require('./_contracts/expansion03/source-contract.cjs'),c=require('./_contracts/modifier-cards/source-contract.cjs'),{root,base,reviewed,reviewedTests,sha,undo}=c,git=(...a)=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8',maxBuffer:30e6});
+  const paths=[...new Set([...git('diff','--name-only',base,'--','party-game').trim().split('\n'),...git('ls-files','--others','--exclude-standard','party-game').trim().split('\n')])].filter(s=>s.startsWith('party-game/')&&!/^party-game\/(?:tests|docs|scripts)\//.test(s)&&/\.(?:js|css|html|json|webmanifest|svg|woff2?|png|webp)$/.test(s)).sort();
+- assert.deepEqual(paths,[...new Set([...reviewed,...e.reviewed,...require('./_contracts/card-difficulty/source-contract.cjs').reviewed,...require('./_contracts/tournament01/source-contract.cjs').reviewed].map(r=>r.path))].sort());
++ assert.deepEqual(paths,[...new Set([...reviewed,...e.reviewed,...require('./_contracts/card-difficulty/source-contract.cjs').reviewed,...require('./_contracts/tournament01/source-contract.cjs').reviewed,...require('./_contracts/expansion04/source-contract.cjs').runtime.filter(x=>/\.(?:js|css|html|json|webmanifest|svg|woff2?|png|webp)$/.test(x.path))].map(r=>r.path))].sort());
+  for(const row of [...reviewed,...reviewedTests]){const original=fs.readFileSync(path.join(root,row.path)),data=Buffer.from(e.undo(original.toString('utf8')));assert.equal(sha(data),row.after,row.path);if(row.before){assert.equal(sha(undo(data.toString('utf8'))),row.before,row.path);assert.notEqual(sha(undo(data.toString('utf8')+'/* extra */')),row.before,row.path);}}
+  for(const name of ['gameplay-modifiers.js','gameplay01-words.js','gameplay01-modes.js','modifiers.js','modifiers-v2.js','round-selection.js','round-settlement.js','timer-controller.js','team-engine.js','storage-controller.js','precache-v129.json','manifest.webmanifest','catalog-expansion-v8.js','editorial-release-v8.js'])assert.equal(sha(require('./_contracts/tournament01/source-contract.cjs').undo(fs.readFileSync(path.join(root,'party-game',name)))),sha(cp.execFileSync('git',['show',base+':party-game/'+name],{cwd:root,maxBuffer:40e6})),name);
+ });
+diff --git a/party-game/tests/neon-contract.test.cjs b/party-game/tests/neon-contract.test.cjs
+index 4d60719..3e7ee42 100644
+--- a/party-game/tests/neon-contract.test.cjs
++++ b/party-game/tests/neon-contract.test.cjs
+@@ -19,7 +19,7 @@ test('NEON preserves all preexisting game/content source bytes except exact pres
+  for(const f of ['catalog-expansion-v8.js','editorial-release-v8.js','legacy-word-members-v8.js','manifest.webmanifest','style.css','team-game.css','setup-wizard.js','setup-wizard.css'])assert.equal(read(f),git('show',base+':party-game/'+f),f);
+ });
+ test('All local NEON fonts, icons, presentation sources carry verified exact offline URLs',()=>{
+- const inventory=JSON.parse(live('precache-v134.json'));const list=['./neon-wizard.css?v=3','./neon-wizard.js?v=5','./neon-font.css?v=1','./neon-sheets.css?v=1','./neon-layout.css?v=1','./collections-v8-ui.js?v=4','./assets/neon/icons.svg?v=1','./assets/neon/fonts/manrope-regular.woff?v=1','./assets/neon/fonts/manrope-bold.woff?v=1'];
++ const inventory=JSON.parse(live('precache-v135.json'));const list=['./neon-wizard.css?v=3','./neon-wizard.js?v=6','./neon-font.css?v=1','./neon-sheets.css?v=1','./neon-layout.css?v=1','./collections-v8-ui.js?v=5','./assets/neon/icons.svg?v=1','./assets/neon/fonts/manrope-regular.woff?v=1','./assets/neon/fonts/manrope-bold.woff?v=1'];
+  for(const u of list){const f=u.split('?')[0];const sha=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex');assert.equal(inventory[u],sha,u);assert(live('sw.js').includes("'"+u+"'"),u);}
+  assert.match(read('assets/neon/fonts/OFL-Manrope.txt'),/SIL OPEN FONT LICENSE/i);
+  assert(!read('neon-font.css').includes('https:'));
+diff --git a/party-game/tests/profile-upgrade.cjs b/party-game/tests/profile-upgrade.cjs
+index 5b9f38c..4854e7f 100644
+--- a/party-game/tests/profile-upgrade.cjs
++++ b/party-game/tests/profile-upgrade.cjs
+@@ -39,7 +39,7 @@ module.exports=async function profileUpgrade(browser,url){
+    const cache=await caches.open(cacheName),scripts=Array.from(document.querySelectorAll('script[src]'),el=>el.src);
+    return Promise.all(scripts.map(async url=>({name:new URL(url).pathname.split('/').pop(),cached:!!await cache.match(url)})));
+   },newCache);
+-  assert.equal(coverage.length,96,'Current v134 runtime includes v8, NEON, gameplay and all three card modules');
++  assert.equal(coverage.length,98,'Current v135 runtime and v10 includes v8, NEON, gameplay and all three card modules');
+   for(const name of ['legacy-word-members-v8.js','catalog-expansion-v8.js','editorial-release-v8.js','collections-v8-ui.js','neon-wizard.js','gameplay01-words.js','gameplay01-modes.js','gameplay-modifiers.js'])assert.ok(coverage.some(entry=>entry.name===name&&entry.cached),'Missing v8 runtime script '+name);
+   assert.ok(coverage.every(entry=>entry.cached),JSON.stringify(coverage.filter(entry=>!entry.cached)));
+   assert.deepEqual(errors,[]);console.log('v72 → current candidate offline upgrade PASS: exact legacy RAW, paused Mixed / Secret song V1, no automatic profiles; precache '+coverage.length+'/'+coverage.length);
+diff --git a/party-game/tests/task024.test.cjs b/party-game/tests/task024.test.cjs
+index eff6b83..a7a3e09 100644
+--- a/party-game/tests/task024.test.cjs
++++ b/party-game/tests/task024.test.cjs
+@@ -43,5 +43,5 @@ test('TASK024 CSS prefix guard rejects unrelated changes after exact tap-highlig
+ test('TASK024 views remain intact with v89 content resource versions and no sync',()=>{
+  const html=fs.readFileSync(path.join(root,'party-game/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'party-game/sw.js'),'utf8');
+  const scripts=[...html.matchAll(/<script src="\.\/([^"?]+\.js\?v=\d+)"/g)].map(m=>m[1]);assert.equal(scripts.length,96);for(const name of scripts)assert.ok(sw.includes("'./"+name+"'"),name);
+- assert.match(sw,/kvip-pwa-v134-20261230-player-cards-02/);assert.ok(!html.includes('feedback-sync'));assert.ok(html.includes('cards.js?v=12')&&html.includes('content-packs.js?v=23'));
++ assert.match(sw,/kvip-pwa-v135-20261230-content-expansion-04/);assert.ok(!html.includes('feedback-sync'));assert.ok(html.includes('cards.js?v=12')&&html.includes('content-packs.js?v=23'));
+ });
+diff --git a/party-game/tests/task027-upgrade-browser.cjs b/party-game/tests/task027-upgrade-browser.cjs
+index 18e1d00..e73dc1c 100644
+--- a/party-game/tests/task027-upgrade-browser.cjs
++++ b/party-game/tests/task027-upgrade-browser.cjs
+@@ -18,7 +18,7 @@ async function update(p,name){await p.evaluate(async()=>{const registration=awai
+    write(before);await p.goto(URL);await provisionProfiles(p);await p.evaluate(()=>{soundOn=false;Math.random=()=>0;Object.assign(options,{modes:['talk'],difficulty:'easy',dice:true,complications:false,riskRounds:false,finishType:'rounds',rounds:8});newGame();game.dice=false;roll();game.phase='judge';recordAnswer(true);roll();toggleWord();startTimer();pauseTimer();game.dice=true;options.dice=true;persist();});
+    const protectedState=await snapshot(p);assert.equal(await p.evaluate(()=>game.roundIndex),1);assert.equal(await p.evaluate(()=>game.current.paused),true);
+    await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+-   write(current);await update(p,'kvip-pwa-v134-20261230-player-cards-02');await ctx.setOffline(true);await p.goto(URL+'?setup=wizard');await p.locator('#continue-game').click();assert.deepEqual(await snapshot(p),protectedState,'v89 actual paused task and earned history survive upgrade exactly');
++   write(current);await update(p,'kvip-pwa-v135-20261230-content-expansion-04');await ctx.setOffline(true);await p.goto(URL+'?setup=wizard');await p.locator('#continue-game').click();assert.deepEqual(await snapshot(p),protectedState,'v89 actual paused task and earned history survive upgrade exactly');
+    await p.locator('#exit-game').click();await p.locator('#new-game-menu').click();await p.locator('#standard-game').click();await p.locator('[data-wizard-step="3"]').click();
+    const beforeToggle=await snapshot(p);assert.equal(await p.locator('#wizard-legacy,#setup-interface-toggle').count(),0);await p.goto(URL+'?setup=legacy');await p.locator('#continue-game').click();assert.deepEqual(await snapshot(p),beforeToggle,'Obsolete URL and offline reload write no data');await p.locator('#exit-game').click();await p.locator('#new-game-menu').click();await p.locator('#scene-wizard:visible').waitFor();
+    // Serve the exact old v89 bundle, let its real SW take control, then cold offline.
+diff --git a/party-game/tests/task032.test.cjs b/party-game/tests/task032.test.cjs
+index 5f96f66..bb926a1 100644
+--- a/party-game/tests/task032.test.cjs
++++ b/party-game/tests/task032.test.cjs
+@@ -21,7 +21,7 @@ test('TASK032 exact delta preserves every inherited script, all game CSS, dictio
+  assert.equal(g46.criteria.cardIds.filter(id=>id.startsWith('song-')).length,224,'Preserve all 224 song prompts');
+  assert.match(read('sw.js'),/G46 2026-10-28: refresh the installed PWA catalog/);
+  for(const h of hunks){assert(h.after);assert(normalizeTask033(read(h.file)).includes(h.after),'exact addition must still exist: '+h.file);}
+- const current=[...read('index.html').matchAll(/<script src="\.\/([^?]+\.js)\?/g)].map(m=>m[1]);same(current.slice().sort(),[...scripts,'team-statistics.js','editorial-edition.js','editorial-runtime.js','prompt-revisions.js','device-dictionary.js','device-dictionary-runtime.js','device-dictionary-sync.js','device-dictionary-view.js','editorial-edition-v2.js','catalog-delta.js','editorial-release-v2.js','catalog-delta-v4.js','editorial-release-v4.js','catalog-persons-v5.js','editorial-release-v5.js','quality01-words.js','catalog-quality-v6.js','editorial-release-v6.js','catalog-expansion-v7.js','editorial-release-v7.js','collections-v8-ui.js','catalog-expansion-v8.js','editorial-release-v8.js','catalog-expansion-v9.js','editorial-release-v9.js','legacy-word-members-v8.js','neon-wizard.js','gameplay01-words.js','gameplay01-modes.js','gameplay-modifiers.js','modifier-cards-data.js','modifier-cards.js','modifier-cards-dialog.js','tournament-engine.js','tournament-math.js','tournament-storage.js','tournament-view.js','tournament-controller.js','tournament-setup.js','achievement-engine.js','profile-achievements-icons.js','profile-achievements-view.js','achievement-celebration.js'].sort());
++ const current=[...read('index.html').matchAll(/<script src="\.\/([^?]+\.js)\?/g)].map(m=>m[1]);same(current.slice().sort(),[...scripts,'team-statistics.js','editorial-edition.js','editorial-runtime.js','prompt-revisions.js','device-dictionary.js','device-dictionary-runtime.js','device-dictionary-sync.js','device-dictionary-view.js','editorial-edition-v2.js','catalog-delta.js','editorial-release-v2.js','catalog-delta-v4.js','editorial-release-v4.js','catalog-persons-v5.js','editorial-release-v5.js','quality01-words.js','catalog-quality-v6.js','editorial-release-v6.js','catalog-expansion-v7.js','editorial-release-v7.js','collections-v8-ui.js','catalog-expansion-v8.js','editorial-release-v8.js','catalog-expansion-v9.js','editorial-release-v9.js','catalog-expansion-v10.js','editorial-release-v10.js','legacy-word-members-v8.js','neon-wizard.js','gameplay01-words.js','gameplay01-modes.js','gameplay-modifiers.js','modifier-cards-data.js','modifier-cards.js','modifier-cards-dialog.js','tournament-engine.js','tournament-math.js','tournament-storage.js','tournament-view.js','tournament-controller.js','tournament-setup.js','achievement-engine.js','profile-achievements-icons.js','profile-achievements-view.js','achievement-celebration.js'].sort());
+  assert.equal(require('../../diagnostics/task042/source-contract-b.cjs').normalizeTask042B(read('sw.js')).slice(require('../../diagnostics/task042/source-contract-b.cjs').normalizeTask042B(read('sw.js')).indexOf("self.addEventListener('install'")),before('sw.js').slice(before('sw.js').indexOf("self.addEventListener('install'")));
+  assert.doesNotMatch(read('team-statistics.js'),/localStorage|indexedDB|Math\.random/);
+  const engine=read('team-engine.js'),mutated=engine.replace('const VERSION=1,','const VERSION=999,');assert.notEqual(mutated,engine,'mutation must change actual engine');assert.notEqual(normalizeTask032(mutated),before('team-engine.js'),'normalization cannot erase unrelated engine changes');
+@@ -154,5 +154,5 @@ test('TASK033 profile-picker touch closes without a container rectangle and pres
+  const html=read('index.html'),sw=read('sw.js');
+  assert.match(html,/setup-wizard\.css\?v=11/);
+  assert.match(sw,/setup-wizard\.css\?v=11/);
+- assert.match(sw,/kvip-pwa-v134-20261230-player-cards-02/);
++ assert.match(sw,/kvip-pwa-v135-20261230-content-expansion-04/);
+ });
+diff --git a/party-game/tests/task038.test.cjs b/party-game/tests/task038.test.cjs
+index dc7357d..fce788d 100644
+--- a/party-game/tests/task038.test.cjs
++++ b/party-game/tests/task038.test.cjs
+@@ -34,13 +34,13 @@ test('TASK038 real duel and team START/roll use the same filtered snapshot in al
+  const h=createSimulation(380);h.eval(`QuipTeamsEngine.install();writeGeneralCategoryPreferences(['everyday']);var selectedIds=[];`);
+  for(const format of ['duel','teams'])for(const mode of ['talk','mime','draw','sing','yesno','secret','blitz','approx'])for(const difficulty of ['easy','medium','hard']){
+   h.context.mode=mode;h.context.level=difficulty;h.context.format=format;h.context.legacyRecord=format==='teams'&&mode==='approx'?JSON.stringify(require('./team-modes-legacy.json')['task038-approx-'+difficulty]):null;
+-  const row=plain(h.eval(`(()=>{const settings={...options,modes:[mode],difficulty:level,awardTo:mode==='yesno'?'guesser':'setter',complications:true,riskRounds:false,rounds:100,finishType:'rounds',contentPack:latestGeneralPackSelection()};if(format==='duel'){Object.assign(options,settings);newGame();}else{const r=legacyRecord?JSON.parse(legacyRecord):QuipTeamsEngine.createRecord(settings,[['А','Б'],['В','Г']],{id:'task038-match-'+mode+'-'+level,random:()=>.1});if(legacyRecord)QuipTeamsEngine.validateRecord(r);game=r.game;taskMemory=r.taskMemory;options=r.options;}roll();const c=game.current;return {modeId:c.modeId,difficulty:c.difficulty,policy:validateGeneralCategorySelection(game.contentPack),ids:c.blitzCardIds||[c.cardId],valid:(c.blitzCardIds||[c.cardId]).every(id=>{const extra=[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows,...QUIP_PERSONS_V5.rows,...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows,...QUIP_EXPANSION_V9.rows].find(row=>row[0]===id);
++  const row=plain(h.eval(`(()=>{const settings={...options,modes:[mode],difficulty:level,awardTo:mode==='yesno'?'guesser':'setter',complications:true,riskRounds:false,rounds:100,finishType:'rounds',contentPack:latestGeneralPackSelection()};if(format==='duel'){Object.assign(options,settings);newGame();}else{const r=legacyRecord?JSON.parse(legacyRecord):QuipTeamsEngine.createRecord(settings,[['А','Б'],['В','Г']],{id:'task038-match-'+mode+'-'+level,random:()=>.1});if(legacyRecord)QuipTeamsEngine.validateRecord(r);game=r.game;taskMemory=r.taskMemory;options=r.options;}roll();const c=game.current;return {modeId:c.modeId,difficulty:c.difficulty,policy:validateGeneralCategorySelection(game.contentPack),ids:c.blitzCardIds||[c.cardId],valid:(c.blitzCardIds||[c.cardId]).every(id=>{const extra=[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows,...QUIP_PERSONS_V5.rows,...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows,...QUIP_EXPANSION_V9.rows,...QUIP_EXPANSION_V10.rows].find(row=>row[0]===id);
+    if(extra){
+     const tag=extra[2],record=editorialRecordForId(game,id);
+-    return game.contentPack.edition.version===9&&tag!=='everyday'&&record[1]===2**QUIP_EDITORIAL_EDITION_V2.categories.indexOf(tag);
++    return game.contentPack.edition.version===(legacyRecord?9:10)&&tag!=='everyday'&&record[1]===2**QUIP_EDITORIAL_EDITION_V2.categories.indexOf(tag);
+    }
+    const replacement=QUIP_QUALITY_V6.edits.find(row=>row.id===id);if(replacement){const cl=editorialRecordForId(game,id);return !!cl&&!(cl[1]&2**QUIP_EDITORIAL_EDITION_V2.categories.indexOf('everyday'));}const r=[...PARTY_CARDS,...QUIP_APPROX_QUESTIONS].find(r=>r.id===id);return !!r&&(editorialSelection(game.contentPack)?!(editorialRecordForId(game,id)[1]&2**QUIP_EDITORIAL_EDITION.categories.indexOf('everyday')):!(getContentPack(game.contentPack).categoryOverrides?.[r.id]||r.categories).includes('everyday'))})}})()`));
+-  assert.equal(row.modeId,mode,format+'/'+mode+'/'+difficulty);assert.equal(row.difficulty,difficulty);assert.deepEqual(row.policy,{version:1,excluded:['everyday']},format+'/'+mode+'/'+difficulty);assert(row.valid);assert(row.ids.length>=1);
++  assert.equal(row.modeId,mode,format+'/'+mode+'/'+difficulty);assert.equal(row.difficulty,difficulty);assert.deepEqual(row.policy,{version:1,excluded:['everyday']},format+'/'+mode+'/'+difficulty);assert(row.valid,JSON.stringify({format,mode,difficulty,row}));assert(row.ids.length>=1);
+  }
+ });
+ test('TASK038 future preferences never change a running snapshot, RAW, profiles or RNG; reload restores the pinned policy',()=>{
+@@ -70,7 +70,7 @@ test('TASK038 only the reviewed policy/setup/resource hunks change; all editoria
+  for(const h of hunks)assert.equal(canonicalizeMetadata(normalizeTask039(fs.readFileSync('party-game/'+h.file,'utf8'))).split(h.after).length,2,'exact unique reviewed hunk '+h.file);
+  const html=fs.readFileSync('party-game/index.html','utf8'),sw=fs.readFileSync('party-game/sw.js','utf8');
+  for(const [,ref]of html.matchAll(/(?:src|href)="\.\/([^"?]+\.(?:css|js)\?v=\d+)"/g))assert(sw.includes("'./"+ref+"'"),ref);
+- assert(sw.includes('kvip-pwa-v134-20261230-player-cards-02'));assert(html.includes('content-packs.js?v=23'));
++ assert(sw.includes('kvip-pwa-v135-20261230-content-expansion-04'));assert(html.includes('content-packs.js?v=23'));
+ });
+ test('TASK038 normalizer cannot hide catalog changes, unknown metadata, RNG, focus, worker lifecycle or validation bypasses',()=>{
+  const {normalizeTask038}=require('../../diagnostics/task038/source-contract.cjs');
+@@ -118,7 +118,7 @@ test('TASK038 deciding questions use the pinned category filter; an empty numeri
+   h.context.format=format;
+   const result=plain(h.eval(`(()=>{writeGeneralCategoryPreferences(['science']);const settings={...options,modes:['talk'],difficulty:'easy',finishType:'score',contentPack:latestGeneralPackSelection()};if(format==='duel'){Object.assign(options,settings);newGame();}else{const r=JSON.parse(legacyTie);QuipTeamsEngine.validateRecord(r);game=r.game;taskMemory=r.taskMemory;options=r.options;}const q=nextTiebreakQuestion(),
+    source=QUIP_APPROX_QUESTIONS.find(row=>row.id===q?.id),
+-   extra=[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows,...QUIP_PERSONS_V5.rows,...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows,...QUIP_EXPANSION_V9.rows].find(row=>row[0]===q?.id&&row[0].startsWith('approx-')),
++   extra=[...QUIP_CATALOG_DELTA.rows,...QUIP_CATALOG_DELTA_V4.rows,...QUIP_PERSONS_V5.rows,...QUIP_EXPANSION_V7.rows,...QUIP_EXPANSION_V8.rows,...QUIP_EXPANSION_V9.rows,...QUIP_EXPANSION_V10.rows].find(row=>row[0]===q?.id&&row[0].startsWith('approx-')),
+    valid=source?!source.categories.includes('science'):!!extra&&extra[2]!=='science'&&extra[1]===q.question&&extra[5]===q.answer;
+    writeGeneralCategoryPreferences([]);const same=validateGeneralCategorySelection(game.contentPack).excluded[0]==='science';const numericIds=new Set(getContentPack(latestGeneralPackSelection()).criteria.cardIds),
+    numericTags=[...new Set([
+diff --git a/party-game/tests/task042a.test.cjs b/party-game/tests/task042a.test.cjs
+index 608b413..c1da75b 100644
+--- a/party-game/tests/task042a.test.cjs
++++ b/party-game/tests/task042a.test.cjs
+@@ -8,7 +8,7 @@ test('TASK042A versioned idiom correction applies only to new selection; old RAW
+ });
+ test('CQ01 leaves TASK042A historical correction intact but replaces the long new-game candidate',()=>{
+  const h=createSimulation(42);h.eval("options.modes=['talk'];options.complications=false;writeTaskDifficultyPreference('talk','medium');newGame()");
+- assert.equal(h.eval('game.contentPack.edition.version'),9);
++ assert.equal(h.eval('game.contentPack.edition.version'),10);
+  assert.equal(h.eval("editorialPool(game,'talk','medium').some(r=>r.id==='idiom-000083')"),false);
+  assert.equal(h.eval("editorialPool(game,'talk','medium').some(r=>r.id==='cq01-idiom-000083')"),true);
+ });
+diff --git a/party-game/tests/team-upgrade-browser.cjs b/party-game/tests/team-upgrade-browser.cjs
+index fbbcd89..3cfd1f6 100644
+--- a/party-game/tests/team-upgrade-browser.cjs
++++ b/party-game/tests/team-upgrade-browser.cjs
+@@ -26,13 +26,13 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
+     await config(p,{mode:'secret',rounds:8,complications:true});await click(p,'#start-game');await answer(p);await select(p);await begin(p);await click(p,'.timer-ring[role="button"]');await click(p,'#exit-game');legacyTeam=true;
+    }
+    const observed=await p.evaluate(()=>[game,taskMemory,localStorage.getItem(STORAGE_KEY),localStorage.getItem(QUIP_PROFILES_KEY)]),prior=JSON.parse(original);for(const i of [0,1,3])assert.deepEqual(observed[i],prior[i],'historical team setup preserves duel game, memory and profiles');original=JSON.stringify(observed);
+-   write(current);await update(p,'kvip-pwa-v134-20261230-player-cards-02');await ctx.setOffline(true);await p.reload();await click(p,'#continue-game');
++   write(current);await update(p,'kvip-pwa-v135-20261230-content-expansion-04');await ctx.setOffline(true);await p.reload();await click(p,'#continue-game');
+    assert.equal(await p.evaluate(()=>JSON.stringify([game,taskMemory,localStorage.getItem(STORAGE_KEY),localStorage.getItem(QUIP_PROFILES_KEY)])),original,label+' initial upgrade preserves exact duel');await click(p,'#exit-game');
+    if(legacyTeam){await click(p,'#continue-teams');assert.equal(await p.evaluate(()=>game.teamFormat.version),1,'legacy party must never acquire profiles by name');assert.equal(await p.evaluate(()=>game.teamFormat.profileBinding),undefined,'even matching profile names cannot create an association');}
+    else{await start(p,{mode:'secret',rounds:8,complications:true},[1,1,0]);await answer(p);await select(p);await begin(p);await click(p,'.timer-ring[role="button"]');}
+    const protectedDuel=await p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)})),teamRaw=await raw(p),teamGame=await p.evaluate(()=>JSON.stringify(game)),receiptRaw=await receipt(p);assert.equal(typeof receiptRaw,'string');
+    await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+-   const cached=await p.evaluate(async()=>{const cache=await caches.open('kvip-pwa-v134-20261230-player-cards-02');return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>!!await cache.match(s.src)));});assert.equal(cached.length,96);assert.ok(cached.every(Boolean));
++   const cached=await p.evaluate(async()=>{const cache=await caches.open('kvip-pwa-v135-20261230-content-expansion-04');return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>!!await cache.match(s.src)));});assert.equal(cached.length,96);assert.ok(cached.every(Boolean));
+    await ctx.setOffline(true);await p.reload();await click(p,'#continue-teams');assert.equal(await raw(p),teamRaw);assert.equal(await p.evaluate(()=>JSON.stringify(game)),teamGame);await click(p,'#exit-game');
+    // Serve the exact published v89 bytes; its worker and old code know nothing
+    // about team sessions. Both slots must survive a real cold offline rollback.
+@@ -46,7 +46,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
+     assert.equal(await receipt(p),receiptRaw,'historical client preserves native IndexedDB receipt');
+    }
+    // Returning to the new code resumes the same team task, roster and history.
+-   write(current);await ctx.setOffline(false);await update(p,'kvip-pwa-v134-20261230-player-cards-02');await ctx.setOffline(true);await p.goto(URL+'?setup=wizard');await click(p,'#continue-teams');assert.equal(await raw(p),teamRaw);assert.equal(await p.evaluate(()=>JSON.stringify(game)),teamGame);
++   write(current);await ctx.setOffline(false);await update(p,'kvip-pwa-v135-20261230-content-expansion-04');await ctx.setOffline(true);await p.goto(URL+'?setup=wizard');await click(p,'#continue-teams');assert.equal(await raw(p),teamRaw);assert.equal(await p.evaluate(()=>JSON.stringify(game)),teamGame);
+    assert.deepEqual(await p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)})),protectedDuel);assert.equal(await receipt(p),receiptRaw,'upgrade back preserves the exact transactional receipt');assert.deepEqual(errors,[]);console.log(label,'TASK028 real SW PASS: 54 scripts offline / active team cold restore / exact v89 rollback resumes old duel / team RAW retained / upgrade back resumes exact team');
+   }finally{write(current);await ctx.close();}
+  }finally{write(current);await browser.close();}
+diff --git a/party-game/tests/tournament-source.test.cjs b/party-game/tests/tournament-source.test.cjs
+index 9b5ce23..0f43426 100644
+--- a/party-game/tests/tournament-source.test.cjs
++++ b/party-game/tests/tournament-source.test.cjs
+@@ -2,14 +2,17 @@
+ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict'),test=require('node:test');
+ const {root,base,reviewed,reviewedTests,sha,undo}=require('./_contracts/tournament01/source-contract.cjs');
+ const git=(...args)=>cp.execFileSync('git',args,{cwd:root,maxBuffer:40e6});
+-const read=f=>fs.readFileSync(path.join(root,f));
++const read=f=>fs.readFileSync(path.join(root,f)),ce04=require('./_contracts/expansion04/source-contract.cjs');
+ test('Tournament + profile v134 exact reviewed bytes, pinned v131 history and mutation rejection',()=>{
+- const changes=[...new Set([...git('diff','--name-only',base,'--','party-game').toString().trim().split('\n'),...git('ls-files','--others','--exclude-standard','party-game').toString().trim().split('\n')])].filter(Boolean).sort();
++ const currentChanges=[...new Set([...git('diff','--name-only',base,'--','party-game').toString().trim().split('\n'),...git('ls-files','--others','--exclude-standard','party-game').toString().trim().split('\n')])].filter(Boolean).sort();
++ const known=new Set([...reviewed,...reviewedTests].map(r=>r.path));
++ const newPaths=new Set([...ce04.reviewed.map(r=>r.path),'party-game/tests/_contracts/expansion04/reviewed.json','party-game/tests/_contracts/expansion04/generate-review.cjs'].filter(p=>!known.has(p)));
++ const changes=currentChanges.filter(p=>!newPaths.has(p));
+  const tests=changes.filter(f=>f.startsWith('party-game/tests/')&&!['source-contract.cjs','generate-review.cjs','reviewed-sources.json','reviewed-tests.json'].some(n=>f==='party-game/tests/_contracts/tournament01/'+n));
+  assert.deepEqual(changes.filter(f=>!/^party-game\/(?:tests|docs|scripts)\//.test(f)),reviewed.map(r=>r.path).sort());
+  assert.deepEqual(tests,reviewedTests.map(r=>r.path).sort());
+  for(const row of [...reviewed,...reviewedTests]){
+-  const live=read(row.path),mutated=Buffer.concat([live,Buffer.from('/* mutation */')]);assert.equal(sha(live),row.after,row.path);
++  const live=ce04.undo(read(row.path)),mutated=Buffer.concat([live,Buffer.from('/* mutation */')]);assert.equal(sha(live),row.after,row.path);
+   assert.notEqual(sha(mutated),row.after,row.path);
+   if(row.before!==null){
+    const old=git('show',base+':'+row.path);assert.equal(sha(old),row.before,row.path);
+diff --git a/party-game/tests/v78-upgrade-browser.cjs b/party-game/tests/v78-upgrade-browser.cjs
+index 6974194..2def677 100644
+--- a/party-game/tests/v78-upgrade-browser.cjs
++++ b/party-game/tests/v78-upgrade-browser.cjs
+@@ -40,7 +40,7 @@ async function completedMatch(page){
+  const write=sources=>{for(const[name,content]of sources)fs.writeFileSync(path.join(root,'party-game',name),content)};
+  const cache=bytes=>bytes.toString().match(/const CACHE='([^']+)'/)[1];
+  const oldCache=cache(previous.get('sw.js')),newCache=cache(current.get('sw.js'));
+- assert.match(oldCache,/v78/);assert.match(newCache,/^kvip-pwa-v134-20261230-player-cards-02$/);assert.notEqual(oldCache,newCache);
++ assert.match(oldCache,/v78/);assert.match(newCache,/^kvip-pwa-v135-20261230-content-expansion-04$/);assert.notEqual(oldCache,newCache);
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true}),page=await ctx.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+diff --git a/party-game/tests/v83-content-guard.test.cjs b/party-game/tests/v83-content-guard.test.cjs
+index 85e83cc..2e41a6e 100644
+--- a/party-game/tests/v83-content-guard.test.cjs
++++ b/party-game/tests/v83-content-guard.test.cjs
+@@ -53,6 +53,6 @@ test('78 scripts match service-worker precache and inherited content URLs',()=>{
+  const html=fs.readFileSync(path.join(root,'party-game/index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'party-game/sw.js'),'utf8');
+  const scripts=[...html.matchAll(/<script src="\.\/([^?"/]+\.js)\?v=(\d+)"/g)].map(x=>'./'+x[1]+'?v='+x[2]);
+  assert.equal(scripts.length,96);for(const s of scripts)assert.ok(sw.includes("'"+s+"'"),s);
+- assert.match(sw,/const CACHE=\x27kvip-pwa-v134-20261230-player-cards-02\x27;/);
++ assert.match(sw,/const CACHE=\x27kvip-pwa-v135-20261230-content-expansion-04\x27;/);
+  for(const x of ['cards.js?v=12','content-packs.js?v=23']){assert.ok(html.includes(x));assert.ok(sw.includes(x));}
+ });
+diff --git a/party-game/tests/v83-upgrade-browser.cjs b/party-game/tests/v83-upgrade-browser.cjs
+index a2d8a90..d300193 100644
+--- a/party-game/tests/v83-upgrade-browser.cjs
++++ b/party-game/tests/v83-upgrade-browser.cjs
+@@ -40,7 +40,7 @@ async function completedMatch(page){
+  const write=sources=>{for(const[name,content]of sources)fs.writeFileSync(path.join(root,'party-game',name),content)};
+  const cache=bytes=>bytes.toString().match(/const CACHE='([^']+)'/)[1];
+  const oldCache=cache(previous.get('sw.js')),newCache=cache(current.get('sw.js'));
+- assert.match(oldCache,/v83/);assert.match(newCache,/^kvip-pwa-v134-20261230-player-cards-02$/);assert.notEqual(oldCache,newCache);
++ assert.match(oldCache,/v83/);assert.match(newCache,/^kvip-pwa-v135-20261230-content-expansion-04$/);assert.notEqual(oldCache,newCache);
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true}),page=await ctx.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+diff --git a/party-game/tests/v84-upgrade-browser.cjs b/party-game/tests/v84-upgrade-browser.cjs
+index 18ab6ff..b199ad1 100644
+--- a/party-game/tests/v84-upgrade-browser.cjs
++++ b/party-game/tests/v84-upgrade-browser.cjs
+@@ -40,7 +40,7 @@ async function completedMatch(page){
+  const write=sources=>{for(const[name,content]of sources)fs.writeFileSync(path.join(root,'party-game',name),content)};
+  const cache=bytes=>bytes.toString().match(/const CACHE='([^']+)'/)[1];
+  const oldCache=cache(previous.get('sw.js')),newCache=cache(current.get('sw.js'));
+- assert.match(oldCache,/v84/);assert.match(newCache,/^kvip-pwa-v134-20261230-player-cards-02$/);assert.notEqual(oldCache,newCache);
++ assert.match(oldCache,/v84/);assert.match(newCache,/^kvip-pwa-v135-20261230-content-expansion-04$/);assert.notEqual(oldCache,newCache);
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true}),page=await ctx.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+diff --git a/party-game/tests/v85-upgrade-browser.cjs b/party-game/tests/v85-upgrade-browser.cjs
+index 6f0fc03..b888e5c 100644
+--- a/party-game/tests/v85-upgrade-browser.cjs
++++ b/party-game/tests/v85-upgrade-browser.cjs
+@@ -52,7 +52,7 @@ async function completedMatch(page){
+  const write=sources=>{for(const[name,content]of sources)fs.writeFileSync(path.join(root,'party-game',name),content)};
+  const cache=bytes=>bytes.toString().match(/const CACHE='([^']+)'/)[1];
+  const oldCache=cache(previous.get('sw.js')),newCache=cache(current.get('sw.js'));
+- assert.match(oldCache,/v85/);assert.match(newCache,/^kvip-pwa-v134-20261230-player-cards-02$/);assert.notEqual(oldCache,newCache);
++ assert.match(oldCache,/v85/);assert.match(newCache,/^kvip-pwa-v135-20261230-content-expansion-04$/);assert.notEqual(oldCache,newCache);
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true}),page=await ctx.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+diff --git a/party-game/tests/v86-upgrade-browser.cjs b/party-game/tests/v86-upgrade-browser.cjs
+index 54244f2..eaa272b 100644
+--- a/party-game/tests/v86-upgrade-browser.cjs
++++ b/party-game/tests/v86-upgrade-browser.cjs
+@@ -8,7 +8,7 @@ const snapshot=p=>p.evaluate(()=>({game:JSON.stringify(game),raw:localStorage.ge
+  const files=historicalRuntimeFiles(git,base,['index.html','style.css','sw.js']);assert.equal(files.length,51);
+  const current=new Map([...files,'responsive-layout.css'].map(n=>[n,fs.readFileSync(path.join(root,'party-game',n))])),previous=new Map(files.map(n=>[n,git(['show',base+':party-game/'+n])]));
+  const write=m=>{for(const[n,bytes]of m)fs.writeFileSync(path.join(root,'party-game',n),bytes)};
+- const cache=m=>m.get('sw.js').toString().match(/const CACHE='([^']+)'/)[1],oldCache=cache(previous),newCache=cache(current);assert.match(oldCache,/v86/);assert.match(newCache,/^kvip-pwa-v134-20261230-player-cards-02$/);
++ const cache=m=>m.get('sw.js').toString().match(/const CACHE='([^']+)'/)[1],oldCache=cache(previous),newCache=cache(current);assert.match(oldCache,/v86/);assert.match(newCache,/^kvip-pwa-v135-20261230-content-expansion-04$/);
+  const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  try{for(const scenario of ['editor','pending']){
+   const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+diff --git a/party-game/tests/v87-upgrade-browser.cjs b/party-game/tests/v87-upgrade-browser.cjs
+index 27b4567..f87480c 100644
+--- a/party-game/tests/v87-upgrade-browser.cjs
++++ b/party-game/tests/v87-upgrade-browser.cjs
+@@ -8,7 +8,7 @@ const snapshot=p=>p.evaluate(()=>({game:JSON.stringify(game),raw:localStorage.ge
+  const files=historicalRuntimeFiles(git,base,['index.html','style.css','sw.js']);assert.equal(files.length,51);
+  const current=new Map([...files,'responsive-layout.css'].map(n=>[n,fs.readFileSync(path.join(root,'party-game',n))])),previous=new Map(files.map(n=>[n,git(['show',base+':party-game/'+n])]));
+  const write=m=>{for(const[n,bytes]of m)fs.writeFileSync(path.join(root,'party-game',n),bytes)};
+- const cache=m=>m.get('sw.js').toString().match(/const CACHE='([^']+)'/)[1],oldCache=cache(previous),newCache=cache(current);assert.match(oldCache,/v87/);assert.match(newCache,/^kvip-pwa-v134-20261230-player-cards-02$/);
++ const cache=m=>m.get('sw.js').toString().match(/const CACHE='([^']+)'/)[1],oldCache=cache(previous),newCache=cache(current);assert.match(oldCache,/v87/);assert.match(newCache,/^kvip-pwa-v135-20261230-content-expansion-04$/);
+  const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  try{for(const scenario of ['editor','pending']){
+   const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+diff --git a/party-game/tests/v88-upgrade-browser.cjs b/party-game/tests/v88-upgrade-browser.cjs
+index 8ea2a69..5cc4f97 100644
+--- a/party-game/tests/v88-upgrade-browser.cjs
++++ b/party-game/tests/v88-upgrade-browser.cjs
+@@ -20,7 +20,7 @@ async function probeSelection(page){
+  const files=historicalRuntimeFiles(git,base,['index.html','style.css','sw.js']);assert.equal(files.length,51);
+  const current=new Map([...files,'responsive-layout.css'].map(n=>[n,fs.readFileSync(path.join(root,'party-game',n))])),previous=new Map(files.map(n=>[n,git(['show',base+':party-game/'+n])]));
+  const write=m=>{for(const[n,bytes]of m)fs.writeFileSync(path.join(root,'party-game',n),bytes)};
+- const cache=m=>m.get('sw.js').toString().match(/const CACHE='([^']+)'/)[1],oldCache=cache(previous),newCache=cache(current);assert.match(oldCache,/v88/);assert.equal(newCache,'kvip-pwa-v134-20261230-player-cards-02');
++ const cache=m=>m.get('sw.js').toString().match(/const CACHE='([^']+)'/)[1],oldCache=cache(previous),newCache=cache(current);assert.match(oldCache,/v88/);assert.equal(newCache,'kvip-pwa-v135-20261230-content-expansion-04');
+  const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  try{for(const scenario of ['editor','pending']){
+   const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
