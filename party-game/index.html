@@ -11,11 +11,11 @@
   <style>html[data-quip-hold] body{visibility:hidden!important}</style>
   <script>
   (()=>{
-    // Only the active v134 worker stamps a navigation served from its complete
+    // Only the active v135 worker stamps a navigation served from its complete
     // immutable generation. A fresh, uncontrolled visit retains normal loading.
     const owner=navigator.serviceWorker?.controller;
     if(!owner||new URL(owner.scriptURL).pathname!==new URL('./sw.js',location.href).pathname||
-       document.documentElement.dataset.quipBundle==='134')return;
+       document.documentElement.dataset.quipBundle==='135')return;
     document.documentElement.dataset.quipHold='1';
     // Parser-inert: no candidate CSS or app scripts may run on this path.
     document.write('<template id="quip-release-pending">');
@@ -43,6 +43,7 @@
       // Exact published generations, newest first. Never trust a mixed cache or
       // fall back to an arbitrary or unknown set of scripts.
       const priorReleases=[
+        {name:'kvip-pwa-v134-20261230-player-cards-02',version:'134',shell:'41a1cbd2551a606292ce6a0221cb62b9f8566a59fa3460cf74d1e1a7617f89b1',assets:'74cb401b4c69efc61afae69e90b732c6cf86ea62ac56e3b52c4accecfe0800b2'},
         {name:'kvip-pwa-v133-20261230-tournament-layout-01',version:'133',shell:'cbc5b99829dd352bde3ffeb22c310b0ae81e6fa48a5fc4a6af1359fb49ea3697',assets:'4644b95fd30ff2028cd6a4de17b92e9aecdcf8fc78a4b4ca844025aeb237af83'},
         {name:'kvip-pwa-v132-20261229-tournament-01-team-modes',version:'132',shell:'f202eb9f8dbcec4d3c1d6d87cda670a074499a5d74c756469e3d413d9ec676cb',assets:'ce34f751821b8c4fc4d02dc187f6c1d020a7a49c3375f49b8f00074b0c4bd3e7'},
         {name:'kvip-pwa-v131-20261229-content-expansion-03',version:'131',shell:'a4c7d1051cd3dde41d7e5a2cb8ac3091934b81e8ff4aaff73b636c32c620f192',assets:'287456929a0d67f9b9b45e9d0a1e11adc1cda125658e028f2c2e18f7891f54b1'},
@@ -196,6 +197,8 @@
   <script src="./editorial-release-v8.js?v=1" defer></script>
   <script src="./catalog-expansion-v9.js?v=1" defer></script>
   <script src="./editorial-release-v9.js?v=1" defer></script>
+  <script src="./catalog-expansion-v10.js?v=1" defer></script>
+  <script src="./editorial-release-v10.js?v=1" defer></script>
   <script src="./app.js?v=74" defer></script>
   <script src="./setup-wizard.js?v=19" defer></script>
   <script src="./team-format.js?v=3" defer></script>
@@ -208,8 +211,8 @@
   <script src="./team-controller.js?v=27" defer></script>
   <script src="./device-dictionary-sync.js?v=1" defer></script>
   <script src="./device-dictionary-view.js?v=1" defer></script>
-  <script src="./collections-v8-ui.js?v=4" defer></script>
-  <script src="./neon-wizard.js?v=5" defer></script>
+  <script src="./collections-v8-ui.js?v=5" defer></script>
+  <script src="./neon-wizard.js?v=6" defer></script>
   <script src="./tournament-controller.js?v=2" defer></script>
   <script src="./tournament-setup.js?v=2" defer></script>
   <!-- End parser quarantine; ignored outside the legacy transition. -->

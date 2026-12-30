@@ -1,0 +1,287 @@
+[
+  {
+    "path": ".github/workflows/quip-editorial.yml",
+    "before": "91ac92ef20c663dbbb915bee11f1c1ef1472615005fd6548e430d90896748abb",
+    "after": "fe02d21a3cc25bcb85f6ed32f6d8ff256768d66255b1fe3e659b1997b4e462ae"
+  },
+  {
+    "path": ".github/workflows/quip-game.yml",
+    "before": "01769d820a879c620b4a9243b57c672079dde737a3e7460ee64c8f572ac17f59",
+    "after": "b1428b6d8135bf5441135be77d5e829c8e5523fd1fcf5c10d5b0c71241e0869c"
+  },
+  {
+    "path": ".github/workflows/quip-mobile034.yml",
+    "before": "cccc71c60549f4e540bec40f187f2da5bf2f235b146771edaedee209c3ae7ae5",
+    "after": "0f4c1495947fe25188f0ecf0ee699fbedcfa92c12161420ea65c5ab42615939b"
+  },
+  {
+    "path": "diagnostics/tournament01/browser.cjs",
+    "before": "dffab0a8c67c2f0aac634d2129a458bcee2ecd352450b73f5e9a42094b00e5c1",
+    "after": "064185a0e6e8594853deb8db0583f8d4307bb9ca6720c2005abb584781ac4107"
+  },
+  {
+    "path": "diagnostics/tournament01/pwa.cjs",
+    "before": "a1915412225f48fd269b77785c9e7b204c77222b93830124cc320162af4d217e",
+    "after": "bbc40fe5cd5a59af04fe9400ef6340a0679139f403128fb198c6d07f1a59dc9b"
+  },
+  {
+    "path": "party-game/catalog-expansion-v10.js",
+    "before": null,
+    "after": "6e30faaed94d37ff90bf7df957787425037974351d06ed4c9e81f960370a36e0"
+  },
+  {
+    "path": "party-game/collections-v8-ui.js",
+    "before": "55c110684f0c93ca70b115d4e90dc298a05ac2263b1e1aba1b8390eb11258feb",
+    "after": "c6952798e675a1c094513af064aa5112912c79429529a2180ef8c545b552e2e9"
+  },
+  {
+    "path": "party-game/content/expansion04/baseline-runtime.json",
+    "before": null,
+    "after": "d8ac86735613fa9008c7754802b68012f2b6aa83ed58bfe7c0ee0db2e08d815e"
+  },
+  {
+    "path": "party-game/content/expansion04/blind-review.tsv",
+    "before": null,
+    "after": "6657881df2003ece0f1d2fd98a63e0195b70884abaa94a2eee3652f1229349ee"
+  },
+  {
+    "path": "party-game/content/expansion04/duplicate-decisions.tsv",
+    "before": null,
+    "after": "fd460fd3c3289ee6a5ba2530e1023e9022f8a1d3c6df26e51053b376d8ab71b3"
+  },
+  {
+    "path": "party-game/content/expansion04/independent-review.tsv",
+    "before": null,
+    "after": "43ca09fe8d0648900771d3cee24ce5f6e6b565e8f6b9e5d74f1fb824f09d7f40"
+  },
+  {
+    "path": "party-game/content/expansion04/rejected-candidates.tsv",
+    "before": null,
+    "after": "c4366ee83234aaa4c5d1c7627d9adf777868a8a6dbaa00c7f13e38bbc3f33c49"
+  },
+  {
+    "path": "party-game/content/expansion04/reviewed-songs.tsv",
+    "before": null,
+    "after": "e062670e225c0155101f8b317abe0c02ce7f7bd087e95e53a34d82f02c9d4b31"
+  },
+  {
+    "path": "party-game/content/expansion04/reviewed-source.json",
+    "before": null,
+    "after": "4e314bb2056dfff78eb3284bc7fed387be3aa816c224260d0c5ae7d3035f79f5"
+  },
+  {
+    "path": "party-game/content/expansion04/reviewed-words.tsv",
+    "before": null,
+    "after": "05094690a9c4ebd87c81e6a86e914f8f71829ba9e607818016b9bd63bc227f2f"
+  },
+  {
+    "path": "party-game/docs/ce04/IMPLEMENTATION.md",
+    "before": null,
+    "after": "d778152924245bd7de4fb7d1f5e7ca22498bd4ee169c50296b252f83c34b0c5d"
+  },
+  {
+    "path": "party-game/editorial-release-v10.js",
+    "before": null,
+    "after": "5b2e79674f9e915228a57609989e92942914d58b0a19c978eec07051bb91dbd9"
+  },
+  {
+    "path": "party-game/index.html",
+    "before": "41a1cbd2551a606292ce6a0221cb62b9f8566a59fa3460cf74d1e1a7617f89b1",
+    "after": "138433379b7d3ef905af95e6d828f7bc535ba531eb3dfa921ed88ae8e66a67de"
+  },
+  {
+    "path": "party-game/neon-wizard.js",
+    "before": "c48c1e31b2ce54855089f1f432c46b24dd10597ff195b7975d3c12e705072081",
+    "after": "1c3a77aa8dcc842681fe239b8833df32e077bd067f5998afdbbdc35644fc5f21"
+  },
+  {
+    "path": "party-game/precache-v135.json",
+    "before": null,
+    "after": "546945ee861eb08d9baacd33fb783e126156063190345fa2ed39254933dacf14"
+  },
+  {
+    "path": "party-game/scripts/expansion04-build.cjs",
+    "before": null,
+    "after": "93ed3b3f22c19644cfae2ca8313f16e6c05a8e39a14ee5263d4a7d9d0ce4c8c5"
+  },
+  {
+    "path": "party-game/sw.js",
+    "before": "82e75731e56349bc5deaa31f54599ead2d297f62933ae9728ff9e7e65446c57a",
+    "after": "175a36c402802a489097d150880f66c60b4b2098e83612ca3ab3a7f0a0ddbbca"
+  },
+  {
+    "path": "party-game/tests/_contracts/expansion04/source-contract.cjs",
+    "before": null,
+    "after": "cc9b73ce43051c750371ca1a983c24201a940db1ca1664cbfe105a6b8c5d3ec7"
+  },
+  {
+    "path": "party-game/tests/_contracts/tournament01/source-contract.cjs",
+    "before": "d2d5206c1e732d6cc08beafe783d8c416100ba7aa38dc02ffaa020ef84285c89",
+    "after": "c1fd0ef419d38c101e31eed6ce8b1f97ee3cd41e6be346822445f983d8e02354"
+  },
+  {
+    "path": "party-game/tests/card-difficulty.test.cjs",
+    "before": "35481d016256c4d962de469b983998007a4fbacc95e5718563f7390d871c1e28",
+    "after": "b24ad03c27ce704eafe00ba63c37ff88bc26ec005be05045741f642524a026d2"
+  },
+  {
+    "path": "party-game/tests/catalog-counts-browser.cjs",
+    "before": "6304cc1cba0a8d454fc1f2895393b70f06110fe9baab7caf07baff7430a4a82b",
+    "after": "93a54a6186b964c0a290a100d8ff870899afbe7596334de2416612fb1fe5d32e"
+  },
+  {
+    "path": "party-game/tests/catalog-counts.test.cjs",
+    "before": "632670dfd9955c7e2e728c7c06fabafb513f74f9f600ed4f66921462a07052d5",
+    "after": "70ad0b25ec6b3526f4a5ecb9abd0374aa2499b31116f1fc0a0c3895ea7fcdd0a"
+  },
+  {
+    "path": "party-game/tests/expansion021-browser.cjs",
+    "before": "0f24b28a595ebf829e6246c54dd1902e7d01774963974031fcfab3e9cc8af0d4",
+    "after": "44125507adee33933389686d526693a5f39050be1a6827f48fb4eb09fb93ebbc"
+  },
+  {
+    "path": "party-game/tests/expansion021-pwa-browser.cjs",
+    "before": "6c85a7b3088d8a867288b8b86c2853ae18655ded1b088e714d444e5efadab1c7",
+    "after": "fee22ea419efa520029ae5aa768a45cdb384c34c3ea579ed762ef1229aeb5fbb"
+  },
+  {
+    "path": "party-game/tests/expansion021.test.cjs",
+    "before": "510e73523342c3f5e90fd8e0d1bf787a24b36916b1d902ad548e8e364be24ee0",
+    "after": "67b615ea0020841deabbdbce5de366b747977c288175e8168f4bb50d917ad6ea"
+  },
+  {
+    "path": "party-game/tests/expansion03.test.cjs",
+    "before": "aab2150920f4d23c9472e12a3167f12c81fb3decc923f546ac07a6714472d46f",
+    "after": "1ca28c3247c14711919d251ccf7efd6b831b0e43b95e61333135217cdddc6b1e"
+  },
+  {
+    "path": "party-game/tests/expansion04-source.test.cjs",
+    "before": null,
+    "after": "d2ff013abc325a29655c8c1739cfbb2dcbbec950a9c7646bb0f8c7805c37a1c7"
+  },
+  {
+    "path": "party-game/tests/expansion04-tournament-pwa.cjs",
+    "before": null,
+    "after": "764f91d3e3de6c97c9736a59d4d18ac626177dfecf5182789af363a04dab7f90"
+  },
+  {
+    "path": "party-game/tests/expansion04.test.cjs",
+    "before": null,
+    "after": "5cb9c8adcdd7d629e948688a53a0a4738e4a1b6f318096f853d112aac3451411"
+  },
+  {
+    "path": "party-game/tests/gameplay01-pwa-browser.cjs",
+    "before": "6ad26d9a12bfe234ebe23a0eaddb3c6df5e77385af9ad35dfff0de7349d9b28d",
+    "after": "7174ebccd8b04f63d2a56415cc7806a575397821471d440b820c45ef179ba568"
+  },
+  {
+    "path": "party-game/tests/gameplay01-source.test.cjs",
+    "before": "57dcef39ad251cc2eab8262f61b0ba0c98b3a81cfce7da933a1c9f0863b6ae8a",
+    "after": "124f9ce0596d672f04c57874b7d9915614a00d9296745fac9d100f43e4f08811"
+  },
+  {
+    "path": "party-game/tests/ge01-infra.test.cjs",
+    "before": "b2f6fa0a280732046f9a4c669c3821cd626f08cbd07e675a3751ef7953737611",
+    "after": "215567e455319ee323e9d0dcf799c7cd3cd3cdd13a36e10500379eea3f6e99eb"
+  },
+  {
+    "path": "party-game/tests/ge01-pwa-browser.cjs",
+    "before": "1b44d55b3d948d462d22fddd0b97bf933555fbde14849ab0badf06b9e791faa7",
+    "after": "5541cc17710d8dac73bae00cce65e69d8d696eb5b7e28ec6564bdda86952b92d"
+  },
+  {
+    "path": "party-game/tests/mobile-layout.cjs",
+    "before": "2d02ee70c9cc127a8de08ce5ae19abe1c62f55749480bb897bacc5e94871d9e6",
+    "after": "2d90fb63691bb98283cd3530fe03aa485eb7505aac6f0317b732321122fb1ee4"
+  },
+  {
+    "path": "party-game/tests/modifier-cards.test.cjs",
+    "before": "8b990b7b696f831297ae40901a67d355e04996765396c5b594c119f2d428d10a",
+    "after": "0cdc8f7956dcff69f6a592b993309e1635b86e7941e6a63df5ced39f118820e8"
+  },
+  {
+    "path": "party-game/tests/neon-contract.test.cjs",
+    "before": "759e368efe8582d7db5dad65b22be63b3da8d44149e1b748414963f89c2ab7c8",
+    "after": "f059961e4531d1baf46d2de326fa1b444074275d248f08a899c2748ee32c7bdb"
+  },
+  {
+    "path": "party-game/tests/profile-upgrade.cjs",
+    "before": "c01f66be8c13d14f403a9f65a39118571933a32df9885dd29e22cd8c7f8a3fd7",
+    "after": "b4f1abb7867c348a6b59c717af294ad793cc22c94d1934f64dd88fcc1fbcd88d"
+  },
+  {
+    "path": "party-game/tests/task024.test.cjs",
+    "before": "79e579fa9360cdea0834cfd52eef9cf82ef32ba9cd19636ced8c8cd2037f6fd3",
+    "after": "9ec620ed78b4acd99f7f340534461bb0eda0a63ebb1fc84758d3bc0f2cf32947"
+  },
+  {
+    "path": "party-game/tests/task027-upgrade-browser.cjs",
+    "before": "42f42ce9218dfefc2a8100cd9dd90c30e957917729d2f23b45f13d4f1d6811e0",
+    "after": "f95381dcb68cfcba4f6eb854efc85ebdf8aeb54dc6c90ee8151e51a71f02dfc6"
+  },
+  {
+    "path": "party-game/tests/task032.test.cjs",
+    "before": "19dcc6b7a1e2ade6a0e8df6af43f715f1aab9e02eb5e7c4e6aa17e2d15ba5522",
+    "after": "3c20542b896e4fc6c7201a82c006aa125345e008aab4593870613bb2299a79cf"
+  },
+  {
+    "path": "party-game/tests/task038.test.cjs",
+    "before": "2fc72ca13f51883cb00857e883201710971b593201116395fbd7ecf7971b9eea",
+    "after": "16ef7f7e39e298820bc1711e5770c4d9cb674ec1ad03f2f0e9421cf456ad4a6b"
+  },
+  {
+    "path": "party-game/tests/task042a.test.cjs",
+    "before": "50cfc0e7304d31c2a07c0a1cf61aea0cc4184951e96dd9576568a79d84227ae5",
+    "after": "1739eaccd67e18baa0488f65a0e37b200d6cdad8d098634137e4615b3b1685ba"
+  },
+  {
+    "path": "party-game/tests/team-upgrade-browser.cjs",
+    "before": "3f25bb61aac899e791414f2f6e799d4bd2d65a7714fa222662829dd74ca99294",
+    "after": "3d544c9bc927e2053c9d2afd1d04adc30c08a76bd6331bd2359332ba6f3cab5d"
+  },
+  {
+    "path": "party-game/tests/tournament-source.test.cjs",
+    "before": "2eda64f3eb7b766b6ff640e61e77029b756fd7d4c97399294ebe8cd835907fc9",
+    "after": "bbad58546d974f40fee108b6d14b62e03113a55ca39dd54c19f82ddfd1408de2"
+  },
+  {
+    "path": "party-game/tests/v78-upgrade-browser.cjs",
+    "before": "fee0a025def2fa292d6c83bf4171e40bcb378c802e83c07b115b7739a05dbaf8",
+    "after": "4c00ba962ad1bf97e8fa2fbb9925226af4213cb72c3aec67322844b5e8ec00d9"
+  },
+  {
+    "path": "party-game/tests/v83-content-guard.test.cjs",
+    "before": "db07e3ac3f7a5c0594c58f5cd32c91730dbe318477faa98d3b10e885f83e6188",
+    "after": "5db2b1922882cea3ffd1e9e449390f60e5bcfa96f667e17b7bb895ff1cd9c1f8"
+  },
+  {
+    "path": "party-game/tests/v83-upgrade-browser.cjs",
+    "before": "6b6e2763d61acfea8b549e6ced247115a42161084ad7fdeadc169cccb494e4f7",
+    "after": "1a82bad5afe0b555582db5b9a2051e64d085f9f5149667d2dcbc9e2849b18946"
+  },
+  {
+    "path": "party-game/tests/v84-upgrade-browser.cjs",
+    "before": "bdca93e84e5fa0732752f28fd9f415e05dcf05dc099d55d60935e676a9993033",
+    "after": "895576769a4b6fad188579a2ae164f26ea51a680647ce6c315f6b8bf20dc3bb2"
+  },
+  {
+    "path": "party-game/tests/v85-upgrade-browser.cjs",
+    "before": "e8b68b7ad86ab47d10475ebb40563db49c53091ee87730dd727759ed7936c320",
+    "after": "b47bc3339db08cc32c1e7d3cf15fdf3b4f085a6bec016f41220c93a5e524e587"
+  },
+  {
+    "path": "party-game/tests/v86-upgrade-browser.cjs",
+    "before": "d1c3b3dbc05d9d5d81e11d9e5804b6b2e793e1577c724663dfa197eebc747dab",
+    "after": "a612a4614c492f360382a48779eee2519e8272d42d031f03259dd213181b8526"
+  },
+  {
+    "path": "party-game/tests/v87-upgrade-browser.cjs",
+    "before": "9027f2cb658fffc0c68bb4b5577dc7d084be7d23b43a38125cd4988ba878ee08",
+    "after": "e5cdea812afe77270fa90f4cf9174cd706156ac77a398d20ed49b515d4166a34"
+  },
+  {
+    "path": "party-game/tests/v88-upgrade-browser.cjs",
+    "before": "a23f887cf96ef63b340b43aba96d0799c0f62501ba89cb48a81c5063238739c3",
+    "after": "eff4c807117a74d298b90e5add4f073c34a57f28f336c88c662e291c8d7e882b"
+  }
+]

@@ -1,7 +1,7 @@
 name: КВИП TASK034 mobile baseline and acceptance
 on:
   push:
-    branches: ['feat/quip-task034-mobile-*', main, 'codex/quip-global-evolution-01', 'codex/quip-gameplay-01-neon', 'codex/quip-modifier-cards-01', 'codex/quip-content-expansion-03', 'codex/quip-content-expansion-03-1', 'codex/quip-card-difficulty-01', 'codex/quip-tournament-01-neon', 'codex/quip-tournament-layout-01', 'codex/quip-player-cards-02-implementation']
+    branches: ['feat/quip-task034-mobile-*', main, 'codex/quip-global-evolution-01', 'codex/quip-gameplay-01-neon', 'codex/quip-modifier-cards-01', 'codex/quip-content-expansion-03', 'codex/quip-content-expansion-03-1', 'codex/quip-card-difficulty-01', 'codex/quip-tournament-01-neon', 'codex/quip-tournament-layout-01', 'codex/quip-player-cards-02-implementation', 'codex/quip-content-expansion-04-30000']
     paths: ['diagnostics/task034/**', 'diagnostics/tournament-layout01/**', 'diagnostics/tournament01/**', 'party-game/**', '.github/workflows/quip-mobile034.yml']
   pull_request:
     paths: ['diagnostics/task034/**', 'diagnostics/tournament-layout01/**', 'diagnostics/tournament01/**', 'party-game/**', '.github/workflows/quip-mobile034.yml']

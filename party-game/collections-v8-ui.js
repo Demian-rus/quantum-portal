@@ -2,7 +2,7 @@
 // The picker edits the v8 draft. Only an explicit wizard advance commits it.
 (()=>{
  if(typeof document.createElement!=='function')return;
- const api=QuipExpansion09,hol=api.packs.find(p=>p.id==='cx-new-year'),legacy=api.legacy;
+ const api=QuipExpansion10,hol=api.packs.find(p=>p.id==='cx-new-year'),legacy=api.legacy;
  const catalog=[...api.packs,...legacy.map(id=>getContentPack(latestContentPackSelection(id)))],all=new Map(catalog.map(p=>[p.id,p]));
  const store='kvip.collection-draft.v8',norm=s=>s.normalize('NFKC').toLowerCase().replace(/ё/g,'е').trim();
  const words=n=>n.toLocaleString('ru-RU')+' '+ruCountText(n,['задание','задания','заданий']).split(' ').at(-1),themes=n=>ruCountText(n,['тема','темы','тем']),esc=escapeHTML;

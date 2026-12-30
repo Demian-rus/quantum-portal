@@ -21,7 +21,7 @@ const sizes=[[320,568],[360,800],[390,844],[412,915],[430,932],[844,390]];
    await shoot('02-library');const search=p.locator('#collection-search');
    await search.fill('неттакогослованавсейземле');assert(await p.locator('#collection-empty').isVisible());await shoot('02a-empty-search');
    await search.fill('Новый год');await p.locator('[data-theme="cx-new-year"]').click();await search.fill('Кухня');await p.locator('[data-theme="cx-kitchen"]').click();
-   await shoot('02b-selected-search');await search.fill('');const expected=await p.evaluate(()=>QuipExpansion09.selectionInfo(QuipExpansion09.compose(['cx-new-year','cx-kitchen'])).union.size);assert((await p.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(expected)));
+   await shoot('02b-selected-search');await search.fill('');const expected=await p.evaluate(()=>QuipExpansion10.selectionInfo(QuipExpansion10.compose(['cx-new-year','cx-kitchen'])).union.size);assert((await p.locator('#mix-total').innerText()).replace(/[^0-9]/g,'').includes(String(expected)));
    // Only the visible UI is driven. Android/browser Back dismisses the top layer,
    // not the picker. Hiding every row with a filter must never lose membership.
    if(width===390){

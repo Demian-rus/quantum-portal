@@ -1,6 +1,0 @@
-token	word	language	first_artist	first_title	confidence	comment	reviewer
-wave4-restored-1	ПИСТОЛЕТ	ru	Звери	Дожди-пистолеты	medium	Дословные поля известного до отката ответа; token именован задним числом, нового голоса нет.	QA-R1-recovered
-wave4-restored-2	ПРИЧИНА	ru	Непара	Другая причина	strong	Дословные поля известного до отката ответа; token именован задним числом, нового голоса нет.	QA-R1-recovered
-wave4-restored-3	УЗНАТЬ	ru	Корни	Ты узнаешь её	medium	Дословные поля известного до отката ответа; token именован задним числом, нового голоса нет.	QA-R1-recovered
-wave4-restored-4	НОВОГОДНИЙ	ru	Дискотека Авария	Новогодняя	strong	Дословные поля известного до отката ответа; token именован задним числом, нового голоса нет.	QA-R1-recovered
-wave4-restored-5	ЗАБАВА	ru	Мумий Тролль	Забавы	medium	Дословные поля известного до отката ответа; от предложения нового общего ID отказались.	QA-R1-recovered

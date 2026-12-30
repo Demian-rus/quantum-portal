@@ -1,7 +1,7 @@
 name: КВИП editorial model
 on:
   push:
-    branches: [main, 'feat/quip-*', 'codex/quip-content-quality-01', 'codex/quip-content-expansion-02', 'codex/quip-content-expansion-02-1', 'codex/quip-gameplay-01-neon', 'codex/quip-modifier-cards-01', 'codex/quip-content-expansion-03', 'codex/quip-content-expansion-03-1']
+    branches: [main, 'feat/quip-*', 'codex/quip-content-quality-01', 'codex/quip-content-expansion-02', 'codex/quip-content-expansion-02-1', 'codex/quip-gameplay-01-neon', 'codex/quip-modifier-cards-01', 'codex/quip-content-expansion-03', 'codex/quip-content-expansion-03-1', 'codex/quip-content-expansion-04-30000']
     paths:
       - 'editorial/quip/**'
       - 'party-game/content/**'

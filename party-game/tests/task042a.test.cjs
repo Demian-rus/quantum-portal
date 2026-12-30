@@ -8,7 +8,7 @@ test('TASK042A versioned idiom correction applies only to new selection; old RAW
 });
 test('CQ01 leaves TASK042A historical correction intact but replaces the long new-game candidate',()=>{
  const h=createSimulation(42);h.eval("options.modes=['talk'];options.complications=false;writeTaskDifficultyPreference('talk','medium');newGame()");
- assert.equal(h.eval('game.contentPack.edition.version'),9);
+ assert.equal(h.eval('game.contentPack.edition.version'),10);
  assert.equal(h.eval("editorialPool(game,'talk','medium').some(r=>r.id==='idiom-000083')"),false);
  assert.equal(h.eval("editorialPool(game,'talk','medium').some(r=>r.id==='cq01-idiom-000083')"),true);
 });

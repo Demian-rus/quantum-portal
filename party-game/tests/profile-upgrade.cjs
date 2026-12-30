@@ -39,7 +39,7 @@ module.exports=async function profileUpgrade(browser,url){
    const cache=await caches.open(cacheName),scripts=Array.from(document.querySelectorAll('script[src]'),el=>el.src);
    return Promise.all(scripts.map(async url=>({name:new URL(url).pathname.split('/').pop(),cached:!!await cache.match(url)})));
   },newCache);
-  assert.equal(coverage.length,96,'Current v134 runtime includes v8, NEON, gameplay and all three card modules');
+  assert.equal(coverage.length,98,'Current v135 runtime and v10 includes v8, NEON, gameplay and all three card modules');
   for(const name of ['legacy-word-members-v8.js','catalog-expansion-v8.js','editorial-release-v8.js','collections-v8-ui.js','neon-wizard.js','gameplay01-words.js','gameplay01-modes.js','gameplay-modifiers.js'])assert.ok(coverage.some(entry=>entry.name===name&&entry.cached),'Missing v8 runtime script '+name);
   assert.ok(coverage.every(entry=>entry.cached),JSON.stringify(coverage.filter(entry=>!entry.cached)));
   assert.deepEqual(errors,[]);console.log('v72 → current candidate offline upgrade PASS: exact legacy RAW, paused Mixed / Secret song V1, no automatic profiles; precache '+coverage.length+'/'+coverage.length);

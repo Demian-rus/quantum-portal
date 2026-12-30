@@ -1,0 +1,270 @@
+word	mode	token	clue	guess	alternatives	exact	decision	reviewer
+ПРИСТЕГНУТЬ	mime	4916b60b1ad4	Сажусь за воображаемый руль. Правой рукой тянусь над левым плечом, веду ладонь наискосок через грудь к правому бедру. Второй рукой удерживаю там маленькую пряжку, вставляю конец до щелчка, дёргаю проверяя.	пристегнуться	пристёгиваться; ремень безопасности	false	снизить до 2	QA
+ОБНЯТЬСЯ	mime	997348c9a7ce	Развожу обе руки для встречи, шагаю к воображаемому близкому человеку, смыкаю руки вокруг его спины и на мгновение прижимаю к себе.	обнимать	обнять; объятия	false	снизить до 2	QA
+ЗЕВНУТЬ	mime	b5d11f85adf0	Глаза сонно закрываются, рот широко открывается на длинном вдохе, ладонь ненадолго прикрывает его.	зевать	зевнуть	false	снизить до 2	QA
+КЛАДБИЩЕ	draw	7675f4c82434	На бумаге ограда с воротами. За ними дорожки и длинные ряды отдельных невысоких плит и крестов, на нескольких венки и цветы. Никаких букв.	кладбище	погост; могилы	true	оставить лёгкий	QA
+БЕРЕМЕННОСТЬ	mime	feb3fb40cee8	В профиль одной рукой обозначаю большой круглый живот, второй придерживаю поясницу, затем бережно глажу живот и показываю удивление: изнутри кто-то шевельнулся.	беременность	беременная; ждать ребёнка	true	оставить лёгкий	QA
+ЧЕРВЬ	draw	18f2459d73c8	Поперечный срез грядки после дождя. Из влажной земли до середины высунулось длинное тонкое розовое тело с кольцевыми складками, без ног и усиков.	дождевой червь	червяк; червь	false	снизить до 2	QA
+ВОРОНА	draw	2e11dcf28ccd	На голой городской ветке сидит крепкая птица: серые туловище и спина, чёрные голова, клюв, крылья и хвост. На нижнем плане мусорный бак.	ворона	серая ворона; грач	true	оставить лёгкий	QA
+вздыхать	mime	c4422e86fde0	Плечи медленно поднимаются, рот приоткрывается, грудь опадает. На лице досада.	вздыхать	выдыхать	false	2	QA
+плеваться	mime	efb16ae07223	Набирает что-то во рту, резко посылает это вперёд губами и вытирает подбородок.	плеваться	выплёвывать; сплюнуть	true	1	QA
+тянуться	mime	9447344e8f9d	Только проснулся, выгибает спину, вытягивает руки высоко над головой.	потягиваться	тянуться	false	2	QA
+подтягиваться	mime	c54c8f412767	Обе кисти хватают перекладину над головой; подбородок поднимается выше её, затем тело опускается.	подтягиваться	висеть	true	1	QA
+спотыкаться	mime	b65102d00eaa	Шагает, носок цепляется за выступ, тело внезапно летит вперёд, удерживается руками.	споткнуться	спотыкаться; оступиться	false	2	QA
+втыкать	mime	e3b9bde46ba8	Берёт острый тонкий предмет и коротким движением оставляет его торчать в подушечке.	воткнуть	втыкать; колоть	false	2	QA
+застёгиваться	mime	273ecd3c0c66	Сводит полы пиджака и по очереди продевает с каждой стороны кружочки в прорези.	застёгивать	застёгиваться	false	2	QA
+припудриваться	mime	108a52a69708	Глядится в маленькое зеркальце, пушистой круглой подушечкой слегка похлопывает по носу и щекам.	пудриться	краситься	false	2	QA
+сдувать	mime	726454978c2c	Подносит пушистый одуванчик к губам, короткий поток воздуха разносит семена.	дуть	сдувать; подуть	false	2	QA
+нянчить	mime	39b543c1ecca	Подхватывает младенца, убаюкивает, кормит из бутылочки, поправляет пелёнку.	нянчиться	ухаживать; убаюкивать	false	2	QA
+примерять	mime	14507ecbfa32	Берёт кофту с вешалки, надевает, поворачивается перед зеркалом, проверяет рукава, снимает.	примерять	переодеваться	true	1	QA
+волочь	mime	3059ba38ed8a	Идёт спиной вперёд, с усилием тянет за верёвку мешок, который всё время остаётся на земле.	тащить	волочить; тянуть	false	0	QA
+вытираться	mime	0bd7039b7b03	После воображаемого душа растирает одним полотенцем голову, грудь, спину.	вытираться	растираться полотенцем	true	1	QA
+обуваться	mime	8c2c5c43d2bf	Ставит ногу в ботинок, натягивает задник и завязывает шнурки.	обуваться	зашнуровывать	true	1	QA
+креститься	mime	acda06e2b3bf	Сложенными тремя пальцами поочерёдно касается лба, груди, правого и левого плеча.	креститься	осенять себя крестом	true	1	QA
+рукоплескать	mime	c7e4da14b526	После спектакля встаёт и несколько раз шумно соединяет раскрытые ладони.	аплодировать	хлопать	false	0	QA
+измерять	mime	a267254de049	Прикладывает край рулетки к ножке стола, ведёт ленту к другой, смотрит на деления.	измерять	мерить	true	1	QA
+САМОЛЁТ	sing	er002	САМОЛЁТ	Валерия — Самолёт	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+БРОДЯГА	sing	er005	БРОДЯГА	Андрей Губин — Мальчик-бродяга	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+РЕСНИЦА	sing	er009	РЕСНИЦА	Братья Грим — Ресницы	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ВЕЧЕРИНКА	sing	er012	ВЕЧЕРИНКА	Децл — Вечеринка	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+БЕЖАТЬ	sing	er022	БЕЖАТЬ	Гости из будущего — Беги от меня	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ОПЕРА	sing	er026	ОПЕРА	Витас — Опера № 2	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ДОГНАТЬ	sing	er027	ДОГНАТЬ	Тату — Нас не догонят	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+КИСЛОТНЫЙ	sing	er028	КИСЛОТНЫЙ	Акула — Кислотный DJ	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+НЕВЕСТА	sing	er031	НЕВЕСТА	Глюкоза — Невеста	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+НЕБО	sing	er034	НЕБО	Дискотека Авария — Небо	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+КРОШКА	sing	er039	КРОШКА	Руки Вверх! — Крошка моя	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+БРИЛЛИАНТ	sing	er040	БРИЛЛИАНТ	ВИА Гра — Бриллианты	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ЦЕЛОВАТЬ	sing	er041	ЦЕЛОВАТЬ	Руки Вверх! — Он тебя целует	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ПОЗВАТЬ	sing	er042	ПОЗВАТЬ	Алла Пугачёва — Позови меня с собой	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+НАПИТОК	sing	er044	НАПИТОК	Звери — Напитки покрепче	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+УЛЕТАТЬ	sing	er046	УЛЕТАТЬ	А’Студио — Улетаю	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+НЕЛЮБИМЫЙ	sing	er047	НЕЛЮБИМЫЙ	А’Студио — Нелюбимая	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+МЕТРО	sing	er048	МЕТРО	Високосный год — Метро	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ХУЛИГАН	sing	er049	ХУЛИГАН	Дима Билан — Ночной хулиган	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ЧАШКА	sing	er053	ЧАШКА	Марина Хлебникова — Чашка кофею	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+РОМАШКА	sing	er060	РОМАШКА	Земфира — Ромашки	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+КВАРТАЛ	sing	er065	КВАРТАЛ	Звери — Районы-кварталы	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+МОРЯК	sing	er069	МОРЯК	Агата Кристи — Моряк	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ВИШНЯ	sing	er070	ВИШНЯ	Анжелика Варум — Зимняя вишня	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+МЕДВЕДЬ	sing	er073	МЕДВЕДЬ	Король и Шут — Медведь	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+МАЧО	sing	er074	МАЧО	Земфира — Мачо	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+РОМАНС	sing	es001	РОМАНС	Сплин — Романс	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ДИВА	sing	es003	ДИВА	Филипп Киркоров — Дива	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ТАМБОВ	sing	es006	ТАМБОВ	Мурат Насыров — Мальчик хочет в Тамбов	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ПРОКЛЯТЫЙ	sing	es013	ПРОКЛЯТЫЙ	Король и Шут — Проклятый старый дом	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+БИОЛОГИЯ	sing	es070	БИОЛОГИЯ	ВИА Гра — Биология	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ПИСТОЛЕТ	sing	wave4-restored-1	ПИСТОЛЕТ	Звери — Дожди-пистолеты	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ПРИЧИНА	sing	wave4-restored-2	ПРИЧИНА	Непара — Другая причина	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+УЗНАТЬ	sing	wave4-restored-3	УЗНАТЬ	Корни — Ты узнаешь её	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+МЕЛ	sing	er043	МЕЛ	Пропаганда — Мелом	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ПУХ	sing	es021	ПУХ	Иванушки International — Тополиный пух	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ДЕЛЬФИН	sing	es026	ДЕЛЬФИН	Мумий Тролль — Дельфины	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ВЕЧНО	sing	es037	ВЕЧНО	Смысловые галлюцинации — Вечно молодой	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+МЕТЕЛЬ	sing	es041	МЕТЕЛЬ	ДДТ — Метель	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+КУКЛА	sing	es044	КУКЛА	Иванушки International — Кукла	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+КОЛДУН	sing	es045	КОЛДУН	Король и Шут — Кукла колдуна	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+КОЛИЗЕЙ	sing	es054	КОЛИЗЕЙ	Ария — Колизей	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ВЫХОД	sing	es055	ВЫХОД	Сплин — Выхода нет	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ПРОГУЛКА	sing	es060	ПРОГУЛКА	Земфира — Прогулка	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ИНОСТРАНЕЦ	sing	es065	ИНОСТРАНЕЦ	Валерий Меладзе — Иностранец	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+САЛЮТ	sing	es066	САЛЮТ	Валерий Меладзе — Салют, Вера	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+БЕСКОНЕЧНОСТЬ	sing	es088	БЕСКОНЕЧНОСТЬ	Земфира — Бесконечность	QA: одно независимое модельное воспоминание, восстановительный повтор того же рецензента, не опрос людей.	not stated	editorial metadata example; no human survey	independent source/QA
+ДОСТУП	sing	LX001	ДОСТУП	Город 312 — Вне зоны доступа	Одна слепая модельная оценка. Другая запись/год не подменяют вспомненную композицию.	not stated	editorial metadata example; no human survey	independent source/QA
+ТРАССА	sing	LX021	ТРАССА	Алиса — Трасса Е-95	Одна слепая модельная оценка. Другая запись/год не подменяют вспомненную композицию.	not stated	editorial metadata example; no human survey	independent source/QA
+РЮМКА	sing	LX038	РЮМКА	Григорий Лепс — Рюмка водки на столе	Одна слепая модельная оценка. Другая запись/год не подменяют вспомненную композицию.	not stated	editorial metadata example; no human survey	independent source/QA
+ЭТАЖ	sing	et004	ЭТАЖ	Корни — На 25 этаже	Одна слепая модельная оценка. Неточность: предлог и форма порядкового числа; исполнитель и образ названы.	not stated	editorial metadata example; no human survey	independent source/QA
+ЗАЯЦ	sing	et020	ЗАЯЦ	Пьер Нарцисс — Шоколадный заяц	Одна слепая модельная оценка. Другая запись/год не подменяют вспомненную композицию.	not stated	editorial metadata example; no human survey	independent source/QA
+ЧУЖОЙ	sing	et041	ЧУЖОЙ	Руки Вверх! — Губы чужие	Одна слепая модельная оценка. Неточность: прилагательное и существительное названы в обратном порядке.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛАСКОВЫЙ	sing	et042	ЛАСКОВЫЙ	Чай вдвоём — Ласковая моя	Одна слепая модельная оценка. Другая запись/год не подменяют вспомненную композицию.	not stated	editorial metadata example; no human survey	independent source/QA
+ХОРОШО	sing	L073	ХОРОШО	Верка Сердючка — Всё будет хорошо	Одна слепая модельная оценка. Уже оценена общесловарной экспертизой late; не создавать отдельную карточку для этой строки.	not stated	editorial metadata example; no human survey	independent source/QA
+ПОГОДА	sing	EU017	ПОГОДА	Лариса Долина — Погода в доме	Независимая модельная оценка без метаданных или вариантов, тот же рецензент, не опрос игроков.	not stated	editorial metadata example; no human survey	independent source/QA
+ЭЛЕКТРИЧКА	sing	EU019	ЭЛЕКТРИЧКА	Алёна Апина — Электричка	Независимая модельная оценка без метаданных или вариантов, тот же рецензент, не опрос игроков.	not stated	editorial metadata example; no human survey	independent source/QA
+ЖЕСТОКИЙ	sing	EU061	ЖЕСТОКИЙ	Филипп Киркоров — Жестокая любовь	Независимая модельная оценка без метаданных или вариантов, тот же рецензент, не опрос игроков.	not stated	editorial metadata example; no human survey	independent source/QA
+МАЛЕНЬКИЙ	sing	EU050	МАЛЕНЬКИЙ	Наташа Королёва — Маленькая страна	Независимая модельная оценка без метаданных или вариантов, тот же рецензент, не опрос игроков.	not stated	editorial metadata example; no human survey	independent source/QA
+РОЖДЕСТВО	sing	EU056	РОЖДЕСТВО	Валерий Меладзе — Ночь накануне Рождества	Независимая модельная оценка без метаданных или вариантов, тот же рецензент, не опрос игроков.	not stated	editorial metadata example; no human survey	independent source/QA
+ОСЕНЬ	sing		ОСЕНЬ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+СТРАНА	sing		СТРАНА	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+МАЛЬЧИК	sing		МАЛЬЧИК	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ГОВОРИТЬ	sing		ГОВОРИТЬ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+СЧАСТЬЕ	sing		СЧАСТЬЕ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+НОЧЬ	sing		НОЧЬ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛУНА	sing		ЛУНА	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+СВАДЕБНЫЙ	sing		СВАДЕБНЫЙ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+СВЕТ	sing		СВЕТ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+САМОЛЁТ	sing		САМОЛЁТ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+СЛЁЗЫ	sing		СЛЁЗЫ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+МАЛЬЧИК	sing		МАЛЬЧИК	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+СЛЁЗЫ	sing		СЛЁЗЫ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛУНА	sing		ЛУНА	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛЕТО	sing		ЛЕТО	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+СОН	sing		СОН	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing		ЛЮБИТЬ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing		ЛЮБОВЬ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+АНГЕЛ	sing		АНГЕЛ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+НОЧЬ	sing		НОЧЬ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ГОРОД	sing		ГОРОД	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+БРАТ	sing		БРАТ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+РОЖДЕНИЕ	sing		РОЖДЕНИЕ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ГЛАЗА	sing		ГЛАЗА	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ГЛАЗА	sing		ГЛАЗА	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЖЕНЩИНА	sing		ЖЕНЩИНА	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+НЕБО	sing		НЕБО	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing		ЛЮБОВЬ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛЕТО	sing		ЛЕТО	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ПОМНИТЬ	sing		ПОМНИТЬ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+МИР	sing		МИР	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+МОСКВА	sing		МОСКВА	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ВЕСНА	sing		ВЕСНА	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ДОМ	sing		ДОМ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ДОМОЙ	sing		ДОМОЙ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЧЁРНЫЙ	sing		ЧЁРНЫЙ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+НОЧЬ	sing		НОЧЬ	 — 	Существующая активная игровая тема; новый пример подтверждён названием композиции. Отдельная слепая отгадка именно этого примера не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ДАЛЕКО	sing		ДАЛЕКО	 — 	Существующая тема «Напой», справочный пример по названию. Не слепое индивидуальное подтверждение этого трека.	not stated	editorial metadata example; no human survey	independent source/QA
+ВЕРИТЬ	sing		ВЕРИТЬ	 — 	Существующая тема «Напой», справочный пример по названию. Не слепое индивидуальное подтверждение этого трека.	not stated	editorial metadata example; no human survey	independent source/QA
+ВЕСНА	sing		ВЕСНА	 — 	Существующая тема «Напой», справочный пример по названию. Не слепое индивидуальное подтверждение этого трека.	not stated	editorial metadata example; no human survey	independent source/QA
+СКАЗАТЬ	sing		СКАЗАТЬ	 — 	Существующая тема «Напой», справочный пример по названию. Не слепое индивидуальное подтверждение этого трека.	not stated	editorial metadata example; no human survey	independent source/QA
+СНЕГ	sing		СНЕГ	 — 	Существующая тема «Напой», справочный пример по названию. Не слепое индивидуальное подтверждение этого трека.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing		ЛЮБИТЬ	 — 	Существующая тема «Напой», справочный пример по названию. Не слепое индивидуальное подтверждение этого трека.	not stated	editorial metadata example; no human survey	independent source/QA
+ЖДАТЬ	sing		ЖДАТЬ	 — 	Существующая тема «Напой», справочный пример по названию. Не слепое индивидуальное подтверждение этого трека.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛЕТО	sing		ЛЕТО	 — 	Существующая тема «Напой», справочный пример по названию. Не слепое индивидуальное подтверждение этого трека.	not stated	editorial metadata example; no human survey	independent source/QA
+ОБЛАКА	sing		ОБЛАКА	 — 	Существующая тема «Напой», справочный пример по названию. Не слепое индивидуальное подтверждение этого трека.	not stated	editorial metadata example; no human survey	independent source/QA
+РОЗОВЫЙ	sing		РОЗОВЫЙ	 — 	Дополнительная запись для уже действующей темы; основание — очевидная связь с названием. Отдельная слепая отгадка этого трека не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ДАЛЕКО	sing		ДАЛЕКО	 — 	Дополнительная запись для уже действующей темы; основание — очевидная связь с названием. Отдельная слепая отгадка этого трека не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ПРОСТИТЬ	sing		ПРОСТИТЬ	 — 	Дополнительная запись для уже действующей темы; основание — очевидная связь с названием. Отдельная слепая отгадка этого трека не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ДОЖДЬ	sing		ДОЖДЬ	 — 	Дополнительная запись для уже действующей темы; основание — очевидная связь с названием. Отдельная слепая отгадка этого трека не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ДОЖДЬ	sing		ДОЖДЬ	 — 	Дополнительная запись для уже действующей темы; основание — очевидная связь с названием. Отдельная слепая отгадка этого трека не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing		ЛЮБОВЬ	 — 	Дополнительная запись для уже действующей темы; основание — очевидная связь с названием. Отдельная слепая отгадка этого трека не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ВЕТЕР	sing		ВЕТЕР	 — 	Дополнительная запись для уже действующей темы; основание — очевидная связь с названием. Отдельная слепая отгадка этого трека не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+ГЛАЗА	sing		ГЛАЗА	 — 	Дополнительная запись для уже действующей темы; основание — очевидная связь с названием. Отдельная слепая отгадка этого трека не заявляется.	not stated	editorial metadata example; no human survey	independent source/QA
+НЕВОЗМОЖНЫЙ	sing	LC38	НЕВОЗМОЖНЫЙ	Дима Билан — Невозможное возможно		true	editorial metadata example; no human survey	independent source/QA
+МАНХЭТТЕН	sing	L039	МАНХЭТТЕН	Банд’Эрос — Манхэттен		true	editorial metadata example; no human survey	independent source/QA
+ПОЦЕЛУЙ	sing	LC52	ПОЦЕЛУЙ	ВИА Гра — Поцелуи		true	editorial metadata example; no human survey	independent source/QA
+СТРЕКОЗА	sing	L050	СТРЕКОЗА	Quest Pistols — Белая стрекоза любви		true	editorial metadata example; no human survey	independent source/QA
+КУРИТЬ	sing	LC25	КУРИТЬ	Елена Ваенга — Курю		true	editorial metadata example; no human survey	independent source/QA
+ВАХТЁР	sing	LC06	ВАХТЁР	Бумбокс — Вахтёрам		true	editorial metadata example; no human survey	independent source/QA
+РЕЖИССЁР	sing	L069	РЕЖИССЁР	Градусы — Режиссёр		true	editorial metadata example; no human survey	independent source/QA
+ПРОВАНС	sing	L082	ПРОВАНС	Ёлка — Прованс		true	editorial metadata example; no human survey	independent source/QA
+ЛЕПЕСТОК	sing	LC27	ЛЕПЕСТОК	Дан Балан и Вера Брежнева — Лепестками слёз		true	editorial metadata example; no human survey	independent source/QA
+РОМАН	sing	L086	РОМАН	Винтаж — Роман		true	editorial metadata example; no human survey	independent source/QA
+ОТПУСТИТЬ	sing	LC45	ОТПУСТИТЬ	Юлия Савичева и Джиган — Отпусти		true	editorial metadata example; no human survey	independent source/QA
+ГОЛЫЙ	sing	LC16	ГОЛЫЙ	Градусы — Голая		true	editorial metadata example; no human survey	independent source/QA
+НЕБО	sing	L027	НЕБО	Дискотека Авария — Небо		false	editorial metadata example; no human survey	independent source/QA
+МУЖЧИНА	sing	L110	МУЖЧИНА	Натали — О боже, какой мужчина!		true	editorial metadata example; no human survey	independent source/QA
+ПЕРЕМИРИЕ	sing	L127	ПЕРЕМИРИЕ	ВИА Гра — Перемирие		true	editorial metadata example; no human survey	independent source/QA
+КАПИТАЛ	sing	L154	КАПИТАЛ	Ляпис Трубецкой — Капитал		true	editorial metadata example; no human survey	independent source/QA
+ОБЕРНУТЬСЯ	sing	LC39	ОБЕРНУТЬСЯ	Город 312 и Баста — Обернись		true	editorial metadata example; no human survey	independent source/QA
+БОЛЬНО	sing	L172	БОЛЬНО	Нюша — Больно		true	editorial metadata example; no human survey	independent source/QA
+МЕЧТАТЕЛЬ	sing	LC34	МЕЧТАТЕЛЬ	Дима Билан — Мечтатели		true	editorial metadata example; no human survey	independent source/QA
+ЦУНАМИ	sing	L200	ЦУНАМИ	Нюша — Цунами		true	editorial metadata example; no human survey	independent source/QA
+ВОИН	sing	LC11	ВОИН	Ляпис Трубецкой — Воины света		true	editorial metadata example; no human survey	independent source/QA
+СУМАСШЕДШИЙ	sing	LC66	СУМАСШЕДШИЙ	Алексей Воробьёв — Сумасшедшая		true	editorial metadata example; no human survey	independent source/QA
+ПЕРЕПУТАТЬ	sing	LC49	ПЕРЕПУТАТЬ	Серебро — Перепутала		true	editorial metadata example; no human survey	independent source/QA
+ДЕРЗКИЙ	sing	LC18	ДЕРЗКИЙ	Тимати и Natan — Дерзкая		true	editorial metadata example; no human survey	independent source/QA
+МАРШРУТКА	sing	L056	МАРШРУТКА	IOWA — Маршрутка		true	editorial metadata example; no human survey	independent source/QA
+КОМПРОМИСС	sing	LS117	КОМПРОМИСС	Би-2 — Компромисс		true	editorial metadata example; no human survey	independent source/QA
+ОРУЖИЕ	sing	LS195	ОРУЖИЕ	Пицца — Оружие		true	editorial metadata example; no human survey	independent source/QA
+НЕЖНОСТЬ	sing	L002	НЕЖНОСТЬ	Майя Кристалинская — Нежность		false	editorial metadata example; no human survey	independent source/QA
+НЕВЕСТА	sing	L010	НЕВЕСТА	Глюкоза — Невеста		false	editorial metadata example; no human survey	independent source/QA
+МИЛЛИОН	sing	L022	МИЛЛИОН	Алла Пугачёва — Миллион алых роз		false	editorial metadata example; no human survey	independent source/QA
+ДЫШАТЬ	sing	LC20	ДЫШАТЬ	Серебро — Дыши		true	editorial metadata example; no human survey	independent source/QA
+ВЕЧНЫЙ	sing	LC09	ВЕЧНЫЙ	Агата Кристи — Вечная любовь		false	editorial metadata example; no human survey	independent source/QA
+СОЛНЦЕ	sing	L021	СОЛНЦЕ	Ани Лорак — Солнце		true	editorial metadata example; no human survey	independent source/QA
+ЗВЕЗДА	sing	L064	ЗВЕЗДА	Кино — Звезда по имени Солнце		false	editorial metadata example; no human survey	independent source/QA
+ОДИНОЧЕСТВО	sing	L061	ОДИНОЧЕСТВО	Слава — Одиночество		true	editorial metadata example; no human survey	independent source/QA
+ДОЖДЬ	sing	L034	ДОЖДЬ	ДДТ — Дождь		false	editorial metadata example; no human survey	independent source/QA
+ЧУДО	sing	L093	ЧУДО	Нюша — Чудо		true	editorial metadata example; no human survey	independent source/QA
+ВЕСНА	sing	L094	ВЕСНА	Кино — Весна		false	editorial metadata example; no human survey	independent source/QA
+ЖЕНЩИНА	sing	L095	ЖЕНЩИНА	Алла Пугачёва — Женщина, которая поёт		false	editorial metadata example; no human survey	independent source/QA
+ДЕНЬ	sing	L096	ДЕНЬ	Лев Лещенко — День Победы		false	editorial metadata example; no human survey	independent source/QA
+НЕЛЮБОВЬ	sing	L102	НЕЛЮБОВЬ	Гости из будущего — Нелюбовь		false	editorial metadata example; no human survey	independent source/QA
+СТРАННИК	sing	L103	СТРАННИК	Владимир Пресняков — Странник		false	editorial metadata example; no human survey	independent source/QA
+ВОДОПАД	sing	L106	ВОДОПАД	Григорий Лепс — Водопадом		true	editorial metadata example; no human survey	independent source/QA
+ВОСПОМИНАНИЕ	sing	L107	ВОСПОМИНАНИЕ	Нюша — Воспоминание		true	editorial metadata example; no human survey	independent source/QA
+СПЕКТАКЛЬ	sing	L109	СПЕКТАКЛЬ	Полина Гагарина — Спектакль окончен		true	editorial metadata example; no human survey	independent source/QA
+БРОДЯГА	sing	LC04	БРОДЯГА	Андрей Губин — Мальчик-бродяга		false	editorial metadata example; no human survey	independent source/QA
+СЧАСТЛИВЫЙ	sing	L119	СЧАСТЛИВЫЙ	Григорий Лепс — Я счастливый		true	editorial metadata example; no human survey	independent source/QA
+ЛОНДОН	sing	L120	ЛОНДОН	Земфира — Лондон		false	editorial metadata example; no human survey	independent source/QA
+РОДИНА	sing	L132	РОДИНА	ДДТ — Родина		false	editorial metadata example; no human survey	independent source/QA
+ЗЕРКАЛО	sing	LC21	ЗЕРКАЛО	Григорий Лепс и Ани Лорак — Зеркала		true	editorial metadata example; no human survey	independent source/QA
+ВЕТЕР	sing	L035	ВЕТЕР	Натали — Ветер с моря дул		false	editorial metadata example; no human survey	independent source/QA
+НОЧЬ	sing	L155	НОЧЬ	Кино — Ночь		false	editorial metadata example; no human survey	independent source/QA
+ЛУНА	sing	L163	ЛУНА	София Ротару — Луна, луна		false	editorial metadata example; no human survey	independent source/QA
+САМОЛЁТ	sing	LC60	САМОЛЁТ	Валерия — Самолёт		false	editorial metadata example; no human survey	independent source/QA
+НЕБО	sing	L027	НЕБО	Дискотека Авария — Небо		false	editorial metadata example; no human survey	independent source/QA
+НЕБО	sing	L027	НЕБО	Дискотека Авария — Небо		false	editorial metadata example; no human survey	independent source/QA
+ДЕНЬ	sing	L096	ДЕНЬ	Лев Лещенко — День Победы		false	editorial metadata example; no human survey	independent source/QA
+НЕВЕСТА	sing	L010	НЕВЕСТА	Глюкоза — Невеста		false	editorial metadata example; no human survey	independent source/QA
+НЕБО	sing	L027	НЕБО	Дискотека Авария — Небо		false	editorial metadata example; no human survey	independent source/QA
+МЕЛОДИЯ	sing	LS17	МЕЛОДИЯ	Муслим Магомаев — Мелодия		false	editorial metadata example; no human survey	independent source/QA
+МАГАДАН	sing	LS33	МАГАДАН	Вася Обломов — Еду в Магадан		true	editorial metadata example; no human survey	independent source/QA
+НЕЖНОСТЬ	sing	L002	НЕЖНОСТЬ	Майя Кристалинская — Нежность		false	editorial metadata example; no human survey	independent source/QA
+СЕНТЯБРЬ	sing	LS78	СЕНТЯБРЬ	Михаил Шуфутинский — Третье сентября		false	editorial metadata example; no human survey	independent source/QA
+РОДИНА	sing	L132	РОДИНА	ДДТ — Родина		false	editorial metadata example; no human survey	independent source/QA
+КЛУБ	sing	LS125	КЛУБ	Тимати — В клубе		false	editorial metadata example; no human survey	independent source/QA
+ВСЕЛЕННАЯ	sing	LS192	ВСЕЛЕННАЯ	Иванушки International — Вселенная		false	editorial metadata example; no human survey	independent source/QA
+ЗВЕЗДА	sing	L064	ЗВЕЗДА	Кино — Звезда по имени Солнце		false	editorial metadata example; no human survey	independent source/QA
+ЖЕНЩИНА	sing	L095	ЖЕНЩИНА	Алла Пугачёва — Женщина, которая поёт		false	editorial metadata example; no human survey	independent source/QA
+НЕЖНОСТЬ	sing	L002	НЕЖНОСТЬ	Майя Кристалинская — Нежность		false	editorial metadata example; no human survey	independent source/QA
+БАКЛАЖАН	sing	LC02	БАКЛАЖАН	Тимати и Рекорд Оркестр — Баклажан		true	editorial metadata example; no human survey	independent source/QA
+ИМЯ	sing	LC23	ИМЯ	Время и Стекло — Имя 505		true	editorial metadata example; no human survey	independent source/QA
+БУДИЛЬНИК	sing	LC05	БУДИЛЬНИК	Егор Крид — Будильник		true	editorial metadata example; no human survey	independent source/QA
+ГОРОД	sing	A6-03	ГОРОД	Танцы Минус — Город		false	editorial metadata example; no human survey	independent source/QA
+ГОРОД	sing	A6-03	ГОРОД	Танцы Минус — Город		false	editorial metadata example; no human survey	independent source/QA
+СОЛНЦЕ	sing	L021	СОЛНЦЕ	Ани Лорак — Солнце		false	editorial metadata example; no human survey	independent source/QA
+СОЛНЦЕ	sing	L021	СОЛНЦЕ	Ани Лорак — Солнце		false	editorial metadata example; no human survey	independent source/QA
+ГОРОД	sing	A6-03	ГОРОД	Танцы Минус — Город		false	editorial metadata example; no human survey	independent source/QA
+ГОРОД	sing	A6-03	ГОРОД	Танцы Минус — Город		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+ЛЕТО	sing	L153	ЛЕТО	Кино — Лето		false	editorial metadata example; no human survey	independent source/QA
+СВЕЧА	sing	LC62	СВЕЧА	Машина времени — Свеча		false	editorial metadata example; no human survey	independent source/QA
+МОРЕ	sing	A6-01	МОРЕ	Юрий Антонов — Море		false	editorial metadata example; no human survey	independent source/QA
+ДЫШАТЬ	sing	LC20	ДЫШАТЬ	Серебро — Дыши		false	editorial metadata example; no human survey	independent source/QA
+ДЫШАТЬ	sing	LC20	ДЫШАТЬ	Серебро — Дыши		false	editorial metadata example; no human survey	independent source/QA
+СНЕГ	sing	L083	СНЕГ	Филипп Киркоров — Снег		false	editorial metadata example; no human survey	independent source/QA
+ЮНОСТЬ	sing	A6-05	ЮНОСТЬ	Dabro — Юность		false	editorial metadata example; no human survey	independent source/QA
+КРЫЛЬЯ	sing	A6-02	КРЫЛЬЯ	Наутилус Помпилиус — Крылья		false	editorial metadata example; no human survey	independent source/QA
+КУКЛА	sing	A6-06	КУКЛА	Иванушки International — Кукла		false	editorial metadata example; no human survey	independent source/QA
+КЛУБ	sing	LS125	КЛУБ	Тимати — В клубе		true	editorial metadata example; no human survey	independent source/QA
+ЗВЕЗДА	sing	L064	ЗВЕЗДА	Кино — Звезда по имени Солнце		false	editorial metadata example; no human survey	independent source/QA
+ЗВЕЗДА	sing	L064	ЗВЕЗДА	Кино — Звезда по имени Солнце		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing	LF08	ЛЮБИТЬ	Гости из будущего — Люби меня по-французски		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing	LF08	ЛЮБИТЬ	Гости из будущего — Люби меня по-французски		false	editorial metadata example; no human survey	independent source/QA
+ОТПУСТИТЬ	sing	LC45	ОТПУСТИТЬ	Юлия Савичева и Джиган — Отпусти		false	editorial metadata example; no human survey	independent source/QA
+ОТПУСТИТЬ	sing	LC45	ОТПУСТИТЬ	Юлия Савичева и Джиган — Отпусти		false	editorial metadata example; no human survey	independent source/QA
+СОЛНЦЕ	sing	L021	СОЛНЦЕ	Ани Лорак — Солнце		false	editorial metadata example; no human survey	independent source/QA
+ОДИНОЧЕСТВО	sing	L061	ОДИНОЧЕСТВО	Слава — Одиночество		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing	LF08	ЛЮБИТЬ	Гости из будущего — Люби меня по-французски		false	editorial metadata example; no human survey	independent source/QA
+НЕБО	sing	L027	НЕБО	Дискотека Авария — Небо		false	editorial metadata example; no human survey	independent source/QA
+ВЕТЕР	sing	L035	ВЕТЕР	Натали — Ветер с моря дул		false	editorial metadata example; no human survey	independent source/QA
+ГОРОД	sing	A6-03	ГОРОД	Танцы Минус — Город		false	editorial metadata example; no human survey	independent source/QA
+НЕБО	sing	L027	НЕБО	Дискотека Авария — Небо		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing	LF08	ЛЮБИТЬ	Гости из будущего — Люби меня по-французски		false	editorial metadata example; no human survey	independent source/QA
+БЕЛЫЙ	sing	LF22	БЕЛЫЙ	Ласковый май — Белые розы		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing	LF08	ЛЮБИТЬ	Гости из будущего — Люби меня по-французски		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+ЗИМА	sing	A6-04	ЗИМА	Эдуард Хиль — Зима		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing	LF08	ЛЮБИТЬ	Гости из будущего — Люби меня по-французски		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+НОЧЬ	sing	L155	НОЧЬ	Кино — Ночь		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБОВЬ	sing	L080	ЛЮБОВЬ	Дельфин — Любовь		false	editorial metadata example; no human survey	independent source/QA
+ЛЕТО	sing	L153	ЛЕТО	Кино — Лето		false	editorial metadata example; no human survey	independent source/QA
+ГОРОД	sing	A6-03	ГОРОД	Танцы Минус — Город		false	editorial metadata example; no human survey	independent source/QA
+ГОРОД	sing	A6-03	ГОРОД	Танцы Минус — Город		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing	LF08	ЛЮБИТЬ	Гости из будущего — Люби меня по-французски		false	editorial metadata example; no human survey	independent source/QA
+МОРЕ	sing	A6-01	МОРЕ	Юрий Антонов — Море		false	editorial metadata example; no human survey	independent source/QA
+ЛЮБИТЬ	sing	LF08	ЛЮБИТЬ	Гости из будущего — Люби меня по-французски		false	editorial metadata example; no human survey	independent source/QA
+ВСЕЛЕННАЯ	sing	LS192	ВСЕЛЕННАЯ	Иванушки International — Вселенная		false	editorial metadata example; no human survey	independent source/QA
+НЕВЕСТА	sing	L010	НЕВЕСТА	Глюкоза — Невеста		false	editorial metadata example; no human survey	independent source/QA
+ЛАБИРИНТ	sing	LC26	ЛАБИРИНТ	Григорий Лепс — Лабиринт		true	editorial metadata example; no human survey	independent source/QA
+БОРОДА	sing	LX010	БОРОДА	Тимати и MC DONI — Борода		true	editorial metadata example; no human survey	independent source/QA
+РЫБА	sing	LX026	РЫБА	Фабрика — Рыбка		false	editorial metadata example; no human survey	independent source/QA
+ЧИСТЫЙ	sing	LX027	ЧИСТЫЙ	Игорь Тальков — Чистые пруды		false	editorial metadata example; no human survey	independent source/QA
+АЭРОПОРТ	sing	et034	АЭРОПОРТ	Леонид Агутин и Владимир Пресняков — Аэропорты		true	editorial metadata example; no human survey	independent source/QA
+АБСЕНТ	sing	et002	АБСЕНТ	Елена Ваенга — Абсент		true	editorial metadata example; no human survey	independent source/QA

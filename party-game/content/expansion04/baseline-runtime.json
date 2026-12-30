@@ -1,0 +1,330 @@
+{
+  "edition": {
+    "id": "quip",
+    "version": 9,
+    "digest": "d01f24c3cad29762eb225b5ec65bd1cc3e4b4d4d67f124ce65c7e623884b27a6"
+  },
+  "langVersion": 2,
+  "themeCount": 38,
+  "counts": {
+    "general": {
+      "unique": 26270,
+      "ui": 26270,
+      "byType": {
+        "word": 16349,
+        "phrase": 5841,
+        "idiom": 553,
+        "song": 1402,
+        "person": 1212,
+        "number": 913
+      }
+    },
+    "cx-new-year": {
+      "unique": 360,
+      "ui": 360,
+      "byType": {
+        "word": 360
+      }
+    },
+    "cx-kitchen": {
+      "unique": 1007,
+      "ui": 1007,
+      "byType": {
+        "word": 1007
+      }
+    },
+    "cx-home": {
+      "unique": 872,
+      "ui": 872,
+      "byType": {
+        "word": 872
+      }
+    },
+    "cx-professions": {
+      "unique": 461,
+      "ui": 461,
+      "byType": {
+        "word": 461
+      }
+    },
+    "cx-actions": {
+      "unique": 932,
+      "ui": 932,
+      "byType": {
+        "word": 932
+      }
+    },
+    "cx-emotions": {
+      "unique": 625,
+      "ui": 625,
+      "byType": {
+        "word": 625
+      }
+    },
+    "cx-school": {
+      "unique": 744,
+      "ui": 744,
+      "byType": {
+        "word": 744
+      }
+    },
+    "cx-tech": {
+      "unique": 612,
+      "ui": 612,
+      "byType": {
+        "word": 612
+      }
+    },
+    "cx-sport": {
+      "unique": 633,
+      "ui": 633,
+      "byType": {
+        "word": 633
+      }
+    },
+    "cx-travel": {
+      "unique": 481,
+      "ui": 481,
+      "byType": {
+        "word": 481
+      }
+    },
+    "cx-entertainment": {
+      "unique": 504,
+      "ui": 504,
+      "byType": {
+        "word": 504
+      }
+    },
+    "cx-nature": {
+      "unique": 949,
+      "ui": 949,
+      "byType": {
+        "word": 949
+      }
+    },
+    "cx-space": {
+      "unique": 220,
+      "ui": 220,
+      "byType": {
+        "word": 220
+      }
+    },
+    "cx-fantasy": {
+      "unique": 421,
+      "ui": 421,
+      "byType": {
+        "word": 421
+      }
+    },
+    "cx-garden": {
+      "unique": 416,
+      "ui": 416,
+      "byType": {
+        "word": 416
+      }
+    },
+    "cx-clothes": {
+      "unique": 466,
+      "ui": 466,
+      "byType": {
+        "word": 466
+      }
+    },
+    "cx-cars": {
+      "unique": 362,
+      "ui": 362,
+      "byType": {
+        "word": 362
+      }
+    },
+    "cx-human": {
+      "unique": 1295,
+      "ui": 1295,
+      "byType": {
+        "word": 1295
+      }
+    },
+    "cx-creativity": {
+      "unique": 676,
+      "ui": 676,
+      "byType": {
+        "word": 676
+      }
+    },
+    "cx-history": {
+      "unique": 765,
+      "ui": 765,
+      "byType": {
+        "word": 765
+      }
+    },
+    "cx-funny-actions": {
+      "unique": 98,
+      "ui": 98,
+      "byType": {
+        "word": 98
+      }
+    },
+    "cx-relationships": {
+      "unique": 282,
+      "ui": 282,
+      "byType": {
+        "word": 282
+      }
+    },
+    "cx-video-games": {
+      "unique": 229,
+      "ui": 229,
+      "byType": {
+        "word": 229
+      }
+    },
+    "cx-sweets": {
+      "unique": 111,
+      "ui": 111,
+      "byType": {
+        "word": 111
+      }
+    },
+    "cx-summer": {
+      "unique": 142,
+      "ui": 142,
+      "byType": {
+        "word": 142
+      }
+    },
+    "cx-medieval": {
+      "unique": 241,
+      "ui": 241,
+      "byType": {
+        "word": 241
+      }
+    },
+    "cx-sea": {
+      "unique": 281,
+      "ui": 281,
+      "byType": {
+        "word": 281
+      }
+    },
+    "cx-forest": {
+      "unique": 201,
+      "ui": 201,
+      "byType": {
+        "word": 201
+      }
+    },
+    "cx-repair": {
+      "unique": 330,
+      "ui": 330,
+      "byType": {
+        "word": 330
+      }
+    },
+    "cx-beauty": {
+      "unique": 172,
+      "ui": 172,
+      "byType": {
+        "word": 172
+      }
+    },
+    "cx-shop": {
+      "unique": 209,
+      "ui": 209,
+      "byType": {
+        "word": 209
+      }
+    },
+    "cx-city": {
+      "unique": 256,
+      "ui": 256,
+      "byType": {
+        "word": 256
+      }
+    },
+    "cx-transport": {
+      "unique": 299,
+      "ui": 299,
+      "byType": {
+        "word": 299
+      }
+    },
+    "cx-music-dance": {
+      "unique": 300,
+      "ui": 300,
+      "byType": {
+        "word": 300
+      }
+    },
+    "cx-kid-games": {
+      "unique": 117,
+      "ui": 117,
+      "byType": {
+        "word": 117
+      }
+    },
+    "animals": {
+      "unique": 1191,
+      "ui": 1191,
+      "byType": {
+        "word": 700,
+        "phrase": 314,
+        "song": 2,
+        "person": 66,
+        "number": 109
+      }
+    },
+    "geography": {
+      "unique": 1235,
+      "ui": 1235,
+      "byType": {
+        "word": 885,
+        "phrase": 216,
+        "song": 5,
+        "person": 30,
+        "number": 99
+      }
+    },
+    "science": {
+      "unique": 1743,
+      "ui": 1743,
+      "byType": {
+        "word": 929,
+        "phrase": 501,
+        "person": 45,
+        "number": 268
+      }
+    }
+  },
+  "singleEligible": 16349,
+  "sing": {
+    "sing//easy/ru": 102,
+    "sing//easy/en": 148,
+    "sing//easy/mix": 250,
+    "sing//medium/ru": 164,
+    "sing//medium/en": 348,
+    "sing//medium/mix": 512,
+    "sing//hard/ru": 149,
+    "sing//hard/en": 491,
+    "sing//hard/mix": 640,
+    "secret/sing/easy/ru": 102,
+    "secret/sing/easy/en": 148,
+    "secret/sing/easy/mix": 250,
+    "secret/sing/medium/ru": 164,
+    "secret/sing/medium/en": 348,
+    "secret/sing/medium/mix": 512,
+    "secret/sing/hard/ru": 149,
+    "secret/sing/hard/en": 491,
+    "secret/sing/hard/mix": 640
+  },
+  "singUnion": {
+    "sing//ru": 415,
+    "sing//en": 987,
+    "sing//mix": 1402,
+    "secret/sing/ru": 415,
+    "secret/sing/en": 987,
+    "secret/sing/mix": 1402
+  },
+  "cells": 1404
+}

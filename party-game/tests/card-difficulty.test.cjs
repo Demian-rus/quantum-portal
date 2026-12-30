@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),test=require('node:test');
 const {createSimulation}=require('../scripts/game-simulation.cjs');
 test('card difficulty is the exact quip@9 per-method level, independent of round difficulty and RNG',()=>{
  const h=createSimulation(10);
- const r=h.eval(`newGame();(()=>{const levels=['easy','medium','hard'],modes=['talk','mime','draw','blitz'],bad=[],examples=[];let total=0;
+ const r=h.eval(`newGame();game.contentPack={...game.contentPack,edition:{id:'quip',version:9,digest:QUIP_EXPANSION_V9.digest}};(()=>{const levels=['easy','medium','hard'],modes=['talk','mime','draw','blitz'],bad=[],examples=[];let total=0;
  Math.random=()=>{throw Error('presentation RNG')};
  for(const [id,word,,codes,secret]of QUIP_EXPANSION_V9.rows)for(const mode of modes){const expected=levels[Number(codes[QuipEditorialSelection.STORED_MODES.indexOf(mode)])-1]??null;
  const c={cardId:id,word,modeId:mode,methodId:mode,difficulty:'hard'},actual=taskCardDifficulty(game,c);total++;if(expected!==actual)bad.push([id,mode,expected,actual]);
@@ -34,7 +34,7 @@ test('exact approved display-only delta: all other runtime bytes remain CE03.1; 
  const {root,base,reviewed,reviewedTests,sha,undo}=require('./_contracts/card-difficulty/source-contract.cjs'),git=(...a)=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8',maxBuffer:40e6});
  const next=require('./_contracts/tournament01/source-contract.cjs');
  const paths=[...new Set([...git('diff','--name-only',base,'--','party-game').trim().split('\n'),...git('ls-files','--others','--exclude-standard','party-game').trim().split('\n')])].filter(p=>p&&!/^party-game\/(?:tests|docs|scripts)\//.test(p)).sort();
- assert.deepEqual(paths,[...new Set([...reviewed,...next.reviewed].map(r=>r.path))].sort());
+ assert.deepEqual(paths,[...new Set([...reviewed,...next.reviewed,...require('./_contracts/expansion04/source-contract.cjs').runtime].map(r=>r.path))].sort());
  for(const row of [...reviewed,...reviewedTests]){const data=next.undo(fs.readFileSync(path.join(root,row.path)));assert.equal(sha(data),row.after,row.path);assert.equal(sha(undo(data.toString('utf8'))),row.before,row.path);assert.notEqual(sha(undo(data.toString('utf8')+'/* extra */')),row.before,row.path);}
  const old=git('show',base+':party-game/content/expansion03/reviewed-source.json');assert.equal(fs.readFileSync(path.join(root,'party-game/content/expansion03/reviewed-source.json'),'utf8'),old);assert.equal(JSON.parse(old).rows.length,2234);
 });
