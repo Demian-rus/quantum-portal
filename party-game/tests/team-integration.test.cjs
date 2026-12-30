@@ -144,6 +144,11 @@ test('published historical source JSON remains byte-exact; explicit G37–VG6 ad
   'party-game/content/ge01/ux-extra-rows.json',
  ])allowed.add(f);
  for(const f of require('./_contracts/quality01/approved-content.cjs'))allowed.add(f);
+ // CE04 is append-only; allow only the eight exactly reviewed evidence
+ // paths and verify each immutable byte hash. No old source exception.
+ const ce04=require('./_contracts/expansion04/reviewed.json').filter(r=>r.path.startsWith('party-game/content/expansion04/'));
+ assert.equal(ce04.length,8);for(const r of ce04){assert.equal(r.before,null,r.path);assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,r.path))).digest('hex'),r.after,r.path);allowed.add(r.path);}
+
  for(const f of diff)assert.ok(allowed.has(f),'Unexpected published content change '+f);
  // Lock the newly reviewed, append-only edition to the accepted data, not a
  // directory wildcard. A different v8 source requires a separately reviewed release.

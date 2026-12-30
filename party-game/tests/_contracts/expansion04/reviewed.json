@@ -260,6 +260,11 @@
     "after": "7a02f3c6ed88087119a261ff229276310ea56e482b5c3e600b538ed06849208c"
   },
   {
+    "path": "party-game/tests/team-integration.test.cjs",
+    "before": "b64344909983c753f97947802c7cc83c7f5218e76eec0a260a1a5f05e56cf0ca",
+    "after": "a19bc161786c09c1003f59fb92511061dcc778682fa789617e7058ae4b61c163"
+  },
+  {
     "path": "party-game/tests/team-upgrade-browser.cjs",
     "before": "3f25bb61aac899e791414f2f6e799d4bd2d65a7714fa222662829dd74ca99294",
     "after": "bd46402fcac4db20742a05cb2bc94519b51b03ac517ab13aa310360442516179"
