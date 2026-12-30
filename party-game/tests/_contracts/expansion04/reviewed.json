@@ -210,6 +210,11 @@
     "after": "0cdc8f7956dcff69f6a592b993309e1635b86e7941e6a63df5ced39f118820e8"
   },
   {
+    "path": "party-game/tests/music-themes.test.cjs",
+    "before": "9c75124101d217532a3fd52f27f9c6d63b74ca295423e91a0dc6c3df6b4827de",
+    "after": "2a749f1f5da26ea7777bd9fa5d3bbd4f2fe23843869e67a1fcc95fbdcb629ea7"
+  },
+  {
     "path": "party-game/tests/neon-contract.test.cjs",
     "before": "759e368efe8582d7db5dad65b22be63b3da8d44149e1b748414963f89c2ab7c8",
     "after": "f059961e4531d1baf46d2de326fa1b444074275d248f08a899c2748ee32c7bdb"

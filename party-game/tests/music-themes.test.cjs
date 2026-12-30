@@ -2,10 +2,22 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {readDataset,validate,normalize}=require('../scripts/content.cjs'),{createSimulation:productionSimulation}=require('../scripts/game-simulation.cjs'),H=require('../task-history.js');
 const plain=x=>JSON.parse(JSON.stringify(x));
-function languageLedger(){
+function languageLedger(includeCE04=true){
  const data=require('./_contracts/song-languages.json').concat(require('../content/ge01/special/songs-evidence.json'));
  const ledger=new Map(require('../../editorial/quip/baselines/song-languages-v1.json').map(row=>[row.id,row.language]));
  for(const {id,language} of data){assert.equal(ledger.has(id),false);ledger.set(id,language);}
+ // Edition 10 extends the independently reviewed ledger by exact ordinary
+ // word IDs, not by accepting arbitrary word forms or the runtime's own output.
+ if(includeCE04){
+  const reviewed=require('../content/expansion04/reviewed-source.json'),admitted=reviewed.sing;
+  assert.equal(admitted.length,96);assert.equal(new Set(admitted.map(r=>r[0])).size,96);
+  for(const [id,text,level]of admitted){
+   assert.equal(ledger.has(id),false,'No historic song permission may be retyped: '+id);
+   assert.ok(['easy','medium','hard'].includes(level));
+   assert.ok(reviewed.tracks.some(t=>t.id===id&&t.word===text&&t.language==='ru'&&t.year>=1995&&t.year<=2015&&t.releaseSource&&t.popularitySource),'Missing reviewed Russian song evidence: '+id);
+   ledger.set(id,'ru');
+  }
+ }
  return ledger;
 }
 function createSimulation(...args){
@@ -117,8 +129,8 @@ test('TASK012 B generated languages preserve all 118 reviewed Russian and 106 fo
  assert.equal(full.filter(card=>!russian.some(row=>row.id===card.id)).length,106);
 });
 test('TASK012 B both song selectors exhaust eligible pools without foreign fallback or lost legacy IDs',()=>{
- const ledger=languageLedger();
  for(const history of [false,true])for(const languages of [['ru'],['en'],['ru','en']])for(const level of ['easy','medium','hard']){
+  const ledger=languageLedger(history);
   const h=createSimulation(12);h.context.request={languages,level};
   h.eval('Object.assign(options,{modes:["sing"],dice:false,difficulty:request.level});newGame();game.songLanguages=[...request.languages]');
   if(!history)h.eval('pinHistoricalSongFixture();delete game.taskHistoryVersion;delete game.taskHistory;delete game.modifierSelectionVersion;delete game.modifierCatalogVersion;delete game.modifierChance;delete game.modifierRecent');
@@ -215,10 +227,10 @@ test('TASK009 D2 rule copy and saved song stay pinned, new parties alone adopt m
 });
 
 test('TASK013 B real song selection applies V2 to direct sing, Secret and solo Secret at every tier',()=>{
- const ledger=languageLedger();
  let songs=0,secretSongs=0;
  for(const history of [false,true])for(const languages of [['ru'],['en'],['ru','en']])
  for(const difficulty of ['easy','medium','hard','mixed'])for(const modes of [['sing'],['sing','secret'],['secret']]){
+  const ledger=languageLedger(history);
   const h=createSimulation(20261024);h.context.fixture={languages,difficulty,modes};
   h.eval('Object.assign(options,{modes:fixture.modes,difficulty:fixture.difficulty,dice:false,awardTo:"guesser",complications:false,riskRounds:false,rounds:100,finishType:"rounds",modeSettings:{sing:{songLanguages:fixture.languages}}})');
   const invalid=!history&&languages.length===1&&languages[0]==='en'&&['easy','mixed'].includes(difficulty)&&modes.includes('sing');
@@ -243,8 +255,8 @@ test('TASK013 B real song selection applies V2 to direct sing, Secret and solo S
  assert.ok(songs>100);assert.ok(secretSongs>30,'The matrix must exercise actual singing inside Secret');
 });
 test('TASK013 B both word selectors exhaust Secret language pools and replacements keep the snapshot',()=>{
- const ledger=languageLedger();
  for(const history of [false,true])for(const languages of [['ru'],['en'],['ru','en']])for(const level of ['easy','medium','hard']){
+  const ledger=languageLedger(history);
   const h=createSimulation(41);h.context.fixture={languages,level};
   h.eval('Object.assign(options,{modes:["secret"],difficulty:fixture.level,dice:false,awardTo:"guesser",modeSettings:{sing:{songLanguages:fixture.languages}}});newGame()');
   if(!history)h.eval('pinHistoricalSongFixture();delete game.taskHistoryVersion;delete game.taskHistory;delete game.modifierSelectionVersion;delete game.modifierCatalogVersion;delete game.modifierChance;delete game.modifierRecent');
