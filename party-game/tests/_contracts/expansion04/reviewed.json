@@ -105,6 +105,11 @@
     "after": "93ed3b3f22c19644cfae2ca8313f16e6c05a8e39a14ee5263d4a7d9d0ce4c8c5"
   },
   {
+    "path": "party-game/scripts/quality01-validate.cjs",
+    "before": "36e2cb589d4119f1d403f3c36d929a5e17beb0f3deeec6e53f0c585735d6c0f1",
+    "after": "ac56fffe54c40b514d22e39138c583ffd78df599bfd5b43d628eea312bef2560"
+  },
+  {
     "path": "party-game/sw.js",
     "before": "82e75731e56349bc5deaa31f54599ead2d297f62933ae9728ff9e7e65446c57a",
     "after": "175a36c402802a489097d150880f66c60b4b2098e83612ca3ab3a7f0a0ddbbca"

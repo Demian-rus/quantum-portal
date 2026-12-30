@@ -13,8 +13,13 @@ function scan(s=createSimulation(51),approved=loadInputs().approved){
    for(const [mode,method] of [...QuipEditorialSelection.STORED_MODES.map(m=>[m,null]),...QuipEditorialSelection.METHODS.map(m=>['secret',m])])for(const tier of QuipEditorialSelection.TIERS){
     pools++;for(const row of editorialPoolFor(selection,match,mode,tier,method)){
      // Classify independently by authoritative returned form and actual method.
-     const type=QuipEditorialSelection.FORMS[editorialRecordForId(match,row.id)[0]],actual=method||mode,expected={sing:'song',yesno:'person',approx:'number'}[actual];
-     if(expected?type!==expected:!['word','phrase','idiom'].includes(type))throw Error('Form/mode mismatch '+row.id+'/'+actual+'/'+type);
+     const record=editorialRecordForId(match,row.id),type=QuipEditorialSelection.FORMS[record[0]],actual=method||mode,expected={sing:'song',yesno:'person',approx:'number'}[actual];
+     // Edition 10 admits a reviewed single word to Sing without retyping the
+     // historical ID. Verify the exact explicit RID/text/tier and RU record;
+     // all unlisted words and all earlier editions still fail this check.
+     const reviewedV10Song=actual==='sing'&&type==='word'&&selection.edition.version===10&&record[4]==='ru'&&
+       QUIP_EXPANSION_V10.sing.some(([id,text,level])=>id===row.id&&text===row.text&&level===tier);
+     if(expected?type!==expected&&!reviewedV10Song:!['word','phrase','idiom'].includes(type))throw Error('Form/mode mismatch '+row.id+'/'+actual+'/'+type);
      const found=rows.get(row.id);if(found&&(found.text!==(row.text||row.question)||found.type!==type))throw Error('Conflicting identity: '+row.id);
      if(!found)rows.set(row.id,{id:row.id,text:row.text||row.question,type});
     }
