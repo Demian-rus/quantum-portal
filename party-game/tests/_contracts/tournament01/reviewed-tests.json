@@ -142,7 +142,7 @@
   {
     "path": "party-game/tests/task032.test.cjs",
     "before": "3d23b6cc3d5f19ef4f7d33ab1f6f5d1ee55f5bf62b2a15bfec22d9ef2185a1d8",
-    "after": "e052773226c1b6a12243d63a1337b23976487784f1b9a1462478b99d53cdce41"
+    "after": "19dcc6b7a1e2ade6a0e8df6af43f715f1aab9e02eb5e7c4e6aa17e2d15ba5522"
   },
   {
     "path": "party-game/tests/task038.test.cjs",

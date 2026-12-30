@@ -134,7 +134,7 @@ test('TASK032 concurrent final confirmations have one CAS winner and a repeated 
 });
 function backupHarness(){
  const map=new Map(),context=vm.createContext({crypto:crypto.webcrypto,TextEncoder,Date,console,localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)}});
- for(const f of ['achievement-engine.js','team-statistics.js','player-profiles.js','profile-backup.js'])vm.runInContext(fs.readFileSync('party-game/'+f,'utf8'),context);return {map,context,eval:s=>vm.runInContext(s,context)};
+ for(const f of ['achievement-engine.js','team-format.js','team-statistics.js','player-profiles.js','profile-backup.js'])vm.runInContext(fs.readFileSync('party-game/'+f,'utf8'),context);return {map,context,eval:s=>vm.runInContext(s,context)};
 }
 test('TASK032 one versioned profile backup preserves IDs, duel values and team results, including deduplication against the live ledger',async()=>{
  const h=game(),record=finish(h);h.context.QuipTeams={results:()=>record.profileResults};/* Isolated VM contains no native IDB; real journal/import tested in browser and tournament-achievement-history. */h.context.QuipTournamentStorage={create:()=>({completedHistory:async()=>[]})};const text=await h.eval('createProfileBackupText(profileStore,1793160000000)');const doc=JSON.parse(text);assert.equal(doc.version,4);assert.equal(doc.payload.version,4);assert.equal(doc.payload.achievements.version,1);same(doc.payload.totals,h.profiles.totals);assert.equal(doc.payload.teamStatistics.results.length,1);
