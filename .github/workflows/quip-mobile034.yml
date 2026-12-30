@@ -34,6 +34,10 @@ jobs:
         run: DIFFICULTY_WEBKIT=1 node party-game/tests/card-difficulty-browser.cjs
       - if: matrix.group == 'iphone-webkit'
         run: QA_ENGINES=webkit QA_EVIDENCE=artifacts/quip-task034/team-modes-summary node diagnostics/team-modes/summary.cjs
+      - if: matrix.group == 'iphone-webkit'
+        run: |
+          ENGINE=webkit QA_EVIDENCE=artifacts/quip-task034/tournament-layout node diagnostics/tournament-layout01/board.cjs
+          ENGINE=webkit QA_EVIDENCE=artifacts/quip-task034/tournament-layout node diagnostics/tournament-layout01/review.cjs
       - run: node diagnostics/task034/mobile.cjs
         env:
           QUIP034_GROUP: ${{ matrix.group }}

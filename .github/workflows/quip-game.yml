@@ -108,6 +108,7 @@ jobs:
           node party-game/tests/gameplay01-pwa-browser.cjs --from-v129
           node party-game/tests/gameplay01-pwa-browser.cjs --from-v130
           node party-game/tests/gameplay01-pwa-browser.cjs --from-v131
+          node party-game/tests/gameplay01-pwa-browser.cjs --from-v132
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}
         run: |
           git archive 8d583808dc5601b326a13478006db14ef52ab4a8 party-game | tar -x -C /tmp
@@ -138,6 +139,8 @@ jobs:
         run: |
           export CHROME_BIN="$(node -e "process.stdout.write(require('playwright-core').chromium.executablePath())")"
           node diagnostics/tournament01/storage.cjs
+          QA_EVIDENCE=artifacts/quip-tournament-layout node diagnostics/tournament-layout01/board.cjs
+          QA_EVIDENCE=artifacts/quip-tournament-layout node diagnostics/tournament-layout01/review.cjs
           QA_EVIDENCE=artifacts/quip-team-modes node party-game/tests/team-modes-setup-browser.cjs
           node diagnostics/tournament01/browser.cjs
           node diagnostics/tournament01/pwa.cjs

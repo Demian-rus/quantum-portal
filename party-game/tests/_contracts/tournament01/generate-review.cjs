@@ -8,7 +8,7 @@ const allowedSource=[
  'collections-v8-ui.js','presets.js','result-review.js','setup-view.js','tiebreak.js',
  'player-profiles.js','profile-backup-view.js','profile-backup.js','profile-views.js',
  'setup-controls.js','setup-wizard.js','storage-controller.js','sw.js','team-controller.js','team-engine.js',
- 'precache-v132.json','tournament-controller.js','tournament-engine.js','tournament-math.js',
+ 'precache-v132.json','precache-v133.json','result-review-view.js','tournament-review.css','tournament-controller.js','tournament-engine.js','tournament-math.js',
  'tournament-setup.js','tournament-storage.js','tournament-view.js','tournament.css'
 ].map(n=>'party-game/'+n);
 const allowedTests=[

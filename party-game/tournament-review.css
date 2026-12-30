@@ -1,0 +1,119 @@
+/* Tournament pending review only. The ordinary round/header and modal review
+   remain byte-for-byte unchanged in both markup and their CSS cascade. */
+#scene-game.qt-review-active:not([hidden]){
+ padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));
+ padding-block:calc(8px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-bottom,0px));
+ gap:0;
+}
+#scene-game.qt-review-active>.match-bar{display:none}
+#scene-game.qt-review-active>.play-card{
+ width:100%;max-width:680px;margin-inline:auto;padding:0;
+ border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;
+}
+#scene-game.qt-review-active .play-card-head{
+ display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;
+ min-height:44px;gap:4px 12px;padding:0 0 8px;flex:0 0 auto;
+}
+#scene-game.qt-review-active .play-card-head #play-step{
+ position:static;clip-path:none;width:auto;height:auto;min-width:0;max-width:100%;
+ padding:0;margin:0;flex:1 1 11rem;overflow:visible;white-space:normal;
+ text-overflow:clip;overflow-wrap:anywhere;letter-spacing:.045em;font-size:.81rem;
+ line-height:1.45;text-align:start;text-shadow:none;color:#a8e8ed;
+}
+#scene-game.qt-review-active .play-card-head #exit-game{
+ position:static;transform:none;min-height:44px;min-width:44px;max-width:100%;
+ margin-inline-start:auto;padding:6px;white-space:normal;overflow-wrap:anywhere;
+ font:700 .88rem/1.35 "Quip Manrope",system-ui,sans-serif;letter-spacing:.01em;
+}
+#scene-game.qt-review-active #play-content.qt-pending-review{
+ --qr-line:#443c57; --qr-dim:#c1bbd4; --qr-ink:#fbf8ff;
+ font-family:"Quip Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+ width:100%;max-width:none;min-width:0;min-height:0;
+ grid-template-rows:auto auto minmax(132px,1fr) auto;grid-template-columns:minmax(0,1fr);
+ gap:16px;justify-items:stretch;align-items:stretch;align-content:stretch;
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+}
+#scene-game.qt-review-active .qt-pending-review>.play-title{
+ color:var(--qr-ink);font:700 1.45rem/1.18 "Quip Manrope",system-ui,sans-serif;
+ letter-spacing:-.03em;text-transform:none;text-shadow:none;text-align:start;
+ white-space:normal;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance;margin:0;
+}
+#scene-game.qt-review-active .qt-review-tabs{
+ display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;
+}
+#scene-game.qt-review-active .qt-review-tabs>.qt-review-pair{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(2ch,max-content);
+ align-items:center;column-gap:12px;width:100%;min-width:0;min-height:56px;max-height:none;
+ padding:10px 8px;border:0;border-top:1px solid var(--qr-line);border-radius:0;
+ background:transparent;color:var(--qr-ink);box-shadow:none;text-align:start;
+ font:700 1.08rem/1.35 "Quip Manrope",system-ui,sans-serif;letter-spacing:normal;
+ white-space:normal;text-overflow:clip;overflow:visible;cursor:pointer;transform:none;
+}
+#scene-game.qt-review-active .qt-review-tabs>.qt-review-pair:last-child{border-bottom:1px solid var(--qr-line)}
+#scene-game.qt-review-active .qt-review-tabs>.qt-review-pair[aria-selected="true"]{
+ background:#28253d;border-color:#675d82;box-shadow:inset 3px 0 #91e8d6;
+}
+#scene-game.qt-review-active .qt-review-pair:focus-visible{
+ outline:2px solid #a5dfff;outline-offset:-2px;z-index:1;
+}
+#scene-game.qt-review-active .qt-review-people{
+ display:flex;flex-flow:row wrap;align-items:center;gap:4px 7px;min-width:0;
+}
+#scene-game.qt-review-active .qt-review-person{
+ display:inline-flex;align-items:baseline;gap:6px;min-width:0;max-width:100%;
+}
+#scene-game.qt-review-active .qt-review-person>.profile-dot{
+ width:10px;height:10px;margin:0;flex:0 0 auto;align-self:baseline;box-shadow:none;
+}
+#scene-game.qt-review-active .qt-review-name{
+ min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;word-break:normal;
+}
+#scene-game.qt-review-active .qt-review-joined{
+ display:inline-flex;align-items:baseline;gap:6px;min-width:0;max-width:100%;
+}
+#scene-game.qt-review-active .qt-review-plus{font-weight:400;color:var(--qr-dim);flex:0 0 auto}
+#scene-game.qt-review-active .qt-review-score{
+ justify-self:end;text-align:end;min-width:2ch;
+ font:800 1.55rem/1.08 "Quip Manrope",system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:normal;white-space:nowrap;color:var(--qr-ink);
+}
+#scene-game.qt-review-active .qt-pending-review>.pending-review-rows{
+ min-width:0;min-height:0;padding:0 2px 2px 0;scroll-padding-block:4px;scrollbar-width:thin;
+}
+#scene-game.qt-review-active .qt-pending-review .review-row--compact{
+ padding:5px 0;margin:0;border:0;border-top:1px solid var(--qr-line);border-radius:0;background:none;
+}
+#scene-game.qt-review-active .qt-pending-review .review-compact-bar{
+ flex-wrap:wrap;column-gap:8px;row-gap:0;
+}
+#scene-game.qt-review-active .qt-pending-review .review-row-toggle{
+ min-width:min(100%,8.5rem);padding:4px 2px;font-size:.91rem;line-height:1.35;gap:6px;
+}
+#scene-game.qt-review-active .qt-pending-review .review-row-title{
+ display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere;
+}
+#scene-game.qt-review-active .qt-pending-review .review-compact-controls{
+ margin-inline-start:auto;max-width:100%;flex-wrap:wrap;justify-content:flex-end;
+}
+#scene-game.qt-review-active .qt-pending-review .review-compact-summary{
+ overflow-wrap:anywhere;font-size:.78rem;
+}
+#scene-game.qt-review-active .qt-pending-review .review-details{
+ padding:10px 2px;overflow-wrap:anywhere;
+}
+#scene-game.qt-review-active .qt-pending-review .review-details .review-word{font-size:1.13rem}
+#scene-game.qt-review-active .qt-pending-review .review-details :is(h3,p){overflow-wrap:anywhere}
+#scene-game.qt-review-active .qt-pending-review .review-choice:not(.review-choice--compact){
+ min-width:min(100%,5rem);font-size:.87rem;
+}
+#scene-game.qt-review-active .qt-pending-review .review-choices small{font-size:.72rem}
+#scene-game.qt-review-active .qt-pending-review>[data-action="confirm-results"]{
+ font:700 .95rem/1.35 "Quip Manrope",system-ui,sans-serif;
+ min-height:52px;width:100%;max-width:100%;padding:12px 14px;border:0;border-radius:14px;
+ white-space:normal;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;text-shadow:none;
+ background:linear-gradient(112deg,#93edd8,#8cceeb 63%,#a7c7ff);color:#0f2730;box-shadow:none;
+}
+@media(max-height:620px){
+ #scene-game.qt-review-active #play-content.qt-pending-review{gap:10px}
+ #scene-game.qt-review-active .qt-review-tabs>.qt-review-pair{min-height:52px;padding-block:7px}
+}

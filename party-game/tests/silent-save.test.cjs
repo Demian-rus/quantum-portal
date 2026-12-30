@@ -28,6 +28,6 @@ test('Silent saves retain the transaction guard and the visible failure path',()
  assert.match(js,/await s\.store\.commit\(/);assert.match(js,/restoreDurable\(before\);setBusy\(false\);fault\(e\)/);
  assert.match(js,/error\.setAttribute\('role','alert'\)/);assert.match(css,/#team-save-error\{position:fixed/);
  for(const f of ['sw.js','index.html']){
-  for(const ref of ['team-controller.js?v=25','team-game.css?v=5','task042-round.css?v=9'])assert(read(f).includes(ref));
+  for(const ref of ['team-controller.js?v=26','team-game.css?v=5','task042-round.css?v=9'])assert(read(f).includes(ref));
  }
 });

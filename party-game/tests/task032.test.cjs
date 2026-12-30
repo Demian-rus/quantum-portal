@@ -154,5 +154,5 @@ test('TASK033 profile-picker touch closes without a container rectangle and pres
  const html=read('index.html'),sw=read('sw.js');
  assert.match(html,/setup-wizard\.css\?v=11/);
  assert.match(sw,/setup-wizard\.css\?v=11/);
- assert.match(sw,/kvip-pwa-v132-20261229-tournament-01-team-modes/);
+ assert.match(sw,/kvip-pwa-v133-20261230-tournament-layout-01/);
 });

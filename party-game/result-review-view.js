@@ -122,7 +122,17 @@ function reviewFocusSelector(element){
  if(element?.dataset.reviewTie)return '[data-review-tie="'+element.dataset.reviewTie+'"]';
  return null;
 }
-function reviewTabsMarkup(player){
+function tournamentReviewName(profile){
+ // Separate frozen IDs keep pair names intact, even names containing '+'.
+ // Keep a trailing numeric part with its name where space permits.
+ const text=profile.name.replace(/ (?=[0-9]+(?: · №[0-9]+)?$)/u,'\u00a0');
+ return '<span class="qt-review-person" data-review-profile="'+escapeHTML(profile.id)+'">'+profileDot(profile.color)+'<span class="qt-review-name">'+escapeHTML(text)+'</span></span>';
+}
+function reviewTabsMarkup(player,tournament=null){
+ if(tournament)return tournament.participants.map((pair,i)=>
+  '<button type="button" class="qt-review-pair" role="tab" id="qt-review-tab-'+i+'" aria-controls="qt-review-history" aria-selected="'+(i===player)+'" tabindex="'+(i===player?0:-1)+'" data-review-tab="'+i+'" aria-label="'+escapeHTML('Пара '+(i+1)+': '+pair.map(p=>p.name).join(' и ')+'. Счёт '+game.scores[i])+'">'+
+  '<span class="qt-review-people">'+tournamentReviewName(pair[0])+'<span class="qt-review-joined"><span class="qt-review-plus" aria-hidden="true">+</span>'+tournamentReviewName(pair[1])+'</span></span><b class="qt-review-score">'+game.scores[i]+'</b></button>'
+ ).join('');
  return game.teams.map((name,i)=>'<button type="button" role="tab" aria-selected="'+(i===player)+'" data-review-tab="'+i+'">'+profileDot(game.profileMatch?.participants[i]?.color||(i===0?'coral':'cyan'))+escapeHTML(name)+'</button>').join('');
 }
 function renderResultHistory(){
@@ -190,12 +200,14 @@ function updateResultHistory(change){
  catch(error){$('result-history-error').textContent=error.message;}
 }
 function showPendingReview(){
- $('play-content').className='play-inner is-result-review';$('play-step').textContent='ПРОВЕРКА РЕЗУЛЬТАТОВ';
+ const tournament=globalThis.QuipTeams?.tournamentReview?.()??null;
+ $('play-content').className='play-inner is-result-review'+(tournament?' qt-pending-review':'');$('play-step').textContent=tournament?tournament.context:'ПРОВЕРКА РЕЗУЛЬТАТОВ';
+ if(tournament)$('play-step').title=tournament.context;
  const player=game.pendingReview.playerIndex??0;
- $('play-content').innerHTML='<h2 class="play-title">ПРОВЕРКА РЕЗУЛЬТАТОВ</h2>'+
-  '<div class="review-tabs" role="tablist" aria-label="История игроков">'+reviewTabsMarkup(player)+'</div>'+
-  '<div class="review-final-score">'+game.teams.map((n,i)=>'<span>'+escapeHTML(n)+' <b>'+game.scores[i]+'</b></span>').join('')+'</div>'+
-  '<div class="pending-review-rows" tabindex="0" aria-label="Проверка ходов">'+(game.reviewSuspendedRound?'<p class="profile-muted">Текущий ход приостановлен. Если партия продолжится, вернётся то же задание и время.</p>':'')+reviewedRowsMarkup(game,player,true,'pending')+reviewedTieMarkup(game,player,true,'pending')+'</div>'+
+ $('play-content').innerHTML='<h2 class="play-title">'+(tournament?'Проверка результатов':'ПРОВЕРКА РЕЗУЛЬТАТОВ')+'</h2>'+
+  '<div class="review-tabs'+(tournament?' qt-review-tabs':'')+'" role="tablist" aria-label="'+(tournament?'История пар':'История игроков')+'"'+(tournament?' aria-orientation="vertical"':'')+'>'+reviewTabsMarkup(player,tournament)+'</div>'+
+  (tournament?'':'<div class="review-final-score">'+game.teams.map((n,i)=>'<span>'+escapeHTML(n)+' <b>'+game.scores[i]+'</b></span>').join('')+'</div>')+
+  '<div class="pending-review-rows" tabindex="0"'+(tournament?' id="qt-review-history" role="tabpanel" aria-labelledby="qt-review-tab-'+player+'"':' aria-label="Проверка ходов"')+'>'+(game.reviewSuspendedRound?'<p class="profile-muted">Текущий ход приостановлен. Если партия продолжится, вернётся то же задание и время.</p>':'')+reviewedRowsMarkup(game,player,true,'pending')+reviewedTieMarkup(game,player,true,'pending')+'</div>'+
   makeButton('ПОДТВЕРДИТЬ РЕЗУЛЬТАТЫ','confirm-results','button-primary button-big');
 }
 function changePendingReview(event){
@@ -235,6 +247,15 @@ function registerResultReviewControls(){
   if(tie)updateResultHistory(e=>{e.tiebreak.winnerIndex=tie.dataset.reviewTie==='same'?null:tie.dataset.reviewTie==='a'?0:1;e.tiebreak.stage=e.tiebreak.winnerIndex===null?'judge':'decided';});
  });
  $('play-content').addEventListener('click',changePendingReview);
+ $('play-content').addEventListener('keydown',event=>{
+  const tab=event.target.closest('.qt-review-tabs [data-review-tab]');if(!tab||game?.phase!=='review')return;
+  const i=Number(tab.dataset.reviewTab),keys={ArrowUp:1-i,ArrowDown:1-i,Home:0,End:1};
+  if(!Object.hasOwn(keys,event.key))return;
+  event.preventDefault();
+  // Native click enters the same protected team transaction as a pointer.
+  // The committed render restores focus to the selected tab.
+  if(keys[event.key]!==i)tab.parentElement.querySelector('[data-review-tab="'+keys[event.key]+'"]')?.click();
+ });
  $('results-content').addEventListener('click',event=>toggleReviewedDetails(event,'results'));
  document.addEventListener('keydown',event=>{
   if($('result-history-backdrop').hidden)return;

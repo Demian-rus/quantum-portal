@@ -50,7 +50,8 @@
   if(s.duel){({game,options,taskMemory,storageBlocked,storageProblem,loadedSaveRaw,profileResultProblem}=s.duel);}
   if(tournamentSession){const normal=tournamentSession.normal;tournamentSession=null;Object.assign(s,normal);}
   if($('match-center-label'))$('match-center-label').removeAttribute('title');
-  s.context=false;s.inSetup=false;s.duel=null;document.body.classList.remove('teams-active','tournament-playing');panel.hidden=true;$('wizard-players').hidden=false;$('wizard-award').hidden=false;error.hidden=true;
+  if($('scene-game').classList.contains('qt-review-active'))$('play-step').removeAttribute('title');
+  s.context=false;s.inSetup=false;s.duel=null;document.body.classList.remove('teams-active','tournament-playing');$('scene-game').classList.remove('qt-review-active');panel.hidden=true;$('wizard-players').hidden=false;$('wizard-award').hidden=false;error.hidden=true;
   old.renderOptions();paintSetup();paintHome();
  }
  function useRecord(record,setup=false){
@@ -274,8 +275,20 @@
   const pair=game.teamFormat.profileBinding.participants[r.teamIndex];
   return {...r,teamName:shownRoster(r.teamIndex),setterName:tournamentName(pair[r.setterPlayerIndex]),guesserName:tournamentName(pair[r.guesserPlayerIndex])};
  }
+ // Presentation-only snapshot, bound to the same frozen profile IDs as the
+ // ordinary tournament header. Never parse pair names or consult live profiles.
+ function tournamentReview(){
+  if(!tournamentSession||game?.phase!=='review')return null;
+  const number=tournamentSession.aggregate.matchIndex+1;
+  const turn=E.additionalTurns(game)?'ДОП. ХОД '+Math.max(1,game.roundIndex-game.additionalTurnsFrom):'ХОД '+game.roundIndex+'/'+game.rounds;
+  return {context:'ПАРТИЯ '+number+'/3 · '+turn,
+   participants:game.teamFormat.profileBinding.participants.map(pair=>pair.map(p=>({id:p.id,name:tournamentName(p),color:p.color})))};
+ }
  function paintHeader(){
   if(!E.isGame(game))return;
+  const pendingTournamentReview=!!tournamentReview();
+  if(!pendingTournamentReview&&$('scene-game').classList.contains('qt-review-active'))$('play-step').removeAttribute('title');
+  $('scene-game').classList.toggle('qt-review-active',pendingTournamentReview);
   if(tournamentSession){
    const num=tournamentSession.aggregate.matchIndex+1;
    $('match-center-label').textContent='ПАРТИЯ '+num+'/3';
@@ -327,7 +340,7 @@
   results.querySelector('.inline-actions').after(block);
  }
  function paintGame(){
-  if(!E.isGame(game))return;for(const tabs of document.querySelectorAll('.review-tabs'))tabs.setAttribute('aria-label','История команд');
+  if(!E.isGame(game))return;for(const tabs of document.querySelectorAll('.review-tabs'))tabs.setAttribute('aria-label',tabs.classList.contains('qt-review-tabs')?'История пар':'История команд');
   // Every caller follows old.render(): renderMatch/showReady already painted
   // this exact header and handoff. Keep the durable success boundary intact.
   if(game.phase==='ready')return;
@@ -468,7 +481,7 @@
   tournamentSession={normal,aggregate};s.store=store;s.record=E.readOnlyRecordJSON(JSON.stringify(aggregate.record),false);s.raw=JSON.stringify(aggregate.record);s.status='ok';s.blocked=false;error.hidden=true;
   useRecord(s.record);document.body.classList.add('tournament-playing');return await run(normaliseRestored);
  }
- window.QuipTeams=Object.freeze({get tournamentActive(){return !!tournamentSession;},openTournamentMatch,leaveSetup:()=>{if(s.context&&s.inSetup)useDuel();},get busy(){return s.busy;},get active(){return s.context;},get blocked(){return s.blocked;},whenIdle:()=>s.idle,whenReady:()=>s.ready,continue:continueTeam,record:()=>normalState().record?clone(normalState().record):null,isProfileTarget,selectedProfileId:target=>isProfileTarget(target)?s.profileIds[target.slot]:null,profileUnavailable:(target,id)=>s.profileIds.some((p,i)=>i!==target.slot&&p===id),chooseProfile:chooseTeamProfile,clearProfile:clearTeamProfile,results:resultLedger,validateProfileImport,persistSetupRanges});
+ window.QuipTeams=Object.freeze({get tournamentActive(){return !!tournamentSession;},tournamentReview,openTournamentMatch,leaveSetup:()=>{if(s.context&&s.inSetup)useDuel();},get busy(){return s.busy;},get active(){return s.context;},get blocked(){return s.blocked;},whenIdle:()=>s.idle,whenReady:()=>s.ready,continue:continueTeam,record:()=>normalState().record?clone(normalState().record):null,isProfileTarget,selectedProfileId:target=>isProfileTarget(target)?s.profileIds[target.slot]:null,profileUnavailable:(target,id)=>s.profileIds.some((p,i)=>i!==target.slot&&p===id),chooseProfile:chooseTeamProfile,clearProfile:clearTeamProfile,results:resultLedger,validateProfileImport,persistSetupRanges});
  try{
   if(!navigator.locks?.request)throw Error('Этот браузер не поддерживает безопасное сохранение 2 на 2. Игра 1 на 1 остаётся доступной.');
   // Storage supplies the exact source it parsed. The engine parses those bytes
