@@ -1,0 +1,23 @@
+name: QUIP SETTINGS GAMES 01 design only
+on:
+  push:
+    branches: ['codex/quip-neon-settings-games-01']
+    paths: ['diagnostics/settings-games01/**', '.github/workflows/quip-settings-games01-design.yml']
+permissions: {contents: read}
+jobs:
+  design:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright-core@1.64.0
+      - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - run: node diagnostics/settings-games01/qa.cjs
+        env:
+          ENGINE: ${{ matrix.engine }}
