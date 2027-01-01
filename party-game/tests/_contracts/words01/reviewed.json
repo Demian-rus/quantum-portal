@@ -27,7 +27,7 @@
   {
     "path": "party-game/docs/words01/IMPLEMENTATION.md",
     "before": null,
-    "after": "4631743e15f5bb365c8a45346855e1cc79008ffca66ee353a3c64133eea45bc3"
+    "after": "b669041fecc47b66ceb984b23658d3975bf15830f86cef2ba04dea86dcb6fc3c"
   },
   {
     "path": "party-game/editorial-release-v10.js",
@@ -37,7 +37,7 @@
   {
     "path": "party-game/index.html",
     "before": "138433379b7d3ef905af95e6d828f7bc535ba531eb3dfa921ed88ae8e66a67de",
-    "after": "c3a7d65b74a0db2e502aba567f48d7b8eb4941eb83dca0fc9f10fb29d55fa433"
+    "after": "6c4c7b8dacc9b5548f5c4d45e156b8facd21bec5fe3ebd9ec26ff9a5583f3195"
   },
   {
     "path": "party-game/menu-navigation.js",
@@ -47,7 +47,7 @@
   {
     "path": "party-game/precache-v136.json",
     "before": null,
-    "after": "c0989f34542638d51e54f9f719f390291a6dd0ef3ddf88191496de18dd01a2ec"
+    "after": "ba009c1f10ec3d5dfa51b6ed49e0232020a632af0b7fa3fb8253589866ac0d0b"
   },
   {
     "path": "party-game/scripts/words-catalog.cjs",
@@ -57,7 +57,7 @@
   {
     "path": "party-game/sw.js",
     "before": "75afa471d1d39a8b53653075a7267d3b29079cc69083fc7914f872919684c0cd",
-    "after": "7d9084c2078fc48c112f9331ed2c14d0281ac28db2e860706a8aa7840eb4ea23"
+    "after": "3b86afe208f8106d239f17c92b42d4fb93c81d03d1c8f32a93fcf53d870d5fc7"
   },
   {
     "path": "party-game/team-controller.js",
@@ -162,7 +162,7 @@
   {
     "path": "party-game/tests/team-game-browser.cjs",
     "before": "18a6d5311fe89981548e2dea8d0bceadf66ed2273d71ce7a19444beee75b5789",
-    "after": "152523c9d04fe66f1ff7416716639a4323fa26560504febf3848176a2f6fc7b8"
+    "after": "d31e2e85bad9add0bb0c9b134ed987e5b596e745d696b10ee901e3c654a7eb0a"
   },
   {
     "path": "party-game/tests/team-safety-browser.cjs",
@@ -232,7 +232,7 @@
   {
     "path": "party-game/tests/words01.test.cjs",
     "before": null,
-    "after": "5a931576f4cc53451af99f2eab216fe26f9e577eb4134ac37e609261013607ad"
+    "after": "726baef87dfc464cc5dd7540b03e78ba59dff6fe6dbec7cecf465027bf7adecf"
   },
   {
     "path": "party-game/tournament-setup.js",
@@ -257,7 +257,7 @@
   {
     "path": "party-game/words-view.css",
     "before": null,
-    "after": "855307ae81cdd922979063cd5150fb8aeb8647497ff807cbd31b69d262e51600"
+    "after": "c8d580b11ea4e820e15a2dd21729f9d3158eff7e3bb852c174514607a0b95a99"
   },
   {
     "path": "party-game/words-view.js",
