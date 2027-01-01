@@ -10,3 +10,10 @@
 - Future catalogue bump: preserve v10 snapshot validation and old projection before adding another base edition. Treat unmatched original IDs or newly conflicting names as repairable conflicts, never silently remap or delete.
 - Local proof: production Chromium opened 30,237 records, changed the exact snow word, restored original, blocked the two exact normalized duplicates, and checked 320×568, 360×800, 390×844, 430×932 and 844×390 viewports. New/old pinned regular and mixed thematic pools, backup repeat, hash corruption and personal enable verified in real production VM. This is not physical-phone acceptance.
 - PWA v135→v136 verified locally with a real service worker: 157 cached responses including the inventory; failed partial update kept v135 offline, both duel and team RAW were identical after successful update, both resumed offline, the catalogue edited offline, and thematic priority played offline. All three native tournament legs retained the snapshot after restoring the original card. Full GitHub regression and WebKit remain pending.
+
+## Personal categories (owner supplement, Jan 1)
+- Permanent default «Мои слова» automatically contains every personal and legacy card; existing built-in cards can also be added by stable ID.
+- Create, rename, delete user categories; one card may belong to multiple categories. Removing a category never removes cards.
+- View category alone; add a new card from the filtered view or search the whole bank from the category's ＋ action. Full card and editor permit membership changes.
+- Categories are local organization, separate from official gameplay categories and theme pools. Existing snapshots are unchanged. Category memberships and drafts are included in backups; old backup schemas migrate to the default group without loss, repeated import is idempotent.
+- Locally verified exact new catalogue membership, cross-category same ID, default My Words, duplicate category-name normalization, rename, delete, backup roundtrip, prior snapshot validation and actual Chromium flow including reload.

@@ -68,3 +68,13 @@
 #scene-home #continue-game[hidden]{display:none!important}
 @media(max-width:360px){#dictionary-backdrop .words-screen{padding-inline:10px;gap:6px}#dictionary-backdrop .words-pages{margin-inline:-10px;padding-inline:10px;gap:4px}#dictionary-backdrop .words-head .words-primary{padding-inline:6px;font-size:.8rem}}
 @media(max-height:460px){#dictionary-backdrop .words-screen{width:min(100%,720px);gap:4px;padding-top:4px}#dictionary-backdrop .words-head,#dictionary-backdrop .words-tabs,#dictionary-backdrop .words-tools{min-height:0}#dictionary-backdrop .words-head button,#dictionary-backdrop .words-tools button,#dictionary-backdrop .words-tabs button{min-height:44px}#dictionary-backdrop .words-search{min-height:44px}#dictionary-backdrop .words-pages{padding-block:3px}#dictionary-backdrop .words-pages button{min-height:44px}}
+/* Personal catalogue organisation; existing card IDs are reused. */
+#dictionary-backdrop .words-tools #words-groups{flex:0 1 auto;padding-inline:9px;font-size:.8rem}
+#dictionary-backdrop .words-tools:has(#words-chips:empty)>button:first-child{flex:1}
+#dictionary-backdrop .words-group-list{display:flex;flex-direction:column;gap:7px}
+#dictionary-backdrop .words-group-row{display:flex;gap:5px;align-items:stretch}
+#dictionary-backdrop .words-group-row>button:first-child{flex:1;display:flex;flex-direction:column;text-align:left;gap:3px}
+#dictionary-backdrop .words-group-row>button:not(:first-child){flex:none;width:44px;padding:4px}
+#dictionary-backdrop .words-group-check{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px;border-bottom:1px solid var(--w-border);overflow-wrap:anywhere}
+#dictionary-backdrop #words-group-name{width:100%;min-height:44px;padding:10px;background:var(--w-panel);border:1px solid var(--w-border);border-radius:8px;font-size:16px}
+#dictionary-backdrop #words-group-results button{text-align:left}

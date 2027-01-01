@@ -27,7 +27,7 @@
   {
     "path": "party-game/docs/words01/IMPLEMENTATION.md",
     "before": null,
-    "after": "b669041fecc47b66ceb984b23658d3975bf15830f86cef2ba04dea86dcb6fc3c"
+    "after": "f2360fd598983e0f9a252958de2eec7623c23162736defe5ad5dbd9bc65fdaa3"
   },
   {
     "path": "party-game/editorial-release-v10.js",
@@ -37,7 +37,7 @@
   {
     "path": "party-game/index.html",
     "before": "138433379b7d3ef905af95e6d828f7bc535ba531eb3dfa921ed88ae8e66a67de",
-    "after": "6c4c7b8dacc9b5548f5c4d45e156b8facd21bec5fe3ebd9ec26ff9a5583f3195"
+    "after": "4cbbe375c018bc932c972f7a3012f468a1ea0db4adc0007b2cd003f93a219047"
   },
   {
     "path": "party-game/menu-navigation.js",
@@ -47,7 +47,7 @@
   {
     "path": "party-game/precache-v136.json",
     "before": null,
-    "after": "ba009c1f10ec3d5dfa51b6ed49e0232020a632af0b7fa3fb8253589866ac0d0b"
+    "after": "0cf4cbdcc31a8894ed4d44b43e1450059d7abd7016f513b08349c880dfa5e779"
   },
   {
     "path": "party-game/scripts/words-catalog.cjs",
@@ -57,7 +57,7 @@
   {
     "path": "party-game/sw.js",
     "before": "75afa471d1d39a8b53653075a7267d3b29079cc69083fc7914f872919684c0cd",
-    "after": "3b86afe208f8106d239f17c92b42d4fb93c81d03d1c8f32a93fcf53d870d5fc7"
+    "after": "c5308490ecfcbb95f6070938071370030342e29a157e7a6f9886acdb873ce744"
   },
   {
     "path": "party-game/team-controller.js",
@@ -222,7 +222,7 @@
   {
     "path": "party-game/tests/words01-browser.cjs",
     "before": null,
-    "after": "eb319695579620f42c1a84b93890bd9772be4414bd8327fe571c03b175e4b4a7"
+    "after": "487be8569d0fb9698c67a58f321a691269b34d3304b1436bfd0b1f16d3b2fb07"
   },
   {
     "path": "party-game/tests/words01-source.test.cjs",
@@ -232,7 +232,7 @@
   {
     "path": "party-game/tests/words01.test.cjs",
     "before": null,
-    "after": "726baef87dfc464cc5dd7540b03e78ba59dff6fe6dbec7cecf465027bf7adecf"
+    "after": "98202cc69443cc76d032bb1d4b45fdb8978201ebf4192533acea0d2510ec924b"
   },
   {
     "path": "party-game/tournament-setup.js",
@@ -247,21 +247,21 @@
   {
     "path": "party-game/words-model.js",
     "before": null,
-    "after": "651ce9bce08ab1b5874c750afeb574cf22fc9407d426d19f9d4eadef44b65142"
+    "after": "0ff8f812cd1c8c471e2c9925bb6c4dd79000e5e1b7ec027d49622ee03a94e2b5"
   },
   {
     "path": "party-game/words-runtime.js",
     "before": null,
-    "after": "98020c6fcc4b363e415e7829a49605c9941b2016e4467f798202b8d0d6530b86"
+    "after": "d625c14a1d784c92bf09e90f2c57f52243737ea745b4ee8a2b5fbbe3c00122a2"
   },
   {
     "path": "party-game/words-view.css",
     "before": null,
-    "after": "c8d580b11ea4e820e15a2dd21729f9d3158eff7e3bb852c174514607a0b95a99"
+    "after": "5983f32d0f9757800e1658865c0e7d0ea65acac2a2765ae25ff7251dea5f7f8c"
   },
   {
     "path": "party-game/words-view.js",
     "before": null,
-    "after": "5196f8ececd4e5177b7d2e442bb60523274d82089eac274a7034f55f218586c0"
+    "after": "3383b62cc2af12677034ea078d264d7596a9f1a96df23b9b9d65583350c0c361"
   }
 ]

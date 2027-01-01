@@ -22,3 +22,15 @@ test('Words01 ordinary team and all three tournament legs share the start snapsh
   confirmReviewedResults();valid.push(E.validateRecord({...rec,game,taskMemory}));ids.push(...game.history.map(h=>h.cardId));memory=JSON.parse(JSON.stringify(taskMemory));}
  return JSON.stringify({ordinary:E.validateRecord(ordinary),ordinaryExact:JSON.stringify(ordinary.game.contentPack)===oldOrdinary,legs:valid,overlay:JSON.parse(old).wordsOverlay.entries.length,unique:new Set(ids).size,total:ids.length});
  })()`);const out=JSON.parse(result);assert.equal(out.ordinary,true);assert.equal(out.ordinaryExact,true);assert.deepEqual(out.legs,[true,true,true,true,true,true]);assert.equal(out.overlay,1);assert.equal(out.total,12);assert.equal(out.unique,12);});
+test('Personal categories: default mine, create/rename, existing IDs without duplication, new cards, backup repeat, deleting a category preserves cards',async()=>{const s=sim(),result=await s.eval(`(async()=>{
+ const R=QuipWordsRuntime,W=QuipWordsModel,idx=await R.catalog(),r=idx.byId.get('cx021-001188');
+ const old=W.fresh();delete old.groups;const migrated=W.validate(old).groups[0].name;
+ const g=await R.store().createGroup('Зимняя коллекция'),other=await R.store().createGroup('Праздники');
+ await R.setGroups(r.id,[g.id,other.id]);await R.setGroups(r.id,[g.id,other.id]);
+ const personal=await R.save({...r.card,text:'Снежеград тестовый',type:'phrase',modes:{...r.card.modes,blitz:null}},null,{groups:[g.id]});
+ let now=await R.catalog(),mine=now.groups.find(x=>x.id==='mine'),first=now.groups.find(x=>x.id===g.id),second=now.groups.find(x=>x.id===other.id);
+ const before={mine:mine.members.has(personal.id),both:first.members.has(r.id)&&second.members.has(r.id),new:first.members.has(personal.id),count:now.rows.length,ids:first.ids.length};
+ let duplicate=false;try{await R.store().createGroup('  зимняя КОЛЛЕКЦИЯ ');}catch{duplicate=true}
+ await R.store().renameGroup(g.id,'Снежные темы');const backup=R.exportJSON(),again=await R.importJSON(backup);
+ await R.store().removeGroup(g.id);now=await R.catalog();return JSON.stringify({migrated,before,duplicate,again,deleted:!now.groups.some(x=>x.id===g.id),kept:now.byId.has(personal.id)&&now.byId.has(r.id),remaining:now.groups.find(x=>x.id===other.id).members.has(r.id)});
+ })()`);assert.deepEqual(JSON.parse(result),{migrated:'Мои слова',before:{mine:true,both:true,new:true,count:30238,ids:2},duplicate:true,again:0,deleted:true,kept:true,remaining:true});});
