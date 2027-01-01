@@ -11,8 +11,7 @@ const URL=process.env.QUIP_TEST_URL||'http://127.0.0.1:8765/party-game/';
 const names=[['Лев','Соня'],['Валя','Юра']],modes=['talk','mime','draw','sing','yesno','secret','blitz','approx'];
 async function go(p,selector,team){
  if(process.env.GE01_TRACE)console.log(Date.now(),team?'2x2':'1x1',selector);
- const visible=p.locator(selector+':visible').first();await visible.waitFor({state:'visible'});
- if(process.env.GE01_INPUT==='pointer')await visible.click({noWaitAfter:true});else await visible.evaluate(node=>node.click());
+ if(!await require('./words-resume.cjs').resumeSlot(p,selector)){const visible=p.locator(selector+':visible').first();await visible.waitFor({state:'visible'});if(process.env.GE01_INPUT==='pointer')await visible.click({noWaitAfter:true});else await visible.evaluate(node=>node.click());}
  if(team){await p.evaluate(()=>QuipTeams.whenIdle());assert.equal(await p.evaluate(()=>QuipTeams.blocked),false,await p.locator('#team-save-message').textContent());}
 }
 (async()=>{

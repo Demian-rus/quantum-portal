@@ -9,7 +9,7 @@ function updateContinue() {
   const button=$('continue-game');
   if(!button)return;
   const possible=hasUnfinishedGame();
-  button.disabled=!possible;
+  button.disabled=!possible;button.hidden=!possible;
   button.setAttribute('aria-disabled',String(!possible));
   const score=$('gp-duel-score');if(score)score.textContent=possible?['1 на 1',homeScore(game.scores)].filter(Boolean).join(' · '):'Нет начатой партии';
   globalThis.QuipTournamentSetup?.paintHome();

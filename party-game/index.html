@@ -104,6 +104,7 @@
   <link rel="stylesheet" href="./responsive-layout.css?v=3">
   <link rel="stylesheet" href="./task042-round.css?v=9">
   <link rel="stylesheet" href="./device-dictionary.css?v=1">
+  <link rel="stylesheet" href="./words-view.css?v=1">
   <link rel="stylesheet" href="./collections.css?v=1">
   <link rel="stylesheet" href="./collections-v8.css?v=1">
   <link rel="stylesheet" href="./neon-font.css?v=1">
@@ -146,7 +147,7 @@
   <script src="./presets.js?v=5" defer></script>
   <script src="./immersive-viewport.js?v=1" defer></script>
   <script src="./rules-guide.js?v=2" defer></script>
-  <script src="./menu-navigation.js?v=19" defer></script>
+  <script src="./menu-navigation.js?v=20" defer></script>
   <script src="./setup-view.js?v=11" defer></script>
   <script src="./setup-controls.js?v=9" defer></script>
   <script src="./audio.js?v=1" defer></script>
@@ -198,7 +199,10 @@
   <script src="./catalog-expansion-v9.js?v=1" defer></script>
   <script src="./editorial-release-v9.js?v=1" defer></script>
   <script src="./catalog-expansion-v10.js?v=1" defer></script>
-  <script src="./editorial-release-v10.js?v=1" defer></script>
+  <script src="./editorial-release-v10.js?v=2" defer></script>
+  <script src="./words-catalog-v10.js?v=1" defer></script>
+  <script src="./words-model.js?v=1" defer></script>
+  <script src="./words-runtime.js?v=1" defer></script>
   <script src="./app.js?v=74" defer></script>
   <script src="./setup-wizard.js?v=19" defer></script>
   <script src="./team-format.js?v=3" defer></script>
@@ -208,13 +212,13 @@
   <script src="./tournament-math.js?v=1" defer></script>
   <script src="./tournament-storage.js?v=3" defer></script>
   <script src="./tournament-view.js?v=2" defer></script>
-  <script src="./team-controller.js?v=27" defer></script>
+  <script src="./team-controller.js?v=28" defer></script>
   <script src="./device-dictionary-sync.js?v=1" defer></script>
-  <script src="./device-dictionary-view.js?v=1" defer></script>
-  <script src="./collections-v8-ui.js?v=5" defer></script>
+  <script src="./collections-v8-ui.js?v=6" defer></script>
   <script src="./neon-wizard.js?v=6" defer></script>
   <script src="./tournament-controller.js?v=2" defer></script>
-  <script src="./tournament-setup.js?v=2" defer></script>
+  <script src="./tournament-setup.js?v=3" defer></script>
+  <script src="./words-view.js?v=1" defer></script>
   <!-- End parser quarantine; ignored outside the legacy transition. -->
   </template>
 </head>
@@ -230,9 +234,10 @@
           <img class="gp-deck" src="./assets/neon/home-deck.svg" alt="" width="210" height="174">
         </header>
         <div class="home-menu">
+          <button id="continue-game" hidden class="home-action home-action--continue" type="button" disabled><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-play"></use></svg><span>Продолжить<small id="gp-duel-score">Нет начатой партии</small></span><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-chevron"></use></svg></button>
           <button id="new-game-menu" class="home-action home-action--primary" type="button"><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-plus"></use></svg><span>Новая игра</span><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-arrow"></use></svg></button>
-          <button id="continue-game" class="home-action home-action--continue" type="button" disabled><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-play"></use></svg><span>Продолжить<small id="gp-duel-score">Нет начатой партии</small></span><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-chevron"></use></svg></button>
           <button id="statistics-menu" class="home-action home-action--settings" type="button"><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-list"></use></svg><span>Статистика</span></button>
+          <button id="words-menu" class="home-action home-action--settings" type="button"><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-list"></use></svg><span>Слова</span></button>
           <button id="settings-menu" class="home-action home-action--settings" type="button"><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-settings"></use></svg><span>Настройки</span></button>
         </div>
         <button id="other-games-menu" class="home-action other-games-menu" type="button"><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-grid"></use></svg><span>Другие игры</span><svg class="gp-icon" aria-hidden="true" focusable="false"><use href="./assets/neon/icons.svg?v=1#ui-chevron"></use></svg></button>

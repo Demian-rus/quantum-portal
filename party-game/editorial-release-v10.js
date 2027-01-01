@@ -99,8 +99,9 @@ const QuipExpansion10=(()=>{
  function hash(text){let n=2166136261;for(let i=0;i<text.length;i++)n=Math.imul(n^text.charCodeAt(i),16777619);n^=n>>>16;n=Math.imul(n,0x45d9f3b);return (n^(n>>>16))>>>0;}
  function partition(rows,info){let by=partitions.get(rows);if(!by)partitions.set(rows,by=new Map());if(by.has(info.pack.id))return by.get(info.pack.id);
   const owners=new Map(),parts=new Map(info.ids.map(id=>[id,[]])),sizes=new Map(info.ids.map(id=>[id,0]));
-  for(const id of info.ids){const set=sets.get(id);for(const r of rows)if(set.has(r.id))sizes.set(id,1+sizes.get(id));}
-  for(const r of rows){let best=null,v=Infinity;for(const id of info.ids)if(sets.get(id).has(r.id)){const h=-Math.log((1+hash(id+'|'+r.id))/4294967297)*Math.pow(sizes.get(id),.5);if(h<v){v=h;best=id;}}if(best){parts.get(best).push(r);owners.set(r.id,best);}}
+  const member=(id,r)=>r.meta?.wordsOverlay===true?r.meta.wordsThemes.includes(id):sets.get(id).has(r.id);
+  for(const id of info.ids)for(const r of rows)if(member(id,r))sizes.set(id,1+sizes.get(id));
+  for(const r of rows){let best=null,v=Infinity;for(const id of info.ids)if(member(id,r)){const h=-Math.log((1+hash(id+'|'+r.id))/4294967297)*Math.pow(sizes.get(id),.5);if(h<v){v=h;best=id;}}if(best){parts.get(best).push(r);owners.set(r.id,best);}}
   const state={parts,owners};return keep(by,info.pack.id,state,4);
  }
  function rankOf(h){if(histIndex.has(h))return histIndex.get(h);validateHistoryKeys(h.seen);const m=new Map();h.seen.forEach((k,i)=>{m.set(k,i);if(k.startsWith('person:text:'))m.set('prompt:text:'+k.slice(12),i);});histIndex.set(h,m);return m;}

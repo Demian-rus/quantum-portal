@@ -52,7 +52,7 @@ async function timer(page){
 }
 async function editing(page){
  await page.goto(t.URL);
- await page.tap('#settings-menu');await page.tap('#preferences-dictionary');
+ await page.tap('#settings-menu');await page.tap('#preferences-dictionary');if(await page.locator('#words-add').count())await page.tap('#words-add');
  const probe=selector=>page.locator(selector).evaluate(el=>{
   const result={style:getComputedStyle(el).userSelect};
   for(const type of ['selectstart','contextmenu']){const event=new Event(type,{bubbles:true,cancelable:true});el.dispatchEvent(event);result[type]=event.defaultPrevented;}
@@ -62,7 +62,7 @@ async function editing(page){
  console.log('Editing',JSON.stringify({edit,button}));
  check('Long-press edit unavailable',edit.style==='text'&&!edit.selectstart&&!edit.contextmenu);
  check('Chrome/buttons unexpectedly selectable',button.style==='none'&&button.selectstart&&button.contextmenu);
- await page.tap('#dictionary-close');await page.tap('#preferences-back');
+ if(await page.locator('#words-modal-close:visible').count())await page.tap('#words-modal-close');await page.tap('#dictionary-close');await page.tap('#preferences-back');
  await page.tap('#statistics-menu');await page.tap('#statistics-profile');await page.tap('#profile-create-open');
  const name=await probe('#profile-name');check('Profile-name long-press edit unavailable',name.style==='text'&&!name.selectstart&&!name.contextmenu);
 }

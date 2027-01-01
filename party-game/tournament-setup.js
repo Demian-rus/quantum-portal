@@ -132,7 +132,7 @@
  const phaseText={draw:'Жеребьёвка',playing:'Идёт партия',review:'Проверка результата',tiebreak:'Тай-брейк',between:'Смена напарников',completed:'Итоги'};
  function tournamentDetail(t){const stage=phaseText[t.phase]||'Продолжить турнир',score=homeScore(t.nativeRecord?.game?.scores||t.record?.game?.scores);return [stage,Number.isInteger(t.matchIndex)&&t.phase!=='completed'?'Партия '+(t.matchIndex+1)+' из 3':'',score].filter(Boolean).join(' · ');}
  function entries(){
-  const summary=controller()?.summary();if(!summary?.active&&!summary?.lastCompleted&&summary?.status!=='blocked')return [];
+  const summary=controller()?.summary()||{};
   const rows=[];
   if(summary.active)rows.push({id:'tournament',label:'Турнир',detail:tournamentDetail(summary.active),open:()=>controller().resume()});
   else if(summary.status==='blocked')rows.push({id:'tournament',label:'Восстановить турнир',detail:'Турнирное сохранение защищено',open:()=>controller().resume()});
@@ -145,7 +145,7 @@
  function paintHome(){
   if(activeScene!=='home')return;
   const list=entries(),home=$('scene-home'),cont=$('continue-game');home.classList.toggle('qt-resume-active',!!list.length);
-  if(!list.length)return;
+  cont.hidden=!list.length;if(!list.length)return;
   cont.disabled=false;cont.setAttribute('aria-disabled','false');$('gp-duel-score').textContent=list.length===1?[list[0].label,list[0].detail].join(' · '):list.map(r=>r.label).join(' · ');
  }
  let focus=null,wasInert=false;

@@ -34,6 +34,7 @@
  const home=document.createElement('div');home.id='team-home';home.hidden=true;
  home.innerHTML='<button id="continue-teams" type="button" class="button button-secondary">ПРОДОЛЖИТЬ 2 НА 2</button><button id="team-archive-open" type="button" class="button button-secondary">ПАРТИИ 2 НА 2</button>';
  const continueTeamsButton=home.querySelector('#continue-teams'),archiveTeamsButton=home.querySelector('#team-archive-open');
+ document.querySelector('#statistics-scroll .statistics-panel')?.append(archiveTeamsButton);archiveTeamsButton.hidden=true;
  const error=document.createElement('aside');error.id='team-save-error';error.hidden=true;error.setAttribute('role','alert');
  error.innerHTML='<p id="team-save-message"></p><button id="team-reload" type="button" class="button button-primary">ОТКРЫТЬ СОХРАНЕНИЕ 2 НА 2</button><button id="team-safe-menu" type="button" class="button button-secondary">К ИГРЕ 1 НА 1</button>';
  document.body.append(error);
