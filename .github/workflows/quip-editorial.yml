@@ -30,6 +30,13 @@ jobs:
         with:
           node-version: '22'
       - run: node editorial/quip/editor.cjs check
-      - run: node editorial/quip/history.cjs "${{ github.event.pull_request.base.sha || github.event.before }}"
+      - name: Verify published editorial history
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="$(git merge-base HEAD origin/main)"
+          fi
+          node editorial/quip/history.cjs "$BASE"
       - run: node --test editorial/quip/tests/*.test.cjs
       - run: node party-game/scripts/content.cjs check

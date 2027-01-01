@@ -2,7 +2,7 @@
   {
     "path": ".github/workflows/quip-editorial.yml",
     "before": "bde669a36f298d9c5ea2535d8ee438d53806532ffc18ac7a2d68e5cba549e6ca",
-    "after": "985f1e5e0019d995a97274aac81015fdd991f6546cc0f4cb24054ac91c2e6cc3"
+    "after": "f3fdd44c696c9476455aadff1d1f3996a1af787773ec60f6ffe7536f6742c574"
   },
   {
     "path": ".github/workflows/quip-game.yml",
@@ -27,7 +27,7 @@
   {
     "path": "party-game/docs/settings-games01/IMPLEMENTATION.md",
     "before": null,
-    "after": "a414a2f71b65279ddd63457f9d0f5ceb082ca16973fbd3030ab36df5490dd92d"
+    "after": "d998097e7b39767b6e839862144f07e43d82b8b4747cb1fe6514dd2ea92bbbf1"
   },
   {
     "path": "party-game/index.html",
