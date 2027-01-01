@@ -57,7 +57,7 @@ async function run(){
   });
   assert.equal(await update(),'redundant','incomplete release must not replace the old worker');
   await ctx.setOffline(true);await p.goto(entry);assert(await p.evaluate(key=>caches.has(key),sel('old')));
-  await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.contentPack.edition.version),3);await p.locator('#exit-game').click();
+  if(!await require('./words-resume.cjs').resumeSlot(p,'#continue-game'))await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.contentPack.edition.version),3);await p.locator('#exit-game').click();
   // A normal tap on the existing shortcut is distinct from an explicit reg.update():
   // v123 serves fresh HTML and overwrites its index entry BEFORE v124 can claim the page.
   for(const missing of ['catalog-delta-v4.js',bytes('new','index.html').includes('timer-controller.js?v=2\"')?'editorial-release-v4.js':'timer-controller.js','catalog-persons-v5.js','editorial-release-v5.js']){
@@ -71,7 +71,7 @@ async function run(){
     const gen=await p.evaluate(()=>({v4:typeof QUIP_CATALOG_DELTA_V4,v5:typeof QUIP_PERSONS_V5,edition:pinEditorialSelection(options.contentPack).edition.version,scripts:[...document.scripts].filter(n=>n.src).map(n=>n.src.startsWith('blob:')),saved:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)}));
     assert.equal(gen.v4,'undefined');assert.equal(gen.v5,'undefined');assert.equal(gen.edition,3);assert.equal(gen.scripts.length,64);assert(gen.scripts.every(Boolean));
     assert.equal(gen.saved,old.game);assert.equal(gen.profiles,old.profiles);assert.deepEqual(await localSnapshot(),allBefore);
-    await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);await p.locator('#exit-game').click();
+    if(!await require('./words-resume.cjs').resumeSlot(p,'#continue-game'))await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);await p.locator('#exit-game').click();
     assert.deepEqual(errors,[]);
    }
   }
@@ -117,8 +117,8 @@ async function run(){
   for(const [url,digest]of items){const rel=new URL(url).pathname.slice(prefix.length)||'index.html';assert.equal(digest,sha(bytes('new',rel)),rel);}
   const loaded=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet],link[rel=manifest]')].map(e=>e.src||e.href));
   for(const url of loaded)assert(items.some(([u])=>u===url),url);
-  for(const rel of ['catalog-persons-v5.js?v=1','editorial-release-v5.js?v=1','quality01-words.js?v=1','catalog-quality-v6.js?v=1','editorial-release-v6.js?v=1','catalog-expansion-v7.js?v=1','editorial-release-v7.js?v=1','collections-v8-ui.js?v=5','collections.css?v=1','collections-v8.css?v=1','legacy-word-members-v8.js?v=1','catalog-expansion-v8.js?v=1','editorial-release-v8.js?v=1','catalog-expansion-v9.js?v=1','editorial-release-v9.js?v=1'])assert(loaded.includes(new URL(rel,entry).href),rel);
-  await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
+  for(const rel of ['catalog-persons-v5.js?v=1','editorial-release-v5.js?v=1','quality01-words.js?v=1','catalog-quality-v6.js?v=1','editorial-release-v6.js?v=1','catalog-expansion-v7.js?v=1','editorial-release-v7.js?v=1','collections-v8-ui.js?v=6','collections.css?v=1','collections-v8.css?v=1','legacy-word-members-v8.js?v=1','catalog-expansion-v8.js?v=1','editorial-release-v8.js?v=1','catalog-expansion-v9.js?v=1','editorial-release-v9.js?v=1','words-catalog-v10.js?v=1','words-model.js?v=2','words-runtime.js?v=2','words-view.js?v=2'])assert(loaded.includes(new URL(rel,entry).href),rel);
+  if(!await require('./words-resume.cjs').resumeSlot(p,'#continue-game'))await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
   assert.equal(await p.evaluate(()=>game.contentPack.edition.version),3,'historical party does not advance edition on resume');
   await p.locator('#exit-game').click();await p.locator('#new-game-menu').click();await p.locator('#standard-game').click();
   const pin=await p.evaluate(()=>pinEditorialSelection(options.contentPack).edition.version);assert.equal(pin,10);
@@ -145,7 +145,7 @@ async function run(){
   }
   // Roll back the exact published SW on the same origin; the former v3 duel remains playable.
   generation='old';await ctx.setOffline(false);assert.equal(await update(),'activated');await ctx.setOffline(true);
-  await p.goto(entry);await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
+  await p.goto(entry);if(!await require('./words-resume.cjs').resumeSlot(p,'#continue-game'))await p.locator('#continue-game').click();assert.equal(await p.evaluate(()=>game.current.paused),true);
   assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);assert.deepEqual(errors,[]);
   console.log(JSON.stringify({success:true,base,release:sel('new'),exactCachedResponses:items.length,dependencies:loaded.length,oldEdition:3,newEdition:10,onlineAndOfflineMixedLaunches:8,teamSavePreserved:true,launcherIdentityPreserved:true,damagedPriorCache:"fail-closed",mixed200Install:"rejected",damagedActiveCache:"2 rejected then precisely repaired",incompleteUpdate:'old app resumed offline',rollback:true}));
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

@@ -27,10 +27,10 @@ async function answer(page,choice){
 async function store(page){return page.evaluate(()=>JSON.parse(localStorage.getItem('kvip-player-profiles:v1')));}
 async function geometry(page){
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'horizontal overflow');
- const boxes=await page.locator('#scene-home .home-menu button,#other-games-menu').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height};}));
+ const boxes=await page.locator('#scene-home .home-menu button,#other-games-menu').evaluateAll(nodes=>nodes.filter(el=>el.getClientRects().length).map(el=>{const r=el.getBoundingClientRect();return {id:el.id,top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height};}));
  // CSS pixel bounding boxes can round 44px to 43.99997px in Chromium; do not mistake floating-point noise for a too-small tap target.
  for(const rect of boxes)assert.ok(rect.top>=0&&rect.bottom<=await page.evaluate(()=>innerHeight)&&rect.height>=43.999,JSON.stringify(boxes));
- assert.ok(boxes[3].bottom<=boxes[4].top,'Settings overlaps Other games');
+ assert.deepEqual(boxes.map(x=>x.id),['new-game-menu','statistics-menu','words-menu','settings-menu','other-games-menu']);assert.equal(await page.locator('#continue-game').isVisible(),false,'Continue absent until a recoverable party exists');for(const a of boxes)for(const b of boxes)if(a!==b)assert(!(a.top<b.bottom-.5&&a.bottom>b.top+.5&&a.left<b.right-.5&&a.right>b.left+.5),'Home controls overlap: '+a.id+'/'+b.id);
 }
 (async()=>{
  fs.mkdirSync('artifacts/quip-profiles',{recursive:true});

@@ -78,3 +78,23 @@
 #dictionary-backdrop .words-group-check{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px;border-bottom:1px solid var(--w-border);overflow-wrap:anywhere}
 #dictionary-backdrop #words-group-name{width:100%;min-height:44px;padding:10px;background:var(--w-panel);border:1px solid var(--w-border);border-radius:8px;font-size:16px}
 #dictionary-backdrop #words-group-results button{text-align:left}
+/* Fit the five real primary actions (including Continue) without obscuring
+   Other games on compact phones. Keep the approved order and 44px targets. */
+#scene-home .home-menu{height:auto;flex:0 0 auto;overflow:visible}
+@media(max-height:650px) and (orientation:portrait){
+ #scene-home .gp-home-frame{gap:8px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ #scene-home .gp-hero{min-height:112px;padding:12px}
+ #scene-home .gp-deck{max-height:82px}
+ #scene-home .home-menu{gap:6px}
+ #scene-home #continue-game,#scene-home #new-game-menu{min-height:48px;padding-block:6px}
+ #scene-home .home-action{min-height:44px;padding-block:6px}
+ #scene-home #other-games-menu{min-height:44px;margin-top:0}
+}
+@media(max-height:450px) and (orientation:landscape){
+ #scene-home .home-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #scene-home #continue-game,#scene-home #new-game-menu,#scene-home #settings-menu{grid-column:1/-1}
+ #scene-home .gp-home-frame{gap:6px}
+ #scene-home .gp-hero{min-height:56px;padding-block:6px}
+ #scene-home #continue-game,#scene-home #new-game-menu{min-height:44px}
+ #scene-home #other-games-menu{margin-top:0}
+}

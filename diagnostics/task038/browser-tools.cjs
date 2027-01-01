@@ -7,7 +7,7 @@ const ROOT=path.resolve(__dirname,'../..'),BASE='af9eb4723a97c38394b6b9f0310506a
 const names=['Первый','Второй','Третий','Четвёртый'];
 const raw=p=>p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
 async function idle(p){await p.evaluate(()=>QuipTeams.whenIdle());assert.equal(await p.evaluate(()=>QuipTeams.blocked),false);}
-async function tap(p,selector){await p.locator(selector).tap();await idle(p);}
+async function tap(p,selector){if(!await require("../../party-game/tests/words-resume.cjs").resumeSlot(p,selector,"tap"))await p.locator(selector).tap();await idle(p);}
 async function format(p,kind){
  const selected=kind==='teams'?'#wizard-format-teams':'#wizard-format-duel';if(await p.locator(selected).getAttribute('aria-pressed')!=='true')await tap(p,selected);
  const ids=await p.evaluate(()=>profileStore.profiles.slice(0,4).map(p=>p.id));
