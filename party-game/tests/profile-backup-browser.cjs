@@ -9,10 +9,10 @@ const KEY='kvip-player-profiles:v1',GAME='iskra-party:v1',RECOVERY='kvip-player-
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'kvip-backup-'));
 async function snapshot(page){return page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));}
 async function upload(page,file){
- const picker=page.waitForEvent('filechooser');await page.locator('#backup-import').click();await(await picker).setFiles(file);
+ const picker=page.waitForEvent('filechooser');await require('./settings-route.cjs').ensureSettingsAction(page,'#backup-import','click');await page.locator('#backup-import').click();await(await picker).setFiles(file);
  await page.waitForFunction(()=>['АРХИВ НАЙДЕН','ФАЙЛ НЕ ПРИНЯТ'].includes(document.getElementById('backup-title').textContent));
 }
-async function download(page,button,file){
+async function download(page,button,file){await require('./settings-route.cjs').ensureSettingsAction(page,button);
  const event=page.waitForEvent('download');await page.locator(button).click();const result=await event;
  assert.match(result.suggestedFilename(),/^kvip-profiles(-previous)?-\d{4}-\d{2}-\d{2}\.json$/);
  await result.saveAs(file);return fs.readFileSync(file,'utf8');
@@ -72,7 +72,7 @@ async function success(page){await page.waitForFunction(()=>document.getElementB
    await sp.waitForFunction(async({oldCache,newCache})=>await caches.has(newCache)&&!await caches.has(oldCache),{oldCache:cache(previous.get('sw.js')),newCache:cache(current.get('sw.js'))});
    await source.setOffline(true);await sp.reload();assert.equal((await snapshot(sp))[KEY],raw,'PWA update cannot mutate profiles');
    const cached=await sp.evaluate(async name=>{const c=await caches.open(name);return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>({url:s.src,found:!!await c.match(s.src)})))},cache(current.get('sw.js')));
-   assert.equal(cached.length,101);assert.deepEqual(cached.filter(row=>!row.found),[],'Every runtime script must be precached');
+   assert.equal(cached.length,102);assert.deepEqual(cached.filter(row=>!row.found),[],'Every runtime script must be precached');
    await sp.locator('#continue-game').click();assert.equal(await sp.evaluate(()=>JSON.stringify(game)),oldGame,'v75 paused game must remain exact');assert.equal((await snapshot(sp))[GAME],oldMain,'v75 main RAW must remain exact');
    await sp.locator('#exit-game').click();await sp.locator('#settings-menu').click();
    console.log('v75 → '+cache(current.get('sw.js'))+' PWA upgrade / exact v75 profiles + paused game RAW / offline backup UI / precache '+cached.length+'/'+cached.length+' PASS');
@@ -83,7 +83,7 @@ async function success(page){await page.waitForFunction(()=>document.getElementB
   for(const [width,height] of [[320,568],[390,844],[844,390]]){
    const ctx=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true}),page=await ctx.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));await page.goto(URL);await page.locator('#settings-menu').tap();
-   assert.equal(await page.locator('#backup-export').evaluate(el=>el.getBoundingClientRect().height>=44),true);
+   await require('./settings-route.cjs').ensureSettingsAction(page,'#backup-export','tap');assert.equal(await page.locator('#backup-export').evaluate(el=>el.getBoundingClientRect().height>=44),true);
    const before=await snapshot(page);await upload(page,file);
    assert.equal(await page.locator('#backup-confirm-area').isVisible(),false);
    assert.match(await page.locator('#backup-preview').textContent(),/ДС/);
@@ -112,10 +112,10 @@ async function success(page){await page.waitForFunction(()=>document.getElementB
    assert.equal(JSON.parse((await snapshot(page))[RECOVERY]).raw,old);
    await page.locator('#backup-close').click();
    // Save/acknowledge/delete a recovery explicitly; never delete automatically.
-   assert.equal(await page.locator('#backup-recovery').isVisible(),true);
+   await require('./settings-route.cjs').ensureSettingsAction(page,'#backup-recovery-export');assert.equal(await page.locator('#backup-recovery').isVisible(),true);
    const saved=await download(page,'#backup-recovery-export',path.join(tmp,'previous-'+width+'.json'));
    assert.equal(JSON.stringify(JSON.parse(saved).payload),old);
-   await page.locator('#backup-recovery-saved').check();page.once('dialog',dialog=>dialog.accept());await page.locator('#backup-recovery-clear').click();
+   await page.locator('#backup-recovery-saved').check();page.once('dialog',dialog=>dialog.accept());await require('./settings-route.cjs').ensureSettingsAction(page,'#backup-recovery-clear','click');await page.locator('#backup-recovery-clear').click();
    assert.equal((await snapshot(page))[RECOVERY],undefined);
    // Offline cold reload retains profile identities, downloaded export and import.
    await page.evaluate(async()=>{await navigator.serviceWorker.ready});

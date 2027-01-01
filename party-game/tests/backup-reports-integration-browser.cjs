@@ -4,8 +4,8 @@ const {chromium}=require('playwright-core'),{provisionProfiles}=require('./profi
 const URL=process.env.QUIP_TEST_URL||'http://127.0.0.1:8765/party-game/';
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'quip-integration-'));
 async function raw(page,key){return page.evaluate(key=>localStorage.getItem(key),key);}
-async function download(page,id,name){const event=page.waitForEvent('download');await page.locator('#'+id).click();const d=await event;await d.saveAs(name);return JSON.parse(fs.readFileSync(name,'utf8'));}
-async function upload(page,file){const picker=page.waitForEvent('filechooser');await page.locator('#backup-import').click();await(await picker).setFiles(file);await page.waitForFunction(()=>document.getElementById('backup-title').textContent==='АРХИВ НАЙДЕН');}
+async function download(page,id,name){await require('./settings-route.cjs').ensureSettingsAction(page,id);const event=page.waitForEvent('download');await page.locator('#'+id).click();const d=await event;await d.saveAs(name);return JSON.parse(fs.readFileSync(name,'utf8'));}
+async function upload(page,file){const picker=page.waitForEvent('filechooser');await require('./settings-route.cjs').ensureSettingsAction(page,'#backup-import','click');await page.locator('#backup-import').click();await(await picker).setFiles(file);await page.waitForFunction(()=>document.getElementById('backup-title').textContent==='АРХИВ НАЙДЕН');}
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
  fs.mkdirSync('artifacts/quip-integration',{recursive:true});
@@ -28,7 +28,7 @@ async function upload(page,file){const picker=page.waitForEvent('filechooser');a
    const profilesBefore=await raw(page,'kvip-player-profiles:v1'),reports=await raw(page,'kvip-card-reports:v1');
    assert.equal(JSON.parse(profilesBefore).recent.length,1);
    if(width===390)await page.screenshot({path:'artifacts/quip-integration/settings-both.png',animations:'disabled'});
-   await page.locator('#reports-view').click();await page.keyboard.press('Escape');await page.locator('#report-backdrop').waitFor({state:'hidden'});
+   await require('./settings-route.cjs').ensureSettingsAction(page,'#reports-view','click');await page.locator('#reports-view').click();await page.keyboard.press('Escape');await page.locator('#report-backdrop').waitFor({state:'hidden'});
    assert.equal(await page.evaluate(()=>document.activeElement.id),'reports-view');
    await upload(page,file);await page.goBack();await page.locator('#backup-backdrop').waitFor({state:'hidden'});
    assert.equal(await page.evaluate(()=>document.activeElement.id),'backup-import');
@@ -41,9 +41,9 @@ async function upload(page,file){const picker=page.waitForEvent('filechooser');a
    await page.waitForFunction(()=>document.getElementById('backup-title').textContent==='ПРОФИЛИ ВОССТАНОВЛЕНЫ');await page.locator('#backup-close').click();
    assert.deepEqual(JSON.parse(await raw(page,'kvip-player-profiles:v1')),backup.payload);assert.equal(await raw(page,'kvip-card-reports:v1'),reports);
    assert.equal(JSON.parse(await raw(page,'kvip-player-profiles:import-recovery:v1')).raw,profilesBefore);
-   await page.locator('#reports-view').click();await page.locator('[data-report-edit="0"]').click();await page.locator('#report-edit-existing').click();await page.locator('#report-reason').selectOption('error');await page.locator('#report-save').click();
+   await require('./settings-route.cjs').ensureSettingsAction(page,'#reports-view','click');await page.locator('#reports-view').click();await page.locator('[data-report-edit="0"]').click();await page.locator('#report-edit-existing').click();await page.locator('#report-reason').selectOption('error');await page.locator('#report-save').click();
    const imported=await raw(page,'kvip-player-profiles:v1');assert.deepEqual(JSON.parse(imported),backup.payload);
-   await page.locator('#preferences-back').click();
+   await require('./settings-route.cjs').leaveSettings(page);
    await page.evaluate(()=>{Object.assign(options,{modes:['talk'],difficulty:'easy',dice:false});newGame();game.dice=false;roll();toggleWord();startTimer();window.__now=Date.now();Date.now=()=>window.__now;window.__reportRandomCalls=0;const random=Math.random;Math.random=()=>{window.__reportRandomCalls++;return random()}});
    const deadline=await page.evaluate(()=>game.current.deadline),visible=await page.evaluate(()=>game.current.visible),profileActive=await raw(page,'kvip-player-profiles:v1');
    await page.locator('[data-feedback="report"]').tap();const remain=await page.evaluate(()=>game.current.feedbackHold.remainingMs);await page.evaluate(()=>{window.__now+=500;tick()});assert.equal(await page.evaluate(()=>game.current.deadline),null);assert.equal(await page.evaluate(()=>game.current.feedbackHold.remainingMs),remain);

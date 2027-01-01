@@ -243,10 +243,10 @@ async function matrix(p,engine,report){
 }
 async function backup(p,b,url,pids){
  if(!await p.locator('#scene-home:visible').count())await p.evaluate(()=>setScene('home'));
- await p.context().setOffline(false);await click(p,'#settings-menu');const dl=p.waitForEvent('download');await click(p,'#backup-export');const event=await dl;
+ await p.context().setOffline(false);await click(p,'#settings-menu');const dl=p.waitForEvent('download');await require('./settings-route.cjs').ensureSettingsAction(p,'#backup-export');await click(p,'#backup-export');const event=await dl;
  const file=path.join(output,'tmp-owned-test-backup.json');await event.saveAs(file);const doc=JSON.parse(fs.readFileSync(file,'utf8'));assert.equal(doc.version,4);assert(doc.payload.achievements.duels.length>=1);assert.equal(doc.payload.achievements.tournaments.length,1);assert.equal(doc.payload.achievements.preferences[pids[names[0]]].pins.length,3);
  const qctx=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true}),q=await qctx.newPage();
- try{await q.goto(url);await ready(q);await click(q,'#settings-menu');const picker=q.waitForEvent('filechooser');await click(q,'#backup-import');await(await picker).setFiles(file);await q.waitForFunction(()=>['АРХИВ НАЙДЕН','ФАЙЛ НЕ ПРИНЯТ'].includes(document.getElementById('backup-title').textContent));
+ try{await q.goto(url);await ready(q);await click(q,'#settings-menu');const picker=q.waitForEvent('filechooser');await require('./settings-route.cjs').ensureSettingsAction(q,'#backup-import');await click(q,'#backup-import');await(await picker).setFiles(file);await q.waitForFunction(()=>['АРХИВ НАЙДЕН','ФАЙЛ НЕ ПРИНЯТ'].includes(document.getElementById('backup-title').textContent));
  assert.equal(await q.locator('#backup-title').textContent(),'АРХИВ НАЙДЕН');await click(q,'#backup-apply');await q.waitForFunction(()=>document.getElementById('backup-title').textContent==='ПРОФИЛИ ВОССТАНОВЛЕНЫ');
  for(const id of Object.values(pids)){const before=await projection(p,id),after=await projection(q,id);assert.deepEqual(after.stats,before.stats,'backup restored stats');assert.deepEqual(after.preferences,before.preferences,'backup restored preferences');for(const key of Object.keys(before.achievements))assert.equal(after.achievements[key].unlocked,before.achievements[key].unlocked,key);}
  }finally{await qctx.close();fs.rmSync(file,{force:true});}

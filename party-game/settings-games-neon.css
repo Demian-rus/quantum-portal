@@ -1,0 +1,57 @@
+/* Approved variant A. Scope every rule to the two scenes or their own dialogs. */
+#scene-preferences.sg-neon:not([hidden]),#scene-other-games.sg-neon:not([hidden]){display:flex;align-items:stretch;justify-content:center;overflow:hidden;padding:0;background:linear-gradient(130deg,#171523,#282236 60%,#181627);color:#f3eefb;font-family:"Quip Manrope",system-ui,sans-serif;animation:none}
+#scene-preferences.sg-neon:before,#scene-other-games.sg-neon:before{content:none}
+.sg-neon .sg-frame{width:min(100%,520px);height:100%;margin:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:hidden}
+.sg-neon *{min-width:0;box-sizing:border-box}
+.sg-neon [hidden]{display:none!important}
+.sg-neon .sg-head{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sg-neon .sg-title{flex:1;margin:0;font:750 clamp(20px,5.8vw,26px)/1.18 "Quip Manrope",system-ui,sans-serif;color:#f3eefb;overflow-wrap:anywhere;letter-spacing:normal;text-shadow:none;text-transform:none}
+.sg-neon .sg-back{position:static;inset:auto;transform:none;width:44px;height:44px;min-height:44px;flex:none;border:1px solid #50435e;background:transparent;border-radius:11px;color:#f3eefb;padding:0;display:grid;place-items:center;box-shadow:none}
+.sg-neon .sg-back svg,.sg-neon .sg-arrow svg{width:20px;height:20px}
+.sg-neon :focus-visible{outline:2px solid #9deee5;outline-offset:3px}
+.sg-neon .sg-scroll{overflow:auto;overflow-x:hidden;flex:1;min-height:0;padding:2px 3px 4px;overscroll-behavior:contain;touch-action:pan-y}
+.sg-neon .sg-scroll::-webkit-scrollbar{width:4px}.sg-neon .sg-scroll::-webkit-scrollbar-thumb{background:#61566f;border-radius:8px}
+.sg-neon .sg-row{width:100%;min-height:66px;display:flex;align-items:center;gap:12px;padding:12px 3px;margin:0;background:transparent;border:0;border-bottom:1px solid #3c334a;border-radius:0;color:#f3eefb;text-align:left;font:400 1rem/1.35 "Quip Manrope",system-ui,sans-serif;letter-spacing:normal;text-transform:none;box-shadow:none;backdrop-filter:none;transform:none;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.sg-neon .sg-row:last-child{border-bottom:0}
+.sg-neon .sg-row:hover:not(:disabled){background:#30263f80;transform:none}
+.sg-neon .sg-row:active:not(:disabled){background:#382b48;transform:none}
+.sg-neon .sg-icon{width:36px;height:36px;flex:none;color:#c7b9df;display:grid;place-items:center}
+.sg-neon .sg-icon svg{width:21px;height:21px}
+.sg-neon .sg-copy{display:grid;gap:4px;flex:1;min-width:0;line-height:1.35}
+.sg-neon .sg-copy strong{font:700 1rem/1.35 "Quip Manrope",system-ui,sans-serif;color:#f3eefb;overflow-wrap:anywhere;text-transform:none}
+.sg-neon .sg-copy small{color:#b8accb;font:400 .77rem/1.45 "Quip Manrope",system-ui,sans-serif;overflow-wrap:anywhere;margin:0}
+.sg-neon .sg-arrow{flex:none;color:#b8a5cc;display:grid;place-items:center}
+.sg-neon .sg-sound{position:relative}
+.sg-neon .sg-sound input{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;width:44px;height:44px;opacity:0;cursor:pointer;z-index:2}
+.sg-neon .sg-switch{width:42px;height:24px;border:1px solid #675978;border-radius:99px;background:#423b4e;flex:none;position:relative}
+.sg-neon .sg-switch:before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#c9c1d5;transform:none}
+.sg-neon .sg-sound input:checked+.sg-switch{background:#83dfca;border-color:#abe9dc}
+.sg-neon .sg-sound input:checked+.sg-switch::before{transform:translateX(18px);background:#183139}
+.sg-neon .backup-settings,.sg-neon .reports-settings{padding:0;margin:0;border:0;background:none}
+.sg-neon .sg-panel{padding:13px;border:1px solid #50435e;border-radius:12px;background:#252133;margin:10px 0}
+.sg-neon .sg-panel h2,.sg-neon .sg-subtitle{margin:0 0 8px;font:700 1rem/1.35 "Quip Manrope",system-ui,sans-serif;color:#f3eefb;text-transform:none;letter-spacing:normal;overflow-wrap:anywhere}
+.sg-neon .sg-panel p,.sg-neon .sg-muted,.sg-neon .profile-muted{margin:6px 0;color:#b8accb;font:400 .82rem/1.48 "Quip Manrope",system-ui,sans-serif;overflow-wrap:anywhere}
+.sg-neon .backup-settings .button,.sg-neon .reports-settings .button{width:100%;min-height:46px;padding:11px 12px;border:1px solid #50435e;background:#292437;color:#f3eefb;border-radius:11px;margin:8px 0;font:700 .88rem/1.45 "Quip Manrope",system-ui,sans-serif;text-transform:none;box-shadow:none;white-space:normal;transform:none;overflow-wrap:anywhere}
+.sg-neon .backup-settings .sg-primary{background:linear-gradient(120deg,#b2eed8,#85dbe9);color:#142331;border-color:#c2f9f0}
+.sg-neon .sg-danger{background:#422638!important;color:#ffb1bb!important;border-color:#854a64!important}
+.sg-neon .sg-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 16px}
+.sg-neon .sg-metrics p{padding:12px;margin:0;background:#282435;border:1px solid #50435e;border-radius:12px;color:#c8f2e7;font:700 .88rem/1.5 "Quip Manrope",system-ui,sans-serif;overflow-wrap:anywhere}
+.sg-neon .sg-report-rows .button.sg-row{min-height:66px;border:0;border-bottom:1px solid #3c334a;background:transparent;margin:0;padding:12px 3px;text-align:left;border-radius:0}
+.sg-neon .sg-subtitle{margin:20px 0 8px}
+.sg-neon .backup-ack{display:flex;align-items:flex-start;gap:8px;padding:10px 0;min-height:44px;font-size:.82rem;line-height:1.5;color:#f3eefb}
+.sg-neon .backup-ack input{flex:none;width:20px;height:20px;accent-color:#83dfca}
+.sg-neon .profile-error{overflow-wrap:anywhere;color:#ffb6bf;font-size:.82rem;line-height:1.5}
+.sg-neon .sg-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.sg-neon .sg-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:260px;padding:18px 10px;gap:12px}
+.sg-neon .sg-empty svg{width:min(100%,144px);height:auto;overflow:visible}
+.sg-neon .sg-empty strong{font:700 1.12rem/1.35 "Quip Manrope",system-ui,sans-serif;color:#f3eefb;overflow-wrap:anywhere}
+body[data-screen=preferences] #backup-backdrop,body[data-screen=preferences] #rules-backdrop,body[data-screen=preferences] #report-backdrop{background:#100d1cbd}
+body[data-screen=preferences] #backup-backdrop .dialog,body[data-screen=preferences] #rules-backdrop .dialog,body[data-screen=preferences] #report-backdrop .dialog{background:#211b30;border:1px solid #6b587e;border-radius:17px;color:#f3eefb;font-family:"Quip Manrope",system-ui,sans-serif;box-shadow:0 16px 70px #0806118a}
+body[data-screen=preferences] #backup-title,body[data-screen=preferences] #rules-title,body[data-screen=preferences] #report-title{font:700 1.12rem/1.25 "Quip Manrope",system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:#f3eefb}
+body[data-screen=preferences] #backup-backdrop .backup-dialog-header,body[data-screen=preferences] #report-backdrop .report-header{position:sticky;top:0;background:#211b30;z-index:1}
+body[data-screen=preferences] #backup-preview h3{font:700 .95rem/1.35 "Quip Manrope",system-ui,sans-serif;text-transform:none}
+body[data-screen=preferences] #backup-backdrop .dialog-close,body[data-screen=preferences] #rules-backdrop .dialog-close,body[data-screen=preferences] #report-backdrop .dialog-close{width:44px;height:44px;min-height:44px;border:1px solid #50435e;background:transparent;border-radius:11px;box-shadow:none}
+@media(max-width:350px){.sg-neon .sg-frame{padding-inline:10px;gap:9px}.sg-neon .sg-row{gap:8px}.sg-neon .sg-icon{width:32px;height:32px}.sg-neon .sg-metrics{grid-template-columns:1fr}}
+@media(max-height:460px) and (orientation:landscape){.sg-neon .sg-frame{gap:6px;padding-top:5px}.sg-neon .sg-empty{min-height:0;padding:10px;gap:7px}.sg-neon .sg-empty svg{max-height:100px}}
+.sg-neon #backup-status[data-sg-status=default]{display:none}
+.sg-neon #backup-status[data-sg-status=ok]{color:#a5ebd4}

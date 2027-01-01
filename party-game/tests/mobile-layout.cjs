@@ -86,13 +86,10 @@ function fitsViewport(g,device,stage) {
         return {left:r.left,right:r.right,width:r.width,page:document.documentElement.scrollWidth,
           cells:[...document.querySelectorAll('.other-game-image')].map(el=>{const b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,right:b.right,bottom:b.bottom}})};
       });
-      assert.equal(gallery.cells.length,6);
-      for(const cell of gallery.cells)assert.ok(Math.abs(cell.width-cell.height)<=1,'Gallery image is not square');
-      assert.ok(Math.abs(gallery.cells[0].y-gallery.cells[2].y)<=1,'Expected three tiles in first row');
-      assert.ok(Math.abs(gallery.cells[3].y-gallery.cells[5].y)<=1,'Expected three tiles in second row');
-      assert.ok(gallery.cells[3].y>gallery.cells[0].bottom,'Gallery rows overlap');
-      assert.ok(Math.abs(gallery.left-(device.width-gallery.right))<=2,'Gallery is not centered');
-      assert.ok(gallery.page<=device.width+2,'Gallery causes horizontal overflow');
+      assert.equal(gallery.cells.length,0,'No launchless placeholders remain');
+      const empty=await page.locator('.sg-empty').boundingBox();assert(empty&&empty.width>0&&empty.x>=0&&empty.x+empty.width<=device.width+2,'Empty catalogue visible and centered');
+      assert.match(await page.locator('.sg-empty').innerText(),/Здесь появятся новые игры/);
+      assert.ok(gallery.page<=device.width+2,'Catalogue causes horizontal overflow');
       assert.equal(await page.locator('#other-games-grid a, #other-games-grid button').count(),0);
       await capture(page,{path:'artifacts/quip-mobile-layout/'+device.name+'-other-games.png'});
       await page.locator('#other-games-back').click();

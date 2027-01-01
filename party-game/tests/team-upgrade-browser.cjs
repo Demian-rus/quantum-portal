@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../..'),git=args=>execFileSync('git',args,{cw
 // The v134 baseline is immutable; v136 introduces the exact reviewed additional
 // scripts. Check the actual names rather than accepting a matching count.
 const published134='34c3306554dccb751d3cb0880fd3cf386bdd6457',scripts134=historicalRuntimeFiles(git,published134,[]).filter(f=>f.endsWith('.js')).sort();
-assert.equal(scripts134.length,96);const expectedScripts=[...scripts134.filter(x=>x!=='device-dictionary-view.js'),'catalog-expansion-v10.js','editorial-release-v10.js','words-catalog-v10.js','words-model.js','words-runtime.js','words-view.js'].sort();assert.equal(expectedScripts.length,101);
+assert.equal(scripts134.length,96);const expectedScripts=[...scripts134.filter(x=>x!=='device-dictionary-view.js'),'catalog-expansion-v10.js','editorial-release-v10.js','words-catalog-v10.js','words-model.js','words-runtime.js','words-view.js','settings-games-neon.js'].sort();assert.equal(expectedScripts.length,102);
 async function run(base,label){
 const oldNames=historicalRuntimeFiles(git,base,['index.html','style.css','sw.js']),newNames=[...new Set([...historicalRuntimeFiles(args=>args[0]==='show'&&args[1]==='WORKTREE:party-game/index.html'?fs.readFileSync(path.join(root,'party-game/index.html')):git(args),'WORKTREE',['index.html','style.css','sw.js']),'setup-wizard.js','setup-wizard.css','team-format.js','team-storage.js','team-engine.js','team-controller.js','team-game.css'])];
 const before=new Map(oldNames.map(f=>[f,git(['show',base+':party-game/'+f])])),current=new Map([...newNames,'responsive-layout.css'].map(f=>[f,fs.readFileSync(path.join(root,'party-game',f))]));
@@ -30,13 +30,13 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
     await config(p,{mode:'secret',rounds:8,complications:true});await click(p,'#start-game');await answer(p);await select(p);await begin(p);await click(p,'.timer-ring[role="button"]');await click(p,'#exit-game');legacyTeam=true;
    }
    const observed=await p.evaluate(()=>[game,taskMemory,localStorage.getItem(STORAGE_KEY),localStorage.getItem(QUIP_PROFILES_KEY)]),prior=JSON.parse(original);for(const i of [0,1,3])assert.deepEqual(observed[i],prior[i],'historical team setup preserves duel game, memory and profiles');original=JSON.stringify(observed);
-   write(current);await update(p,'kvip-pwa-v136-20270101-words-01');await ctx.setOffline(true);await p.reload();await click(p,'#continue-game');
+   write(current);await update(p,'kvip-pwa-v137-20270101-settings-games-01');await ctx.setOffline(true);await p.reload();await click(p,'#continue-game');
    assert.equal(await p.evaluate(()=>JSON.stringify([game,taskMemory,localStorage.getItem(STORAGE_KEY),localStorage.getItem(QUIP_PROFILES_KEY)])),original,label+' initial upgrade preserves exact duel');await click(p,'#exit-game');
    if(legacyTeam){await click(p,'#continue-teams');assert.equal(await p.evaluate(()=>game.teamFormat.version),1,'legacy party must never acquire profiles by name');assert.equal(await p.evaluate(()=>game.teamFormat.profileBinding),undefined,'even matching profile names cannot create an association');}
    else{await start(p,{mode:'secret',rounds:8,complications:true},[1,1,0]);await answer(p);await select(p);await begin(p);await click(p,'.timer-ring[role="button"]');}
    const protectedDuel=await p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)})),teamRaw=await raw(p),teamGame=await p.evaluate(()=>JSON.stringify(game)),receiptRaw=await receipt(p);assert.equal(typeof receiptRaw,'string');
    await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-   const cached=await p.evaluate(async()=>{const cache=await caches.open('kvip-pwa-v136-20270101-words-01');return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>({file:new globalThis.URL(s.src).pathname.split('/').pop(),cached:!!await cache.match(s.src)})));});assert.equal(cached.length,101);assert.deepEqual(cached.map(s=>s.file).sort(),expectedScripts,'exact v134 scripts plus the two v135 additions');assert.ok(cached.every(s=>s.cached));
+   const cached=await p.evaluate(async()=>{const cache=await caches.open('kvip-pwa-v137-20270101-settings-games-01');return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>({file:new globalThis.URL(s.src).pathname.split('/').pop(),cached:!!await cache.match(s.src)})));});assert.equal(cached.length,102);assert.deepEqual(cached.map(s=>s.file).sort(),expectedScripts,'exact v134 scripts plus the two v135 additions');assert.ok(cached.every(s=>s.cached));
    await ctx.setOffline(true);await p.reload();await click(p,'#continue-teams');assert.equal(await raw(p),teamRaw);assert.equal(await p.evaluate(()=>JSON.stringify(game)),teamGame);await click(p,'#exit-game');
    // Serve the exact published v89 bytes; its worker and old code know nothing
    // about team sessions. Both slots must survive a real cold offline rollback.
@@ -50,8 +50,8 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
     assert.equal(await receipt(p),receiptRaw,'historical client preserves native IndexedDB receipt');
    }
    // Returning to the new code resumes the same team task, roster and history.
-   write(current);await ctx.setOffline(false);await update(p,'kvip-pwa-v136-20270101-words-01');await ctx.setOffline(true);await p.goto(URL+'?setup=wizard');await click(p,'#continue-teams');assert.equal(await raw(p),teamRaw);assert.equal(await p.evaluate(()=>JSON.stringify(game)),teamGame);
-   assert.deepEqual(await p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)})),protectedDuel);assert.equal(await receipt(p),receiptRaw,'upgrade back preserves the exact transactional receipt');assert.deepEqual(errors,[]);console.log(label,'TASK028 real SW PASS: 101 scripts offline / active team cold restore / exact v89 rollback resumes old duel / team RAW retained / upgrade back resumes exact team');
+   write(current);await ctx.setOffline(false);await update(p,'kvip-pwa-v137-20270101-settings-games-01');await ctx.setOffline(true);await p.goto(URL+'?setup=wizard');await click(p,'#continue-teams');assert.equal(await raw(p),teamRaw);assert.equal(await p.evaluate(()=>JSON.stringify(game)),teamGame);
+   assert.deepEqual(await p.evaluate(()=>({raw:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)})),protectedDuel);assert.equal(await receipt(p),receiptRaw,'upgrade back preserves the exact transactional receipt');assert.deepEqual(errors,[]);console.log(label,'TASK028 real SW PASS: 102 scripts offline / active team cold restore / exact v89 rollback resumes old duel / team RAW retained / upgrade back resumes exact team');
   }finally{write(current);await ctx.close();}
  }finally{write(current);await browser.close();}
 }

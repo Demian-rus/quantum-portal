@@ -11,7 +11,7 @@ const snapshot=page=>page.evaluate(()=>({
  profiles:localStorage.getItem(QUIP_PROFILES_KEY),reports:localStorage.getItem(QUIP_CARD_REPORTS_KEY),
  approvals:localStorage.getItem('kvip-card-approvals:v1')
 }));
-async function download(page,selector,name){
+async function download(page,selector,name){await require('./settings-route.cjs').ensureSettingsAction(page,selector);
  const event=page.waitForEvent('download');await page.locator(selector).click();const file=path.join(tmp,name);
  await(await event).saveAs(file);return JSON.parse(fs.readFileSync(file,'utf8'));
 }
@@ -40,7 +40,7 @@ async function completedMatch(page){
  const write=sources=>{for(const[name,content]of sources)fs.writeFileSync(path.join(root,'party-game',name),content)};
  const cache=bytes=>bytes.toString().match(/const CACHE='([^']+)'/)[1];
  const oldCache=cache(previous.get('sw.js')),newCache=cache(current.get('sw.js'));
- assert.match(oldCache,/v84/);assert.match(newCache,/^kvip-pwa-v136-20270101-words-01$/);assert.notEqual(oldCache,newCache);
+ assert.match(oldCache,/v84/);assert.match(newCache,/^kvip-pwa-v137-20270101-settings-games-01$/);assert.notEqual(oldCache,newCache);
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true}),page=await ctx.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
@@ -74,7 +74,7 @@ async function completedMatch(page){
   const cached=await page.evaluate(async name=>{
    const c=await caches.open(name);return Promise.all([...document.scripts].filter(s=>s.src).map(async s=>({url:s.src,found:!!await c.match(s.src)})));
   },newCache);
-  assert.equal(cached.length,101);assert.deepEqual(cached.filter(row=>!row.found),[],'101 current scripts must load from the new worker offline');
+  assert.equal(cached.length,102);assert.deepEqual(cached.filter(row=>!row.found),[],'102 current scripts must load from the new worker offline');
   assert.equal(await page.locator('.timer-ring[role="button"][data-action="resume"]').isVisible(),true);
   assert.equal(await page.locator('[data-feedback]').count(),2);
   await page.screenshot({path:folder+'/v84-paused-offline-v89.png',animations:'disabled'});

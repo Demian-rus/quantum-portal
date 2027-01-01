@@ -65,15 +65,15 @@ async function protectedState(page){return page.evaluate(()=>({game:JSON.stringi
    await page.locator('#exit-game').click();await page.locator('#settings-menu').click();
    await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.waitForFunction(()=>navigator.serviceWorker.controller);
    const archive=await saved(page);await ctx.setOffline(true);await page.reload();assert.deepEqual(await saved(page),archive);
-   await page.locator('#settings-menu').click();await page.locator('#reports-view').click();
+   await page.locator('#settings-menu').click();await require('./settings-route.cjs').ensureSettingsAction(page,'#reports-view','click');await page.locator('#reports-view').click();
    assert.equal(await page.locator('.report-list-row').count(),archive.items.length);
    if(width===320)await page.screenshot({path:'artifacts/quip-reports/list-320.png'});
-   await page.locator('#report-close').click();const event=page.waitForEvent('download');await page.locator('#reports-export').click();
+   await page.locator('#report-close').click();const event=page.waitForEvent('download');await require('./settings-route.cjs').ensureSettingsAction(page,'#reports-export','click');await page.locator('#reports-export').click();
    const download=await event;assert.match(download.suggestedFilename(),/^kvip-card-reports-\d{4}-\d{2}-\d{2}\.json$/);
    const filename=path.join(tmp,'reports-'+width+'.json');await download.saveAs(filename);
    const exported=JSON.parse(fs.readFileSync(filename,'utf8'));assert.deepEqual(exported.archive,archive);
    assert.ok(!/profileMatch|profileId|team|scores|matchId/.test(JSON.stringify(exported)));
-   await page.locator('#reports-view').click();page.once('dialog',d=>d.accept());await page.locator('[data-report-delete="0"]').click();assert.equal((await saved(page)).items.length,archive.items.length-1);
+   await require('./settings-route.cjs').ensureSettingsAction(page,'#reports-view','click');await page.locator('#reports-view').click();page.once('dialog',d=>d.accept());await page.locator('[data-report-delete="0"]').click();assert.equal((await saved(page)).items.length,archive.items.length-1);
    page.once('dialog',d=>d.dismiss());await page.locator('#reports-clear').click();assert.equal((await saved(page)).items.length,archive.items.length-1);
    page.once('dialog',d=>d.accept());await page.locator('#reports-clear').click();assert.equal((await saved(page)).items.length,0);
    assert.deepEqual(errors,[]);await ctx.close();console.log('reports all modes / ID / touch / Back / held clock / offline / export',width,height,'PASS');
