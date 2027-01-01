@@ -2,7 +2,7 @@
   {
     "path": ".github/workflows/quip-editorial.yml",
     "before": "64ea692ba49a89eb11aea95e2b7d4424a2ff814977431bed1bb5b0897b104693",
-    "after": "efba099a2525b1e4ef445782a2ee8f27bb49ce1980fcbd37542b0b383cddb007"
+    "after": "bde669a36f298d9c5ea2535d8ee438d53806532ffc18ac7a2d68e5cba549e6ca"
   },
   {
     "path": ".github/workflows/quip-game.yml",
@@ -12,7 +12,7 @@
   {
     "path": ".github/workflows/quip-mobile034.yml",
     "before": "0f4c1495947fe25188f0ecf0ee699fbedcfa92c12161420ea65c5ab42615939b",
-    "after": "8e909f86c2edd2d52cc41822bc52d43f06b141d7edf08888190caf15d430ec93"
+    "after": "816e6a231116f4711f4bf9218069650cf4efb9f8a64e7e2cde946aa8bd5eaf32"
   },
   {
     "path": "diagnostics/tournament01/pwa.cjs",
