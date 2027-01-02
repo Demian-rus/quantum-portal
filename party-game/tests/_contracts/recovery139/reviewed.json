@@ -67,7 +67,17 @@
   {
     "path": "party-game/tests/ge01-pwa-browser.cjs",
     "before": "6a7a61f3b3a9721e04d31b79055fe75fd1b021168372e780bd11972e64dbc6f3",
-    "after": "b12d4766830a10a1cf0d734be1886d29c99a94414fb18a9c31a9271322f06e24"
+    "after": "f575050327145aaebe6d5af84a16f0fdfef561d8b7d0fc9def7134410483cae9"
+  },
+  {
+    "path": "party-game/tests/logic.test.cjs",
+    "before": "f388502fbe3c0cc37e744238a88d1de25df6bf73ebbcbfdaff1138484e44e580",
+    "after": "fea138b5a1c667574d29ce45f4f80465533847e5eede5e0abad20546ec13675d"
+  },
+  {
+    "path": "party-game/tests/mobile-layout.cjs",
+    "before": "b6da2596311521756a229a8b052c715fd2298f42d12779553427dbfcc3e97902",
+    "after": "fe4b39dfc40882a58e24f1f8c282e4bda478c64df05ebcd76b9530ff078bf710"
   },
   {
     "path": "party-game/tests/neon-contract.test.cjs",

@@ -1733,7 +1733,7 @@ test('a score-threshold match grants a reply for either selected starter',()=>{
 });
 
 
-test('other-games navigation preserves the unfinished match and has six inert placeholders',()=>{
+test('other-games navigation preserves the unfinished match and exposes exactly one real catalogue entry',()=>{
  const h=harness();h.eval('soundOn=false;legacyGame();backToMenu()');
  const before=h.eval('JSON.stringify(game)');
  h.eval('setScene("other-games")');assert.equal(h.eval('activeScene'),'other-games');
@@ -1741,7 +1741,10 @@ test('other-games navigation preserves the unfinished match and has six inert pl
  assert.equal(h.eval('JSON.stringify(game)'),before);
  const html=read('index.html');
  assert.equal((html.match(/class="other-game-tile"/g)||[]).length,6);
- assert.doesNotMatch(html.match(/<ul class="other-games-grid"[\s\S]*?<\/ul>/)[0],/<a|<button/);
+ const grid=html.match(/<ul class="other-games-grid"[\s\S]*?<\/ul>/)[0];
+ const links=[...grid.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]);assert.equal(links.length,1);
+ assert.match(links[0],/id="dks-catalog-link" href="\.\.\/do-kontsa-sveta\/"/);assert.match(links[0],/До конца света/);assert.match(links[0],/Вдвоём · Один телефон · 15–25 мин/);
+ assert.doesNotMatch(grid,/<button\b/);const placeholders=[...grid.matchAll(/<li class="other-game-tile"[^>]*>[\s\S]*?<\/li>/g)];assert.equal(placeholders.length,6);for(const [tile]of placeholders)assert.doesNotMatch(tile,/<a\b|<button\b/);
  assert.ok(html.includes('МИНИМАЛЬНОЕ ВРЕМЯ'));assert.ok(html.includes('МАКСИМУМ ОЧКОВ'));
 });
 

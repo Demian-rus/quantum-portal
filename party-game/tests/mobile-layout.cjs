@@ -7,6 +7,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {chromium}=require('playwright-core');
 const URL='http://127.0.0.1:8765/party-game/';
+const catalogOnly=process.argv.includes('--catalog-only');
 const devices=[
   {name:'narrow',width:320,height:568},
   {name:'small',width:360,height:640},
@@ -59,7 +60,7 @@ function fitsViewport(g,device,stage) {
   try{
     const moduleErrors=[];
     // Collect every strict subsystem result; any failure still fails the suite.
-    for(const name of ['task013b-browser.cjs', 'round-layout.cjs', 'storage-protection.cjs', 'task-history-browser.cjs', 'modifiers-v2-browser.cjs', 'mode-compatibility-browser.cjs', 'dictionary-browser.cjs', 'estimation-browser.cjs', 'thematic-game.cjs', 'modifier-frequency.cjs', 'mode-settings-browser.cjs', 'round-outcomes.cjs', 'award-policy.cjs', 'rules-guide.cjs', 'ui-task005.cjs']){
+    if(!catalogOnly)for(const name of ['task013b-browser.cjs', 'round-layout.cjs', 'storage-protection.cjs', 'task-history-browser.cjs', 'modifiers-v2-browser.cjs', 'mode-compatibility-browser.cjs', 'dictionary-browser.cjs', 'estimation-browser.cjs', 'thematic-game.cjs', 'modifier-frequency.cjs', 'mode-settings-browser.cjs', 'round-outcomes.cjs', 'award-policy.cjs', 'rules-guide.cjs', 'ui-task005.cjs']){
       try{await require('./'+name)(browser,URL);}catch(error){moduleErrors.push({name,error});console.error('MOBILE MODULE FAILURE',name,error);}
     }
     for(const device of devices) {
@@ -82,18 +83,26 @@ function fitsViewport(g,device,stage) {
       await page.locator('#other-games-menu').click();
       await page.locator('#scene-other-games').evaluate(el=>Promise.all(el.getAnimations({subtree:false}).map(a=>a.finished.catch(()=>{}))));
       const gallery=await page.evaluate(()=>{
-        const r=document.getElementById('other-games-grid').getBoundingClientRect();
-        return {left:r.left,right:r.right,width:r.width,page:document.documentElement.scrollWidth,
-          cells:[...document.querySelectorAll('.other-game-image')].map(el=>{const b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,right:b.right,bottom:b.bottom}})};
+        const rect=el=>{const b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,right:b.right,bottom:b.bottom}};
+        const grid=document.getElementById('other-games-grid'),row=document.getElementById('dks-catalog-link');
+        return {grid:rect(grid),row:row&&rect(row),page:document.documentElement.scrollWidth,viewport:{width:innerWidth,height:innerHeight},
+          cells:document.querySelectorAll('#other-games-grid .other-game-image').length};
       });
-      assert.equal(gallery.cells.length,0,'No launchless placeholders remain');
-      const empty=await page.locator('.sg-empty').boundingBox();assert(empty&&empty.width>0&&empty.x>=0&&empty.x+empty.width<=device.width+2,'Empty catalogue visible and centered');
-      assert.match(await page.locator('.sg-empty').innerText(),/Здесь появятся новые игры/);
+      assert.equal(gallery.cells,0,'No launchless placeholders remain');
+      assert(await page.locator('.sg-empty').isHidden(),'An available game must hide the empty catalogue');
+      assert.equal(await page.locator('#other-games-grid > li').count(),1,'One available game, no placeholders');
+      assert.equal(await page.locator('#other-games-grid a, #other-games-grid button').count(),1,'One genuine game action');
+      const link=page.locator('#dks-catalog-link');assert(await link.isVisible());assert.equal(await link.getAttribute('href'),'../do-kontsa-sveta/');
+      assert.match(await link.innerText(),/До конца света/);assert.match(await link.innerText(),/Вдвоём · Один телефон · 15–25 мин/);
+      assert(await link.locator('img').evaluate(el=>el.complete&&el.naturalWidth>0),'Original game icon decoded');
+      const {row,grid,viewport}=gallery;assert(row&&row.width>=44&&row.height>=44,'Real catalogue row touch target too small');
+      assert(row.x>=0&&row.y>=0&&row.right<=viewport.width+2&&row.bottom<=viewport.height+2,'Real game row exceeds visible viewport: '+JSON.stringify(gallery));
+      assert(grid.width>0&&grid.x>=0&&grid.right<=viewport.width+2&&row.x>=grid.x-1&&row.right<=grid.right+1,'Catalogue and row must fit their visible grid');
       assert.ok(gallery.page<=device.width+2,'Catalogue causes horizontal overflow');
-      assert.equal(await page.locator('#other-games-grid a, #other-games-grid button').count(),0);
       await capture(page,{path:'artifacts/quip-mobile-layout/'+device.name+'-other-games.png'});
       await page.locator('#other-games-back').click();
       await page.locator('#scene-home').waitFor({state:'visible'});
+      if(catalogOnly){assert.deepEqual(errors,[],'Catalogue browser errors on '+device.name);console.log('catalogue-layout',device.name,JSON.stringify(gallery));await page.close();continue;}
       await page.locator('#new-game-menu').click();
       assert.equal(await page.locator('#wizard-catalog').isVisible(),true);
       for(const id of ['standard-game','new-year-game','thematic-game']){
