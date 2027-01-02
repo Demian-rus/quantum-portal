@@ -55,3 +55,11 @@ body[data-screen=preferences] #backup-backdrop .dialog-close,body[data-screen=pr
 @media(max-height:460px) and (orientation:landscape){.sg-neon .sg-frame{gap:6px;padding-top:5px}.sg-neon .sg-empty{min-height:0;padding:10px;gap:7px}.sg-neon .sg-empty svg{max-height:100px}}
 .sg-neon #backup-status[data-sg-status=default]{display:none}
 .sg-neon #backup-status[data-sg-status=ok]{color:#a5ebd4}
+
+/* Private paired-server preview only; one flat A row, no cards or tiles. */
+.sg-neon #other-games-grid:has(.dks-catalog-row){display:block;list-style:none;padding:0;margin:0}
+.sg-neon .dks-catalog-row{display:block;width:100%;margin:0;padding:0;text-align:start}
+.sg-neon .dks-catalog-row .sg-row{text-decoration:none;min-height:74px}
+.sg-neon .dks-catalog-row .sg-icon{width:42px}
+.sg-neon .dks-catalog-row img{display:block;width:40px;height:40px;border-radius:10px}
+.sg-neon #dks-access-note{margin:8px 0;padding:8px;color:#ddd2eb;line-height:1.55}
