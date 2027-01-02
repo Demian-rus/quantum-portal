@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b29">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Седьмой рейс. Кооперативная история на двоих: семь дней под старой станцией, один телефон и два поста.">
+<title>До конца света · Седьмой рейс</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>window.DKS_STANDALONE=false;window.DKS_QUIP_URL="https://demian-rus.github.io/quantum-portal/party-game/";if(location.protocol!=="file:"&&window.isSecureContext&&"serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).catch(()=>{});});}</script>
+<style>/* Седьмой рейс — путевой журнал ночной станции. Local, unscaled rem typography. */
+:root{color-scheme:dark;--ink:#f2eee4;--muted:#b3c2cd;--faint:#95aab8;--line:#354754;--navy:#101a28;--deep:#0a131e;--sky:#93cbe6;--amber:#f6bf7d;--mint:#97dfb6;--hazard:#ffc091;--body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font:100%/1.5 var(--body);font-synthesis:none;text-rendering:optimizeLegibility;background:var(--deep);color:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 75% 0%,#1a3043 0%,#111f2e 37%,#0b1521 76%);color:var(--ink);overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer} button:disabled{cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9edcfb;outline-offset:3px}
+a{color:var(--sky)}button{border:0} 
+h1,h2,h3,p,ul,ol{margin:0} h1,h2,h3{line-height:1.12;text-wrap:balance;font-weight:720;letter-spacing:-.03em}
+p+p{margin-top:.65em}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{position:absolute;top:6px;left:8px;z-index:10;background:#ffe0ad;color:#222;padding:10px}
+#app{min-height:100svh}
+.frame{max-width:46rem;min-height:100svh;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:0}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:3rem;padding:0 0 .45rem;border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+.brand{display:inline-flex;align-items:center;gap:.55rem;min-width:0}.brand .mark{display:grid;place-items:center;flex:none;width:2.05rem;height:2.05rem;border:1px solid #708da0;border-radius:.45rem;color:var(--sky);background:#152c3b}.brand .mark svg{width:1.4rem;height:1.4rem}.brand-title{font:700 .74rem/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase}.brand-sub{display:block;color:var(--faint);font:500 .66rem/1.4 var(--mono);letter-spacing:.05em}
+.icon{width:1.12rem;height:1.12rem;display:inline-block;vertical-align:-.2em;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.ghost,.icon-btn,.back,.text-btn{color:var(--muted);background:transparent}
+.icon-btn,.back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;gap:.45rem;border-radius:.4rem;font-size:.87rem;font-weight:650}.icon-btn:active,.back:active,.text-btn:active{background:#304657}
+.mast-right{display:flex;gap:.2rem;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+main{width:100%;flex:1;min-width:0}main:focus{outline:none}
+.eyebrow,.overline,.micro,.asset-label,.meta{font:650 .7rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--sky)}
+.eyebrow{display:flex;align-items:center;gap:.5rem}.eyebrow:before{content:"";width:1.6rem;height:1px;background:currentColor;flex:none}.eyebrow.amber{color:var(--amber)}
+.page-title{font-size:clamp(1.7rem,6.6vw,2.7rem);margin:.36rem 0 .55rem}.lead{font-size:1rem;color:#d7e1e4;line-height:1.52}.body-copy{color:#dbe4e9}.muted,.caption{color:var(--muted)}.caption{font-size:.87rem;line-height:1.45}
+.hero{padding:.35rem 0 0}.hero h1{font-size:clamp(2.7rem,10vw,5.25rem);font-weight:760;letter-spacing:-.065em;line-height:1.04;margin:.48rem 0 .25rem}.hero .subtitle{font-size:.9rem;letter-spacing:.13em;font-weight:650;color:var(--amber);text-transform:uppercase}
+.plate{position:relative;margin:1.12rem 0 .95rem;border:1px solid #3e586c;border-radius:.5rem;overflow:hidden;background:#14283a;box-shadow:0 .7rem 2rem #03101a55}
+.plate svg:not(.icon){display:block;width:100%;max-width:100%;height:auto}
+.plate-head,.plate-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem .6rem;padding:.45rem .7rem;border-color:#51627564;color:#c1d6dd;font:550 .65rem/1.4 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.plate-head{border-bottom:1px solid #294353;background:#162839}.plate-foot{border-top:1px solid #2d4658;background:#102231;color:#a6c2d2}
+.lamp{display:inline-block;width:.48rem;height:.48rem;border-radius:50%;background:var(--amber);margin-right:.35rem;box-shadow:0 0 9px #e2a35a55}.lamp.mint{background:var(--mint)}.signal-bars{display:inline-flex;gap:.17rem}.signal-bars i{display:block;width:.68rem;height:.34rem;border:1px solid #66808d;border-radius:1px}.signal-bars .lit{background:var(--mint);border-color:var(--mint)}
+.home-lead{font-size:1.03rem;line-height:1.5;max-width:37rem;margin:.5rem 0 .95rem}.ticket-meta{margin:.8rem 0 1.1rem;display:flex;gap:.35rem .85rem;flex-wrap:wrap;color:var(--muted);font:550 .76rem/1.45 var(--mono)}.ticket-meta span{display:inline-flex;align-items:center;gap:.34rem}.ticket-meta .icon{color:var(--sky);width:1rem}
+.actions{display:grid;gap:.55rem;margin-top:1rem}.actions.inline{display:flex;flex-wrap:wrap}.actions.inline>*{flex:1 1 11rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;width:100%;padding:.69rem .9rem;border:1px solid #516777;border-radius:.58rem;background:#182b3b;color:#e4edf0;text-decoration:none;text-align:center;line-height:1.3;font-size:.99rem;font-weight:680;white-space:normal;overflow-wrap:anywhere}
+.btn.primary{background:#f5c382;border-color:#ffd295;color:#302415;box-shadow:inset 0 1px 0 #ffe2b7}.btn.primary:active{background:#e8ae63}
+.btn.signal{background:#a6dfc0;border-color:#b9e9cf;color:#132c22}.btn.quiet{background:transparent;color:var(--muted);border-color:#3a5261}
+.btn:disabled{color:#9eabb0;background:#23313b;border-color:#46545a;box-shadow:none}.btn:hover:not(:disabled),.choice:hover:not(:disabled){filter:brightness(1.07)}
+.sep{height:1px;background:var(--line);margin:1rem 0}.home-note{border-top:1px dashed #3c5262;margin-top:1.05rem;padding:.7rem 0 0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.text-btn{display:inline-flex;align-items:center;gap:.38rem;min-height:44px;padding:.35rem .1rem;border:0;text-align:left;color:var(--sky);font-weight:620;font-size:.9rem;text-decoration:underline;text-underline-offset:.2em}
+.headline-block{margin-bottom:1.1rem}.stack{display:grid;gap:.75rem}.setup-role{padding:.9rem;border:1px solid var(--line);border-left:3px solid var(--role);border-radius:.5rem;background:#122231;display:grid;gap:.4rem}.role-radio{--role:var(--mint);--role-bg:#172d2a}.role-mech{--role:var(--amber);--role-bg:#30291f}
+.role-kicker{display:flex;align-items:center;gap:.5rem;font:700 .8rem/1.4 var(--mono);letter-spacing:.07em;color:var(--role);text-transform:uppercase}
+label.field{display:grid;gap:.36rem;font-size:.87rem;color:var(--muted)} input[type=text],select{background:#0d1924;color:var(--ink);border:1px solid #536a7b;border-radius:.4rem;padding:.65rem .72rem;min-height:46px;width:100%;font-size:1rem;line-height:1.3}
+.ticketline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem .7rem;padding:.45rem 0;color:var(--faint);font:540 .72rem/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #405462;margin:.65rem 0 .85rem;padding:.55rem 0}
+.stat{min-width:0;padding:0 .4rem;border-left:1px solid #344956}.stat:first-child{padding-left:0;border-left:0}.stat .value{display:flex;align-items:center;gap:.28rem;font:700 1.03rem/1.25 var(--mono);color:var(--accent,var(--ink))}.stat .value small{font-size:.65em;color:var(--muted)}.stat .value .icon{width:1rem;height:1rem}.stat .name{display:block;margin-top:.18rem;font-size:.71rem;letter-spacing:.015em;color:#d1dce3}
+.day-track{display:flex;gap:3px;margin-top:.3rem}.day-track i{height:3px;flex:1;background:#374a59;border-radius:2px}.day-track i.past{background:#7093a6}.day-track i.now{background:var(--amber)}
+.episode{margin:1rem 0}.section-title{font-size:1.15rem;margin:0 0 .55rem;font-weight:710}.subline{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.65rem}
+.note{padding:.75rem .85rem;background:#1a2c39;border-left:2px solid #7bb0ca;border-radius:0 .42rem .42rem 0;color:#d5e0e5;font-size:.92rem}.note strong{color:var(--ink)}.note.warn{background:#352b24;border-color:var(--amber);color:#f9d4af}.note.compact{font-size:.84rem;padding:.56rem .72rem}
+.foot{margin-top:auto;padding-top:1.2rem;color:#90a4b4;font:500 .65rem/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:.55rem;flex-wrap:wrap}
+.pass-card{padding:1.45rem 1rem;margin:1rem 0;display:grid;justify-items:center;text-align:center;gap:.8rem;border:1px solid #466478;border-block:3px double #6f8ca0;border-radius:.48rem;background:linear-gradient(160deg,#20374a,#152637 65%)}.pass-card .seal{width:4.7rem;height:4.7rem;border:1px solid #68879a;border-radius:50%;display:grid;place-items:center;background:#14293a}.pass-card .seal .icon{width:2.25rem;height:2.25rem;color:var(--role,var(--sky))}.pass-card h1{font-size:clamp(1.65rem,7vw,2.6rem);overflow-wrap:anywhere}.pass-card p{max-width:27rem}
+.observation{padding:.95rem 1rem;background:var(--role-bg,#142735);border:1px solid #3b5055;border-left:3px solid var(--role);border-radius:.45rem;margin:.9rem 0 1rem}.observation p{margin-top:.42rem;font-size:1.04rem;line-height:1.5}
+.choices{display:grid;gap:.52rem}.choice,.once{display:flex;align-items:flex-start;gap:.65rem;width:100%;border:1px solid #425867;border-radius:.5rem;background:#142432;color:var(--ink);padding:.75rem;text-align:left;min-height:48px;line-height:1.36}.choice[aria-pressed=true],.once[aria-pressed=true]{border:2px solid var(--role,var(--sky));padding:calc(.75rem - 1px);background:#21373e}.radio-dot{width:1rem;height:1rem;flex:none;border:1.5px solid #8499a5;border-radius:50%;margin-top:.17rem;display:grid;place-items:center}.choice[aria-pressed=true] .radio-dot,.once[aria-pressed=true] .radio-dot{border-color:var(--role,var(--sky))}.choice[aria-pressed=true] .radio-dot:after,.once[aria-pressed=true] .radio-dot:after{content:"";width:.47rem;height:.47rem;background:var(--role,var(--sky));border-radius:50%}
+.copy{display:grid;gap:.25rem;flex:1;min-width:0}.copy strong{font-size:1rem}.copy small{color:var(--muted);font-size:.86rem}.cost{display:inline-block;color:var(--amber);font-size:.82rem;font-weight:650}.choice:disabled,.once:disabled{opacity:.64}.once{margin-top:.7rem;border-style:dashed;background:transparent}.once .radio-dot{border-radius:3px}
+.summary-row{border-top:1px solid var(--line);padding:.75rem 0;display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.summary-row .copy{min-width:min(100%,10rem)}.summary-row .text-btn{margin:0;min-height:44px}.summary-row .role-kicker{font-size:.7rem}.ledger{list-style:none;padding:0;display:grid;gap:.4rem}.ledger li{padding:.5rem .65rem;border-left:2px solid #648797;background:#172a38;font-size:.91rem}.ledger li+li{margin:0}.chron{list-style:none;padding:0;display:grid;gap:.5rem}.chron li{padding:.55rem .65rem;border-left:2px solid var(--amber);background:#1b2b35}.chron strong{font:650 .7rem var(--mono);text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.3rem}
+.fold{border-block:1px solid var(--line);margin:.7rem 0}.fold summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:.5rem;cursor:pointer;color:var(--sky);font-weight:620;font-size:.91rem;padding:.45rem 0}.fold summary::after{content:"+";font:700 1.1rem var(--mono)}.fold[open] summary::after{content:"−"}.fold>div{padding:.35rem 0 .85rem}
+.dialog-back{position:fixed;inset:0;background:#050d16cb;display:flex;align-items:center;justify-content:center;z-index:30;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:auto}.dialog{width:min(100%,28rem);max-height:100%;overflow:auto;background:#18293a;border:1px solid #587488;border-radius:.65rem;padding:1.05rem;box-shadow:0 1rem 3rem #0007}.dialog h2{margin-bottom:.55rem}.dialog label.field{margin-top:.8rem}.dialog-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.65rem 0;border-bottom:1px solid var(--line)}.dialog-row button{width:auto;min-width:5rem;min-height:44px}
+.loading{padding:3rem 1rem;color:var(--muted)}
+html[data-large="true"]{font-size:125%}
+@media(min-width:650px){.frame{padding-left:max(1.75rem,env(safe-area-inset-left));padding-right:max(1.75rem,env(safe-area-inset-right))}.hero h1{font-size:4.8rem}.mast{margin-bottom:1.4rem}.pass-card{padding:2rem 1.25rem}}
+@media(max-width:350px){.frame{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.stat{padding-inline:.25rem}.stat .value{gap:.15rem}.brand-title{letter-spacing:.05em}.mast-right{gap:0}}
+@container (max-width:17rem){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.stat:nth-child(3){border-left:0}}
+.frame{container-type:inline-size}
+@media(prefers-reduced-motion:no-preference){.btn,.choice,.text-btn{transition:background-color .12s,border-color .12s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}} html[data-still="true"] *,html[data-still="true"] *::before,html[data-still="true"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.tip,.start-info{margin-top:.7rem}.post-art{margin:.75rem 0;border:1px solid #3b505e;border-radius:.45rem;overflow:hidden}.post-art svg{display:block;width:100%;height:auto}.demo-badge{border:1px solid #a48f68;color:#ebc58b;padding:.14rem .35rem;border-radius:.22rem;font:600 .66rem var(--mono);letter-spacing:.07em;text-transform:uppercase}.warn{color:var(--hazard)}.actions .btn,.choice,.once,.text-btn{word-break:normal;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К игре</a>
+<div id="app"><main id="main" class="loading" tabindex="-1"><p>Станция выходит на связь…</p><noscript>Для игры включите JavaScript в браузере.</noscript></main></div>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script>
+/* До конца света: «Седьмой рейс». Оригинальные сцены. См. docs/CONTENT.md. */
+(function(G){
+'use strict';
+const D=G.DKS=G.DKS||{};
+const events=[];
+const register=(id,title,days,build,extra={})=>events.push({id,title,days,build,...extra});
+const ret=(id,title,build)=>register(id,title,[2,7],build,{followOnly:true});
+const a=(id,label,detail='',cost={},gain={})=>({id,label,detail,cost,gain});
+const tx=s=>s.res.signal<3?{id:'tx',label:'Передать координаты',detail:'Одна часть на этот день. Ещё одну сегодня не примут.',cost:{energy:1},signal:true}:a('ack','Принять квитанцию','Все три части приняты. Получите ответ диспетчера.');
+const note=(id,after,n)=>[{id,after,note:n}];
+const scene=(intro,goal,threat,rc,ra,mc,ma,resolve,extra={})=>({intro,goal,threat,radio:{clue:rc,actions:ra},mech:{clue:mc,actions:ma},resolve,...extra});
+const R=(text,extra={})=>({text,...extra});
+const people=(name,fate)=>({[name]:fate});
+const scenarios=[
+ {id:'aerial',title:'Живая антенна',description:'Передатчик слышит поезд даже сквозь снег. Но опустел буфет: всего три пайка на шесть ночей. В городе ещё работает ночная пекарня.',resources:{food:3,energy:5,hull:3},flags:{aerial:true},opening:'bread'},
+ {id:'sealed',title:'Заваренный выход',description:'В аккумуляторной уцелела стойка батарей. Северная дверь заварена. Багажный лифт ведёт к грузовой дрезине. Чтобы добраться до неё, понадобится носильщик Лев.',resources:{food:5,energy:6,hull:3},flags:{sealed:true},opening:'lift'},
+ {id:'promise',title:'Обещание тепла',description:'Вы дали соседней станции слово: их больничное отделение получит ток. На вашем щите их ветка до сих пор подписана от руки: «Не выключать».',resources:{food:6,energy:3,hull:4},flags:{promised:true},opening:'feeder'}
+];
+register('bread','Последняя печь',[1,1],s=>scene(
+ 'В буфете сохранился запах укропа, хотя на полках пусто. По поездной связи звонит пекарь Сима. Она успела замесить хлеб, но печь остывает.',
+ 'Решите, чем жить завтра: сегодняшней находкой или обещанным хлебом.','На шесть ночей у вас только три пайка.',
+ 'Сима торговаться не умеет: «Дайте полчаса тока. В обмен загружу вам хлеб в бельевую тележку». Ответ нужен сейчас.',
+ [a('promise','Пообещать полчаса тока','Вместе с подключением печи это откроет доставку завтра.'),tx(s),a('cache','Спросить про буфет','По подсказке найдёте один паёк за обшивкой.',{},{food:1})],
+ 'Стрелка на щите движется в такт тестомесу. Между вами и пекарней уцелел кабель; если дадите ток сегодня, вагончик пойдёт к утру.',
+ [a('heat','Запитать печь','Одной единицы энергии хватит на выпечку.',{energy:1}),a('shelf','Вскрыть шкаф буфета','В шкафу два пайка; придётся снять обшивку с переборки.',{hull:1},{food:2}),a('wind','Провернуть динамо','Вернуть одну единицу энергии.',{},{energy:1})],
+ (r,m)=>r==='promise'&&m==='heat'?R('Сима считает вслух до тридцати. Потом слышен железный скрежет: она опускает противовес бельевой тележки.',{flags:{breadDeal:true},people:people('Сима','Печёт хлеб для двоих постовых.'),follow:note('breadReturn',1,'Утром встретить бельевую тележку.'),importance:3}):R(m==='heat'?'У Симы поднимается тесто. Не договорившись о доставке, она раздаёт первую партию своей улице.':'В тестомесе стихает мотор. Сима укутывает кадку старым пальто. Сегодня хлебовозка останется на месте.',{people:people('Сима',m==='heat'?'Накормила соседей тёплым хлебом.':'Унесла тесто в подвал, к людям.')})));
+ret('breadReturn','Бельевая тележка',s=>scene(
+ 'У решётки стоит пустая наволочка. На верёвке вторая, тяжёлая и тёплая. Из неё торчит сложенный листок: «Две вам. Третья немой Галке».',
+ 'Получите хлеб и решите, дойдёт ли чужая буханка по адресу.','Тележку можно прогнать только один раз: колёса уже прихватывает льдом.',
+ 'Сима шепчет, что Галка ночует у водомерной. Её нельзя дозваться; зато слышно, как она отбивает ложкой в трубу: два коротких.',
+ [a('forward','Назвать адрес Галке','Ваших буханок останется две. Третью отправите дальше.'),tx(s),a('thank','Поблагодарить Симу','Пекарь услышит вас, пока линия не застыла.')],
+ 'Тележка тянет три порции. Можно быстро снять всё или устроить ей спуск к Галке. Для спуска нужна целая верёвка.',
+ [a('take','Снять две буханки','Два пайка гарантированы.',{},{food:2}),a('chute','Устроить спуск','Одна буханка вам, вторая останется на тормозной площадке.',{},{food:1}),a('crank','Вернуть тележку лебёдкой','Динамо лебёдки зарядит аккумулятор.',{},{energy:1})],
+ (r,m)=>r==='forward'&&m==='chute'?R('Хлеб уходит под склон. Из тёмной трубы приходят два удара, пауза и один совсем тихий. Сима смеётся.',{people:{'Сима':'Передала свой хлеб на обе станции.','Галка':'Получила хлеб и отбила ответ по трубе.'},cause:'Питание печи в первый день вернулось тёплым хлебом.',importance:3}):R('Вы снимаете узел с верёвки. Пустая тележка звякает один раз и застревает в снегу.',{cause:'Вчера вы договорились с Симой и включили печь; сегодня тележка дошла.'})));
+register('lift','Багажный лифт',[1,1],s=>scene(
+ 'В заваренной северной двери есть щёлочка. За ней болтается кнопка вызова лифта. Кто-то снизу нажимает её ложкой; в старой будке звенит звонок.',
+ 'Откройте обход к улице или разберите лифтовую стойку.','Сигнал укажет поезду станцию, но запасной выход нужен на случай обвала.',
+ 'Лев, носильщик, спит этажом ниже. У него противовес для лифта и ключ от грузовой дрезины: «Вернёте подъёмник, привезу ключ рельсовому мастеру».',
+ [a('lev','Попросить Льва о противовесе','При отогретой лебёдке Лев откроет обход и позовёт мастера дрезины.'),tx(s),a('parcel','Найти посылку по бирке','Лев укажет ящик с сухарями.',{},{food:1})],
+ 'Тормоз цел, трос промёрз. При коротком включении можно вернуть лифт. Разборка моторного шкафа даст больше заряда сразу, но обход пропадёт.',
+ [a('motor','Отогреть лебёдку','Питание и противовес откроют путь к будке дрезины.',{energy:1}),a('strip','Снять моторный шкаф','Два заряда. Лифт больше не запустить.',{},{energy:2}),a('patch','Закрыть шахту ставней','Плюс одна прочность; доступ снизу останется.',{},{hull:1})],
+ (r,m)=>r==='lev'&&m==='motor'?R('Лев укладывает противовес в направляющую. Лифт застывает на уровне улицы, точно мостик. «Послезавтра приводите дрезину в порядок, — говорит Лев. — Инга подойдёт с грузовой ветки».',{flags:{exit:true,liftOpen:true},people:people('Лев','Открыл багажный обход и вызвал мастера с грузовой ветки.'),follow:note('cartReturn',2,'День с мастером дрезины: не потеряйте ключ Льва.'),importance:3}):R(m==='strip'?'Моторный шкаф снят. Лев собирает бирки и уходит в караульную. Его следы кончаются у двери со стеклом.':'Лев кладёт бирку с четвёркой на порог. «Будет свет, заходите». За дверью снова тихо.',{flags:{liftStripped:m==='strip'},people:people('Лев',m==='strip'?'Ушёл в караульную.':'Остаётся в лифтовой будке.')})));
+register('feeder','Чужая лампа',[1,1],s=>scene(
+ 'От щита тянется тонкий провод с бумажкой «ФАРФОР». Это соседняя станция. Там фельдшер Яна складывает лекарства под последней лампой.',
+ 'Решите, что станет с обещанным током.','Отключённый «Фарфор» не сможет отвечать на ваши радиометки.',
+ 'Яне нужен свет только до описи. Она ставит каждый пузырёк на отметку, которую чувствует пальцем. «Оставьте лампу сегодня, завтра отдам батарею».',
+ [a('pledge','Назначить время обмена','Включённая ветка и договор вызовут обмен завтра.'),tx(s),a('list','Записать опись под диктовку','Поможете сохранить названия даже в темноте.')],
+ 'На ручке рубильника чужой шерстяной носок, чтобы не браться за железо голой рукой. Сейчас питание можно оставить или переключить на свой блок.',
+ [a('keep','Оставить ток «Фарфору»','Отдать один заряд за свет в отделении.',{energy:1}),a('cut','Отсоединить ветку','Получить два заряда; соседняя станция потеряет связь.',{},{energy:2}),a('insulate','Сделать временную перемычку','Без заряда, ценой одной прочности сохранить связь.',{hull:1})],
+ (r,m)=>{const on=m!=='cut',booked=on&&r==='pledge';return R(booked?'Вы условились на утро. По дальней линии в реле застучал карандаш: Яна заканчивает опись.':on?'Лампа у Яны горит. К вечеру она вешает на крюк табличку с последней фамилией.':'Соседняя линия гаснет. Яна успевает сказать: «Тогда к нам только пешком».',{flags:{relayOff:!on,relayOn:on},people:people('Яна',on?'Держит приёмную на связи.':'Перенесла больных в проходную, радио не работает.'),follow:booked?note('batteryReturn',1,'Принять посылку от Яны.'):[],importance:3});}));
+ret('batteryReturn','Почтовая труба',s=>scene(
+ 'Из трубы с шипением падает войлочный цилиндр. Внутри батарея, обёрнутая списком больных. Карандашом приписано: «Сможете принять двоих, которые могут идти сами?»',
+ 'Примите обмен и решите, для кого откроете станцию.','Не всех можно отправить по скользкому подъёму.',
+ 'Яна называла их по палатам. Сейчас она говорит просто «двое», а в конце неожиданно добавляет: «С гармошкой».',
+ [a('invite','Позвать двоих на станцию','Нужен свет на лестнице; гости войдут вместе.'),tx(s),a('stay','Передать тёплые слова','Велите Яне оставаться в приёмной.')],
+ 'Элементы в цилиндре сухие. Путь до приёмной не длинный, но на третьей ступени нет перил.',
+ [a('light','Подсветить ступени','Один заряд на проход для приглашённых.',{energy:1}),a('charge','Вставить батарею','Два заряда в станционный щит.',{},{energy:2}),a('plank','Поставить перила','Станция станет прочнее.',{},{hull:1})],
+ (r,m)=>r==='invite'&&m==='light'?R('Сначала из тьмы показывается гармошка. Потом руки, которые её держат. Яна доходит с больными до последней освещённой ступеньки.',{flags:{guests:true,clinicGuests:true},people:people('Яна','Перевела двоих больных в ваше убежище.'),cause:'Вы оставили свет на «Фарфоре», и приёмная успела подготовить людей к дороге.',importance:3}):R('Войлок остаётся у батареи как напоминание о том, что тепло здесь не всегда своё.',{cause:'Взамен обещанного света Яна доставила настоящую батарею.'})));
+register('door','Трое за дверью',[3,3],s=>{
+ const family=s.truth.door===0, off=!!s.flags.relayOff;
+ return scene('В наружный шлюз стучат. Женщина прижимает ладонь к стеклу и просит впустить троих. Первый порыв уже прибил снег к нижней петле.',
+ 'Договоритесь, открывать ли шлюз, готовить ли тамбур или указать другую дорогу.',
+ 'Основной шлюз: один заряд и паёк гостям. Тамбур: два заряда. Проверка знака отменит открытие без затрат, если знак не совпадёт.',
+ 'Вчера диспетчер предупредил о двух путейцах с ребёнком. У них жетон с ласточкой. '+(family?'На фоне дыхания кто-то тоненько повторяет за женщиной слово «дверь».':'Третий голос низкий и хриплый; спрашивает, далеко ли до приёмной.'),
+ [a('token','Запросить знак','При открытии основного шлюза впустите только обладателей жетона.'),tx(s),off?a('local','Указать местную нишу','«Фарфор» без питания и не подтвердит приём. Ниша ближе, но без обогрева.'):a('mark','Отправить по радиометке','На соседней станции узнают, кого встречать.')],
+ 'На камере две взрослые фигуры. Один держит тяжёлый свёрток. Уплотнитель двери повреждён. '+(family?'Из одеяла выглядывает маленький ботинок; женщина поддерживает тёплый свёрток обеими руками.':'Из-под свёртка выступают ручки носилок. К одеялу привязана жестяная фляжка.'),
+ [a('gate','Подготовить основной шлюз','Один заряд. При допуске дополнительно отдадите один паёк.',{energy:1}),a('vest','Согреть боковой тамбур','Внутри отдельного тамбура люди переждут первую волну.',{energy:2}),a('seal','Укрепить дверь','Оставить шлюз закрытым, восстановить одну прочность.',{},{hull:1})],
+ (r,m)=>{
+ const marked=r==='mark'||r==='local', who=family?'Вера и семья':'Рая и спасатели';
+ if(r==='token'&&m==='gate'&&!family)return R('Жестянка ложится на стекло другой стороной: у них не ласточка, а вдавленная медицинская чаша. Перед вами спасатели с больным. Условное открытие отменено. Рая ведёт носилки под каменный навес.',{delta:{energy:1},flags:{doorRejected:true},people:people(who,'Пережидают бурю под каменным навесом. В убежище не попали.'),importance:3});
+ if(m==='gate')return R(family?'Ласточка на жетоне отпечаталась на заиндевевшем стекле. Вера первой заводит малыша. Потом вы с путейцем делите паёк на пять кусков. Он замечает на стене старый ключ дрезины.':'В руках у Раи не ребёнок. Спасатели несут печника с обмороженной ногой. Вы всё равно накрываете на стол. Рая находит безопасное место для носилок.',{delta:{food:-1},flags:{guests:true,doorGuests:true,railCrew:family,medCrew:!family},people:people(who,family?'Вера, путеец и ребёнок живут в станционном блоке.':'Двое спасателей и печник укрылись у вас.'),follow:family?note('trolleyWorkshop',2,'Путеец просил не потерять ключ с нарезкой.'):note('stoveReturn',2,'Дайте печнику осмотреть старую печь.'),importance:3});
+ if(m==='vest')return R(marked?'Людям дали обсохнуть в тамбуре перед переходом. Женщина обводит пальцем на стекле знак будущего пути. Вернутся ли они к вам, будет зависеть от утреннего разговора.':'Боковая створка сдвигается на ладонь; трое проходят один за другим. На запотевшем стекле появляется надпись: «Утром можно к вам?»',{flags:{inVestibule:true,vestFamily:family},people:people(who,'Все трое пережили первую волну в вашем тамбуре.'),follow:note('vestBreakfast',1,'Утром ответить троим в тамбуре.'),importance:3});
+ if(marked&&!off)return R('Вы закрепляете створку. По ту сторону прикрепляют вашу метку к верхней пуговице. Маленький зелёный огонёк обходит сугроб и скрывается за поворотом.',{flags:{markedTravellers:true},people:people(who,'Ушли по вашей метке к «Фарфору». Ответ ещё не пришёл.'),follow:note('markerReturn',1,'Проверить утром ответ соседней станции.'),importance:3});
+ if(marked)return R('Не обещая связи, вы показываете сухую нишу. Когда буря накрывает стекло, все трое уже под невысоким сводом.',{people:people(who,'По вашей подсказке дошли до местной ниши; дальше связь потеряна.'),importance:2});
+ if(r==='token')return R(family?'Вы видите ласточку даже через снег. Шлюз остался закрыт. Вера снимает жетон со стекла и уводит семью к старой будке.':'На жетоне спасателей медицинская чаша. Рая понимает ваш ответ раньше слов. Носилки относят к навесу.',{people:people(who,'Остались снаружи, ушли искать укрытие.'),importance:2});
+ return R('В эфир уходит ваша часть координат. Створка не дрожит даже при следующем порыве. Когда вы снова смотрите на стекло, за ним уже никого.',{people:people(who,'Искали укрытие самостоятельно; достоверных вестей нет.'),importance:2});
+ },{constraint:(r,m)=>['mark','local'].includes(r)&&m==='gate'?'Нельзя одновременно отправить людей к другому укрытию и принять их в жилой блок. Выберите тамбур для остановки в пути или укрепите дверь.':null,reserve:(r,m)=>m==='gate'?{food:1}:{}});
+});
+ret('vestBreakfast','Ложки за стеклом',s=>{
+ const fam=!!s.flags.vestFamily,who=fam?'Вера и семья':'Рая и спасатели';
+ return scene('Утром посредине запотевшего окна появляется чистый круг. Оттуда на вас смотрит женщина. В другой руке она держит три пустые ложки.',
+ 'Решите, где им ночевать: люди не могут оставаться в проходном тамбуре.','Гости не обижаются на честный ответ. Беда будет, если вы пообещаете койки и закроете проход.',
+ fam?'Вера называет мужа Гришей. Он путеец: «Вдоль насыпи могу идти и в темноте. Только ребёнка не оставлю».':'Рая зовёт вашего механика: «Наш печник считает кирпичи в вашей трубе. Рисует на стекле, где у неё трещина».',
+ [a('host','Разделить с ними завтрак','Один паёк. Чтобы гости остались, откройте жилой блок.',{food:1}),tx(s),a('guide','Описать путь в обход','Покажите укрытые от ветра арки на юг.')],
+ 'На трёх кружках в тамбуре осел иней. Здесь снова станет холодно; можно приготовить жилую койку или открыть выход на насыпь.',
+ [a('berth','Открыть жилой блок','Гостям хватит места, если найдётся паёк.'),a('south','Открыть путь на юг','Сдать тамбур и вернуть заряд из переносной грелки.',{},{energy:1}),a('bundle','Укутать людей в дорогу','Снять одну тёплую завесу с переборки.',{hull:1})],
+ (r,m)=>{const host=r==='host'&&m==='berth';return host?R(fam?'Вера даёт ребёнку первую ложку, Гриша уже осматривает ключ от дрезины. На этот раз никто не ждёт за стеклом.':'Печника пересаживают на деревянный топчан. Он стучит в стену пальцами: «Кирпич, не бетон. С этим мы договоримся».',{flags:{guests:true,inVestibule:false,railCrew:fam,medCrew:!fam},people:people(who,'После ночи в тамбуре вошли в жилой блок.'),follow:fam?note('trolleyWorkshop',1,'Гриша вернётся к ключу от дрезины.'):note('stoveReturn',1,'Печник осмотрит старую трубу.'),cause:'Вчерашний обогрев тамбура дал вам второе утро для решения.',importance:3}):R(r==='host'?'Трое уходят с пайком, а не с пустыми ложками. Женщина оборачивается у арки и показывает дорогу тем, кто идёт следом.':'Вы вместе отодвигаете наружную дверь. На снегу на несколько минут остаются три отчётливые цепочки следов.',{flags:{inVestibule:false},people:people(who,r==='host'?'Продолжили путь сытыми.':'Ушли после ночи под крышей.'),cause:'Люди, которым вы согрели тамбур, смогли выйти уже после бури.',importance:2});},
+ {constraint:(r,m)=>r==='guide'&&m==='berth'?'Вы называете южный путь, но открываете койку. Договоритесь: проводить людей или поселить их.':null});
+});
+ret('markerReturn','Метка вернулась',s=>scene(
+ 'Вчера зелёная метка ушла в снег. Сегодня она лежит в почтовом лотке «Фарфора». К ней привязана катушка синей шерсти: условное «дошли».',
+ 'Какой обратный путь предложить группе?','Если не позвать сейчас, Яна найдёт им место у себя.',
+ 'Яна узнаёт ваш голос и отвечает не по форме: «Они тут, все трое. У вас на платформе будет тише, чем в моей приёмной».',
+ [a('return','Позвать к своему перрону','С проводником и фонарём группа сможет вернуться.'),tx(s),a('stay','Попросить Яну их оставить','Пусть ночуют у фельдшера, а не в пути.')],
+ 'В ящике висит путевой фонарь. Ещё есть сухая перемычка для щита и узкая лодка-волокуша.',
+ [a('lamp','Выставить путевой фонарь','Один заряд для проводника.',{energy:1}),a('jumper','Поставить перемычку','Вернуть заряд из запасной секции.',{},{energy:1}),a('sled','Оставить волокушу Яне','Людей можно будет везти, а не нести.')],
+ (r,m)=>{let joined=r==='return'&&m==='lamp';return R(joined?'Из-под арки появляются три силуэта. Теперь им не приходится стучать: фонарь горит над открытой дверью.':'Синяя шерсть остаётся на штырьке диспетчерского пульта. Яна уже устроила троих в бывшей прачечной.',{flags:joined?{guests:true,relayGuests:true}:{},people:people(s.truth.door===0?'Вера и семья':'Рая и спасатели',joined?'Дошли до вашего перрона с проводником.':'Нашли место у Яны на «Фарфоре».'),cause:'Вчерашняя радиометка помогла Яне встретить троих.',importance:3});}));
+ret('trolleyWorkshop','Ключ с нарезкой',s=>scene(
+ 'Гриша держит ладонь на пустой дрезине. Самый маленький её пассажир уже положил на сиденье варежку. До пути не хватает одного звена тяги.',
+ 'Заслужите независимый путь, не полагаясь только на поезд.','Нужно получить порядок перевода стрелки и вместе закрепить тягу.',
+ 'Диспетчер диктует стрелку словами, а не цифрами: «Сначала короткий ус, потом длинный». Гриша услышит команду только через ваш пост.',
+ [a('route','Передать Грише порядок стрелки','Для пуска механик должен собрать тягу.'),tx(s),a('salvage','Обменять старую ступицу','На соседней станции за неё дадут два пайка.',{},{food:2})],
+ 'У Гриши хватает рук на тягу; не хватает света или металла для работы. Третий вариант: снять динамо и забыть о дрезине.',
+ [a('lit','Собрать тягу под лампой','Один заряд на сборку.',{energy:1}),a('steel','Собрать тягу из дверной полосы','Одна прочность вместо энергии.',{hull:1}),a('strip','Снять динамо','Вернуть два заряда. Дрезина останется без хода.',{},{energy:2})],
+ (r,m)=>r==='route'&&m!=='strip'?R('Стрелка отзывается тихим щелчком. Дрезина проходит туда и обратно ровно на длину вагона. Теперь это выход, а не обещание.',{flags:{trolley:true,exit:true},people:people('Гриша','Восстановил дрезину и выучил перевод стрелки.'),cause:'Вы дали укрытие путейцу, и он открыл путь по грузовой ветке.',importance:3}):R('Вы затягиваете тент поверх рамы. Гриша забирает с сиденья варежку. Теперь спасения придётся ждать у другого пути.',{people:people('Гриша','Остался на станции; дрезину не подготовили.'),importance:2})));
+ret('stoveReturn','Третий кирпич',s=>scene(
+ 'Печник чертит на запотевшем окне три кирпича. У третьего дымоход поворачивает в старую сушилку. Туда можно перевести жилой блок на зиму.',
+ 'Посоветуйтесь с печником и сохраните тепло целой комнаты.','Одной печи мало: зимовать в убежище получится при прочности не ниже двух.',
+ 'Печнику трудно говорить. Рая передаёт по слогам: «Не вынимайте верхний. Третий снизу». Только вы слышите конец фразы.',
+ [a('count','Передать точное место задвижки','Для зимовки нужно ещё расчистить канал.'),tx(s),a('thanks','Передать Рае дежурство','У вас наконец есть смена у постели больного.')],
+ 'Сажа за кулером сухая. Прочистить трубу можно сейчас. Вы также можете разобрать сушилку на обшивку.',
+ [a('flue','Прочистить канал','Бесплатная работа, требует точного указания.'),a('boards','Перенести доски на двери','Получить две единицы прочности.',{},{hull:2}),a('air','Подключить турбинку','Вернуть заряд от тяги воздуха.',{},{energy:1})],
+ (r,m)=>r==='count'&&m==='flue'?R('На сушильной решётке первым высыхает мокрый рукав Раи. Потом и окно делается тёплым. В этом помещении уже можно встретить зиму.',{flags:{winter:true},cause:'Вы спасли печника, и он вернул станции тёплую комнату.',importance:3}):R('Угольки складывают в жестянку и передают из рук в руки. Сегодня это всё, что удалось сохранить от старой сушилки.',{importance:2})));
+register('garden','Стеклянный лист',[2,5],s=>scene(
+ 'В городском зимнем саду пульсирует синий огонёк. Там осталась Лида, смотрительница. Связь есть, потому что она уже неделю крутит телефонную ручку ногой.',
+ 'Что привезти из оранжереи: еду на сегодня или семена для зимовки?','Семена выживут только в тёплом месте. Долгая дорога без ящика их погубит.',
+ 'Лида раздавила в пальцах сухой стручок: «Слышите? Это горох. Если нужен суп, дам банку. Если надолго останетесь, берите зёрна».',
+ [a('seeds','Заказать семена','Через день Лида вышлет рассаду; к отправке нужен тёплый ящик.'),a('peas','Попросить банку гороха','Один паёк привезёт проходная тележка.',{},{food:1}),tx(s)],
+ 'У окна полка в солнечной нише. Для утеплённого ящика понадобится отдать кусок теплоизоляции. Есть и малая печная грелка за один заряд.',
+ [a('box','Сделать ящик из обшивки','Одна прочность на тёплый ящик.',{hull:1}),a('warm','Прогреть старую сумку','Один заряд вместо обшивки.',{energy:1}),a('sun','Выставить панель к стеклу','Вернуть заряд от тусклого солнца.',{},{energy:1})],
+ (r,m)=>r==='seeds'&&['box','warm'].includes(m)?R('Лида спрашивает, какого цвета у вас стены. Потом шепчет: «На белом их забудете. Нарисую красную точку на каждом горшочке».',{follow:note('seedReturn',1,'Найдите завтра три красные точки.'),people:people('Лида','Собирает для станции рассаду.'),importance:3}):R(r==='peas'?'Банка доезжает до вас в лёгкой сетке из шпагата. Её вымыли так чисто, что на крышке видно небо.':'Лида стягивает рамы старой верёвкой. Пока в зимнем саду светит её лампа, ещё есть, куда позвонить.',{people:people('Лида','Осталась у стеклянных грядок.')})));
+ret('seedReturn','Три красные точки',s=>scene(
+ 'На каждом горшке красная точка. В снегу у порога три чёрные лунки: Лида дотащила их сама и сейчас отогревает пальцы под мышками.',
+ 'Дайте грядке свет или превратите подвал в обычный склад.','Для зимовки нужны живая грядка и прочность не ниже двух к вечеру седьмого дня.',
+ 'Лида при вас называет по телефону людей в теплице: на одном из этих горшков белой краской написан номер их дома.',
+ [a('bed','Договориться о зимней грядке','С лампой или световым колодцем убежище можно заселить на зиму.'),tx(s),a('divide','Разделить запас с Лидой','Отдать один паёк тем, кто остался в теплице.',{food:1})],
+ 'Листья не вынесут темноты. Спасти их может лампа за заряд или световой колодец через тонкую перегородку.',
+ [a('lamp','Повесить лампу у грядки','Один заряд.',{energy:1}),a('window','Прорезать световой колодец','Одна прочность.',{hull:1}),a('dry','Осушить склад динамо','Вернуть заряд.',{},{energy:1})],
+ (r,m)=>r==='bed'&&m!=='dry'?R('Целый день никто ничего не замечает. Потом над белой чертой на стекле появляется верхушка листа. Здесь будет что сажать после бури.',{flags:{winter:true},people:people('Лида','Устроила в вашем убежище зимнюю грядку.'),cause:'Из ящика, который вы приготовили для Лиды, вырос зимний запас станции.',importance:3}):R('Лида укутывает горшки в полу пальто. Две красные точки исчезают сразу, третья ещё долго видна в коридоре.',{people:people('Лида','Унесла рассаду обратно в теплицу.'),importance:2})));
+register('pigeon','Голубиная лента',[2,7],s=>scene(
+ 'На антенне бьётся вьючная почтовая лента: хозяйка голубятни повязала её на провод. На каждом узле нарисован маленький дом.',
+ 'Снять ленту ради сигнала или оставить людям карту через двор?','Снизу карты почти не видно. Высоко на крыше можно различить все обозначения.',
+ 'Узел с тремя домиками — сухой двор. Узел со звездой — скользкий спуск. Ленту читают пальцами, даже когда совсем темно.',
+ [a('copy','Передать соседям узлы карты','Они смогут обойти скользкий спуск без ленты.'),tx(s),a('leave','Оставить голосовой ориентир','Будете звать людей к порогу до темноты.')],
+ 'Чуть ниже растянута вторая верёвка. Ею можно сохранить маршрут, а большую ленту снять с антенны. Для работы придётся пустить лебёдку.',
+ [a('rope','Натянуть запасную верёвку','Один заряд на лебёдку.',{energy:1}),a('reel','Намотать старую ленту','Один заряд от динамо барабана; прежней карты во дворе не будет.',{},{energy:1}),a('keep','Оставить ленту на месте','Проверьте стеновое крепление, плюс одна прочность.',{},{hull:1})],
+ (r,m)=>R(r==='copy'?'Последний узел прочитан вслух. Из трёх домов трижды отзываются по одному: ни один адрес не пропал.':m==='reel'?'Лента сохнет на барабане. В темнеющем дворе кто-то начинает рисовать стрелки прямо на снегу.':'Лента соединяет тёмные дома поверху. Ветер перебирает нарисованные крыши.',{flags:{laneMap:r==='copy'||m!=='reel'},importance:r==='copy'?2:1})));
+register('clock','Минута на двоих',[2,5],s=>scene(
+ 'Станционные часы замерли на без семи девять. На соседней башне стрелка ходит, но отстаёт. Часовщик Феликс просит дать ему точный момент смены нагрузки.',
+ 'Условьтесь о точном времени или используйте крышу для других нужд.','Пока часы расходятся, прогноз диспетчера нельзя привязать к вашей местности.',
+ 'Феликс слышит гул подстанции лучше слов. Два коротких провала звука и один длинный были бы для него точнее любой цифры.',
+ [a('tick','Отбить контрольный момент','Механику нужно переключить нагрузки по вашему сигналу.'),tx(s),a('pantry','Узнать про запас в башне','Феликс откроет вам свой шкаф с галетами.',{},{food:1})],
+ 'У щита два рукояточных переключателя. Сверка обойдётся в один заряд. На крыше ещё можно снять тяжёлый колпак или проверить ноги башни.',
+ [a('pulse','Дать три провала тока','Один заряд для сверки с башней.',{energy:1}),a('cap','Снять медный колпак','Один заряд, но оголите крепление.',{hull:1},{energy:2}),a('foot','Обвязать опору','Укрепить станцию ещё на одну единицу.',{},{hull:1})],
+ (r,m)=>r==='tick'&&m==='pulse'?R('Семь секунд тишины. Потом обе минутные стрелки — ваша и дальняя — сдвигаются одновременно. Феликс оставляет вам короткий номер башни.',{flags:{clockSynced:true},people:people('Феликс','Сверил башню с вашей станцией.'),follow:note('clockReturn',2,'Феликс сверит время следующего погодного окна.'),importance:3}):R(r==='tick'?'Феликс различает вашу отмашку, но щит звучит по-старому. Башня остаётся при своём времени.':'Феликс спускается по винтовой лестнице. На каждом ярусе он обводит время карандашом, чтобы не потерять ни одной минуты.',{people:people('Феликс','Остался на часовой башне.')})));
+ret('clockReturn','Тихие сорок секунд',s=>scene(
+ 'На обеих башнях одновременно выпадает сорок секунд тишины. Феликс заранее прозвонил вам: это единственный промежуток, когда поезд услышит даже слабую антенну.',
+ 'Используйте паузу для поезда или для людей у северного спуска.','После сорока секунд шума станет вдвое больше. Выбрать два эфира нельзя.',
+ 'На соседней частоте с трудом держится женщина с корзиной: «Могу оставить горячее у выключенной стрелки. Назовите путь».',
+ [tx(s),a('soup','Направить тележку с горячим','Два пайка, если открыть стрелочный проход.'),a('warn','Предупредить нижнюю улицу','Они смогут успеть в укрытие по своим часам.')],
+ 'Часы встали в одну линию. За эту короткую паузу либо отворите ручной стрелочный ход, либо поймаете заряд от часов.',
+ [a('switch','Открыть стрелочный ход','Путь для ручной тележки.'),a('weight','Снять заряд с часовой гири','Один заряд, пока ход часов ровный.',{},{energy:1}),a('brace','Подпереть окно','Плюс одна прочность.',{},{hull:1})],
+ (r,m)=>r==='soup'&&m==='switch'?R('Женщина успевает толкнуть тележку ровно до того, как стихает последняя секунда. В ведре горячая перловка, сверху накрытая чистой наволочкой.',{delta:{food:2},cause:'Два дня назад вы сверили часы; теперь тележка не опоздала на стрелку.',importance:3}):R(r==='warn'?'Гул возвращается. На этот раз за миг до него по всему спуску уже погасли дворовые лампы: люди внутри.':'За сорок первой секундой буря возвращается так резко, что вы оба вздрагиваете.',{cause:'Феликс предупредил о паузе, потому что ваши часы идут вместе.',importance:2})));
+register('voices','Три стука снизу',[2,4],s=>scene(
+ 'В кладовой кто-то стучит снизу три раза. Это не труба: после каждого удара человек снизу ждёт, пока утихнет эхо. Сухой цоколь оказался жилым.',
+ 'Оставить жильцам связь или выменять срочные припасы?','Без ответного сигнала жильцы больше не рискнут стучать.',
+ 'Снизу ведёт переговоры Эдик, прежний киномеханик: «У нас одна катушка и две банки. Не шутка. Могу голосом отбить длину плёнки».',
+ [a('promise','Пообещать спустить катушку','Договор и протянутая нить свяжут два этажа.'),a('barter','Обменять свечу на консервы','За один заряд получите два пайка.',{energy:1},{food:2}),a('end','Попрощаться, не обещая','Сигнал утихнет. Обе стороны останутся при своих вещах.')],
+ 'В вентиляционном окне осталась петля плёнки. Если опустить её со шпулей, снизу можно будет передавать вещи без открытой двери.',
+ [a('line','Опустить нить в цоколь','Бесплатно: плёнку можно тянуть вручную.'),a('plug','Закрыть отдушину','Укрепить стену. Посылки уже не пройдут.',{},{hull:1}),a('dynamo','Подключить катушку к ручке','Вернуть один заряд, не вскрывая вентиляцию.',{},{energy:1})],
+ (r,m)=>r==='promise'&&m==='line'?R('Первая посылка невесома: чистый билет в третий ряд. Вы тянете за край. На обороте: «Завтра после звонка, кто сможет».',{flags:{filmLine:true},people:people('Эдик','Ведёт переговоры из жилого цоколя.'),follow:note('cinemaReturn',1,'Эдик обещал позвать вас после звонка.'),importance:3}):R(m==='plug'?'Последний стук звучит совсем глухо. Отдушина теперь держит тепло, а не разговор.':'Плёнка вибрирует, будто снизу идёт невидимый титр. Эдик напоследок желает спокойной ночи.',{people:people('Эдик',m==='plug'?'С жильцами остался в закрытом цоколе.':'Дежурит в цоколе.')}),
+ {constraint:(r,m)=>r==='promise'&&m==='plug'?'Вы обещаете нить и одновременно закрываете отдушину. Поменяйте одно действие.':null}));
+ret('cinemaReturn','Последний ряд',s=>scene(
+ 'Эдик разворачивает белую простыню у нижней решётки: цоколь теперь похож на настоящий кинозал. Его жители готовы перейти к вам за час до вечернего мороза.',
+ 'Разрешите жильцам подняться или оставьте им их кинозал.','Нужно и приглашение, и открытый проход. Без них люди не станут рисковать.',
+ 'В последнем ряду пять мест: четыре человека и свободное кресло «для того, кто будет крутить». По телефону вас спрашивают, найдётся ли столько места.',
+ [a('invite','Пригласить жильцов','Эдик замыкает группу; всего их четверо.'),a('lamp','Послать лампу для проектора','Отдать заряд; у цоколя будет вечер света.',{energy:1}),tx(s)],
+ 'Решётка тугая, но поднимается рычагом. Если не поднимать, плёнку можно использовать, чтобы затянуть продуваемую щель.',
+ [a('lever','Поднять проход рычагом','Один заряд, чтобы удержать решётку.',{energy:1}),a('patch','Заклеить щель плёнкой','Плюс одна прочность.',{},{hull:1}),a('wind','Намотать свободную катушку','Плюс одна энергия.',{},{energy:1})],
+ (r,m)=>r==='invite'&&m==='lever'?R('Трое поднимаются из цоколя. Эдик мешкает внизу, потом приносит табличку «последний ряд» и встаёт четвёртым.',{flags:{guests:true,cinemaGuests:true},people:people('Эдик','Привёл троих жильцов к вам на станцию.'),cause:'Нитка опущенной киноплёнки стала дорогой для целого подъезда.',importance:3}):R(r==='lamp'?'Сквозь решётку слышно, как внизу смеются. У Эдика первый за всю неделю сеанс с настоящей лампой.':'Экран уходит обратно в темноту. Эдик и жильцы остаются вместе в своём цоколе.',{people:people('Эдик','Остался с кинозрителями в цоколе.'),cause:'Вы ответили на стук вчера; сегодня узнали людей по именам.',importance:2})));
+register('gauge','Вода под риской',[2,6],s=>scene(
+ 'По стене ползёт розовая меловая риска. Не мел движется — поднимается вода. Внизу у старого водомера Галка отбивает ложкой уровень воды.',
+ 'Перевести воду в резервуар, не затопив соседку.','Если открыть слив без предупреждения, холодная вода уйдёт к её жилищу.',
+ 'В трубе ровно два удара. Галка слышит вас; на обратный второй удар успеет поднять свой ящик на полку.',
+ [a('tap','Ответить двумя ударами','Предупредите Галку перед спуском воды.'),tx(s),a('jar','Собрать чистую верховую воду','Пополнить паёк питьевой водой.',{},{food:1})],
+ 'Сливная заслонка ведёт к водомерной. Стяжка на верхней трубе обойдётся в один заряд, зато вода останется выше чужого жилища.',
+ [a('drain','Открыть нижний слив','Укрепить вашу стену на две единицы; Галке нужно предупреждение.',{},{hull:2}),a('clamp','Обжать верхнюю трубу','Один заряд, одна прочность. Не затапливает водомерную.',{energy:1},{hull:1}),a('wheel','Собрать заряд с колеса','Вернуть один заряд от потока.',{},{energy:1})],
+ (r,m)=>m==='drain'?R(r==='tap'?'Два удара возвращаются минуту спустя: «Успела». Вы пускаете воду. Ящик Галки сухой.':'Вода уходит быстро. Внизу один за другим всплывают карандаши, потом перевёрнутый ящик. Галка выбирается на лестницу одна.',{flags:{galkaDry:r==='tap',galkaFlood:r!=='tap'},people:people('Галка',r==='tap'?'Сохранила ящик и сухую полку.':'Выбралась на лестницу, её вещи затоплены.'),importance:3}):R(m==='clamp'?'Галка стучит ложкой в последний раз. Розовый след на стене наконец высыхает.':'Колесо шепчет, как турникет в час пик. Галка перебирается на верхнюю площадку до утра.',{people:people('Галка',m==='clamp'?'Осталась в сухой водомерной.':'Переночевала над водой.')})));
+register('wardrobe','Камера хранения',[2,7],s=>scene(
+ 'На полу камеры хранения одна перчатка и ключик с эмалевой семёркой. На семёрке не замок, а детский рисунок: две станции, соединённые санками.',
+ 'Решите, что вернуть владельцу и что унести в свой блок.','Здесь у каждой дверцы своё имя. Даже припасы кому-то принадлежат.',
+ 'Девочка Маша знает, кто оставил ключ. Дед увёз с собой одну перчатку, вторую не нашёл. Так они обещали друг друга узнать.',
+ [a('name','Позвать владельца по имени','Маша подождёт у громкоговорителя.'),tx(s),a('read','Прочитать Маше рисунок','Она вспомнит дорогу к верхним санкам.')],
+ 'Ключ подходит к стальному шкафчику. Внутри будет одеяло и сухой продуктовый набор. Не открывая, можно поставить шкаф как ветрозащиту.',
+ [a('bag','Вынуть сухой набор','Два пайка, но шкафчик вернётся без еды.',{},{food:2}),a('mitt','Повесить перчатку на дверцу','Владелец узнает её издали.'),a('wind','Придвинуть шкаф к щели','Плюс одна прочность.',{},{hull:1})],
+ (r,m)=>r==='name'&&m==='mitt'?R('К вечеру у камеры хранения сидят трое. У деда две разные перчатки, потому что вторая так и осталась у Маши. Теперь их не нужно складывать вместе, чтобы узнать друг друга.',{flags:{mittReturned:true},people:people('Маша','Нашла деда по перчатке у камеры хранения.'),importance:3}):R(m==='bag'?'На дверце вы оставляете короткую расписку. Когда-нибудь её можно будет погасить, а пока две коробки гремят в вашем рюкзаке.':'Маша складывает рисунок гармошкой и прячет его в карман. Теперь у одного человека есть карта, у другого — половина пары.',{people:people('Маша',r==='read'?'Знает путь к верхним санкам.':'Ждёт новостей у камеры хранения.')})));
+register('stairs','Лестница без ступени',[2,7],s=>scene(
+ 'Темнота под платформой пахнет яблоками: кто-то пересыпал их опилками. До закрома ведёт лестница, а посередине лестницы нет двух ступеней.',
+ 'Спасти ящик с едой, восстановить проход или заняться эфиром.','Ящик не поднять на одной верёвке. Нужен человек, который будет направлять снизу.',
+ s.flags.liftOpen?'Багажный лифт Льва выходит прямо под закром. Теперь можно не искать лестницу: попросите Льва принять ящик.':'Снизу доносится голос старой кладовщицы Дины. «Скажете, когда тянуть. Сама я доверху не влезу».',
+ [a('talk','Попросить Дину вести ящик','Найдите крепление или подхватите ящик с лифта.'),tx(s),a('leave','Оставить ящик для нижних','Еду смогут забрать люди, живущие под платформой.')],
+ 'У нижнего окна толстый пласт льда, в нём можно закрепить скобу. За ящиком лежит короткая лестница для запасного прохода.',
+ [a('haul',s.flags.liftOpen?'Подвести багажный лифт':'Закрепить подъёмную скобу',s.flags.liftOpen?'Лев придержит двери бесплатно.':'Одна единица энергии на лебёдку.',s.flags.liftOpen?{}:{energy:1}),a('ladder','Переставить короткую лестницу','Откроет запасной выход на случай первого обвала.'),a('coil','Зарядить катушку лебёдки','Один заряд.',{},{energy:1})],
+ (r,m)=>r==='talk'&&m==='haul'?R('Сначала из тьмы показывается яблоко, потом приподнятый угол ящика. Дина снизу командует по одному слову на вздох. Наверху вы накрываете закром крышкой.',{delta:{food:3},people:people('Дина','Вместе с вами подняла ящик яблок.'),importance:3}):R(m==='ladder'?'Вы прижимаетесь к стене и пробуете перемычку вдвоём. Обход держит. Если главный вход однажды придавит, по этой лестнице можно уйти в служебную будку.':r==='leave'?'Первое яблоко уходит из рук в руки под платформой. На ближайшую ночь нижним есть чем поделиться.':'Короб остаётся на нижнем пролёте. Дина накрывает его пустой мешковиной до следующей оттепели.',{flags:m==='ladder'?{exit:true}:{},people:people('Дина',r==='leave'?'Раздала яблоки жителям под платформой.':'Осталась в нижнем закроме.'),importance:m==='ladder'?3:1})));
+register('frost','Два голоса в одном проводе',[3,6],s=>scene(
+ 'Мокрый снег оттянул провод к земле. Эфир поезда и телефон «Фарфора» на час слиплись в одну неразборчивую речь. Обычная передача сегодня не пройдёт.',
+ 'Выберите, с кем восстановить связь.','На исправление обеих линий за одну смену времени не хватит. Для поезда ещё есть одноразовый дополнительный вызов, если вы его берегли.',
+ s.flags.relayOff?'Яна давно без тока. Сейчас вы впервые слышите её через железо: короткое «здесь». На этот раз можно вернуть ей связь.':'Слева в наушнике шелестят рельсы; справа кто-то осторожно пересчитывает пустые кровати.',
+ [a('clinic','Выбрать линию Яны','С механиком на щите восстановите «Фарфор».'),a('rails','Поймать путевой позывной','Снова услышите эвакуационный график, не тратя заряд.'),a('food','Спросить у нижних про еду','Дадут один паёк из дежурного шкафа.',{},{food:1})],
+ 'Под слипшимися жилами снег синий от искр. Линию можно развести за один заряд или забрать в убежище сушильную батарею.',
+ [a('split','Развести провода','Один заряд; соседнюю линию сможете снова включить.',{energy:1}),a('dry','Забрать сушильную батарею','Два заряда. Чтобы оставить соседям связь, сначала почините ветку.',{},{energy:2}),a('wall','Огородить мокрый стык','Добавить одну прочность схеме станции.',{},{hull:1})],
+ (r,m)=>r==='clinic'&&m==='split'?R('В левом наушнике тишина. В правом Яна читает список живых. Представляется по фамилии, будто это уже возможно — встретиться и пожать руку.',{flags:{relayOff:false,relayOn:true},people:people('Яна','Её станция снова принимает сообщения.'),importance:3}):R(r==='rails'?'Вы разбираете голос дежурной: «Вечером седьмого дня. Если назовёте три части, затормозим». Теперь это не слух.':'Голоса постепенно расходятся. За эту смену поезд не получит обычную часть координат, но у вас ещё есть местная сеть.',{importance:2})));
+register('canopy','Карман снега',[4,7],s=>scene(
+ 'Над крышей накопился огромный карман мокрого снега. Он медленно едет к карнизу. На его пути — ваше окно и площадка с сушёными запасами.',
+ 'Выберите, что защитить от схода.','Если механик не подопрёт карниз, станция потеряет 1 прочности. Если связист не попросит помощи, с площадки унесёт 1 паёк, если он ещё есть.',
+ 'Сверху видно лучше: снег ляжет на восточную площадку. В соседнем дворе есть руки, но их надо позвать сейчас, пока лаз свободен.',
+ [a('hands','Позвать людей с площадки','Они укроют припасы.'),tx(s),a('warn','Предупредить двор под крышей','С запасами никто не успеет, зато люди уйдут из-под карниза.')],
+ 'В хозяйственной нише два домкрата; один можно поставить вручную. Альтернатива — запитать горячий жёлоб и вытопить снег разом.',
+ [a('prop','Поставить домкрат','Сбережёте прочность станции.'),a('melt','Прогреть жёлоб','За два заряда спасёте и припасы, и окно.',{energy:2}),a('spin','Снять заряд с водостока','Вернуть заряд, но карниз останется без опоры.',{},{energy:1})],
+ (r,m)=>{const whole=m==='melt',sh=whole||m==='prop',food=whole||r==='hands';return R(whole?'Вместо удара за окном вдруг идёт дождь. Вы ловите тяжёлые капли в старую миску.':sh&&food?'Домкрат скрипит, соседские руки успевают снять последний мешок. Снег ложится белой подушкой на уже пустую площадку.':sh?'Снег закрывает ящики. Домкрат удерживает карниз; соседний двор слышит только глухой шорох.':food?'Люди тащат запасы в коридор. За последним человеком карниз оседает и вырывает окно из крепления.':'Карниз оседает на площадку. Вы выбегаете только после удара и находите под снегом один погнутый уголок.',{delta:{hull:sh?0:-1,food:food?0:-1},importance:3});}));
+register('lantern','Фонарь на спуске',[2,5],s=>scene(
+ 'У южного спуска стоит мальчик Антон с путевым фонарём без стекла. Его сестра Ника ещё внизу; она не найдёт обратной лестницы по одному огоньку.',
+ 'Оставить здесь сопровождение или сберечь ресурсы для своей станции?','Без направления и видимой метки сестра уйдёт к другому убежищу.',
+ s.flags.laneMap?'Вы уже сохранили карту дворов. Последняя верёвка на ней выходит прямо на спуск: назовите Нике точную развилку.':'Голос Ники чуть сиплый: она считает каждый поворот вслух. Последним был «дом с подковой». Дальше нужен ориентир.',
+ [a('guide','Описать Нике поворот','Её приведёт свет или сохранённая карта дворов.'),tx(s),a('call','Дать Антону поговорить','Брат убедится, что Ника переждала бурю.')],
+ 'В фонаре всегда меняли только свечки. Ваша батарейная лампа подойдёт вместо свечки. На лестнице есть ещё ручной отражатель.',
+ [a('shine','Вставить батарейную лампу','Один заряд, свет различим через снег.',{energy:1}),a('foil','Изогнуть отражатель','Бесплатная метка для тех, кто уже знает дворы.'),a('wind','Зарядить рукоять фонаря','Вернуть заряд в убежище.',{},{energy:1})],
+ (r,m)=>r==='guide'&&(m==='shine'||m==='foil'&&s.flags.laneMap)?R('Из-под арки откликается Ника. Она пойдёт после смены ветра и обещает принести стекло от старого фонаря. Антон остаётся ждать вашего звонка.',{flags:{nikaRoute:true},people:people('Ника и Антон','Договорились встретиться после смены ветра.'),follow:note('glassReturn',1,'Антон просит завтра не выключать приёмник.'),importance:3}):R(r==='call'?'Антон вслушивается так, что белеют костяшки. Оба называют друг другу свой адрес на ночь и только потом прощаются.':'Антон гасит фонарь. Его сестра остаётся на нижней станции; они назначают новый ориентир у депо.',{people:people('Ника и Антон','Обменялись вестями, но остались в разных укрытиях.')})));
+ret('glassReturn','Сиреневое стекло',s=>scene(
+ 'Утром Антон и Ника вдвоём у спуска. На дне рукавицы сверкает сиреневое стекло от фонаря. Вблизи оно почему-то совсем бесцветное.',
+ 'Оставьте брата с сестрой у себя или помогите дойти до тёплого депо.','До депо можно двинуться только по освещённой лестнице.',
+ 'Ника знает позывной дежурного депо. «Сирень-сирень». Как только вы его называете, мальчик впервые перестаёт смотреть на двери.',
+ [a('stay','Предложить место на станции','Для двоих нужно приготовить тёплый угол.'),a('depot','Позвать дежурного депо','В депо знают их обоих.'),tx(s)],
+ 'С мокрых рукавов на пол капает талая вода. Можно развесить её в тепловом углу. Можно выставить стекло в фонарь на спуск.',
+ [a('corner','Отогреть жилой угол','Один заряд для гостей.',{energy:1}),a('glass','Вернуть стекло в фонарь','Дорога к депо становится видна.'),a('coil','Зарядить пустой фонарь','Один заряд.',{},{energy:1})],
+ (r,m)=>{let joined=r==='stay'&&m==='corner';return R(joined?'Не снимая рукавиц, Антон и Ника меняются левыми варежками. На вопрос зачем отвечают одновременно: «Чтобы не потеряться».':r==='depot'&&m==='glass'?'За спинами детей на лестнице горит сиреневый квадрат. В депо их уже ждут по именам.':'Они оставляют вам стекло. Ветер спал, дальше Ника ведёт брата сама — за большой палец рукавицы.',{flags:joined?{guests:true,nikaGuests:true}:{},people:people('Ника и Антон',joined?'Вместе поселились у вас.':'Воссоединились и ушли к депо.'),cause:'Вчерашняя подсказка и фонарь свели брата с сестрой до следующей бури.',importance:3});}));
+register('shutter','Белая комната',[4,7],s=>scene(
+ 'В бывшей фотолаборатории целы четыре стены и железная печурка. Под дверью тянет ледяным ветром. С такой пустой комнаты когда-то и началась станция.',
+ 'Подготовить тёплое помещение на случай, если поезд пройдёт мимо.','Для зимовки нужно получить схему заслонки, утеплить комнату и сохранить хотя бы 2 прочности к концу недели.',
+ 'Вы находите номер дежурного фотоцеха. Он говорит тихо, чтобы не будить сына: «Печь рабочая. Зелёная заслонка не дымовая. Скажи механику, пусть ищет синюю».',
+ [a('plan','Принять схему синей заслонки','Для зимовки напарнику нужно утеплить комнату.'),tx(s),a('dry','Попросить сухой запас цеха','Вернуть один паёк сухих продуктов.',{},{food:1})],
+ 'Холод идёт под фальшполом. Перераспределить тепло можно за один заряд или снять обшивку с другого помещения.',
+ [a('warm','Прогреть фальшпол','Один заряд на жилую комнату.',{energy:1}),a('lining','Перенести тёплую обшивку','Одна прочность на остальные стены.',{hull:1}),a('bricks','Уложить кирпичи в проём','Поднять прочность на единицу, без зимнего отопления.',{},{hull:1})],
+ (r,m)=>r==='plan'&&['warm','lining'].includes(m)?R('На боку белого шкафа медленно проступают старые детские отметки роста. Стало достаточно тепло, чтобы к стене уже можно было прислониться.',{flags:{winter:true},importance:3}):R('Вы закрываете белую дверь не до конца. Изнутри доносится привычный звук остывающего железа.',{importance:2})));
+register('valise','Дубликат',[5,7],s=>scene(
+ 'На перроне лежит чемодан с двумя одинаковыми ключами. Один отпирает склад, другой — комнату начальника пути, но никто не помнит, какой из них где.',
+ 'Потратьте время на ключ от склада или устройте запасной ночлег.','Ключи можно оставить здесь для подошедших позже людей.',
+ s.flags.mittReturned?'В эфир неожиданно выходит Маша: «У дедушки в шкафу такой! Толстым ключом на склад». Значит, вам не нужно искать старого начальника.':'На складской двери крупными буквами фамилия бывшей заведующей. Она на связи и просит: «Когда уходить будете, не запирайте».',
+ [a('ask','Узнать у заведующей про склад','Подсказка и открытая дверь дают два пайка.'),tx(s),a('copy','Передать соседям описание ключей','Они смогут воспользоваться запасным помещением.')],
+ 'Один ключ шероховат, второй блестит как новый. Есть время открыть только одну дверь; штифт от мороза начнёт крошиться.',
+ [a('store','Открыть склад','Если знаете нужный ключ, найдёте два пайка.'),a('hut','Открыть комнату путейцев','Запасной проход в служебную будку при обвале.'),a('dyn','Зарядиться от чемоданного фонаря','Одна энергия.',{},{energy:1})],
+ (r,m)=>m==='store'&&(r==='ask'||s.flags.mittReturned)?R('Тяжёлая дверь отступает на толщину пальца, потом поддаётся целиком. В кладовой два пайка, оба с надписью «на обратный путь».',{delta:{food:2},importance:2}):R(m==='hut'?'Запасная комната пахнет сырым сукном. Она тесная, но в случае обвала двое смогут перебраться сюда.':m==='store'?'Не тот ключ. Вы останавливаетесь прежде, чем хрупкая бородка сломается в замке.':'Ключи остаются в чемодане. Кто-то подложил под ручку белый платок, чтобы находку не занесло.',{flags:m==='hut'?{exit:true}:{},importance:m==='hut'?3:1})));
+register('platform','Полоса у самого края',[6,7],s=>scene(
+ 'По рельсу проходит слабая дрожь. Это ещё не поезд — диспетчер проверяет линию перед отправлением. На белую полосу у платформы уже ложится косой свет.',
+ 'Соберите тех, для кого завтра или уже сегодня откроются двери.','При трёх принятых частях координат поезд остановится. Запасной маршрут не передаст сигнал вместо вас.',
+ s.flags.guests?'Через стену слышно, как гости складывают вещи. Один голос спрашивает: «Нам сейчас уже выходить? Или всё-таки дождаться вас?»':'Дежурная в эфире не называет ваше имя. Для неё вы пока что только станция и число полученных частей.',
+ [tx(s),a('count','Сверить список ожидающих','Проверьте, все ли готовы к выходу.'),a('pantry','Забрать паёк дежурной','Она оставила закрытую коробку у белой черты.',{},{food:1})],
+ 'На кромке платформы нарос высокий хрусткий гребень. Не обязательно греть его током: его можно сдвинуть ручной лопатой, а энергию сберечь.',
+ [a('flag','Поднять ручной указатель','Сделайте путь заметным для всех.'),a('charge','Покрутить путевой генератор','Плюс один заряд для следующей смены.',{},{energy:1}),a('boards','Подбить край сходней','Плюс одна прочность платформы.',{},{hull:1})],
+ (r,m)=>R(r==='tx'?'Дежурная повторяет услышанную часть слово в слово. Вы оба слышите её из одного станционного динамика.':m==='flag'?'Ручной указатель встал на месте. Он не заменит координаты, но теперь по нему видно, куда смотреть, если в снегу появится свет.':'Полоса у платформы снова видна. Впервые за эти дни в коридоре можно говорить негромко.',{importance:r==='tx'?3:2})));
+
+ret('cartReturn','Складная дрезина',s=>scene(
+ 'Грузовая дрезина проходит в лифт только боком. Лев спускает сначала одно колесо, потом другое. Внизу их ловит Инга, мастер узкоколейки. Она спрашивает: «Поедете, если ваш поезд не придёт?»',
+ 'Подготовьте запасной путь: получить разрешение стрелочной и собрать тележку.','На ходу у дрезины не будет связи. Сейчас придётся выбирать: просить свободную ветку или передавать координаты поезду.',
+ 'Инга готова вести, но хочет услышать дежурную лично. «Я не выеду вслепую. Нам нужна не дата, а свободная грузовая ветка».',
+ [a('slot','Получить свободную ветку','Если напарник установит вал, дрезина станет запасным путём.'),tx(s),a('crate','Узнать номер грузового ящика','Два пайка из запасов ветки вместо разрешения на проезд.',{},{food:2})],
+ 'Лев держит оба колеса, Инга ставит кривошип. Вам осталось посадить вал: можно греть втулку током или снять дверной клин. Зато если разобрать дрезину, её динамо зарядит аккумулятор.',
+ [a('heat','Посадить вал нагревом','Один заряд на втулку. Для выезда нужна свободная ветка.',{energy:1}),a('wedge','Закрепить вал дверным клином','Вместо тока: одна прочность на дверном узле.',{hull:1}),a('strip','Снять динамо дрезины','Два заряда. Своим ходом дрезина уже не поедет.',{},{energy:2})],
+ (r,m)=>r==='slot'&&['heat','wedge'].includes(m)?R('Дежурная снимает короткую цепочку с грузовой стрелки. Инга делает пол-оборота: рама дрезины скользит из пятна складской лампы и возвращается. Теперь у вас есть свой ход.',{flags:{trolley:true,exit:true,ingaCart:true},people:{'Инга':'Подготовила грузовую дрезину к выезду.','Лев':'Поднял колёсные пары для запасного хода.'},cause:'Починенный в первый день лифт позволил Инге и Льву собрать грузовую дрезину.',importance:3}):R(m==='strip'?'Инга снимает рукавицы. «Тогда вам нужнее свет». Пока Лев уносит динамо, она мелом зачёркивает номер тележки в ведомости.':'На колёсах видны свежие следы рук. Но без согласованного маршрута и готового вала уезжать нельзя. Инга возвращает Льву ключ.',{people:{'Инга':'Вернулась на грузовую ветку; дрезина не готова к выезду.'},cause:'Вы открыли грузовую будку, но выбрали другие задачи вместо запасного выезда.',importance:2})
+));
+// Never infer a stranger's death. End cards distinguish an observed outcome from a loss of contact.
+function finalFates(s,id){
+ const f=s.flags, out={},group=(key,train,winter,other)=>{
+   if(!Object.prototype.hasOwnProperty.call(s.people,key))return;
+   out[key]=id==='train-group'?train:id==='winter'?winter:other;
+ };
+ if(f.doorGuests||f.relayGuests||f.railCrew||f.medCrew){
+   if(s.truth.door===0)group('Вера и семья','Вера, Гриша и ребёнок уехали вместе с вами. Варежка сохла у окна вагона.','Семья заняла комнату рядом с вашей и пережила зиму на станции.',id==='trolley'?'Гриша посадил ребёнка на колени; Вера уехала с вами на дрезине.':'Они оставались с вами до последней записи. О том, выбрались ли они дальше, в журнале нет вестей.');
+   else group('Рая и спасатели','Для печника подвинули багажную лавку. Рая и второй спасатель вошли в тот же вагон.','Рая ухаживала за печником в жилом блоке. Оба спасателя и их пациент пережили зиму.','До конца связи все трое были в жилом блоке. Дальнейшая судьба не подтверждена.');
+ }
+ if(f.clinicGuests)group('Яна','Яна проводила обоих своих пациентов в ваш поезд и вернулась на «Фарфор» к остальным.','Два пациента Яны зимовали у вас. Яна держала приёмную на «Фарфоре».','Яна оставалась с другими пациентами на «Фарфоре». Последнее подтверждение было перед развязкой.');
+ if(f.cinemaGuests)group('Эдик','В поезде Эдик посадил троих соседей у окна и сел с ними четвёртым.','Эдик и трое его соседей живут в тёплой комнате. Простыню-экран развесили между балками.','На момент последней записи жильцы цоколя держались вместе с Эдиком.');
+ if(f.nikaGuests)group('Ника и Антон','Брат и сестра сели с вами в один вагон. Сиреневое стекло осталось у Ники в варежке.','Антон и Ника зимовали вместе в вашем жилом блоке.','Антон и Ника оставались вместе до конца связи.');
+ if(f.trolley&&Object.prototype.hasOwnProperty.call(s.people,'Гриша'))out['Гриша']=id==='trolley'?'Сам перевёл стрелку и вывел дрезину с пассажирами.':id==='train-group'?'Уехал с семьёй в седьмом рейсе. Исправная дрезина осталась на запасном пути.':s.people['Гриша'];
+ if(f.ingaCart&&id==='trolley'){out['Инга']='Вывела вас на свободную грузовую ветку и доехала вместе с вами.';out['Лев']='Передал Инге багажный ключ и остался у открытого подъёмника.';}
+ return out;
+}
+D.content={version:'dks-story-1.0',scenarios,events,finalFates};if(typeof module!=='undefined'&&module.exports)module.exports=D.content;
+})(globalThis);
+
+</script>
+<script>
+/* До конца света · Седьмой рейс. Pure seeded simulation; classic/standalone/CommonJS. */
+(function(host){
+'use strict';
+const D=host.DKS||(host.DKS={}), SAVE='dks:save:v1', RECENT='dks:recent:v1', VERSION=1;
+const KEYS=['food','energy','hull'], ROLES=['radio','mech'], MAX={food:9,energy:8,hull:5,signal:3};
+const LABEL={food:'припасы',energy:'энергия',hull:'прочность',signal:'сигнал'};
+const EMPTY=()=>({food:0,energy:0,hull:0}), PICKS=()=>({radio:null,mech:null}), BOOLS=()=>({radio:false,mech:false});
+const num=v=>Number.isFinite(v)?Math.trunc(v):0, clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const clean=(s,n)=>String(s==null?'':s).replace(/[\x00-\x1f\x7f]/g,' ').slice(0,n).trim();
+const other=r=>r==='radio'?'mech':'radio', plus=n=>(n>0?'+':'')+n;
+const content=()=>{if(!D.content?.events?.length||!D.content?.scenarios?.length)throw Error('Не загружены истории станции.');return D.content};
+const randomSeed=()=>{if(host.crypto?.getRandomValues){const a=new Uint32Array(2);host.crypto.getRandomValues(a);return Array.from(a,x=>x.toString(36)).join('-').toUpperCase()}return (Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)).toUpperCase()};
+function hash(input){let h=2166136261;for(const c of String(input)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}h^=h>>>16;h=Math.imul(h,0x21f0aaad);h^=h>>>15;h=Math.imul(h,0x735a2d97);return (h^(h>>>15))>>>0}
+function roll(seed,...parts){return (hash(JSON.stringify([String(seed),...parts]))+0.5)/4294967296}
+function cleanVol(obj){const v=EMPTY();for(const k of KEYS)v[k]=Math.max(0,num(obj?.[k]));return v}
+function add(a,b){const v=EMPTY();for(const k of KEYS)v[k]=num(a?.[k])+num(b?.[k]);return v}
+const events=()=>content().events;
+const entry=id=>events().find(x=>x.id===id);
+const scenario=s=>content().scenarios.find(x=>x.id===s.scenario);
+const truthFor=seed=>({door:roll(seed,'truth','door')<.5?0:1});
+function stateStart(options={}){
+ const C=content(),seed=clean(options.seed||randomSeed(),100),demo=!!options.demo,sc=C.scenarios.find(x=>x.id===options.scenario)||C.scenarios[Math.floor(roll(seed,'scenario')*C.scenarios.length)];
+ const names={radio:clean(options.names?.radio,48)||'Связист',mech:clean(options.names?.mech,48)||'Механик'};
+ const res={food:5,energy:4,hull:3,...sc.resources,signal:0};for(const k of Object.keys(MAX))res[k]=clamp(num(res[k]),0,MAX[k]);
+ const s={version:VERSION,contentVersion:C.version,seed,scenario:sc.id,names,day:1,phase:'morning',first:'radio',holder:'radio',role:'radio',editing:false,res,flags:{...sc.flags},people:{},truth:truthFor(seed),sceneId:sc.opening,seen:[],journal:[],pending:[],pick:PICKS(),bonus:BOOLS(),used:BOOLS(),ending:null,revision:0,signalDays:[],origRecent:Array.isArray(options.recent)?options.recent.filter(x=>typeof x==='string').slice(-36):[],arrived:null,demo};
+ if(demo){s.day=3;s.sceneId='door';s.res={food:4,energy:2,hull:3,signal:1};s.signalDays=[1];s.first='radio';s.holder='radio';}
+ if(!entry(s.sceneId))throw Error('Не найден начальный эпизод '+s.sceneId);
+ s.seen=[s.sceneId];return s;
+}
+function replay(s,{swap=false}={}){return stateStart({seed:s.seed,scenario:s.scenario,recent:s.origRecent,names:swap?{radio:s.names.mech,mech:s.names.radio}:s.names,demo:false})}
+function scene(s){const e=entry(s.sceneId);if(!e)throw Error('Не найден эпизод '+s.sceneId);return {...e.build(s),id:e.id,title:e.title};}
+function reasonFor(s,a,role){
+ if(a.disabled)return typeof a.disabled==='string'?a.disabled:(a.reason||'Сейчас это действие недоступно.');
+ if(a.signal&&(role!=='radio'||s.res.signal>=3||s.signalDays.includes(s.day)))return 'Все доступные на сегодня координаты уже переданы.';
+ return '';
+}
+const charging={id:'dks_charge',label:'Зарядить накопитель вручную',detail:'Полчаса вращать ручку динамо: +1 энергия без затрат.',gain:{energy:1}};
+function roleOptions(s,role,view){
+ if(!ROLES.includes(role))return [];
+ const all=(view[role]?.actions||[]).map(a=>({...a,cost:cleanVol(a.cost),gain:cleanVol(a.gain),disabled:!!reasonFor(s,a,role),reason:reasonFor(s,a,role)}));
+ if(role==='mech'&&s.res.energy===0&&!all.some(a=>!a.disabled&&a.gain.energy>0&&KEYS.every(k=>a.cost[k]===0))){
+   const n={...charging,cost:EMPTY(),gain:cleanVol(charging.gain),disabled:false,reason:''};
+   if(all.length>=3){const i=all.findIndex(a=>a.disabled||a.cost.energy>0);all.splice(i!==-1?i:all.length-1,1,n);}else all.push(n);
+ }
+ return all;
+}
+function options(s,r){return roleOptions(s,r,scene(s));}
+// A manually spun dynamo is NOT an unrecognized mechanical answer fed to a story's catch-all branch.
+function outcome(s,v,ri,mi){
+ if(mi==='dks_charge'){
+   if(typeof v.chargeOutcome==='function')return v.chargeOutcome(ri,s)||{};
+   if(s.sceneId==='door')return v.resolve?.(ri,'seal',s)||{}; // leaves the door closed; no repair gain
+   return {text:'Механик вращает ручку динамо, пока не дрогнет зелёная стрелка. Со стороны поста в этом деле не было другого вмешательства.'};
+ }
+ return v.resolve?.(ri,mi,s)||{};
+}
+function slotError(s,fs){
+ const occupied=new Map(s.pending.map(q=>[q.day,q.id]));
+ for(const f of fs||[]){
+   if(!f||!entry(f.id))return 'В журнале нет продолжения этого договора.';
+   const due=s.day+Math.max(1,num(f.after));
+   if(s.seen.includes(f.id))return 'Эта встреча уже состоялась; договориться о ней повторно нельзя.';
+   if(due>7)return 'До последнего рейса не останется дня для обещанной встречи. Измените план.';
+   if(occupied.has(due)&&occupied.get(due)!==f.id)return 'На день '+due+' уже назначена встреча. Два обещания в этот срок не выполнить; измените план.';
+   occupied.set(due,f.id);
+ }
+ return '';
+}
+function cond(s,v,roleOpts,ri,mi,bonus){
+ const R=roleOpts.radio.find(x=>x.id===ri),M=roleOpts.mech.find(x=>x.id===mi);
+ const p={ok:false,reason:'',cost:EMPTY(),reserve:EMPTY(),notes:[],alternatives:{radio:[],mech:[]}};
+ if(!R||!M){p.reason='Оба поста должны выбрать действие.';return p;}
+ const generated=!!bonus.mech,call=!!bonus.radio;
+ p.cost=add(R.cost,M.cost);
+ if(call)p.cost.energy++;
+ if(generated)p.cost.hull++;
+ // Reserve is held only at commit, never charged while editing. Exclude generic emergency action from event-specific pair logic.
+ const fallback=M.id==='dks_charge';
+ p.reserve=cleanVol(fallback?{}:v.reserve?.(ri,mi,s));
+ if(generated)p.notes.push('Аварийный генератор: −1 прочности, до +2 энергии до оплаты действий.');
+ if(call)p.notes.push('Дополнительный вызов: −1 энергия; передаёт одну часть координат вместо обычной передачи.');
+ if(KEYS.some(k=>p.reserve[k]))p.notes.push('Условный резерв: '+KEYS.filter(k=>p.reserve[k]).map(k=>p.reserve[k]+' ('+LABEL[k]+')').join(', ')+'. Неиспользованное останется в запасе.');
+ let problem=R.reason||M.reason;
+ if(!problem&&call&&(s.used.radio||R.signal||s.res.signal>=3||s.signalDays.includes(s.day)))problem=s.used.radio?'Дополнительный вызов уже был использован.':R.signal?'Координаты можно передать только раз в день. Снимите дополнительный вызов или смените основное действие.':'Дополнительная передача больше не нужна.';
+ if(!problem&&generated&&s.used.mech)problem='Аварийный генератор уже был использован.';
+ if(!problem&&!fallback)problem=v.constraint?.(ri,mi,s)||'';
+ const available={...s.res,energy:Math.min(MAX.energy,s.res.energy+(generated?2:0))};
+ const deficits=KEYS.filter(k=>available[k]<p.cost[k]+p.reserve[k]);
+ if(!problem&&deficits.length)problem='Не хватает: '+deficits.map(k=>LABEL[k]+' '+(p.cost[k]+p.reserve[k]-available[k])+' (нужно '+(p.cost[k]+p.reserve[k])+', есть '+available[k]+')').join('; ')+'. Измените план.';
+ // Check the public calendar before accepting the plan; a truth-dependent receipt cannot serve as a clue.
+ if(!problem&&(s.pending.length||s.day>=5)){
+   const actual=outcome(s,v,ri,mi);
+   problem=slotError(s,actual.follow);
+   if(!problem&&s.sceneId==='door'){
+     const alt={...s,truth:{...s.truth,door:1-s.truth.door}};
+     problem=slotError(s,outcome(alt,scene(alt),ri,mi).follow);
+   }
+ }
+ p.reason=problem||'';p.ok=!problem;return p;
+}
+function preview(s){
+ const v=scene(s),O={radio:roleOptions(s,'radio',v),mech:roleOptions(s,'mech',v)},p=cond(s,v,O,s.pick.radio,s.pick.mech,s.bonus);
+ if(!p.ok&&s.pick.radio&&s.pick.mech){for(const r of ROLES){const ids={...s.pick};for(const a of O[r]){ids[r]=a.id;if(cond(s,v,O,ids.radio,ids.mech,s.bonus).ok)p.alternatives[r].push(a.label);}}}
+ return p;
+}
+function bump(s){s.revision++;return s;}
+function begin(s){if(s.phase!=='morning')return s;s.phase='handoff';s.role=s.first;s.editing=false;return bump(s);}
+function reveal(s){if(s.phase!=='handoff')return s;s.phase='private';s.holder=s.role;return bump(s);}
+function cover(s){if(s.phase!=='private')return s;s.phase='handoff';return bump(s);}
+function choose(s,id){if(s.phase!=='private')return s;const a=options(s,s.role).find(x=>x.id===id);if(!a||a.disabled||s.pick[s.role]===id)return s;s.pick[s.role]=id;return bump(s);}
+function toggleBonus(s,r){if(!ROLES.includes(r)||s.used[r]||!((s.phase==='private'&&s.role===r)||s.phase==='together'))return s;s.bonus[r]=!s.bonus[r];return bump(s);}
+function finishPost(s){if(s.phase!=='private'||!s.pick[s.role])return s;if(s.editing||s.pick[other(s.role)]){s.phase='together';s.editing=false;}else{s.phase='handoff';s.role=other(s.role);}return bump(s);}
+function edit(s,r){if(s.phase!=='together'||!ROLES.includes(r))return s;s.role=r;s.phase='handoff';s.editing=true;return bump(s);}
+function change(s,rec,k,n,why){if(!n)return;const was=s.res[k],now=clamp(was+num(n),0,MAX[k]);s.res[k]=now;if(now!==was)rec.changes.push(LABEL[k][0].toUpperCase()+LABEL[k].slice(1)+' '+plus(now-was)+' · '+why);}
+function reserveSlot(s,f,rec){
+ if(!f||!entry(f.id)||s.seen.includes(f.id)||s.pending.some(x=>x.id===f.id))return;
+ const err=slotError(s,[f]);if(err)throw Error(err);
+ const slot=s.day+Math.max(1,num(f.after));
+ const note=clean(f.note||'Вы договорились снова выйти на связь.',300);
+ s.pending.push({id:f.id,day:slot,origin:s.day,originId:s.sceneId,note});s.pending.sort((a,b)=>a.day-b.day);
+ rec.notes.push('День '+slot+' · '+note);
+}
+function pickNext(s){
+ const idx=s.pending.findIndex(q=>q.day===s.day);
+ if(idx!==-1){const q=s.pending.splice(idx,1)[0];s.arrived=q;return q.id;}
+ s.arrived=null;
+ const open=new Set(content().scenarios.map(x=>x.opening));
+ const pool=events().filter(e=>!e.followOnly&&!open.has(e.id)&&!s.seen.includes(e.id)&&(!e.days||(s.day>=e.days[0]&&s.day<=e.days[1]))&&(!e.when||e.when(s)));
+ if(!pool.length)throw Error('Нет эпизода для дня '+s.day+' ('+s.seed+')');
+ const score=e=>-Math.log(roll(s.seed,'deck',s.day,e.id))/((e.weight||1)*(s.origRecent.includes(e.id)?.28:1)*(e.id==='door'&&s.day===3?3:1));
+ return pool.sort((a,b)=>score(a)-score(b)||a.id.localeCompare(b.id))[0].id;
+}
+function chronicle(s){
+ const j=s.journal,order=new Set([j.length-1]);
+ for(const x of j.map((v,i)=>[i,v]).sort((a,b)=>(b[1].importance||1)-(a[1].importance||1)||a[0]-b[0])){if(order.size>=Math.min(5,j.length))break;order.add(x[0]);}
+ return [...order].filter(i=>i>=0).sort((a,b)=>a-b).map(i=>{const r=j[i];return 'День '+r.day+'. '+s.names.radio+': «'+r.actions.radio+'». '+s.names.mech+': «'+r.actions.mech+'». '+r.text;});
+}
+function finish(s){
+ const collapsed=s.res.hull<=0,train=!collapsed&&s.day===7&&s.res.signal>=3;
+ const id=train?(s.flags.guests?'train-group':'train-pair'):(s.flags.trolley?'trolley':(!collapsed&&s.flags.winter&&s.res.hull>=2?'winter':'lost'));
+ const answers={'train-group':['Лишнее купе','По трём частям координат машинист нашёл вашу платформу. Вы оба уехали и вывезли тех, кому дали место в убежище.'],'train-pair':['Окно в седьмом вагоне','Семафор мигнул трижды. Последний поезд остановился именно у вашей платформы. Вы оба уехали.'],trolley:['Путём обходчика','Восстановленная дрезина вышла на запасную ветку. Вы оба выбрались своим ходом.'],winter:['Свет остаётся','Рейс ушёл, но зимовочный пост был подготовлен и выдержал нагрузку. Вы оба пережили зиму на станции.'],lost:['За белой чертой',collapsed?'Убежище не выдержало. Вы до конца оставались вместе, но выбраться не удалось ни одному из вас.':'Седьмой рейс прошёл мимо. Не хватило координат и не было готового запасного пути. Эту попытку выжить вы оба проиграли.']};
+ const links=s.journal.filter(x=>x.cause),lastLink=links.at(-1),signalDay=s.signalDays.at(-1);
+ let decisive=train?'День '+signalDay+': пост связи ('+s.names.radio+') передал третью часть. Убежище удержалось до рейса.':id==='trolley'?'Сработал запасной путь: до исхода смены вы успели восстановить дрезину.':id==='winter'?'К концу седьмого дня зимовочный пост был готов, прочность станции — '+s.res.hull+' из 5.':s.terminalReason||('Станция: '+s.res.hull+' из 5 прочности; сигнал: '+s.res.signal+' из 3. Готового пути для ухода не осталось.');
+ if(lastLink)decisive+=' '+lastLink.cause;
+ const fates=typeof content().finalFates==='function'?content().finalFates(s,id):{};
+ return {id,title:answers[id][0],text:s.terminalReason?'В журнале ещё остались чистые страницы. Но на оставшиеся дни нет ни маршрута эвакуации, ни возможности подготовить зимовку. Вы оба остались на станции; спастись в этом раскладе не удалось.':answers[id][1],saved:id!=='lost',chronology:chronicle(s),cause:decisive,people:{...s.people,...fates}};
+}
+function runCommit(t,v,R,M){
+ const day=t.day,rec={day,title:v.title,sceneId:t.sceneId,actions:{radio:R.label,mech:M.label},actionIds:{...t.pick},bonus:{...t.bonus},text:'',changes:[],notes:[],importance:1,cause:''};
+ // Compute using the pre-payment snapshot so truth never changes and capped gains do not alter narrative conditions.
+ const o=outcome(t,v,R.id,M.id);
+ rec.text=o.text||'Дежурство окончено. Оба поста вернулись в жилой блок.';
+ rec.cause=o.cause||'';
+ if(t.arrived){const origin=t.journal.find(x=>x.day===t.arrived.origin);const by=origin?t.names.radio+': «'+origin.actions.radio+'», '+t.names.mech+': «'+origin.actions.mech+'».':'«'+t.arrived.note+'».';
+   rec.cause='День '+t.arrived.origin+' — '+by+' День '+day+' — «'+v.title+'». '+(rec.cause||'Договорённость о встрече сбылась.');}
+ rec.importance=clamp(num(o.importance)||1,1,3);
+ if(t.bonus.mech){t.used.mech=true;change(t,rec,'hull',-1,'аварийный генератор');change(t,rec,'energy',2,'аварийный генератор');}
+ for(const a of [R,M])for(const k of KEYS)change(t,rec,k,-a.cost[k],a.label);
+ if(t.bonus.radio){t.used.radio=true;change(t,rec,'energy',-1,'дополнительный вызов');}
+ for(const a of [R,M])for(const k of KEYS)change(t,rec,k,a.gain[k],a.label);
+ if(R.signal||t.bonus.radio){t.signalDays.push(day);change(t,rec,'signal',1,t.bonus.radio?'дополнительный вызов':'передача координат');}
+ for(const k of KEYS)change(t,rec,k,num(o.delta?.[k]),o.reason||'исход встречи');
+ Object.assign(t.flags,o.flags||{});Object.assign(t.people,o.people||{});
+ for(const f of o.follow||[])reserveSlot(t,f,rec);
+ if(day<7){if(t.res.food>0)change(t,rec,'food',-1,'ночной паёк');else change(t,rec,'hull',-1,'ночь без пайка');}
+ if(t.res.hull===0&&t.flags.exit&&!t.flags.exitUsed){t.flags.exitUsed=true;change(t,rec,'hull',1,'переход в запасное укрытие');rec.notes.push('Вы оба перешли запасным выходом в служебную будку. Теперь она ваше последнее укрытие.');rec.importance=3;}
+ t.journal.push(rec);t.phase='night';if(t.res.hull===0||day===7)t.ending=finish(t);
+ t.revision++;
+}
+// When three transmissions no longer fit, look ahead over at most TWO remaining days.
+// The search uses the same costs, fixed information, bookings and deterministic deck as real decisions.
+// A private witness is never returned to the UI (no spoilers, no secret score).
+function advance(t){t.day++;t.first=t.holder;t.role=t.first;t.editing=false;t.pick=PICKS();t.bonus=BOOLS();t.sceneId=pickNext(t);t.seen.push(t.sceneId);t.phase='morning';return t;}
+function canEscape(s,memo){
+ if(s.ending)return s.ending.saved;
+ if(s.flags.trolley)return true;
+ const key=JSON.stringify([s.day,s.sceneId,s.res,s.flags,s.used,s.pending,s.seen]);if(memo.has(key))return memo.get(key);
+ const v=scene(s),O={radio:roleOptions(s,'radio',v),mech:roleOptions(s,'mech',v)};
+ for(const radio of [false,true])for(const mech of [false,true]){
+   if(radio&&s.used.radio||mech&&s.used.mech)continue;
+   const b={radio,mech};for(const R of O.radio)for(const M of O.mech){
+     if(!cond(s,v,O,R.id,M.id,b).ok)continue;
+     // Retain every story flag and reservation; discard bulky past narration during lookahead only.
+     const t={...s,res:{...s.res},flags:{...s.flags},people:{...s.people},used:{...s.used},signalDays:s.signalDays.slice(),pending:s.pending.slice(),seen:s.seen.slice(),journal:[],pick:{radio:R.id,mech:M.id},bonus:b};
+     runCommit(t,v,R,M);
+     if(t.ending?t.ending.saved:canEscape(advance(t),memo)){memo.set(key,true);return true;}
+   }
+ }
+ memo.set(key,false);return false;
+}
+function commit(s,expectedDay=s.day){
+ if(s.phase!=='together'||s.day!==expectedDay||s.journal.some(x=>x.day===s.day))return {ok:false,reason:'Этот день уже завершён или планы ещё не подтверждены.'};
+ const v=scene(s),O={radio:roleOptions(s,'radio',v),mech:roleOptions(s,'mech',v)},P=cond(s,v,O,s.pick.radio,s.pick.mech,s.bonus);if(!P.ok)return {ok:false,reason:P.reason};
+ const t=JSON.parse(JSON.stringify(s));
+ runCommit(t,v,O.radio.find(a=>a.id===s.pick.radio),O.mech.find(a=>a.id===s.pick.mech));
+ const left=7-t.day,need=3-t.res.signal;
+ if(!t.ending&&need>left&&!t.flags.trolley){
+   const future=advance(JSON.parse(JSON.stringify(t)));
+   if(!canEscape(future,new Map())){
+     t.terminalReason='До рейса осталось '+left+' дн., частей координат не хватает: '+need+'. За это время подготовить запасной путь или зимовочный пост уже нельзя.';
+     t.ending=finish(t);
+     if(t.pending.length)t.journal.at(-1).notes.push('Закончить обещанные встречи до ухода не удастся.');
+   }
+ }
+ if(t.ending)t.people={...t.ending.people};
+ Object.assign(s,t);return {ok:true};
+}
+function next(s){if(s.phase!=='night')return s;if(s.ending){s.phase='final';return bump(s);}
+ const t=advance(JSON.parse(JSON.stringify(s)));bump(t);Object.assign(s,t);return s;}
+function objective(s){
+ const need=3-s.res.signal,days=7-s.day+(s.phase==='night'||s.phase==='final'?0:1);
+ let a=need===0?'Координаты переданы. Удержите убежище до вечера седьмого дня.':need>days?'Поезд уже не получит все координаты: не хватает дней.':('Для остановки поезда передайте ещё '+need+' из 3 частей в разные дни. Обычная передача стоит 1 энергию.');
+ if(s.flags.trolley)a+=' Дрезина готова: можно уехать, даже если рейс не остановится.';
+ else if(s.flags.winter)a+=' Зимовочный пост готов: к вечеру нужно сохранить хотя бы 2 прочности.';
+ else if(need>days)a+=s.flags.railCrew?' Путеец знает грузовую ветку. Проверьте, можно ли восстановить дрезину.':s.flags.medCrew?' Спросите у печника, можно ли сохранить тёплый блок на зиму.':' Другого подтверждённого пути пока нет. Обсудите, как сохранить станцию или найти обход.';
+ return a;
+}
+function valid(s){
+ return !!s&&s.version===VERSION&&s.contentVersion===content().version&&Number.isInteger(s.day)&&s.day>=1&&s.day<=7&&ROLES.includes(s.role)&&ROLES.includes(s.first)&&ROLES.includes(s.holder)&&['morning','handoff','private','together','night','final'].includes(s.phase)&&!!entry(s.sceneId)&&!!scenario(s)&&s.res&&Object.keys(MAX).every(k=>Number.isInteger(s.res[k])&&s.res[k]>=0&&s.res[k]<=MAX[k])&&s.names&&ROLES.every(r=>typeof s.names[r]==='string')&&s.pick&&s.used&&s.bonus&&s.flags&&s.truth&&Array.isArray(s.seen)&&Array.isArray(s.signalDays)&&Array.isArray(s.pending)&&Array.isArray(s.journal)&&Array.isArray(s.origRecent);
+}
+function save(s,store){try{if(!valid(s))return false;(store||host.localStorage).setItem(SAVE,JSON.stringify(s));return true;}catch{return false;}}
+function load(store){try{const s=JSON.parse((store||host.localStorage).getItem(SAVE));return valid(s)?cover(s):null;}catch{return null;}}
+function recent(store){try{const a=JSON.parse((store||host.localStorage).getItem(RECENT));return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(-36):[];}catch{return [];}}
+function remember(s,store){try{const a=recent(store),ids=s.seen.filter(id=>!entry(id)?.followOnly);const merged=a.filter(x=>!ids.includes(x)).concat(ids).slice(-36);(store||host.localStorage).setItem(RECENT,JSON.stringify(merged));return merged;}catch{return [];}}
+const E={VERSION,MAX,ROLES,SAVE,RECENT,randomSeed,newGame:stateStart,replay,scene,options,preview,begin,reveal,cover,choose,toggleBonus,finishPost,edit,commit,next,objective,valid,save,load,recent,remember,journal:s=>s.journal};
+D.engine=E;if(typeof module==='object'&&module.exports)module.exports=E;
+})(globalThis);
+
+</script>
+<script>
+/* Седьмой рейс · station plate. Original vector artwork, no external assets. */
+(function(root){
+  'use strict';
+  let serial=0;
+  const n=(v,d,min,max)=>Number.isFinite(v)?Math.max(min,Math.min(max,Math.floor(v))):d;
+  const repeat=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('');
+  const p=(d,fill,stroke='none',w=1,more='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" '+more+'/>';
+  const line=(d,stroke,w=1,more='')=>p(d,'none',stroke,w,more);
+  const rec=(x,y,w,h,fill,rx=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>';
+  const circ=(cx,cy,r,fill)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'"/>';
+  const group=(s,attrs='')=>'<g '+attrs+'>'+s+'</g>';
+  const at=(s,x,y,scale=1)=>group(s,'transform="translate('+x+' '+y+') scale('+scale+')"');
+  const label=(x,y,txt,size,color,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="'+size+'" font-weight="700" letter-spacing="1.1" fill="'+color+'">'+txt+'</text>';
+  const svg=(vb,id,title,desc,inner)=>'<svg xmlns="http://www.w3.org/2000/svg" class="dks-plate" viewBox="'+vb+'" width="100%" role="img" aria-labelledby="'+id+'-t '+id+'-d" style="display:block;width:100%;height:auto;max-width:100%;overflow:hidden"><title id="'+id+'-t">'+title+'</title><desc id="'+id+'-d">'+desc+'</desc>'+inner+'</svg>';
+  function grad(id,stops,xy){return '<linearGradient id="'+id+'" '+(xy||'x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"')+'>'+stops.map(([o,c,a=1])=>'<stop offset="'+o+'" stop-color="'+c+'" stop-opacity="'+a+'"/>').join('')+'</linearGradient>';}
+  function glow(id,color){return '<radialGradient id="'+id+'"><stop stop-color="'+color+'" stop-opacity=".85"/><stop offset=".5" stop-color="'+color+'" stop-opacity=".35"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient>'}
+  const ellipse=(x,y,rx,ry,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"/>';
+  const outline='#112631',shell='#3b5360',ice='#a4cdd4',amber='#ffce83',lime='#9ee5ac';
+  const rounded='stroke-linecap="round" stroke-linejoin="round"';
+  // A miniature figure is painted as a silhouette; nobody is identified from a hidden clue.
+  function figure(x,y,palette,stance){
+    const c=palette||['#264341','#b4c3a6','#ecbd85'];
+    let a=ellipse(1,1,8,2,'#14292d');
+    if(stance==='sit')a+=line('M-3 -12L-7 -6L-2 -1M1 -11L6 -7L9 -2',c[0],3.7,rounded)+p('M-4 -21Q0 -24 4 -19L4 -11L-6 -11Z',c[1])+line('M3 -18L7 -15L10 -15',c[1],3,rounded);
+    else a+=line('M-3 -12L-4 -2M2 -12L4 -2',c[0],3.7,rounded)+p('M-4 -22Q0 -24 4 -20L5 -12L-5 -12Z',c[1])+line('M-4 -19L-6 -14M3 -19L6 -14',c[1],2.7,rounded);
+    a+=circ(0,-25,3.8,c[2])+p('M-4 -26Q-4 -32 1 -31Q4 -31 5 -26L1 -26L-1 -24Z',c[0])+line('M-3 -21L2 -20',c[2],1.3);
+    return at(a,x,y);
+  }
+  function tree(x,y,h,tone){return at(p('M0 0L-1 -15L-9 -13L-3 -22L-7 -22L-2 -29L-5 -28L0 -39L4 -29L2 -29L7 -21L4 -21L11 -12L2 -15L2 0Z',tone),x,y,h/39)}
+  function cappedLamp(x,y,on,prefix,kind){
+    const c=kind==='amber'?amber:lime;
+    return (on?ellipse(x,y+24,40,40,'url(#'+prefix+'-'+kind+')'):'')+line('M'+x+' '+(y-12)+'v12',outline,2)+at(p('M-8 1L-5 -2H5L8 1L9 4H-9Z','#293e43')+rec(-6,4,12,2,on?c:'#3e4c4a',1),x,y);
+  }
+  function radioDesk(power,id){
+    let u=rec(2,30,94,5,'#546d64')+rec(6,35,3,18,'#253f41')+rec(90,35,3,18,'#253f41');
+    u+=rec(5,9,38,21,'#192e33',2)+rec(7,11,34,16,'#526e64',1.5)+rec(9,13,16,10,power?'#254b43':'#253336',1);
+    if(power)u+=line('M10 19h2l2 -3l3 5l2 -4l3 1h2','#a5d6a5',1.2);
+    u+=circ(29,17,2.4,'#c49d68')+circ(36,17,2.4,'#a9b5a0')+rec(29,22,10,1.3,'#334e4b')+rec(45,16,26,14,'#5b7567',1)+repeat(4,i=>rec(47+i*3,19,1,7,'#2c4948'))+circ(65,23,2,'#c8d1a5')+line('M7 9L5 -3M68 16L73 -1','#94a895',1.4);
+    u+=p('M75 26h8l2 4H73Z','#c7aa83')+line('M78 26v-5q0 -2 -1 -4','#91a79b',1.6)+rec(77,14,2,7,'#233c3d',1);
+    return u;
+  }
+  function engineUnit(alive){
+    return p('M2 32H69L76 23V10L69 4H22L15 10H4Z','#405d5a',outline,2)+p('M14 10L23 4H67L60 10Z','#9aa79a')+rec(16,12,41,17,'#243f43',2)+repeat(7,i=>line('M'+(19+i*5)+' 14v12','#668178',1.4))+p('M61 11H68V24H60Z','#294547')+circ(65,15,2.2,alive?'#ebbf70':'#5f6660')+rec(7,31,60,4,'#132b33')+line('M48 4v-7q0 -4 5 -4h11','#627a72',4)+line('M6 22H1v5h-5','#9a886a',2);
+  }
+  function frame(x,w){return at(rec(0,0,w,5,'#78929a')+rec(0,5,w,5,'#344e5b')+rec(0,10,6,97,'#344b54')+rec(w-5,10,5,97,'#1a303d')+rec(3,104,w-5,4,'#84908a')+rec(0,108,w,4,'#2e4650')+repeat(Math.floor(w/31),i=>circ(13+i*31,3,1.2,'#394e55')),x,154);}
+  function render(s){
+    const r=s&&s.res||{}, f=s&&s.flags||{}, energy=n(r.energy,4,0,8), hull=n(r.hull,3,0,5), food=n(r.food,5,0,9), sig=n(r.signal,0,0,3),day=n(s&&s.day,1,1,7);
+    const power=energy>0,full=energy>=3,guest=f.guests===true, id='dks-st-'+(++serial), u=k=>'url(#'+id+'-'+k+')';
+    const desc=(power?(full?'В мастерской есть ток.':'Часть ламп погасла.'):'Электричество отключено; горит только печь.')+' '+(guest?'У печи есть гости.':'В жилом отсеке стоят койки.')+' '+(sig?'На мачте отмечено частей координат: '+sig+'.':'Огни передачи на мачте не горят.')+(hull<=1?' В обшивке трещины.':'');
+    let z='<defs>'+grad(id+'-sky',[[0,'#1d364d'],[.56,'#446078'],[1,'#93a9b0']])+grad(id+'-bed',[[0,full?'#765a42':'#4b4640'],[1,'#3a3b37']])+grad(id+'-radio',[[0,power?'#456358':'#364744'],[1,'#2c4240']])+grad(id+'-shed',[[0,'#405764'],[1,'#34474d']])+grad(id+'-ground',[[0,'#344958'],[.43,'#233845'],[1,'#142730']])+glow(id+'-amber','#d9a763')+glow(id+'-green','#68b8a0')+grad(id+'-snow',[[0,'#e1e9e3'],[1,'#85a8bb']])+'</defs>';
+    z+=rec(0,0,720,150,u('sky'));
+    // Cold winter sky, layered valley and conifer windbreak.
+    z+=circ(577,40,25,'#a9bdbb')+circ(568,36,21,'#a3b7b7')+p('M0 94L61 83L114 72L142 77L199 61L232 78L279 57L303 66L332 50L371 60L416 39L451 62L478 54L529 75L556 63L624 78L660 60L720 79V151H0Z','#5a7689');
+    z+=p('M0 104L66 91L107 93L144 84L170 90L209 82L242 97L307 84L343 90L384 73L413 77L448 67L478 78L526 82L572 89L605 80L657 86L720 68V151H0Z','#4a6779');
+    z+=p('M0 120L75 103L109 112L160 98L232 106L267 97L300 105L362 102L434 91L476 98L520 91L570 105L614 96L674 103L720 90V155H0Z','#3c5a6b');
+    z+=repeat(58,i=>{let x=(i*127+13)%727,y=105+((i*37)%18),h=8+((i*19)%20);return tree(x,y,h,'#385664')});
+    z+=repeat(35,i=>{let x=(i*103+47)%730,y=(i*73+12)%112;return line('M'+x+' '+y+'l'+(3+(i%6))+' -1.6','#d2e6e2',i%3===0?1.6:.8,'opacity="'+(.18+((i*3)%5)*.09)+'"')});
+    // Former surface ticket office: timber siding, iced eaves, brass window and stairhouse.
+    z+=p('M0 127Q53 114 109 122T206 125L254 118L324 122L376 118Q441 111 498 119L557 118Q643 105 720 118V155H0Z','#8baab6')+p('M0 130Q89 119 141 131L209 120L264 126L325 120L396 123L452 121L517 127L589 121L645 126L720 120V148H0Z','#aec4c9');
+    z+=at(p('M0 0L24 -19H139L165 -10V27H0Z','#48606a')+p('M0 0H142V28H0Z','#3f555c')+p('M142 0L165 -10V23L142 28Z','#2e454d')+repeat(5,i=>line('M2 '+(4+i*5)+'h139','#52666a',1))+rec(15,4,24,16,'#182c36')+rec(18,6,18,11,full?'#cfaf79':'#637375')+line('M27 6v11','#3e5257',1.8)+rec(53,3,18,25,'#243943')+rec(56,7,10,11,'#627b7c')+rec(91,5,30,10,'#293f46',1)+label(107,13,'07',9,'#d3d9bd','middle')+p('M-7 0L22 -23L143 -24L172 -12L143 3Z',u('snow'))+p('M-6 0L142 1L172 -12L170 -9L143 6L-5 3Z','#58727e')+line('M75 -23v-14h7v13','#354953',4)+rec(72,-39,14,3,'#839ba3'),144,103);
+    // Communication mast and three independently lit signal repeaters. No clues here.
+    z+=line('M358 123L366 37L375 123M360 104L372 91L362 79L370 68L363 58L368 49M365 40V24M353 35h26M356 31h20', '#293f50',2)+line('M366 44L329 123M368 52L403 121','#627e8e',1.1);
+    z+=line('M367 54Q329 76 274 76M370 58Q443 87 491 78','#405a6b',1.2);
+    // A relay has one, two or three static wavefronts; visible in a thumbnail without animation.
+    if(sig)z+=repeat(sig,i=>{let a=7+i*5;return line('M'+(369+a)+' '+(26-a*.5)+'q'+(a*.48)+' '+(a*.64)+' 0 '+(a*1.35)+'M'+(364-a)+' '+(26-a*.5)+'q-'+(a*.48)+' '+(a*.64)+' 0 '+(a*1.35),i===0?'#ffe0a2':'#cfb982',2.4,rounded)});
+    z+=rec(386,96,23,26,'#314955',2)+rec(390,100,15,4,'#142b37',1);
+    z+=repeat(3,i=>{let c=i<sig?'#edc576':'#5a6d75';return rec(390+i*5,100,3.2,3.5,c,.7)});z+=repeat(3,i=>{let x=363+i*4;return circ(x,26,1.7,i<sig?amber:'#76919b')});
+    // Platform, sawtooth retaining wall and a separate snowy rescue rail.
+    z+=line('M445 124L710 117M442 128L710 121','#485e67',2.2)+repeat(19,i=>line('M'+(451+i*14)+' '+(125-i*.32)+'l7 3','#6e8386',2));
+    z+=p('M0 128L47 124L101 131L149 127L213 129L264 126L305 130L364 125L410 128L460 125L531 128L591 121L655 129L720 123V340H0Z',u('ground'));
+    z+=p('M0 126L47 122L101 128L149 123L205 127L263 123L306 126L363 122L409 125L461 122L531 125L592 118L656 126L720 120V129L657 134L590 127L530 134L461 130L413 135L362 132L305 137L260 131L206 137L145 130L101 137L49 130L0 135Z',u('snow'));
+    z+=line('M0 152l23 -5 16 2 11 -4m568 -2 23 -4 26 6 28 -3 25 -4M0 248l25 -7 32 9m580 -52 23 -7 29 5 31 -7M0 297l25 -7 25 6m568 -21 19 -4 13 3 19 -6 32 5', '#4b6269',2);
+    // Cut-away shell: roof/soffit projected back; structural sleeves retain rooms.
+    z+=p('M45 155L62 141H594L616 154L617 268L598 281H50Z','#172c36')+p('M48 154L63 142H593L612 154Z','#647782')+p('M61 153l9 -7h520l12 7Z','#455c67')+line('M79 148H582','#84939a',1.4);
+    z+=rec(54,162,165,98,u('bed'))+rec(225,162,161,98,u('radio'))+rec(392,162,159,98,u('shed'))+rec(557,162,49,98,'#3b4e56');
+    // Living quarters, cast-iron stove and little private bunk curtains.
+    z+=at(line('M2 8H160M3 43H160M18 10V42M81 10V41M122 10V41M41 45V82M104 45V86','#686357',1)+rec(10,18,41,22,'#202e30',2)+rec(13,20,35,17,'#728183',1)+p('M14 35l12 -9 6 5 5 -4 10 8v1H14Z','#b6c4b8')+line('M31 21v16','#344a49',2)+rec(62,23,24,4,'#544b40')+rec(66,15,7,8,'#9b9074',1)+rec(75,18,6,5,'#708e85')+rec(121,19,10,18,'#bcac87',1)+line('M123 25h5m-5 4h3','#747964',1.5),55,163);
+    z+=cappedLamp(154,178,full,id,'amber');
+    z+=at((power?ellipse(16,21,28,24,u('amber')):'')+line('M12 16V-21q0 -4 4 -4h7v-8','#33454a',6)+line('M10 13V-22','#9a9180',1)+rec(0,19,26,32,'#263637',3)+rec(4,22,18,19,'#465551',2)+rec(6,24,14,14,'#643c32',2)+p('M9 35q-2 -5 3 -8q0 3 3 3l2 -3q3 6 -1 9Z',full?'#fac175':'#c89063')+rec(3,50,3,5,'#253338')+rec(21,50,3,5,'#253338')+rec(-1,15,29,4,'#7c8070',2)+p('M7 13h8l2 3H5Z','#b2a287'),71,202);
+    z+=at(rec(1,16,82,4,'#b1aa8d')+rec(1,47,82,4,'#b1aa8d')+rec(2,3,3,54,'#786f5e')+rec(80,3,3,54,'#786f5e')+rec(8,10,69,7,'#7c8e80',2)+rec(9,7,15,5,'#d6c3a2',2)+p('M36 9q18 -4 39 1v6H35Z','#ae8f72')+rec(7,40,69,7,'#778478',2)+rec(9,36,17,6,'#cec0a3',2)+p('M31 39q19 -4 45 1v6H30Z','#aa7662')+line('M70 18v29m8 -29v29M70 24h8m-8 7h8m-8 7h8','#aaa692',1.6),120,205);
+    z+=figure(112,258,['#243d42','#a58567','#dab896'],'stand');
+    if(guest){z+=figure(181,256,['#303d3f','#c6a174','#dabb91'],'sit')+at(p('M0 0q1 -7 8 -6h12l3 6Z','#adb79c')+line('M-1 1h25','#746d58',1.5),163,257);}
+    // Dispatch, independent receiver light, pegged wall map and patch cabinet.
+    z+=at(line('M5 8H155M4 50H157M24 10v39M82 10v39M122 52v40','#516a60',1)+rec(14,15,41,27,'#273d3f',1)+rec(16,17,37,23,'#8e9f8c')+line('M18 33l8 -8 6 8 8 -11 10 5m-26 8 8 -2 7 3','#637e73',1.4)+circ(41,23,2,'#bf9160')+rec(115,17,32,31,'#2d4346',2)+repeat(5,i=>line('M119 '+(21+i*4)+'h21','#719080',1))+line('M128 48q0 13 10 13h13','#253f43',2),227,163);
+    z+=cappedLamp(306,178,power,id,'green');
+    z+=at(radioDesk(power,id),231,205);z+=figure(342,257,['#233c41','#789f91','#cfb996'],'sit')+line('M334 248h16m-14 1v9m12 -9v9','#907d64',2.4);
+    z+=repeat(3,i=>rec(353+i*7,228,5,12,i<sig?'#abdba2':'#4c635b',1));
+    // Maintenance bay: workbench with vice, alternator, the line of batteries.
+    z+=at(line('M3 11H151M2 49H151M25 14V47M92 12V47','#526975',1.2)+rec(13,21,52,24,'#2d424a',2)+repeat(5,i=>circ(17+i*10,26,1.2,'#526b73'))+line('M20 30l7 8m5 -8v9m9 -11l-2 9m10 -7l4 7m4 -9v10','#99a8a2',2,rounded)+rec(79,20,29,23,'#677e7d',2)+circ(87,29,4.7,'#273e46')+line('M85 31l4 -4','#daceab',1.4)+repeat(3,i=>rec(96,24+i*4,7,1.5,i===0&&power?'#aad7a8':'#354d54'))+line('M107 30h23v-14h17','#79837b',3,rounded),395,164);
+    z+=cappedLamp(479,179,full,id,'amber');
+    z+=at(engineUnit(power),401,224);
+    z+=at(line('M3 9h55m-50 0v34m44 -34v34','#8b8d7f',3)+rec(2,7,57,3,'#b19b7c')+rec(7,-1,12,7,'#47636a')+rec(11,-4,4,3,'#82928a')+rec(31,-3,9,10,'#455e63')+line('M29 -2h14m-7 0v-4','#9ea49a',2)+repeat(3,i=>rec(10+i*13,23,10,14,'#415b5b',1)+rec(12+i*13,21,5,2,'#8b9488')+rec(12+i*13,27,6,2,power&&i<Math.ceil(energy/3)?'#bfbb83':'#687675')),480,215);
+    // Outer airlock with a diagonally braced pressure leaf and ladder to a sheltered hatch.
+    z+=at(rec(6,20,32,70,'#243a45',3)+rec(9,23,27,65,'#53666a',2)+line('M12 28l21 54m0 -54L12 82','#687978',2)+rec(14,36,17,12,'#273c44',3)+rec(17,38,11,8,'#7b9b9e',2)+circ(30,60,4,'#233b44')+line('M27 60h6','#b0aa8d',1.5)+rec(11,14,24,3,guest?'#a1c99b':'#9e937a',1),557,168);
+    // In a blackout the radio and machinery visibly recede while the stove remains warm.
+    if(!power)z+=rec(225,164,160,91,'#152c365a')+rec(392,164,158,91,'#10273765')+at(p('M1 0h8l2 5H-1Z','#a47653')+rec(0,5,10,3,'#da9a68',1),467,193);
+    z+=line('M604 251L638 143M612 253L646 145','#526b75',2.2)+repeat(13,i=>line('M'+(606+i*2.52)+' '+(246-i*7.9)+'l8 2','#788d91',1.6));
+    z+=frame(50,174)+frame(218,173)+frame(385,172)+frame(551,62);
+    // A printed diagnostic notch on each bay, conveyed by shape as well as color.
+    z+=at(line('M0 1h16m-13 3h7','#c3bc97',1.2)+rec(17,0,9,2,full?amber:'#667778'),65,155);
+    z+=at(line('M0 1h16m-13 3h7','#a1b6a7',1.2)+rec(17,0,9,2,power?lime:'#667778'),236,155);
+    z+=at(line('M0 1h16m-13 3h7','#b2b6aa',1.2)+rec(17,0,9,2,power?'#d7c292':'#667778'),404,155);
+    // Galvanised ties, pipe sleeve, stores below the floor, rail tunnel and its marker lights.
+    z+=p('M51 268H613L599 280H68Z','#283e48')+line('M69 270H593','#718282',2)+rec(81,277,109,24,'#182e38',2);
+    z+=repeat(Math.min(food,7),i=>at(rec(0,0,12,10,i%2?'#8a8068':'#6d7569',1)+line('M1 1l10 8m-9 -7h8','#b9ac8c',1),86+14*i,289));
+    z+=line('M200 292h49q8 0 8 -8v-6h111q6 0 6 7v7h47','#607677',5,rounded)+repeat(4,i=>rec(263+i*29,274,3,8,'#92a29a'));
+    z+=p('M0 328Q102 310 234 317L435 315Q492 311 535 302L589 293Q663 283 720 287V340H0Z','#172a34')+p('M381 340Q463 323 540 310L720 288V295Q598 308 545 317L441 340Z','#344a55')+line('M400 340Q500 319 589 305L720 286M453 340Q540 320 616 309L720 295','#819598',2)+repeat(13,i=>line('M'+(450+i*20)+' '+(327-i*2.94)+'l13 6','#485d66',2));
+    if(f.trolley===true){z+=at(p('M0 0h43l4 4H-3Z','#af9f7b')+line('M1 0v-8h7m8 6 -4 -10 19 -2m-5 -2 6 14','#9ba89d',2.8,rounded)+circ(6,5,4,'#a4b3ad')+circ(36,5,4,'#a4b3ad'),577,304);}
+    if(hull<=2){z+=line('M203 131l-7 7 8 6 -7 8m7 -8 5 -3','#a0b7bc',2)+line('M548 143l-8 7 3 6 -6 4','#80999e',1.5);}
+    if(hull<=1){z+=line('M394 159l15 12 -5 5 13 11 -3 7 15 11','#172d37',3)+line('M397 160l15 12 -4 5','#9eb6b5',1)+p('M398 165l11 8 -4 5 11 10 -10 -4 -9 -12Z','#91a9af');}
+    if(hull>=4)z+=line('M571 162l27 92m-29 -35 29 -41','#889b94',2.5);
+    // West and east survey ticks provide framing without microscopic pseudo-labels.
+    z+=line('M13 18v-6h20M707 18v-6h-20M13 319v8h20M707 319v8h-20','#8aafb8',1.2,'opacity=".65"');
+    z+=at(repeat(4,i=>rec(i*5,0,2,2+i,'#92aaab')),18,319);
+    return svg('0 0 720 340',id,'Станция 07. Разрез под снежной платформой',desc,z);
+  }
+  // Two close-ups represent the physical posts, not the contents of the current observation.
+  function post(which){
+    const radio=which==='radio'||which==='связист',id='dks-post-'+(++serial), u=k=>'url(#'+id+'-'+k+')';
+    let a='<defs>'+grad(id+'-base',radio?[[0,'#2c4948'],[1,'#152c32']]:[[0,'#494b43'],[1,'#2a3337']])+glow(id+'-glow',radio?'#7fc9aa':'#dfaa70')+'</defs>';
+    a+=rec(0,0,540,122,u('base'))+ellipse(275,65,136,82,u('glow'))+repeat(4,i=>line('M0 '+(13+i*29)+'h540',radio?'#3c5552':'#55564d',.8,'opacity=".47"'));
+    if(radio){
+      // Receiver face: spectral dial, pointer, Bakelite knobs. No false readout or live gameplay hint.
+      a+=p('M42 25l19 -11h305l18 11v75H42Z','#344843','#192e31',2)+p('M42 26H384V104H42Z','#4a6054','#1d3334',2)+rec(55,37,156,40,'#233c3c',3)+rec(59,41,148,32,'#486f5d',1);
+      a+=repeat(30,i=>line('M'+(63+i*4.7)+' 44v'+(i%5===0?8:4),'#a7c49c',1))+line('M62 60h142','#91b493',1)+line('M62 63h8l6 -4 5 5 6 -2 5 -10 6 14 6 -8 6 -3 8 9 6 -1 7 -5 5 2 6 1 4 -14 7 19 7 -8 5 4 9 -3 8 1 6 -4 8 3','#c0d8a4',1.8);
+      a+=line('M153 41v32','#f3c683',2)+p('M150 40h6l-3 5Z','#f3c683')+repeat(7,i=>rec(58+i*20,84,15,7,i%3===0?'#ada98c':'#657a68',1.5));
+      a+=rec(225,39,66,34,'#273b3a',2)+repeat(11,i=>line('M'+(229+i*5.7)+' 43v25','#748771',2))+at(circ(0,0,22,'#1c3031')+circ(-1,-1,18,'#8e977e')+circ(-2,-2,13,'#324b45')+line('M0 -3l3 -10','#d1cbae',2.4),334,61);
+      a+=repeat(3,i=>circ(229+i*22,88,5,'#233a39')+circ(229+i*22,87,2.4,i===1?'#cfaf78':'#8aba94'))+repeat(4,i=>circ(i%2?375:50,i<2?32:96,2.4,'#263b3b'));
+      a+=line('M393 81q32 24 11 28t-24 -6m24 7q16 4 26 -18l10 -19','#132a2e',3,rounded)+line('M416 57q-2 -41 31 -41t33 39','#142a30',8)+line('M416 54q0 -32 30 -32t32 32','#8da098',2)+at(rec(0,0,15,30,'#1c3135',7)+rec(2,2,5,25,'#72897b',3),408,52)+at(rec(0,0,15,30,'#1c3135',7)+rec(8,2,5,25,'#72897b',3),475,52);
+    }else{
+      // Handwheel, service panel and spanner board. Deliberately readable even at 320px.
+      a+=at(rec(0,0,125,75,'#344347',4)+rec(6,5,113,59,'#5d6256',3)+circ(41,32,23,'#2a3b3d')+circ(41,32,19,'#cac0a0')+line('M30 43q-12 -17 6 -23q16 -5 22 12','#8c8d77',1.3)+line('M41 32l9 -12','#825b40',2.3)+circ(41,32,2.5,'#344247')+repeat(3,i=>rec(76,17+i*11,29,5,i===0?'#d4ac73':'#344b49',1))+repeat(4,i=>circ(i%2?119:6,i<2?7:68,2,'#80928b')),37,22);
+      a+=line('M166 90h24q9 0 9 -12v-28q0 -9 12 -9h69','#232e32',12,rounded)+line('M166 87h24q7 0 7 -11v-26q0 -13 14 -13h67','#848775',6,rounded)+line('M200 37v11m16 -17v11','#b4a893',4);
+      a+=at(circ(0,0,21,'#293b3d')+line('M-16 -2l33 4m-19 -18l4 33','#c69163',4)+circ(0,0,5,'#bf966d')+'<circle cx="0" cy="0" r="20" fill="none" stroke="#ad805d" stroke-width="5"/>',238,40);
+      a+=at(rec(0,0,192,77,'#394746',3)+rec(6,5,180,66,'#46514d',2)+repeat(48,i=>circ(13+(i%12)*14.8,12+Math.floor(i/12)*16,1.3,'#293c3d'))+at(p('M-5 -15q-6 7 1 12v23q0 3 3 3t3 -3V-3q9 -5 4 -14l-2 6 -5 1Z','#b7b9a2'),33,34)+at(p('M-4 -15q-7 6 0 13v24h6V-3q7 -5 5 -13l-4 5 -4 0Z','#8a9e97'),63,35)+at(p('M-7 -16h14l2 5h-7v30h-5v-30h-6Z','#adb4a1')+rec(-4,7,7,19,'#ae805e',2),95,34)+at(line('M-10 -12L7 16m3 -28L-7 16','#a4a99a',4,rounded)+circ(0,0,3.8,'#516665'),130,34)+line('M151 23v31m12 -31v31','#92a398',3)+rec(147,19,7,7,'#c0946c',2),294,19);
+      a+=p('M19 97L176 100L258 95L390 101L522 96L530 108H16Z','#43433b')+line('M24 99l149 3 87 -5 129 6 128 -5','#aaa086',1.6);
+    }
+    a+=line('M12 19v-8h14M528 19v-8h-14M12 103v8h14M528 103v8h-14','#83988d',1.3);
+    return svg('0 0 540 122',id,radio?'Пульт связиста':'Пост механика',radio?'Стрелка шкалы, коротковолновый приёмник и наушники.':'Манометр, вентиль и рабочие инструменты.',a);
+  }
+  const glyphs={
+    radio:'<rect x="3" y="9" width="18" height="12" rx="3"/><path d="m6 9 12-6M6 13h8m-8 4h5"/><circle cx="17" cy="16" r="2"/>',
+    mech:'<path d="m3.7 18.5 9.5-9.4a5.1 5.1 0 0 1 6.4-6.4l-3.1 3.1.8 2.8 2.8.8 3-3.1a5.15 5.15 0 0 1-6.4 6.5l-9.4 9.5a2.7 2.7 0 0 1-3.6-3.8Z" transform="translate(-.6 -.8) scale(.96)"/>',
+    food:'<path d="M5 8h14v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Zm0 4h14m-9 4h4"/><path d="M6 5q6-3 12 0v3H6Z"/>',
+    energy:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2m-2 3-4 6h4l-2 4 5-7h-5"/>',
+    hull:'<path d="M3 19V9l9-6 9 6v10H3Zm3-8 6-4 6 4m-8 8v-6h4v6"/>',
+    signal:'<path d="m9 21 3-12 3 12m-5-3h4m-7-5a7 7 0 0 1 0-9m10 9a7 7 0 0 0 0-9M4 16a11 11 0 0 1 0-15m16 15a11 11 0 0 0 0-15"/><circle cx="12" cy="8" r="1.5"/>',
+    journal:'<path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1 0v18m3-12h5m-5 4h5"/>',
+    train:'<rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14m-7-7v7m-5 9-2 2m12-2 2 2"/><circle cx="8.5" cy="14" r=".7"/><circle cx="15.5" cy="14" r=".7"/>',
+    day:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+    night:'<path d="M20 15.4A9 9 0 0 1 8.7 3.7 9 9 0 1 0 20 15.4Z"/>',
+    handoff:'<path d="M3 8h11m-3-3 3 3-3 3m10 5H10m3-3-3 3 3 3"/>',
+    route:'<path d="M4 19h8q3 0 3-3V9m-3 3 3-3 3 3"/><circle cx="5" cy="5" r="2"/>',
+    people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-14a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 5"/>',
+    back:'<path d="m14 5-7 7 7 7"/>',next:'<path d="m9 5 7 7-7 7"/>',check:'<path d="m4 12 5 5 11-11"/>',
+    sound:'<path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+    mute:'<path d="M3 9h4l5-4v14l-5-4H3Zm13 0 5 6m0-6-5 6"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9v.1"/>'
+  };
+  function icon(name,size){const w=n(size,24,12,128), aliases={mechanic:'mech',supplies:'food',integrity:'hull',power:'energy',crew:'people',arrow:'next',log:'journal'};return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(glyphs[name]||glyphs[aliases[name]]||glyphs.info)+'</svg>'}
+  const api=Object.freeze({render,post,icon});(root.DKS||(root.DKS={})).art=api;root.DKSArt=api;
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof globalThis!=='undefined'?globalThis:window);
+
+</script>
+<script>
+/* До конца света: общий стол и два личных поста. No network or framework. */
+(() => {
+ 'use strict';
+ const $=s=>document.querySelector(s),root=$('#app'), announce=$('#announce');
+ const E=globalThis.DKS?.engine,C=globalThis.DKS?.content;
+ if(!E||!C){root.innerHTML='<main class="loading"><h1>Станция пока не отвечает</h1><p>Откройте полный автономный HTML в браузере или подключитесь к сети для первой загрузки веб-версии.</p></main>';return;}
+ const VERSION='01',roles=['radio','mech'],roleName={radio:'Связист',mech:'Механик'},roleIcon={radio:'radio',mech:'tool'};
+ const resource={food:'Припасы',energy:'Энергия',hull:'Прочность',signal:'Сигнал'},abbr={food:'прип.',energy:'эн.',hull:'прочн.',signal:'сигн.'};
+ const cap={food:9,energy:8,hull:5,signal:3},resIcon={food:'supply',energy:'battery',hull:'shield',signal:'signal'};
+ const tones={food:'#e8c28e',energy:'#a0cde3',hull:'#c2d1d6',signal:'#a4dfbd'};
+ const shapes={train:'<rect x="4" y="3" width="16" height="14" rx="4"/><path d="M7 17l-3 4m13-4 3 4M7 21h10M4 10h16M8 13h1m6 0h1"/>',arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',back:'<path d="m13 5-7 7 7 7m-6-7h14"/>',radio:'<path d="M3 10h18v10H3zM6 10l12-7M6 14h6m-6 3h6"/><circle cx="17" cy="15" r="2"/>',tool:'<path d="M14 4a5 5 0 0 0-5 7L3 17a2.1 2.1 0 0 0 3 3l6-6a5 5 0 0 0 7-6l-3 3-3-3 3-3z"/>',signal:'<path d="M3 20v-3m5 3v-6m5 6V9m5 11V4"/>',supply:'<path d="m3 8 9-5 9 5v10l-9 4-9-4zM3 8l9 5 9-5M12 13v9m-4-16 9 5"/>',battery:'<rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4m-11-6-3 5h4l-2 3"/>',shield:'<path d="M12 2c3 2 6 3 9 3v6c0 5-5 9-9 11-4-2-9-6-9-11V5c3 0 6-1 9-3zM7 11h10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',crew:'<circle cx="8" cy="8" r="3"/><path d="M2 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 5 5"/>',sliders:'<path d="M3 6h6m5 0h7M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',book:'<path d="M3 4h6a4 4 0 0 1 3 2 4 4 0 0 1 3-2h6v15h-6a5 5 0 0 0-3 2 5 5 0 0 0-3-2H3zm9 2v15"/>',again:'<path d="M4 10a8 8 0 1 1 0 6M4 4v6h6"/>',swap:'<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>',wave:'<path d="M2 12h4l2-6 4 13 3-10 2 3h5"/>',lamp:'<path d="M8 16a7 7 0 1 1 8 0l-1 2H9zm2 5h4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',moon:'<path d="M20 14a8 8 0 0 1-10-10 9 9 0 1 0 10 10z"/>',exit:'<path d="M10 4H4v16h6m4-12 4 4-4 4m-5-4h10"/>',check:'<path d="m4 12 5 5L20 6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/>',save:'<path d="M3 3h15l3 3v15H3zM7 3v6h9V3M7 21v-8h10v8"/>',wake:'<path d="M3 18c4-5 7 5 12 0s6 0 6 0M3 12c4-5 7 5 12 0s6 0 6 0M3 6c4-5 7 5 12 0s6 0 6 0"/>'};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function ic(k){return '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">'+(shapes[k]||shapes.train)+'</svg>';}
+ const n2=n=>String(n).padStart(2,'0'),money=(v)=>Object.entries(v||{}).filter(([,n])=>Number(n)>0).map(([k,n])=>n+' '+(abbr[k]||k)).join(' · ');
+ const attr=(k,v)=>' '+k+'="'+esc(v)+'"';
+ const btn=(act,label,style='',icon='',extra='')=>'<button type="button" class="btn '+style+'" data-act="'+act+'" '+extra+'>'+(icon?ic(icon):'')+esc(label)+'</button>';
+ const txt=(act,label,icon='',extra='')=>'<button type="button" class="text-btn" data-act="'+act+'" '+extra+'>'+(icon?ic(icon):'')+esc(label)+'</button>';
+ const plans={radio:'радиопост',mech:'машинное отделение'},opposite=r=>r==='radio'?'mech':'radio';
+ function safeNative(kind){try{let ns=window[kind];let k='dks:probe:v1';ns.setItem(k,'1');ns.removeItem(k);return ns;}catch{return null;}}
+ const memory=()=>{const kv=new Map();return {getItem:k=>kv.has(k)?kv.get(k):null,setItem:(k,v)=>kv.set(k,String(v)),removeItem:k=>kv.delete(k)};};
+ const disk=safeNative('localStorage'),local=disk||memory(),session=safeNative('sessionStorage')||memory();
+ let storageFault=!disk;
+ function guarded(op,alt){try{return op();}catch{return alt;}}
+ const get=(k,fb)=>guarded(()=>JSON.parse(local.getItem('dks:'+k+':v1'))??fb,fb);
+ function put(k,v){try{local.setItem('dks:'+k+':v1',JSON.stringify(v));}catch{storageFault=true;}}
+ let prefs={large:false,still:false,sound:false,...get('options',{})},modal='',error='',lastFocus='';
+ const prefsApply=()=>{document.documentElement.dataset.large=String(prefs.large);document.documentElement.dataset.still=String(prefs.still);};
+ prefsApply();
+ let inDemo=false;
+ function storageFor(demo){return {getItem:k=>local.getItem(demo?k.replace(/^dks:/,'dks:demo:'):k),setItem:(k,v)=>local.setItem(demo?k.replace(/^dks:/,'dks:demo:'):k,v),removeItem:k=>local.removeItem(demo?k.replace(/^dks:/,'dks:demo:'):k)};}
+ function load(demo=false){return guarded(()=>E.load(storageFor(demo)),null);}
+ let game=load(),screen='home',setup={radio:'',mech:'',seed:'',scenario:'',swap:false},setupDetails=false;
+ function rememberView(){try{session.setItem('dks:view:v1',JSON.stringify({active:screen==='game',demo:inDemo}));}catch{}}
+ function save(){if(game)try{const ok=E.save(game,storageFor(inDemo));if(ok===false)storageFault=true;}catch{storageFault=true;}rememberView();}
+ function setGame(s,demo=false){game=s;screen='game';inDemo=demo;error='';modal='';save();render(true);}
+ function lastPrefs(){const prev=game?.names||get('crew',{});return {radio:prev.radio||'',mech:prev.mech||'',seed:'',scenario:'',swap:false};}
+ function stamp(){return new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
+ function setNotice(t){announce.textContent=t||'';}
+ function returnURL(){if(typeof window.DKS_QUIP_URL==='string'&&window.DKS_QUIP_URL)return window.DKS_QUIP_URL;return (location.protocol==='file:'||window.DKS_STANDALONE)?'https://demian-rus.github.io/quantum-portal/party-game/':'../party-game/';}
+ function quip(label='В КВИП'){return '<a data-act="quip" class="text-btn" href="'+esc(returnURL())+'">'+ic('exit')+label+'</a>';}
+ function title(s){return '<h1 class="page-title">'+esc(s)+'</h1>';}
+ function roleClass(r){return r==='mech'?'role-mech':'role-radio';}
+ function art(s){return window.DKSArt?.render?.(s)||'';}
+ function plate(s){const sig=s?.res?.signal||0;return '<figure class="plate"><figcaption class="plate-head"><span><span class="lamp"></span>Станция · разрез</span><span>Линия 07</span></figcaption>'+art(s)+'<div class="plate-foot"><span>Узел связи / '+(s?'день '+n2(s.day):'дежурный свет')+'</span><span aria-label="Передано частей координат: '+sig+'"><span class="signal-bars" aria-hidden="true">'+[0,1,2].map(n=>'<i class="'+(n<sig?'lit':'')+'"></i>').join('')+'</span> '+sig+'/3</span></div></figure>';}
+ function postArt(r){let svg=window.DKSArt?.post?.(r);return svg?'<div class="post-art" aria-hidden="true">'+svg+'</div>':'';}
+ function eyebrow(t,k=''){return '<div class="eyebrow '+k+'">'+esc(t)+'</div>';}
+ function fold(label,html,id=''){return '<details class="fold" '+(id?'id="'+id+'"':'')+'><summary>'+esc(label)+'</summary><div>'+html+'</div></details>';}
+ function mast(){let gamePage=screen==='game';return '<header class="mast"><div class="brand"><span class="mark">'+ic('train')+'</span><div class="brand-title">До конца света<span class="brand-sub">Станционный журнал</span></div></div><div class="mast-right">'+(gamePage&&inDemo?'<span class="demo-badge">Демо</span>':'')+'<button type="button" data-act="prefs" class="icon-btn" aria-label="Меню и настройки">'+ic('sliders')+'</button></div></header>';}
+ function footer(){return '<footer class="foot"><span>Сектор 07 · Линия эвакуации</span><span>Архив / 01</span></footer>';}
+ function metrics(s){return '<section class="day-ledger" aria-label="Состояние убежища"><div class="ticketline"><span>День <b>'+n2(s.day)+'</b> из 07</span><span>Рейс на седьмой вечер</span></div><div class="day-track" aria-hidden="true">'+[1,2,3,4,5,6,7].map(i=>'<i class="'+(i===s.day?'now':i<s.day?'past':'')+'"></i>').join('')+'</div><div class="stats">'+Object.entries(resource).map(([k,label])=>'<div class="stat" style="--accent:'+tones[k]+'"><span class="value">'+ic(resIcon[k])+s.res[k]+'<small>/'+cap[k]+'</small></span><span class="name">'+label+'</span></div>').join('')+'</div></section>';}
+ function journal(s){let rows=(s.journal||[]).slice().reverse();return fold('Журнал дежурств'+(rows.length?' · '+rows.length:''),rows.length?'<ol class="chron">'+rows.map(x=>'<li><strong>День '+x.day+' · '+esc(x.title)+'</strong>'+esc(x.text||'')+(x.cause?'<p class="caption">'+esc(x.cause)+'</p>':'')+'</li>').join('')+'</ol>':'<p class="caption">Первая запись появится после общего решения.</p>');}
+ function home(){
+  const real=load();const can=!!real;
+  return '<section class="hero">'+eyebrow('История первая','amber')+'<h1>Седьмой рейс</h1><p class="subtitle">До конца света</p>'+plate(null)+'<p class="home-lead">Через семь дней последний поезд пройдёт мимо станции. Чтобы он остановился, нужны три части координат. У вас один передатчик и две разные половины истории.</p><div class="ticket-meta"><span>'+ic('crew')+'Двое</span><span>'+ic('radio')+'Один телефон</span><span>'+ic('clock')+'15–25 минут</span></div></section><div class="actions">'+(can?btn('continue',real.ending?'Открыть итог партии':'Продолжить · день '+real.day,'primary','arrow'):'')+btn('start','Начать вдвоём',can?'':'primary','crew')+'</div><div class="home-note">'+txt('code','Ввести код эпизода','signal')+quip()+'</div>';
+ }
+ function setupView(){const scs=C.scenarios||[];return '<div class="headline-block">'+eyebrow('Перед отправлением')+title('Кто на посту?')+'<p class="lead">Выберите, кто слушает эфир, а кто отвечает за станцию. Вы либо спасётесь вместе, либо вместе потеряете убежище.</p></div><form id="setup-form"><div class="stack">'+roles.map(r=>'<div class="setup-role '+roleClass(r)+'"><label class="role-kicker" for="'+r+'Name">'+ic(roleIcon[r])+roleName[r]+'</label><p class="caption">'+(r==='radio'?'Слышит голоса за стенами и передаёт координаты.':'Видит показания приборов, держит тепло и свет.')+'</p><input type="text" id="'+r+'Name" name="'+r+'" aria-label="Имя: '+roleName[r]+'" placeholder="'+(r==='radio'?'Имя связиста':'Имя механика')+'" value="'+esc(setup[r])+'" maxlength="40" autocomplete="off"></div>').join('')+'</div>'+txt('swap','Поменяться постами','swap')+'<details class="fold" id="setup-extra" '+(setupDetails?'open':'')+'><summary>Исходный расклад</summary><div class="stack"><label class="field">Начальная ситуация<select name="scenario" id="scenario-select"><option value="">Неизвестная станция</option>'+scs.map(o=>'<option value="'+esc(o.id)+'" '+(setup.scenario===o.id?'selected':'')+'>'+esc(o.title)+'</option>').join('')+'</select></label><p class="caption" id="scenario-hint">'+esc(scs.find(o=>o.id===setup.scenario)?.description||'Игра выберет одну из трёх ситуаций.')+'</p><label class="field">Код расклада (необязательно)<input type="text" id="seed-input" name="seed" placeholder="Например, СЕВЕР-07" maxlength="60" value="'+esc(setup.seed)+'" autocomplete="off"></label><p class="caption">Одинаковый код и исходная ситуация дают один расклад. Кнопка в финале также повторяет его точно.</p></div></details><div class="actions"><button type="submit" class="btn primary" data-act="launch">'+ic('train')+'Заступить на смену</button>'+btn('home','Назад','quiet','back')+'</div></form>';}
+ function objectiveWarning(s){return 3-s.res.signal>8-s.day?'<p class="note warn"><strong>Связь с поездом:</strong> '+esc(E.objective(s))+'</p>':'';}
+ function morning(s){const v=E.scene(s),sc=C.scenarios.find(x=>x.id===s.scenario);return metrics(s)+eyebrow('Общее утро · на стол')+title(v.title)+'<p class="lead">'+esc(v.intro)+'</p>'+(s.arrived?'<p class="note"><strong>Договор с '+s.arrived.origin+'-го дня.</strong> '+esc(s.arrived.note)+'</p>':'')+plate(s)+'<div class="stack"><div class="note"><strong>Сегодня:</strong> '+esc(v.goal)+'</div><div class="note warn"><strong>Угроза:</strong> '+esc(v.threat)+'</div></div>'+(s.day===1&&sc?'<p class="caption start-info"><b>'+esc(sc.title)+'.</b> '+esc(sc.description)+'</p>':'')+'<div class="actions">'+btn('begin','Открыть смену','primary','arrow')+'</div>'+(s.day===1?'<p class="caption tip">Сначала каждый посмотрит свой пост. Обсуждать улики можно вслух. Ресурсы тратятся только после общего решения.</p>':'')+fold('Цель и правила станции','<p>'+esc(E.objective(s))+'</p><p class="caption">По одной части координат в день. В каждую из первых шести ночей нужен один припас. Если еды нет, станция теряет единицу прочности.</p>')+objectiveWarning(s)+journal(s);}
+ function handoff(s){const r=s.role;return '<div class="'+roleClass(r)+'">'+eyebrow('День '+n2(s.day)+' · передача телефона')+'<section class="pass-card"><div class="seal">'+ic('lock')+'</div><div class="role-kicker">'+ic(roleIcon[r])+roleName[r]+'</div><h1>Телефон берёт '+esc(s.names[r])+'</h1><p class="muted">Личное наблюдение закрыто. Когда телефон будет у вас, откройте пост.</p></section><div class="actions">'+btn('reveal','Я на посту · открыть',r==='radio'?'signal':'primary',roleIcon[r])+'</div><p class="caption tip">Можно пересказать всё, что увидите. Ничего запоминать наизусть не нужно.</p></div>';}
+ function actionCost(a){let xs=[];let c=money(a.cost),g=money(a.gain);if(c)xs.push('Цена: '+c);else xs.push('Без расхода');if(g)xs.push('Получите: '+g);if(a.signal)xs.push('+1 часть сигнала');return xs.join(' · ');}
+ function privateView(s){let r=s.role,v=E.scene(s),opts=E.options(s,r)||[],sel=s.pick[r],spent=s.used[r],on=s.bonus[r],callRedundant=r==='radio'&&!on&&(s.res.signal>=3||opts.find(a=>a.id===sel)?.signal===true);return '<div class="'+roleClass(r)+'">'+eyebrow('Личный пост · день '+n2(s.day))+'<div class="subline"><span class="role-kicker">'+ic(roleIcon[r])+esc(roleName[r])+'</span><span class="caption">'+esc(s.names[r])+'</span></div>'+title(v.title)+postArt(r)+'<section class="observation"><div class="role-kicker">'+(r==='radio'?'Вы слышите':'Вы замечаете')+'</div><p>'+esc(v[r].clue)+'</p></section><h2 class="section-title">Ваш план</h2><div class="choices">'+opts.map(a=>'<button type="button" class="choice" data-act="pick"'+attr('data-action-id',a.id)+' aria-pressed="'+(sel===a.id)+'" '+(a.disabled?'disabled':'')+'><span class="radio-dot"></span><span class="copy"><strong>'+esc(a.label)+'</strong>'+(a.detail?'<small>'+esc(a.detail)+'</small>':'')+'<span class="cost">'+esc(actionCost(a))+'</span>'+(a.disabled?'<small>'+esc(a.reason||'Сейчас недоступно')+'</small>':'')+'</span></button>').join('')+'</div><button type="button" class="once" data-act="bonus" aria-pressed="'+on+'" '+(spent||callRedundant?'disabled':'')+'><span class="radio-dot"></span><span class="copy"><strong>'+esc(r==='radio'?'Дополнительный вызов':'Аварийный генератор')+'</strong><small>'+(spent?'Личный резерв уже использован.':callRedundant?(s.res.signal>=3?'Все три части уже переданы.':'Ваше основное действие уже передаёт координаты.'):r==='radio'?'Раз за партию: дополнительно передать координаты за 1 энергию. Не более одной части в день.':'Раз за партию: 1 прочность в обмен на 2 энергии до оплаты действий.')+'</small></span></button><div class="actions">'+btn('finish-post','Подтвердить план',r==='radio'?'signal':'primary','check',sel?'':'disabled')+'</div><p class="caption tip">Это предварительный выбор. До кнопки «Прожить день» ничего не списывается.</p></div>';}
+ function together(s){const p=E.preview(s),bad=!p.ok,alternatives=p.alternatives||{},c=money(p.cost),r=money(p.reserve);const option=(role,id)=>(E.options(s,role)||[]).find(x=>x.id===id);return metrics(s)+eyebrow('Совместное решение','amber')+title('Сверьте планы')+'<p class="lead">Оба действия произойдут вместе. Если хотите заново прочитать наблюдение, верните телефон владельцу поста.</p><div class="episode">'+roles.map(role=>{const a=option(role,s.pick[role]);return '<div class="summary-row '+roleClass(role)+'"><div class="copy"><span class="role-kicker">'+ic(roleIcon[role])+esc(roleName[role])+' · '+esc(s.names[role])+'</span><strong>'+esc(a?.label||'План не выбран')+'</strong><small>'+esc(a?actionCost(a):'')+'</small>'+(s.bonus[role]?'<small>+ '+(role==='radio'?'Дополнительный вызов':'Аварийный генератор')+'</small>':'')+'</div>'+txt('edit','Изменить','again',attr('data-role',role))+'</div>';}).join('')+'</div><div class="stack"><div class="note"><strong>Общий расход:</strong> '+esc(c||'нет')+(r?'<p><b>Условный резерв:</b> '+esc(r)+'. Неиспользованное останется в запасе.</p>':'')+'</div>'+'<p class="caption">'+(s.day<7?'После действий понадобится один ночной паёк. Если припасов не останется, убежище потеряет единицу прочности.':'Седьмой вечер: сегодня ночного расхода припасов нет.')+'</p>'+(p.notes||[]).filter(t=>!t.startsWith('Условный резерв:')).map(t=>'<p class="caption">'+esc(t)+'</p>').join('')+(bad?'<div class="note warn" role="status"><strong>Планы не сходятся.</strong> '+esc(p.reason)+'<p class="caption">'+roles.map(k=>{const opts=(alternatives[k]||[]).map(id=>option(k,id)?.label||id);return opts.length?esc(roleName[k])+': '+esc(opts.join(' / ')):'';}).filter(Boolean).join('<br>')+'</p></div>':'')+'</div><div class="actions">'+btn('commit','Прожить день','primary','sun',(bad?'disabled ':'')+attr('data-day',s.day))+'</div>'+objectiveWarning(s)+journal(s);}
+ function list(rows,klass='ledger'){return rows?.length?'<ul class="'+klass+'">'+rows.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'';}
+ function night(s){const j=s.journal.at(-1),end=!!s.ending||s.day===7;const upcoming=Array.from(new Set([...(j?.notes||[]),...(s.pending||[]).filter(t=>t.note).map(t=>'День '+t.day+' · '+t.note)]));return metrics(s)+eyebrow(s.day===7?'Седьмой вечер':'Итог дня','amber')+title(j?.title||'Дежурство окончено')+'<p class="lead">'+esc(j?.text)+'</p>'+(j?.changes?.length?'<section class="episode"><h2 class="section-title">Что изменилось</h2>'+list(j.changes)+'</section>':'')+(upcoming.length?'<section class="episode"><h2 class="section-title">Записано на потом</h2>'+list(upcoming)+'</section>':'')+'<div class="actions">'+btn('next',end?'Узнать исход':'Встретить новый день','primary',end?'train':'sun')+'</div>'+journal(s);}
+ function finalView(s){let e=s.ending||{};let persons=Object.entries(s.people||{});return metrics(s)+eyebrow('Последняя запись','amber')+title(e.title||'Конец смены')+'<section class="observation role-mech"><span class="role-kicker">'+ic('train')+'Судьба экипажа</span><p>'+esc(e.text)+'</p></section>'+(e.cause?'<p class="note tip"><strong>Что решило исход:</strong> '+esc(e.cause)+'</p>':'')+(e.chronology?.length?'<section class="episode"><h2 class="section-title">Ваша история</h2>'+list(e.chronology,'chron')+'</section>':'')+(persons.length?'<section class="episode"><h2 class="section-title">Встреченные люди</h2>'+list(persons.map(([who,fate])=>who+': '+fate))+'</section>':'')+'<div class="actions">'+btn('new-story','Другая история','primary','train')+btn('replay','Переиграть этот расклад','','again')+btn('swap-replay','Тот же расклад · поменяться постами','quiet','swap')+'</div><div class="home-note">'+txt('home','На станцию','back')+quip()+'</div>';}
+ function optionsView(){let togg=(act,label,value)=>'<div class="dialog-row"><span>'+label+'</span>'+btn(act,value?'Вкл.':'Выкл.','quiet','',attr('aria-label',label+': '+(value?'включено':'выключено'))+attr('aria-pressed',String(!!value)))+'</div>';return '<h2 id="modal-title">Пульт станции</h2>'+togg('sound','Сигналы интерфейса',prefs.sound)+togg('font','Крупный текст',prefs.large)+togg('motion','Уменьшить движение',prefs.still)+'<p class="caption tip">Можно играть в тишине. Движение также учитывает системную настройку.</p>'+(screen==='game'?'<div class="actions">'+btn('home','Сохранить и на станцию','quiet','save')+'</div>':'')+'<div class="home-note">'+quip()+txt('close','Закрыть','check')+'</div>';}
+ function modalView(){if(!modal)return '';let body=modal==='prefs'?optionsView():modal==='code'?'<h2 id="modal-title">Код эпизода</h2><p class="muted">Это отдельная пробная смена. Ваша основная партия не изменится.</p><form id="code-form"><label class="field">Демонстрационный код<input id="demo-code" type="text" maxlength="24" autocomplete="off" placeholder="ДВЕРЬ-3"></label><p class="caption tip">Чтобы посмотреть «Трое за дверью», введите ДВЕРЬ-3.</p><p id="code-error" class="caption warn" role="status"></p><div class="actions"><button type="submit" class="btn primary" data-act="open-code">Открыть эпизод</button>'+btn('close','Отмена','quiet')+'</div></form>':modal==='overwrite'?'<h2 id="modal-title">Начать другую историю?</h2><p class="muted">В основной ячейке осталась партия. Новая заменит её после выбора постов и подтверждения запуска.</p><div class="actions">'+btn('accept-start','Перейти к выбору постов','primary')+btn('close','Оставить текущую','quiet')+'</div>':'';return '<div class="dialog-back"><section role="dialog" aria-modal="true" aria-labelledby="modal-title" class="dialog" tabindex="-1">'+body+'</section></div>';}
+ const phases={morning,handoff,private:privateView,together,night,final:finalView};
+ function render(top=false,focus=''){
+  const pos=scrollY,phase=screen==='game'?game.phase:screen;
+  let content;if(screen==='home')content=home();else if(screen==='setup')content=setupView();else content=(phases[phase]||morning)(game);
+  const warning=storageFault?'<p class="note warn compact" role="status">Браузер не разрешил постоянное сохранение. Игра работает, но не закрывайте вкладку до конца партии.</p>':'';
+  root.innerHTML='<div class="frame" '+(modal?'inert':'')+'>'+mast()+'<main id="main" tabindex="-1" data-phase="'+esc(phase)+'" '+(screen==='game'?attr('data-day',game.day):'')+(screen==='game'&&['handoff','private'].includes(phase)?attr('data-role',game.role):'')+'>'+warning+(error?'<p class="note warn">'+esc(error)+'</p>':'')+content+'</main>'+footer()+'</div>'+modalView();
+  if(top){window.scrollTo(0,0);$('#main')?.focus({preventScroll:true});}else window.scrollTo(0,pos);
+  if(modal){const d=$('.dialog');if(focus)$(focus)?.focus({preventScroll:true});if(!d?.contains(document.activeElement))d?.focus({preventScroll:true});}else if(focus)$(focus)?.focus({preventScroll:true});
+  document.title=screen==='game'?'День '+game.day+' · Седьмой рейс':'До конца света · Седьмой рейс';
+ }
+ function openModal(id,source){if(game&&screen==='game'&&game.phase==='private'){E.cover(game);save();}modal=id;lastFocus=source?'[data-act="'+source+'"]':'';render(false);}
+ function closeModal(){modal='';const f=lastFocus;lastFocus='';render(false,f);}
+ function sound(){if(!prefs.sound)return;try{const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;let a=new AC(),osc=a.createOscillator(),gain=a.createGain();osc.type='sine';osc.frequency.setValueAtTime(640,a.currentTime);osc.frequency.exponentialRampToValueAtTime(470,a.currentTime+.06);gain.gain.setValueAtTime(.035,a.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.08);osc.connect(gain);gain.connect(a.destination);osc.start();osc.stop(a.currentTime+.085);osc.onended=()=>a.close().catch(()=>{});}catch{}}
+ function seed(){try{const a=new Uint32Array(2);crypto.getRandomValues(a);return (a[0].toString(36)+a[1].toString(36)).toUpperCase();}catch{return Date.now().toString(36).toUpperCase();}}
+ function prepare(sandbox=false){setup={...lastPrefs(),sandbox};screen='setup';setupDetails=false;modal='';error='';rememberView();render(true);}
+ function safeTransition(fn){error='';const previous=game.phase;fn();save();if(previous!=='final'&&game.phase==='final'&&!inDemo){guarded(()=>E.remember?.(game,storageFor(false)));}render(true);}
+ function startGame(){const customSeed=setup.seed.trim(),demo=['ДВЕРЬ-3','DVER-3'].includes(customSeed.toUpperCase());const names={radio:setup.radio.trim()||'Связист',mech:setup.mech.trim()||'Механик'};const cfg={names,seed:customSeed||seed(),demo,recent:customSeed?[]:(E.recent?.(storageFor(false))||[])};if(setup.scenario)cfg.scenario=setup.scenario;
+ const s=E.newGame(cfg), sandbox=!!setup.sandbox||demo;if(!sandbox)put('crew',names);setGame(s,sandbox);}
+ function openDemo(value){const key=value.trim().toUpperCase();if(key!=='ДВЕРЬ-3'&&key!=='DVER-3'){if($('#code-error'))$('#code-error').textContent='Код не найден. Попробуйте ДВЕРЬ-3.';return;}const crew=get('crew',{});setGame(E.newGame({demo:true,seed:'DVER-3',names:{radio:crew.radio||'Связист',mech:crew.mech||'Механик'}}),true);}
+ function goHome(){if(game&&screen==='game'){E.cover(game);save();}screen='home';modal='';error='';inDemo=false;game=load(false);rememberView();render(true);}
+ let locked=false;
+ root.addEventListener('input',ev=>{let t=ev.target;if(screen==='setup'&&['radio','mech','seed'].includes(t.name))setup[t.name]=t.value;});
+ root.addEventListener('change',ev=>{if(ev.target.id==='scenario-select'){setup.scenario=ev.target.value;$('#scenario-hint').textContent=C.scenarios.find(x=>x.id===setup.scenario)?.description||'Игра выберет одну из трёх ситуаций.';}});
+ root.addEventListener('toggle',ev=>{if(ev.target.id==='setup-extra')setupDetails=ev.target.open;},true);
+ root.addEventListener('submit',ev=>{if(ev.target.id==='setup-form'){ev.preventDefault();if(screen==='setup')startGame();}else if(ev.target.id==='code-form'){ev.preventDefault();openDemo($('#demo-code').value);}});
+ root.addEventListener('click',ev=>{
+  const button=ev.target.closest('[data-act]');if(!button||button.disabled||locked)return;
+  const act=button.dataset.act;
+  if(act==='quip'){if(screen==='game'&&game){E.cover(game);save();}return;}
+  if(act==='launch'||act==='open-code')return; // handled by form submit, including Enter
+  if(ev.detail>1&&['begin','reveal','finish-post','commit','next','replay','new-story','swap-replay'].includes(act))return;
+  ev.preventDefault();locked=true;try{
+   if(act==='prefs')return openModal('prefs','prefs');
+   if(act==='code')return openModal('code','code');
+   if(act==='close')return closeModal();
+   if(act==='home')return goHome();
+   if(act==='start'){const previous=load();if(previous&&previous.phase!=='final')return openModal('overwrite','start');return prepare();}
+   if(act==='accept-start')return prepare();
+   if(act==='new-story')return prepare(inDemo);
+   if(act==='continue'){const s=load();if(s)return setGame(s);return goHome();}
+   if(act==='swap'){[setup.radio,setup.mech]=[setup.mech,setup.radio];render(false,'[data-act="swap"]');return;}
+   if(['sound','font','motion'].includes(act)){const name={sound:'sound',font:'large',motion:'still'}[act];prefs[name]=!prefs[name];put('options',prefs);prefsApply();render(false,'[data-act="'+act+'"]');if(act==='sound')sound();return;}
+   if(screen!=='game'||!game)return;
+   if(act==='begin')return safeTransition(()=>E.begin(game));
+   if(act==='reveal')return safeTransition(()=>E.reveal(game));
+   if(act==='pick'){E.choose(game,button.dataset.actionId);save();render(false,'[data-action-id="'+CSS.escape(button.dataset.actionId)+'"]');return;}
+   if(act==='bonus'){E.toggleBonus(game,game.role);save();render(false,'[data-act="bonus"]');return;}
+   if(act==='finish-post')return safeTransition(()=>E.finishPost(game));
+   if(act==='edit')return safeTransition(()=>E.edit(game,button.dataset.role));
+   if(act==='commit'){const day=Number(button.dataset.day);if(game.phase!=='together'||day!==game.day )return;const result=E.commit(game,day);if(!result.ok){error=result.reason||'Не удалось согласовать планы.';render(false);return;}sound();save();render(true);return;}
+   if(act==='next')return safeTransition(()=>E.next(game));
+   if(act==='replay'||act==='swap-replay'){const s=E.replay(game,{swap:act==='swap-replay'});return setGame(s,inDemo);}
+  }catch(ex){console.error(ex);error='Смена не завершена. Вернитесь к текущему плану и попробуйте ещё раз.';render(false);}finally{locked=false;}
+ });
+ root.addEventListener('click',e=>{if(e.target.classList.contains('dialog-back'))closeModal();});
+ document.addEventListener('keydown',e=>{if(modal&&e.key==='Escape'){e.preventDefault();closeModal();}if(modal&&e.key==='Tab'){const ds=[...$('.dialog').querySelectorAll('button:not(:disabled), input, select, a[href]')];if(!ds.length)return;let first=ds[0],last=ds.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement=== $('.dialog'))){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+ function cover(){if(screen==='game'&&game){const was=game.phase;if(was==='private'){modal='';E.cover(game);save();render(true);}else save();}}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')cover();});
+ window.addEventListener('pagehide',cover);window.addEventListener('blur',cover);
+ window.addEventListener('pageshow',ev=>{if(ev.persisted)cover();});
+ const entry=new URLSearchParams(location.search);
+ if(entry.get('demo')==='DVER-3'||entry.get('demo')==='ДВЕРЬ-3'){const oldDemo=load(true);const nav=guarded(()=>performance.getEntriesByType('navigation')[0]?.type);if(nav==='reload'&&oldDemo)setGame(oldDemo,true);else openDemo('DVER-3');}
+ else {const view=guarded(()=>JSON.parse(session.getItem('dks:view:v1')),null),nav=guarded(()=>performance.getEntriesByType('navigation')[0]?.type,null);if(view?.active&&(nav==='reload'||nav==='back_forward')){const old=load(!!view.demo);if(old){game=old;inDemo=!!view.demo;screen='game';}}render(true);}
+})();
+
+</script>
+</body></html>

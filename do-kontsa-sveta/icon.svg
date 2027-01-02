@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-labelledby="dks-logo-title"><title id="dks-logo-title">Седьмой рейс: свет в железнодорожном тоннеле</title>
+<defs><linearGradient id="t" x2="0" y2="1"><stop stop-color="#324d62"/><stop offset="1" stop-color="#162c39"/></linearGradient><radialGradient id="l"><stop stop-color="#ffd38d"/><stop offset="1" stop-color="#b98351"/></radialGradient></defs>
+<path fill="url(#t)" d="M0 0h192v192H0z"/><path d="m0 114 28-11 21 4 25-18 25 6 27-16 29 15 37-8v106H0z" fill="#223a47"/><path d="m0 124 35-13 30 4 28-15 26 6 23-8 24 6 26-9v97H0z" fill="#152d3a"/>
+<path d="M40 118V90c0-31 25-56 56-56s56 25 56 56v28h-13V90c0-24-19-43-43-43S53 66 53 90v28z" fill="#a2c2c7"/>
+<path d="M58 115V91c0-21 17-38 38-38s38 17 38 38v24h-16V91a22 22 0 0 0-44 0v24z" fill="#52727b"/>
+<path d="M78 113V92a18 18 0 0 1 36 0v21z" fill="url(#l)"/>
+<path d="m63 151 23-39h6l-17 39zm56 0-17-39h6l23 39z" fill="#d9e8dd"/><path d="M82 124h28m-34 11h40m-47 12h54" stroke="#95b5b6" stroke-width="3"/><path d="M90 105h12" stroke="#fff1bc" stroke-width="3.5"/>
+<path d="m39 60 14-5m61-28 15-3m23 44 12-4" stroke="#8da8b7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
