@@ -101,7 +101,7 @@ async function run(){
   const state=await p.evaluate(()=>({game:localStorage.getItem(STORAGE_KEY),profiles:localStorage.getItem(QUIP_PROFILES_KEY)}));
   assert.deepEqual(state,old,'update/reopen preserves paused duel and profiles byte for byte');
   assert.deepEqual(await localSnapshot(),allBefore,'cold upgrade preserves every existing storage key verbatim');
-  assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'138');
+  assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'139');
   assert.equal(await p.evaluate(()=>Array.isArray(QUIP_PERSONS_V5.rows)&&QUIP_PERSONS_V5.rows.length>0),true);
   await teams.click(p,'#continue-teams');
   assert.deepEqual(await p.evaluate(()=>[game.current.paused,game.current.modeId,game.contentPack.edition.version]),[true,'blitz',3]);
@@ -139,7 +139,7 @@ async function run(){
     assert.deepEqual(await p.evaluate(()=>({game:typeof game,probe:typeof window.otherQuipEditionLoaded,raw:localStorage.getItem('iskra-party:v1'),scripts:document.scripts.length})),{game:'undefined',probe:'undefined',raw:old.game,scripts:0});
     await ctx.setOffline(true);assert.equal((await p.goto(entry+'?retry-still-offline=1')).status(),503);await ctx.setOffline(false);
     otherRelease='';const [retry]=await Promise.all([p.waitForNavigation({waitUntil:'load'}),p.getByRole('link',{name:'Повторить'}).click()]);assert.equal(retry.status(),200,await p.locator('body').innerText());await p.waitForFunction(()=>typeof QuipTeams==='object');await p.evaluate(()=>QuipTeams.whenReady());
-    assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'138');assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);
+    assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),'139');assert.equal(await p.evaluate(()=>localStorage.getItem(STORAGE_KEY)),old.game);
     const repaired=await p.evaluate(async ({currentCache,assetURL})=>{const r=await(await caches.open(currentCache)).match(assetURL);return [r.headers.get('X-Quip-Verified-SHA256'),await r.text()];},{currentCache,assetURL});
     assert.equal(repaired[0],sha(bytes('new','audio.js')));assert.equal(sha(repaired[1]),repaired[0]);
   }

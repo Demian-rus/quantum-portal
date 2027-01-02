@@ -62,9 +62,9 @@ test('All QUIP Playwright jobs pin supported Ubuntu and preserve historical brow
 });
 test('Static worker has finite scope, bypasses non-bundle fetches and matches only its installed generation',async()=>{
  const baseURL='https://local.test/portal/party-game/sw.js',events={},opened=[],calls=[];
- const hasher=crypto.webcrypto,inventory=fs.readFileSync(path.join(root,'precache-v138.json'));
+ const hasher=crypto.webcrypto,inventory=fs.readFileSync(path.join(root,'precache-v139.json'));
  cp.execFileSync(process.execPath,[path.join(root,'scripts/ge01-precache-integrity.cjs')]); // closure includes every source byte
- const byURL=new Map(),table=JSON.parse(inventory),inventoryURL=new URL('./precache-v138.json',baseURL).href;
+ const byURL=new Map(),table=JSON.parse(inventory),inventoryURL=new URL('./precache-v139.json',baseURL).href;
  byURL.set(inventoryURL,()=>new Response(inventory));
  for(const [rel,digest] of Object.entries(table)){
   const filename=rel.split('?')[0];byURL.set(new URL(rel,baseURL).href,()=>new Response(fs.readFileSync(path.join(root,filename==='./'?'index.html':filename)),{headers:{'X-Quip-Verified-SHA256':digest}}));
@@ -75,8 +75,8 @@ test('Static worker has finite scope, bypasses non-bundle fetches and matches on
  function request(url,mode='cors',cache='default'){let result;events.fetch({request:{url:new URL(url,baseURL).href,method:'GET',mode,cache},waitUntil:()=>{},respondWith:p=>result=p});return result;}
  for(const r of ['./unrelated.json','../index.html','./style.css?not-in-release=1','https://other.test/x'])assert.equal(request(r),undefined,r);
  assert.equal(request('./unrelated.html','navigate'),undefined);assert.equal(request('./index.html','navigate','no-store'),undefined);
- assert.match(await (await request('./?installed=1','navigate')).text(),/data-quip-bundle="138"/);assert.equal(await (await request('./editorial-release-v4.js?v=1')).text(),read('editorial-release-v4.js'));
- assert.equal(opened.length,2);assert(opened.every(key=>key==='kvip-pwa-v138-20270102-other-games'));assert.equal(calls.length,0);
+ assert.match(await (await request('./?installed=1','navigate')).text(),/data-quip-bundle="139"/);assert.equal(await (await request('./editorial-release-v4.js?v=1')).text(),read('editorial-release-v4.js'));
+ assert.equal(opened.length,2);assert(opened.every(key=>key==='kvip-pwa-v139-20270102-network-recovery'));assert.equal(calls.length,0);
  byURL.delete(new URL('./editorial-release-v4.js?v=1',baseURL).href);
  assert.equal((await request('./editorial-release-v4.js?v=1')).status,503);
  assert.match(await (await request('./?damaged=1','navigate')).text(),/Сохранения не изменены/);

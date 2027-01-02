@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),test=require('node:test'),cp=require('node:child_process');
+const {root,base,reviewed,sha,undo,meta}=require('./_contracts/recovery139/source-contract.cjs');
+const git=(...args)=>cp.execFileSync('git',args,{cwd:root,maxBuffer:80e6});
+test('RECOVERY139 verified v137/v138 fallback only; preserve approved catalog and companion distribution',()=>{
+ const paths=[...new Set([...git('diff','--name-only',base).toString().trim().split('\n'),...git('ls-files','--others','--exclude-standard').toString().trim().split('\n')])].filter(p=>p&&!meta.includes(p)).sort();
+ assert.deepEqual(paths,reviewed.map(r=>r.path).sort());
+ for(const row of reviewed){const live=fs.readFileSync(path.join(root,row.path)),mutated=Buffer.concat([live,Buffer.from('/* mutation */')]);assert.equal(sha(live),row.after,row.path);assert.notEqual(sha(mutated),row.after,row.path);if(row.before!==null){const old=git('show',base+':'+row.path);assert.equal(sha(old),row.before,row.path);assert.deepEqual(undo(live),old);assert.notEqual(sha(undo(mutated)),row.before);}else assert.equal(git('ls-tree','-r','--name-only',base,'--',row.path).toString().trim(),'');}
+ assert.deepEqual(paths.filter(p=>p.startsWith('do-kontsa-sveta/')),[]);for(const f of ['precache-v137.json','precache-v138.json','settings-games-neon.css','settings-games-neon.js','manifest.webmanifest','cards.js','content-packs.js','team-engine.js','tournament-storage.js','achievement-engine.js','player-profiles.js'])assert.equal(sha(fs.readFileSync(path.join(root,'party-game',f))),sha(git('show',base+':party-game/'+f)),f);const html=fs.readFileSync(path.join(root,'party-game/index.html'),'utf8');for(const [v,s,a] of [['137','836604fd999195632c30b38267217b4829efe58f42f3d41b7f2e93432b5d1a6b','03116e511dedece12bf82d264247218a2a093204b0e08c612a28c628c159bc8e'],['138','0b386e6faffb44b177cdabab2b0d3c2ed002afc238047d0af366d94537ed9125','921a87fbbb24afb0d5c004e4ff9b9563ab5bac0e264d36094c3d36709a22f6f9']])assert(html.includes("version:'"+v+"',shell:'"+s+"',assets:'"+a+"'"));
+});
