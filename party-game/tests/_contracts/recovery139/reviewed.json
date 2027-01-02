@@ -57,7 +57,7 @@
   {
     "path": "party-game/tests/gameplay01-pwa-browser.cjs",
     "before": "49deaedfa6681089d62823050947cca50d887115a447c7e93a3e8857e5381b88",
-    "after": "ded448d16fef076de0e635a48a7bff367ee114133c66335278e545ef126a620e"
+    "after": "38a38883882b7cdb93a41d18478e319cc7f4d45904d1f6d3cb5237dccd5f61a9"
   },
   {
     "path": "party-game/tests/ge01-infra.test.cjs",

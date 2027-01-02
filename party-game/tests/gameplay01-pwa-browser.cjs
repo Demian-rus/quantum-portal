@@ -25,11 +25,12 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
     await p.evaluate(()=>QuipTeams.whenReady());assert.match(await p.locator('[data-quip-update-notice]').innerText(),/установленная версия/);assert.deepEqual(await storage(),before);
     const protectedShell=await p.evaluate(()=>[...document.scripts].filter(n=>n.src).every(n=>n.src.startsWith('blob:')));assert(protectedShell,'only hash-verified fallback scripts execute');
     assert.equal(await teams.raw(p),oldTeam);
-    // Fail closed on a tampered old script; no candidate game starts and saved parties remain untouched.
-    const key=new URL('./audio.js?v=1',entry).href;const prior=bytes('old','audio.js').toString();
-    await p.evaluate(async ({oldCache,key})=>{await (await caches.open(oldCache)).put(key,new Response('/* invalid previous release */',{headers:{'Content-Type':'text/javascript'}}));},{oldCache,key});
-    await p.goto(probe+'?corrupt=1');await p.getByRole('heading',{name:'Обновление КВИП не завершено'}).waitFor();assert.equal(await p.evaluate(()=>typeof game),'undefined');assert.deepEqual(await storage(),before);
-    await p.evaluate(async ({oldCache,key,prior})=>{await (await caches.open(oldCache)).put(key,new Response(prior,{headers:{'Content-Type':'text/javascript'}}));},{oldCache,key,prior});
+    // Fail closed on a missing cached old shell; no candidate game starts and saved parties remain untouched. Navigation is an unhandled alias, so the old SW cannot silently heal the shell.
+    const key=entry;const prior=bytes('old','index.html').toString();
+    const deleted=await p.evaluate(async ({oldCache,key})=>(await caches.open(oldCache)).delete(key),{oldCache,key});assert(deleted,'historical shell was cached');
+    const bad=await p.goto(probe+'?corrupt=1');assert.equal(bad.fromServiceWorker(),false);
+    await p.getByRole('heading',{name:'Обновление КВИП не завершено'}).waitFor();assert.equal(await p.evaluate(()=>typeof game),'undefined');assert.deepEqual(await storage(),before);
+    await p.evaluate(async ({oldCache,key,prior})=>{await (await caches.open(oldCache)).put(key,new Response(prior,{headers:{'Content-Type':'text/html'}}));},{oldCache,key,prior});
     console.log('Verified exact '+oldBundle+' network-shell recovery and corruption fail-closed');
   }
   await ctx.setOffline(true);await p.goto(entry+'?incomplete');await p.evaluate(()=>QuipTeams.whenReady());assert.equal(await p.evaluate(()=>document.documentElement.dataset.quipBundle),oldBundle);assert.deepEqual(await storage(),before);
