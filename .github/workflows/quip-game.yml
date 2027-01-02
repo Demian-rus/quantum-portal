@@ -4,6 +4,7 @@ on:
     branches:
       - main
       - 'feat/quip-*'
+      - 'codex/quip-dks-catalog-v138'
       - 'codex/quip-global-evolution-01'
       - 'codex/quip-content-quality-01'
       - 'codex/quip-content-expansion-02'
@@ -53,7 +54,7 @@ jobs:
       - run: node party-game/scripts/expansion02-build.cjs --check
       - run: node party-game/scripts/expansion021-build.cjs --check
       - run: node party-game/scripts/expansion04-build.cjs --check
-      - run: node --test party-game/tests/expansion04.test.cjs party-game/tests/expansion04-source.test.cjs party-game/tests/words01.test.cjs party-game/tests/words01-source.test.cjs party-game/tests/settings01-source.test.cjs
+      - run: node --test party-game/tests/expansion04.test.cjs party-game/tests/expansion04-source.test.cjs party-game/tests/words01.test.cjs party-game/tests/words01-source.test.cjs party-game/tests/settings01-source.test.cjs party-game/tests/dks138-source.test.cjs
       - run: node --test party-game/tests/expansion021.test.cjs party-game/tests/expansion021-data.test.cjs party-game/tests/neon-contract.test.cjs
       - run: node --test party-game/tests/tournament-*.test.cjs party-game/tests/team-modes-*.test.cjs
       - run: node --test party-game/tests/achievement-engine.test.cjs party-game/tests/profile-achievements-store.test.cjs party-game/tests/team-achievement-facts.test.cjs party-game/tests/tournament-achievement-history.test.cjs party-game/tests/achievement-celebration.test.cjs
@@ -127,6 +128,7 @@ jobs:
           node party-game/tests/gameplay01-pwa-browser.cjs --from-v135
           node party-game/tests/words01-browser.cjs
           node party-game/tests/gameplay01-pwa-browser.cjs --from-v136
+          node party-game/tests/gameplay01-pwa-browser.cjs --from-v137
           node party-game/tests/settings-games01-browser.cjs
           CHROME_BIN=/usr/bin/google-chrome node party-game/tests/expansion04-tournament-pwa.cjs
       - if: ${{ !cancelled() && matrix.suite == 'ge01' }}

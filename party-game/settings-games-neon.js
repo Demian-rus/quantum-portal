@@ -52,3 +52,33 @@
  otherBody.append(empty,grid);otherFrame.append(header(otherBack,'Другие игры','other-games-title'),otherBody);other.replaceChildren(otherFrame);other.classList.add('sg-neon');emptyState();new MutationObserver(emptyState).observe(grid,{childList:true});
  globalThis.QuipSettingsGamesNeon=Object.freeze({detail:()=>detail,show,refresh:sync});
 })();
+
+/* Independent published companion game. Check cached or delivered app before leaving QUIP.
+   A first-ever visit with no network must not navigate to a dead page. */
+(()=>{
+ const link=document.getElementById('dks-catalog-link'),note=document.getElementById('dks-access-note');
+ if(!link||!note)return;
+ async function installed(){
+   if(!('caches' in window))return false;
+   const root=new URL(link.href),prefix='dks-pwa-'+encodeURIComponent(root.pathname)+'::';
+   for(const name of (await caches.keys()).filter(n=>n.startsWith(prefix))){
+     const c=await caches.open(name),file=await c.match(new URL('index.html',root).href);
+     if(file?.ok)return true;
+   }
+   return false;
+ }
+ let checking=false;
+ link.addEventListener('click',async e=>{
+   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+   e.preventDefault();if(checking)return;checking=true;note.hidden=true;
+   let ok=false;
+   try{ok=await installed();}catch{}
+   if(!ok&&navigator.onLine){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),4500);try{
+     const r=await fetch(new URL('manifest.webmanifest',link.href),{cache:'no-store',signal:ctl.signal});if(r.ok)ok=(await r.json()).name==='До конца света · Седьмой рейс';
+   }catch{}finally{clearTimeout(timer);}}
+   checking=false;
+   if(ok){location.assign(link.href);return;}
+   note.textContent=navigator.onLine?'Игра «До конца света» временно недоступна. Попробуйте снова позже. КВИП остаётся доступен.':'Для первого запуска подключитесь к интернету и откройте «До конца света». КВИП остаётся доступен.';
+   note.hidden=false;note.tabIndex=-1;note.focus();
+ });
+})();

@@ -1,0 +1,197 @@
+[
+  {
+    "path": ".github/workflows/quip-game.yml",
+    "before": "9fcb5c0639cd47dd4f742153901a2bbbc126ceb6e0183454f315f73ad8d8482c",
+    "after": "273fd424d26604bd7b973055b71b9a4eaeae7e3b4f043e08176b96399b6740ee"
+  },
+  {
+    "path": ".github/workflows/quip-mobile034.yml",
+    "before": "cbf773ecb26090ab3fc5508c1ff466bee6fe687255241563a21bf88c27823b99",
+    "after": "1a982e415ddf02f53a3f9f329c977eb1e14047a5b94277b40d1753663fb9b314"
+  },
+  {
+    "path": "diagnostics/tournament01/pwa.cjs",
+    "before": "efbc022ade7480a535e2245bfc4a2a017d880a9dc86fee08454b2ef412ad81f2",
+    "after": "e53b3b93a19fd56dd09964702c8338dec333589ac11d3ae7364fd785b8c455b2"
+  },
+  {
+    "path": "do-kontsa-sveta/icon-192.png",
+    "before": null,
+    "after": "fdde6710b26bbe3bbcc444a2c5343f5b1293fd963b14a32c3f056c16e04a274e"
+  },
+  {
+    "path": "do-kontsa-sveta/icon-512.png",
+    "before": null,
+    "after": "d521395c8cc8cb97bf18c60d6835509e97c683c31eecc3d186c18c5a1009d6c9"
+  },
+  {
+    "path": "do-kontsa-sveta/icon-maskable-512.png",
+    "before": null,
+    "after": "db1467eb4cd897a3889907636f8cca6710f2771a4fe60e93b35e2b2baab9068d"
+  },
+  {
+    "path": "do-kontsa-sveta/icon.svg",
+    "before": null,
+    "after": "9fa62582cc72d81d11afa584166c1df01c31e4a5e719d84cc39ac740e50244c1"
+  },
+  {
+    "path": "do-kontsa-sveta/index.html",
+    "before": null,
+    "after": "d8f841cd7162c393db7c53ef089195efb1837c63a828065aaac47ea08c56198a"
+  },
+  {
+    "path": "do-kontsa-sveta/manifest.webmanifest",
+    "before": null,
+    "after": "1271be006f6340e4cea3ca7bed6ec7159c0131f5a027d3deec1dba7a26d53c8a"
+  },
+  {
+    "path": "do-kontsa-sveta/sw.js",
+    "before": null,
+    "after": "ae138ab23c444cdb96ebc8a7102acde17d8058ffa090d30b4cc0dd9133308b19"
+  },
+  {
+    "path": "party-game/index.html",
+    "before": "836604fd999195632c30b38267217b4829efe58f42f3d41b7f2e93432b5d1a6b",
+    "after": "0b386e6faffb44b177cdabab2b0d3c2ed002afc238047d0af366d94537ed9125"
+  },
+  {
+    "path": "party-game/precache-v138.json",
+    "before": null,
+    "after": "dcf3c64aa47299300cf478c948db741012bd683b08b5d03222894cd64f4bde40"
+  },
+  {
+    "path": "party-game/settings-games-neon.css",
+    "before": "6cbf0dd31d6e0591c99e8e7c3badb8a2e6613e358d9cd7f4a9821aceda7a1e7b",
+    "after": "eaacb67e5c009dd869b00ba3c77523871dab5feb07629d17ec049edcf88a2554"
+  },
+  {
+    "path": "party-game/settings-games-neon.js",
+    "before": "75d2f7b3cc70840e920411732ec55b6bd7cd6e68a7b35048c10633b252e01199",
+    "after": "54f7126063bf789a34642ce57324446e2b940ff150812c381d778eebfdd33ba2"
+  },
+  {
+    "path": "party-game/sw.js",
+    "before": "957ff1efdddbdaea71bb4db1ee10b37029f667f6a4ecf27789438eddc8110002",
+    "after": "c2205040c671012b6f45bbcfe9b5b0a42961a58cb062feb01489d7163cf0f7e7"
+  },
+  {
+    "path": "party-game/tests/_contracts/dks138/source-contract.cjs",
+    "before": null,
+    "after": "673f3b6f9b410d77c9877095066480a157f0321a50fc643a8e3d353dabdfe608"
+  },
+  {
+    "path": "party-game/tests/_contracts/settings01/source-contract.cjs",
+    "before": "aa1f0cd32c6c42951c2bfdd3f60d7df43f718598e9457bfe903598816dbb8d91",
+    "after": "a27e5627470e3c51ebadf2d77e79df83e95e3224da8183627c10ad517f7e251a"
+  },
+  {
+    "path": "party-game/tests/dks138-source.test.cjs",
+    "before": null,
+    "after": "ca7092699303f426137f1d69950b5ab177c25f18caa2829fef40fa7004f0ba97"
+  },
+  {
+    "path": "party-game/tests/expansion021-pwa-browser.cjs",
+    "before": "f287c20f35fbe20493ea0d2140b1021415ee066f9b37716986ec51a9b9ba32d2",
+    "after": "cb26bab2e64cf88d9118489d6eec31528d658379ed27c35a4239b9c59290cb59"
+  },
+  {
+    "path": "party-game/tests/expansion04-tournament-pwa.cjs",
+    "before": "8d20f5e8ca6b9b11f99b50b165c80d234a9b6d414792fa0bc51498b96eaf4558",
+    "after": "6c3667d48dac9edfa52bdcc4140102b0df806fd64af38110575722e54ea20642"
+  },
+  {
+    "path": "party-game/tests/gameplay01-pwa-browser.cjs",
+    "before": "68fc54082ae22b06c1a9b190c66e8a9fafef2a3119585d8c02cae9407c8158ee",
+    "after": "49deaedfa6681089d62823050947cca50d887115a447c7e93a3e8857e5381b88"
+  },
+  {
+    "path": "party-game/tests/ge01-infra.test.cjs",
+    "before": "34499a6a3d395a34c5f68de01a835063880924fdaa4096f9342e58f095ce9629",
+    "after": "19b07d714c328778c8c18c2cb3807113907ee3afd7cf6b37943234b77be2ec1e"
+  },
+  {
+    "path": "party-game/tests/ge01-pwa-browser.cjs",
+    "before": "47e1f6b66fb042df143f61c3a79e6f9a355c2e443428f261bc85e1f000fe8fc6",
+    "after": "6a7a61f3b3a9721e04d31b79055fe75fd1b021168372e780bd11972e64dbc6f3"
+  },
+  {
+    "path": "party-game/tests/neon-contract.test.cjs",
+    "before": "038d2e015ed51861d3dfc624cdfaafb7ef989f4f780853004f405654e18a292b",
+    "after": "cec867e2fd1d45071594e86c14b638b892d97ce2dce0088525d810dc012575c4"
+  },
+  {
+    "path": "party-game/tests/settings-games01-browser.cjs",
+    "before": "1ab8176f7398df0b4ad0dd233aaada70d957fff8bf9fabe55c27889f5744ca76",
+    "after": "40ee84cf9b8df25ee6e2ad5936b95a6411c6dc8e5756cbbd7023922e63f330f9"
+  },
+  {
+    "path": "party-game/tests/settings01-source.test.cjs",
+    "before": "0c67f7140ab4c1bed3d4ea5ad9cdc8a619889db43adaeec27e32947c86cc53dc",
+    "after": "54600ff13454ff483952ebeff703855afdb951d4c06aeefb11abe51a378beb12"
+  },
+  {
+    "path": "party-game/tests/task024.test.cjs",
+    "before": "03d1ee319162dec1ca1c6687f550b5cd044730967f6b57b8d89a370f0ca48596",
+    "after": "5bfd87cee69acbfcc66a52f7275214e6ede88056c236a14f7c43d996d917e9fc"
+  },
+  {
+    "path": "party-game/tests/task027-upgrade-browser.cjs",
+    "before": "b8f6cf7242ebf73fcbdd3477513e7c68579636cb20dd1611df5aba9208ecbe45",
+    "after": "b95fa7ace4f3d91fc232a20b413369da463f2bd38764b6df13e45e7b777eabdb"
+  },
+  {
+    "path": "party-game/tests/task032.test.cjs",
+    "before": "887b3de7484ed0381c91e894177f4c5ef9d11a561a9a647f26b1e42a2a853d0b",
+    "after": "52e863c91cdbd7ab13d49b578f21cd5148eb19fa1d6ed6d223e5a39a68f37f82"
+  },
+  {
+    "path": "party-game/tests/task038.test.cjs",
+    "before": "b750132aa754fe749a9e50824d9174940ac2332d9cc6b2abb2578f3f2fc3b654",
+    "after": "84b09967f14bdee22148fd3f4d82841a50e8fb4083f298f6882869f702f244a5"
+  },
+  {
+    "path": "party-game/tests/team-upgrade-browser.cjs",
+    "before": "c15b6b4fa668799289259c5a442f8b3da0f06f8cbdd2e5e2de6d7c346473b344",
+    "after": "b8d8098d8d3f20b342a9e4fb713167978235fe07f20b72629ea06010de15f657"
+  },
+  {
+    "path": "party-game/tests/v78-upgrade-browser.cjs",
+    "before": "0d43567d90866fd6c45a5644afa2c10fe98b62bcbcabc705027f93ccabb27ea3",
+    "after": "f9f40379ee59a3c706acdce10197c59ffb296171fbc30ac69400d30a91e66cd7"
+  },
+  {
+    "path": "party-game/tests/v83-content-guard.test.cjs",
+    "before": "d01f243ac2ee85994c8dc9c7836e5593d6dc1748fb7dfef761a58b4cc11b9944",
+    "after": "c5d9e548fad2f8db29818bec5fbbe91e9d73af05298fbcbaf16aabf2761f7032"
+  },
+  {
+    "path": "party-game/tests/v83-upgrade-browser.cjs",
+    "before": "9eaab9276d73ccb874bca1ed89a34bda3d57a012f092102818292b14051b24f7",
+    "after": "ea0fee07e4c57f0e942a55da0558b9ee6be15615a32decbcb0100c5082d6c807"
+  },
+  {
+    "path": "party-game/tests/v84-upgrade-browser.cjs",
+    "before": "960b8c5d0b25afccebc8ac3b81294e15730aeefb1f60c22d6fe7d952782a42db",
+    "after": "dd4cbfa9367244f425fb554f84216431e3206bec7a71410aa39408879c68218b"
+  },
+  {
+    "path": "party-game/tests/v85-upgrade-browser.cjs",
+    "before": "c72c22a27c64b5db14e17cf60efdab2dc863c511d38cef16d882d4a2d6090ff6",
+    "after": "217ef9aba8df5835a3926e0745c05b3194f04da3f1f6235091a86483c57e4522"
+  },
+  {
+    "path": "party-game/tests/v86-upgrade-browser.cjs",
+    "before": "60353a0df909807c9db1f6f3c113d702230aad70298350b749bd9cbfa439ec26",
+    "after": "8f93204ec66f31760e0e55ff096aa453b421b71ed1f2d7fb7d905c81acb2063b"
+  },
+  {
+    "path": "party-game/tests/v87-upgrade-browser.cjs",
+    "before": "50c66aa0b5e1cea3c3c51fd108061cd4d607cc7cdba86c7709d72d94a26c9f0f",
+    "after": "342533161bab3f4843379c8fa03073d5d751c2993dd95b1ae37ce6adb205c098"
+  },
+  {
+    "path": "party-game/tests/v88-upgrade-browser.cjs",
+    "before": "a82df2b66facbd65047fade963f3937f99f2f3816c7e5e977db121133dbd382d",
+    "after": "a40fdc8a61c6c57cfe0cef081d2f7b69bba3c39e2be2f4ba7944fc3b477c13a8"
+  }
+]
